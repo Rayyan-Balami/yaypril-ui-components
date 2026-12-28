@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { GROUPS } from "./lib/groups";
 
 /** Every docs page. The component pages are also where the registry gets its descriptions. */
 const docs = defineCollection({
@@ -10,16 +11,7 @@ const docs = defineCollection({
     description: z.string(),
     /** What people search for, when the title alone does not say it. */
     search: z.string().optional(),
-    group: z.enum([
-      "Getting started",
-      "Frameworks",
-      "Actions",
-      "Forms",
-      "Overlays",
-      "Display",
-      "Navigation",
-      "Feedback",
-    ]),
+    group: z.enum(GROUPS),
     order: z.number().default(0),
   }),
 });

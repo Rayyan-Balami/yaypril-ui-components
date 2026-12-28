@@ -1,0 +1,46 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageGroup from "@/components/ui/message/MessageGroup.astro";
+import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+---
+
+<MessageGroup class="max-w-sm">
+	<Message>
+		<MessageAvatar />
+		<MessageContent>
+			<MessageHeader>Maya</MessageHeader>
+			<Bubble variant="muted">
+				<BubbleContent>I am at the station.</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+	<Message>
+		<MessageAvatar />
+		<MessageContent>
+			<Bubble variant="muted">
+				<BubbleContent>There is a dog here.</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+	<Message>
+		<MessageAvatar aria-hidden="true">
+			<Avatar>
+				<AvatarImage src="/avatar/four.png" alt="" /><AvatarFallback>
+					M
+				</AvatarFallback>
+			</Avatar>
+		</MessageAvatar>
+		<MessageContent>
+			<Bubble variant="muted">
+				<BubbleContent>We may be late.</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+</MessageGroup>

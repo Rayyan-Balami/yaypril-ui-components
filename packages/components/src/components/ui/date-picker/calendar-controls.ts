@@ -98,7 +98,7 @@ const wire = (content: HTMLElement, signal: AbortSignal) => {
   const monthBox = content.querySelector<ValueElement>(
     "[data-date-picker-month] ui-combobox",
   );
-  const yearBox = content.querySelector<HTMLElement>(
+  const yearBox = content.querySelector<ValueElement>(
     "[data-date-picker-year] ui-combobox",
   );
   if (!monthBox || !yearBox) return;
@@ -107,28 +107,22 @@ const wire = (content: HTMLElement, signal: AbortSignal) => {
 
   const initial = monthFromPicker(picker);
   const focusYear = parseYear(initial, new Date().getFullYear());
-  ensureYearItems(yearBox, picker, focusYear);
-  syncComboboxes(monthBox, yearBox as ValueElement, initial);
+  const show = (month: string) => {
+    ensureYearItems(yearBox, picker, parseYear(month, focusYear));
+    syncComboboxes(monthBox, yearBox, month);
+  };
+  show(initial);
 
   picker.addEventListener(
     "monthchange",
-    (event) => {
-      const monthIso = (event as CustomEvent<{ value: string }>).detail.value;
-      const year = parseYear(monthIso, focusYear);
-      ensureYearItems(yearBox, picker, year);
-      syncComboboxes(monthBox, yearBox as ValueElement, monthIso);
-    },
+    (event) => show((event as CustomEvent<{ value: string }>).detail.value),
     { signal },
   );
 
   // Setting the month in code fires no monthchange.
   signal.addEventListener(
     "abort",
-    onPropertySet(picker, "month", () => {
-      const month = monthFromPicker(picker);
-      ensureYearItems(yearBox, picker, parseYear(month, focusYear));
-      syncComboboxes(monthBox, yearBox as ValueElement, month);
-    }),
+    onPropertySet(picker, "month", () => show(monthFromPicker(picker))),
   );
 
   monthBox.addEventListener(

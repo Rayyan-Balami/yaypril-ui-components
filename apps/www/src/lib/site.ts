@@ -1,7 +1,17 @@
-/** The line under the name, on the home page, in the footer and on the share image. */
+/**
+ * Everything that names the project. The logo is assets/logo.svg.
+ * After a change here or there, `pnpm og` redraws the link preview pictures.
+ */
+export const NAME = "yaypril/ui";
+/** The line under the name. */
 export const TAGLINE = "Beautiful UI components for your framework";
-/** Where the project lives on GitHub. The CLI ships on its own, so it keeps its own copy. */
-const NAME = "Rayyan-Balami/yaypril-ui-components";
-export const REPO = `https://github.com/${NAME}`;
+export const SITE_URL = "https://ui.yaypril.com";
+export const EMAIL = "hello@rayyanbalami.com.np";
+/** The command, as run with npx. */
+export const CLI = "yaypril@latest";
+
+/** Where the project lives on GitHub. The command ships on its own, so it has its own links.mjs. */
+const REPO_NAME = "Rayyan-Balami/yaypril-ui-components";
+export const REPO = `https://github.com/${REPO_NAME}`;
 /** The registry's files as raw JSON, for agents. */
-export const RAW_REGISTRY = `https://raw.githubusercontent.com/${NAME}/main/registry`;
+export const RAW_REGISTRY = `https://raw.githubusercontent.com/${REPO_NAME}/main/registry`;

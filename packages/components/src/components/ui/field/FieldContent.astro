@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* The label, description and error of a field whose control is beside them. */}
+<yp-field-content
+	data-slot="field-content"
+	class={cn("flex min-w-0 flex-1 flex-col gap-1", className)}
+	{...rest}
+>
+	<slot />
+</yp-field-content>
+
+<script>
+import "./field";
+</script>

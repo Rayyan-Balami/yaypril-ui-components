@@ -2,16 +2,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 
-/** Where components come from unless --registry says otherwise. */
-export const DEFAULT_REGISTRY =
-  "https://raw.githubusercontent.com/Rayyan-Balami/yaypril-ui-components/main/registry";
-
 const NAME = /^[a-z0-9-]+$/;
 const PACKAGE = /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/;
 const VERSION = /^[\w.^~*-]+$/;
 
 /** One JSON file of a registry: a URL base, or a folder on disk. */
-export async function load(registry, file) {
+async function load(registry, file) {
   if (!/^https?:\/\//.test(registry)) {
     const path = join(registry, file);
     try {

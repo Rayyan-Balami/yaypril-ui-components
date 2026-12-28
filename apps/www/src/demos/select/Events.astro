@@ -1,0 +1,38 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectLabel from "@/components/ui/select/SelectLabel.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-2" data-demo="select-events">
+	<Select placeholder="Choose a plan">
+		<SelectLabel>Plan</SelectLabel>
+		<SelectTrigger>
+			<SelectValue />
+		</SelectTrigger>
+		<SelectContent>
+			<SelectList>
+				<SelectItem value="free">Free</SelectItem>
+				<SelectItem value="pro">Pro</SelectItem>
+				<SelectItem value="team">Team</SelectItem>
+			</SelectList>
+		</SelectContent>
+	</Select>
+	<output class="text-sm text-muted-foreground">Nothing chosen yet.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="select-events"]')) {
+	const output = demo.querySelector("output");
+	demo.querySelector("ui-select")?.addEventListener("valuechange", (event) => {
+		const { value, reason } = (
+			event as CustomEvent<{ value: string | null; reason: string }>
+		).detail;
+		if (output) output.value = `${value ?? "Nothing"} (${reason})`;
+	});
+}
+</script>

@@ -1,0 +1,85 @@
+---
+title: Barcode
+description: A barcode that scans, for tickets, parcels, stock and products.
+search: Barcode Generator (Code 128, EAN, UPC)
+group: Display
+---
+
+<Demo name="barcode/Default" />
+
+## Installation
+
+<Install item="barcode" />
+
+## Usage in Astro
+
+```ts
+import Barcode from "@/components/ui/barcode/Barcode.astro";
+```
+
+```astro
+<Barcode value="YAYPRIL-2026" showValue />
+```
+
+The bars are drawn when the page is built or served, so they need no script to show.
+
+## Anatomy
+
+```txt
+Barcode
+├─ <svg>      the bars, with the light space a scanner needs at each end
+└─ the value  under the bars with showValue, otherwise for screen readers only
+```
+
+## Examples
+
+### Product numbers
+
+`ean13`, `ean8` and `upc` hold only digits. The last one checks the others: leave it out to have it worked out, and a wrong one is an error.
+
+<Demo name="barcode/Formats" />
+
+### Fill the width
+
+The thinnest bar is two pixels wide until you set a width. Set the width and height with `class`, and keep it wide enough that the bars stay apart.
+
+<Demo name="barcode/Fill" />
+
+### Changing the value
+
+Set the `value` attribute from a script and the bars are drawn again.
+
+<Demo name="barcode/Live" />
+
+## API reference
+
+<PropsTable component="barcode" />
+
+### Formats
+
+<Table head={["Format", "Holds", "Used for"]} rows={[
+  ["code128", "Letters without accents, digits and signs", "Tickets, parcels, stock"],
+  ["ean13", "13 digits", "Products in most of the world"],
+  ["ean8", "8 digits", "Small products"],
+  ["upc", "12 digits", "Products in the US and Canada"],
+]} />
+
+For anything longer than about 20 characters use a [QR code](/docs/components/qr-code/): a barcode gets wider with every one.
+
+## Styling
+
+The bars stay black on white in both themes, because many scanners cannot read light bars on a dark page.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-invalid", "Barcode", "A script set a value the format cannot hold. The barcode is blank."],
+]} />
+
+A value the format cannot hold when the page is built stops the build with an error that says why.
+
+## Keyboard and accessibility
+
+The bars are hidden from screen readers, which read "Barcode" and the value instead, printed or not.
+
+## Dependencies
+
+<Dependencies item="barcode" />

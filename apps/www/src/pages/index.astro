@@ -1,44 +1,10 @@
 ---
-import Button from "@/components/ui/button/Button.astro";
-import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
-import CheckboxIndicator from "@/components/ui/checkbox/CheckboxIndicator.astro";
-import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
-import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
-import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
-import Field from "@/components/ui/field/Field.astro";
-import FieldLabel from "@/components/ui/field/FieldLabel.astro";
-import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
-import Icon from "@/components/ui/icon/Icon.astro";
-import Input from "@/components/ui/input/Input.astro";
-import Label from "@/components/ui/label/Label.astro";
-import Select from "@/components/ui/select/Select.astro";
-import SelectContent from "@/components/ui/select/SelectContent.astro";
-import SelectItem from "@/components/ui/select/SelectItem.astro";
-import SelectList from "@/components/ui/select/SelectList.astro";
-import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
-import SelectValue from "@/components/ui/select/SelectValue.astro";
-import Switch from "@/components/ui/switch/Switch.astro";
-import SwitchThumb from "@/components/ui/switch/SwitchThumb.astro";
-import Tabs from "@/components/ui/tabs/Tabs.astro";
-import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
-import TabsList from "@/components/ui/tabs/TabsList.astro";
-import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
-import TabsTab from "@/components/ui/tabs/TabsTab.astro";
-import PackageCommand from "../components/docs/PackageCommand.astro";
+import Examples from "../components/examples/Examples.astro";
+import Hero from "../components/site/Hero.astro";
 import Site from "../layouts/Site.astro";
 import { portedNames } from "../lib/frameworks";
-import { href, navigation } from "../lib/nav";
-import { TAGLINE } from "../lib/site";
+import { NAME } from "../lib/site";
 
-const activity = Array.from(
-	{ length: 20 * 7 },
-	(_, i) => ((i % 7) * 3 + Math.floor(i / 7)) % 6,
-);
-const pitch = `Accessible, free and easy to make your own. Add them to Astro with a command, or give your coding agent a prompt for ${portedNames("disjunction")}.`;
-/** The guide of each framework. */
-const guides =
-	(await navigation()).find((group) => group.name === "Frameworks")?.pages ??
-	[];
 const features = [
 	[
 		"You own the code",
@@ -61,129 +27,14 @@ const features = [
 
 <Site
 	title="Free UI Components for React, Vue, Angular and Astro"
-	schema={{ "@type": "WebSite", name: "yaypril/ui", url: Astro.site }}
+	schema={{ "@type": "WebSite", name: NAME, url: Astro.site }}
 	description={`Beautiful, accessible UI components. Add them to Astro with a command, or use an AI prompt for ${portedNames("conjunction")}.`}
 >
+	<div class="dots fixed inset-0 -z-10" aria-hidden="true"></div>
 	<main id="content">
-		<section
-			class="mx-auto flex max-w-2xl flex-col items-center gap-5 py-16 text-center sm:py-24"
-		>
-			<h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-				{TAGLINE}
-			</h1>
-			<p class="text-lg text-balance text-muted-foreground">
-				{pitch}
-			</p>
-			<div class="flex flex-wrap justify-center gap-3">
-				<Button href="/docs" size="lg">Get started</Button>
-				<Button href="/docs/components" size="lg" variant="outline"
-					>Browse components</Button
-				>
-			</div>
-			<div class="w-full max-w-md text-start">
-				<PackageCommand run="yaypril@latest init" />
-			</div>
-		</section>
+		<Hero />
 
-		<section
-			aria-label="Live components"
-			class="grid items-start gap-4 pb-16 md:grid-cols-2 lg:grid-cols-3"
-		>
-			<div class="flex flex-col gap-4 rounded-lg border bg-card p-5">
-				<p class="font-medium">Create a project</p>
-				<Field>
-					<FieldLabel>Name</FieldLabel>
-					<Input placeholder="My project" />
-				</Field>
-				<Field>
-					<FieldLabel>Framework</FieldLabel>
-					<Select defaultValue="astro">
-						<SelectTrigger class="w-full">
-							<SelectValue placeholder="Choose one" />
-						</SelectTrigger>
-						<SelectContent>
-							<SelectList>
-								<SelectItem value="astro">Astro</SelectItem>
-								<SelectItem value="react">React</SelectItem>
-								<SelectItem value="vue">Vue</SelectItem>
-								<SelectItem value="angular">Angular</SelectItem>
-							</SelectList>
-						</SelectContent>
-					</Select>
-				</Field>
-				<div class="flex justify-end gap-2">
-					<Button variant="ghost">Cancel</Button>
-					<Button>Create</Button>
-				</div>
-			</div>
-
-			<div class="flex flex-col gap-4 rounded-lg border bg-card p-5">
-				<Tabs defaultValue="alerts">
-					<TabsList aria-label="Settings">
-						<TabsTab value="alerts" defaultSelected>Alerts</TabsTab>
-						<TabsTab value="schedule">Schedule</TabsTab>
-						<TabsIndicator />
-					</TabsList>
-					<TabsPanel value="alerts" defaultSelected>
-						<div class="flex flex-col gap-4 pt-2">
-							<Label class="flex items-center justify-between gap-3">
-								Email me about replies
-								<Switch defaultChecked><SwitchThumb /></Switch>
-							</Label>
-							<Label class="flex items-center justify-between gap-3">
-								Weekly summary
-								<Switch><SwitchThumb /></Switch>
-							</Label>
-							<Label class="flex items-center gap-2">
-								<Checkbox defaultChecked><CheckboxIndicator /></Checkbox>
-								Include activity from my team
-							</Label>
-						</div>
-					</TabsPanel>
-					<TabsPanel value="schedule">
-						<div class="flex flex-col gap-2 pt-2">
-							<span class="text-sm font-medium">Send the summary on</span>
-							<DatePicker>
-								<DatePickerTrigger class="w-full" aria-label="Send date" />
-								<DatePickerContent />
-							</DatePicker>
-						</div>
-					</TabsPanel>
-				</Tabs>
-			</div>
-
-			<div
-				class="flex flex-col gap-4 rounded-lg border bg-card p-5 md:col-span-2 lg:col-span-1"
-			>
-				<div class="flex items-center justify-between">
-					<p class="font-medium">Activity</p>
-					<Button variant="outline" size="sm">
-						<Icon name="refresh" data-icon="inline-start" />
-						Refresh
-					</Button>
-				</div>
-				<div class="overflow-x-auto">
-					<Heatmap
-						values={activity}
-						aria-label="Activity over the last 20 weeks"
-					/>
-				</div>
-			</div>
-		</section>
-
-		<section
-			class="flex flex-col items-center gap-5 border-t py-16 text-center"
-		>
-			<h2 class="text-2xl font-semibold tracking-tight">Pick your framework</h2>
-			<div class="flex flex-wrap justify-center gap-2">
-				<Button href="/docs/installation" variant="outline">Astro</Button>
-				{guides.map((page) => (
-					<Button href={href(page)} variant="outline">
-						{page.data.title}
-					</Button>
-				))}
-			</div>
-		</section>
+		<Examples />
 
 		<section class="grid gap-4 border-t py-16 sm:grid-cols-2 lg:grid-cols-4">
 			{features.map(([title, text]) => (

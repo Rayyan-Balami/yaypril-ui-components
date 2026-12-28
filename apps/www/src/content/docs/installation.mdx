@@ -20,7 +20,7 @@ npm create astro@latest
 
 Run this once, in the project folder. In a monorepo, that is the app's folder: sharing one copy from a separate UI package is not supported yet.
 
-<PackageCommand run="yaypril@latest init" />
+<PackageCommand run="init" />
 
 It adds Tailwind if you do not have it, points `@/*` at `src/`, and copies the theme into `src/styles`.
 
@@ -38,6 +38,6 @@ The theme uses Geist, and JetBrains Mono for code. `src/styles/theme.css` import
 
 ## Add components
 
-<PackageCommand run="yaypril@latest add button" />
+<PackageCommand run="add button" />
 
 The command also copies what the component builds on and installs the packages it needs. A file you have changed is kept. Pass `--overwrite` to replace your copy of the components you name. What they build on, such as your theme, is left alone.

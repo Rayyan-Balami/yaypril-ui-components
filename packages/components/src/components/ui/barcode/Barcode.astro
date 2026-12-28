@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type BarcodeFormat, encodeBarcode, MODULE } from "./encode";
+
+type Props = HTMLAttributes<"div"> & {
+	/** What a scan gives. A product number may leave out its last digit, which is then worked out. */
+	value: string;
+	/** The kind of barcode. Defaults to "code128", which holds letters and digits. */
+	format?: BarcodeFormat;
+	/** Prints the value under the bars. Screen readers are told it either way. */
+	showValue?: boolean;
+};
+
+const {
+	value,
+	format = "code128",
+	showValue = false,
+	class: className,
+	...rest
+} = Astro.props;
+const { path, text, width } = encodeBarcode(value, format);
+---
+
+{/* Black on white in both themes: many scanners cannot read light bars on a dark page. */}
+<yp-barcode
+	data-slot="barcode"
+	value={value}
+	format={format}
+	class={cn(
+		"inline-flex h-20 w-(--barcode-width) max-w-full flex-col gap-1 overflow-hidden rounded-lg bg-white py-2 align-top text-black",
+		// Also in print and in a high contrast mode, which would change or drop these colours.
+		"forced-color-adjust-none [print-color-adjust:exact]",
+		className,
+	)}
+	style={`--barcode-width:${width * MODULE}px`}
+	{...rest}
+>
+	{/* Not an icon: this drawing is the value itself. */}
+	<svg
+		viewBox={`0 0 ${width} 1`}
+		preserveAspectRatio="none"
+		fill="currentColor"
+		aria-hidden="true"
+		class="block min-h-0 w-full flex-1"
+	>
+		<path d={path}></path>
+	</svg>
+	<span class="sr-only">Barcode</span>
+	<yp-barcode-value
+		data-slot="barcode-value"
+		class={showValue
+			? "text-center font-mono text-xs tracking-widest"
+			: "sr-only"}
+	>
+		{text}
+	</yp-barcode-value>
+</yp-barcode>
+
+<script>
+import "./barcode";
+</script>

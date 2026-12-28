@@ -2,6 +2,7 @@
 import Popover from "@/components/ui/popover/Popover.astro";
 import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
 import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverHeader from "@/components/ui/popover/PopoverHeader.astro";
 import PopoverShortcut from "@/components/ui/popover/PopoverShortcut.astro";
 import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
 import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
@@ -13,7 +14,9 @@ import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
 		<PopoverShortcut />
 	</PopoverTrigger>
 	<PopoverContent>
-		<PopoverTitle>About this file</PopoverTitle>
-		<PopoverDescription>Edited today.</PopoverDescription>
+		<PopoverHeader>
+			<PopoverTitle>About this file</PopoverTitle>
+			<PopoverDescription>Edited today.</PopoverDescription>
+		</PopoverHeader>
 	</PopoverContent>
 </Popover>

@@ -1,0 +1,28 @@
+---
+import Card from "@/components/ui/card/Card.astro";
+import CardAction from "@/components/ui/card/CardAction.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+
+type Props = {
+	title: string;
+	description: string;
+};
+const { title, description } = Astro.props;
+---
+
+{/* The frame of most examples on the home page. */}
+<Card class="border">
+	<CardHeader>
+		<CardTitle>{title}</CardTitle>
+		<CardDescription>{description}</CardDescription>
+		{Astro.slots.has("action") && (
+			<CardAction>
+				<slot name="action" />
+			</CardAction>
+		)}
+	</CardHeader>
+	<CardContent><slot /></CardContent>
+</Card>

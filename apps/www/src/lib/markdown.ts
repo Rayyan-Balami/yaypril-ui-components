@@ -4,6 +4,7 @@ import { frameworkOf, ported, portedNames, prompt } from "./frameworks";
 import type { Page } from "./nav";
 import { note, parts } from "./props";
 import { chain, item, needs, packages } from "./registry";
+import { CLI } from "./site";
 
 const [example] = ported;
 
@@ -34,7 +35,7 @@ const writers: Record<string, (tag: string) => string> = {
     const run = attribute(tag, "run");
     return fence(
       "bash",
-      run ? `npx ${run}` : `npm install ${attribute(tag, "add")}`,
+      run ? `npx ${CLI} ${run}` : `npm install ${attribute(tag, "add")}`,
     );
   },
   Prompt: (tag) =>
@@ -47,7 +48,7 @@ const writers: Record<string, (tag: string) => string> = {
     const files = chain(name).flatMap((n) => item(n).files);
     return [
       "In Astro:",
-      fence("bash", `npx yaypril@latest add ${name}`),
+      fence("bash", `npx ${CLI} add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
       `For ${portedNames("conjunction")}, hand a coding agent this, with the framework's name in place of ${example.label}:`,
       fence("md", prompt(name, example)),
@@ -59,9 +60,7 @@ const writers: Record<string, (tag: string) => string> = {
     const sections = found.map((part) =>
       [
         `### ${part.name}`,
-        part.inherits.length
-          ? `Also accepts ${[...new Set(part.inherits)].join(", ")}.`
-          : "",
+        part.inherits.length ? `Also accepts ${part.inherits.join(", ")}.` : "",
         part.props.length
           ? table(
               ["Prop", "Type", "Default", "Description"],
@@ -81,8 +80,7 @@ const writers: Record<string, (tag: string) => string> = {
   },
   Dependencies(tag) {
     const name = attribute(tag, "item");
-    const deps = Object.entries(packages(name)).map(([p, v]) => `${p}@${v}`);
-    return `Builds on: ${needs(name).join(", ")}.\n\nPackages: ${deps.join(", ")}.`;
+    return `Builds on: ${needs(name).join(", ")}.\n\nPackages: ${packages(name).join(", ")}.`;
   },
 };
 

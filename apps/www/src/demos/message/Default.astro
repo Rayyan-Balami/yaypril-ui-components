@@ -1,0 +1,38 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageFooter from "@/components/ui/message/MessageFooter.astro";
+import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Message>
+		<MessageAvatar aria-hidden="true">
+			<Avatar>
+				<AvatarImage src="/avatar/four.png" alt="" /><AvatarFallback>
+					M
+				</AvatarFallback>
+			</Avatar>
+		</MessageAvatar>
+		<MessageContent>
+			<MessageHeader>Maya</MessageHeader>
+			<Bubble variant="muted">
+				<BubbleContent>
+					The hut has two beds left. Shall I take them?
+				</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+	<Message align="end">
+		<MessageContent>
+			<Bubble><BubbleContent>Yes, both!</BubbleContent></Bubble>
+			<MessageFooter>Read 09:41</MessageFooter>
+		</MessageContent>
+	</Message>
+</div>

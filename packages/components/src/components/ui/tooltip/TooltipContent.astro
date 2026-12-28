@@ -1,18 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the trigger the hint opens on. Defaults to "top". */
-	side?:
-		| "top"
-		| "bottom"
-		| "left"
-		| "right"
-		| "start"
-		| "end"
-		| "inline-start"
-		| "inline-end";
+	side?: PopupSide;
 	/** Alignment along that side. Defaults to "center". */
 	align?: "start" | "center" | "end";
 	/** Gap between the trigger and the hint, in pixels. */

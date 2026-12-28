@@ -4,6 +4,7 @@ import Popover from "@/components/ui/popover/Popover.astro";
 import PopoverClose from "@/components/ui/popover/PopoverClose.astro";
 import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
 import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverHeader from "@/components/ui/popover/PopoverHeader.astro";
 import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
 import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
 ---
@@ -11,8 +12,10 @@ import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
 <Popover>
 	<PopoverTrigger>Share</PopoverTrigger>
 	<PopoverContent>
-		<PopoverTitle>Share this page</PopoverTitle>
-		<PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+		<PopoverHeader>
+			<PopoverTitle>Share this page</PopoverTitle>
+			<PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+		</PopoverHeader>
 		<div class="flex gap-2">
 			<Button size="sm">Copy link</Button>
 			<PopoverClose>Done</PopoverClose>

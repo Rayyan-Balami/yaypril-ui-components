@@ -1,0 +1,49 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectItemIcon from "@/components/ui/select/SelectItemIcon.astro";
+import SelectItemIndicator from "@/components/ui/select/SelectItemIndicator.astro";
+import SelectItemText from "@/components/ui/select/SelectItemText.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+import SelectValueIcon from "@/components/ui/select/SelectValueIcon.astro";
+import { listItemVariants } from "@/lib/ui/popup";
+
+const frameworks = [
+	{ name: "astro", label: "Astro" },
+	{ name: "react", label: "React" },
+	{ name: "vue", label: "Vue" },
+] as const;
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Framework</FieldLabel>
+	<Select defaultValue="astro">
+		<SelectTrigger>
+			<span class="flex min-w-0 items-center gap-2">
+				<SelectValueIcon />
+				<SelectValue />
+			</span>
+		</SelectTrigger>
+		<SelectContent>
+			<SelectList>
+				{frameworks.map(({ name, label }) => (
+					<SelectItem value={name} label={label} asChild>
+						<div class={listItemVariants({ class: "gap-2" })}>
+							<SelectItemIcon>
+								<Icon name={name} />
+							</SelectItemIcon>
+							<SelectItemText>{label}</SelectItemText>
+							<SelectItemIndicator />
+						</div>
+					</SelectItem>
+				))}
+			</SelectList>
+		</SelectContent>
+	</Select>
+</Field>

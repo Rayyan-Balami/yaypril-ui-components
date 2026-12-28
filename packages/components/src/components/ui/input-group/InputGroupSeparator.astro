@@ -18,6 +18,7 @@ const hasLabel = Astro.slots.has("default");
 
 <yp-input-group-separator
 	data-slot="input-group-separator"
+	data-size={size}
 	aria-hidden="true"
 	class={hasLabel
 		? inputGroupSeparatorTextVariants({

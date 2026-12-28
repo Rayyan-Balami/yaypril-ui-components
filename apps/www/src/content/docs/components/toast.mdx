@@ -79,6 +79,21 @@ Set these on the `Toaster`. `progress` shows the time left on each toast.
 
 <PropsTable component="toast" />
 
+### toast()
+
+<Table head={["Option", "What it does"]} rows={[
+  ["title, description", "The message, and more detail under it."],
+  ["type", "The icon and how it is announced: success, info, warning, error or loading."],
+  ["duration", "How long it shows, in milliseconds. Infinity keeps it until it is dismissed."],
+  ["action", "A button, with label and onAction, or href for a link."],
+  ["cancel", "A second button that dismisses it, with label and onCancel."],
+  ["id", "Updates the toast that has this id instead of adding one."],
+  ["dismissible", "Whether swiping or Escape dismisses it."],
+  ["onDismiss", "Runs when it closes, with the reason."],
+]} />
+
+`toast` returns the id, which `toast.dismiss(id)` takes. Without one, `toast.dismiss()` closes them all.
+
 ## Styling
 
 <Table head={["Attribute", "On", "When"]} rows={[

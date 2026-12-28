@@ -1,0 +1,55 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectStatus from "@/components/ui/select/SelectStatus.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Reviewer</FieldLabel>
+	<Select
+		placeholder="Choose a reviewer"
+		filter={false}
+		data-demo="select-async"
+	>
+		<SelectTrigger>
+			<SelectValue />
+		</SelectTrigger>
+		<SelectContent>
+			<SelectStatus>Loading...</SelectStatus>
+			<SelectList />
+		</SelectContent>
+		<template>
+			<SelectItem value="" />
+		</template>
+	</Select>
+</Field>
+
+<script>
+type AsyncSelect = HTMLElement & { items: { value: string; label: string }[] };
+
+for (const select of document.querySelectorAll<AsyncSelect>(
+	'[data-demo="select-async"]',
+)) {
+	const status = select.querySelector("ui-select-status");
+	const load = () => {
+		select.setAttribute("status", "loading");
+		// Stands in for a request to your server.
+		window.setTimeout(() => {
+			select.items = [
+				{ value: "ada", label: "Ada Lovelace" },
+				{ value: "grace", label: "Grace Hopper" },
+				{ value: "alan", label: "Alan Turing" },
+			];
+			select.setAttribute("status", "idle");
+			if (status) status.textContent = "";
+		}, 1000);
+	};
+	select.addEventListener("openchange", load, { once: true });
+}
+</script>

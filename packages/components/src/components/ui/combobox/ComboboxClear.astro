@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
-import { inputGroupIconButtonVariants } from "@/components/ui/input-group/variants";
+import { inputGroupIconButtonClass } from "@/components/ui/input-group/variants";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"button"> & {
@@ -29,7 +29,7 @@ const {
 		type={type}
 		tabindex="-1"
 		aria-label={rest["aria-label"] ?? "Clear value"}
-		class={cn(inputGroupIconButtonVariants(), className)}
+		class={cn(inputGroupIconButtonClass, className)}
 		{...rest}
 	>
 		<slot>

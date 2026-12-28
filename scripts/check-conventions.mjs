@@ -50,32 +50,6 @@ const DASHES = /[\u2013\u2014]/;
 const folders = readdirSync(UI).filter((name) =>
   statSync(join(UI, name)).isDirectory(),
 );
-/** Folders whose behaviour comes from @ui-sdk/web, so they have no script of their own. */
-const UI_SDK = new Set([
-  "accordion",
-  "avatar",
-  "button",
-  "checkbox",
-  "combobox",
-  "command",
-  "date-picker",
-  "dialog",
-  "field",
-  "input",
-  "input-group",
-  "label",
-  "menu",
-  "popover",
-  "radio-group",
-  "select",
-  "separator",
-  "switch",
-  "tabs",
-  "textarea",
-  "toast",
-  "tooltip",
-]);
-
 for (const folder of folders) {
   const dir = join(UI, folder);
   const files = readdirSync(dir);
@@ -83,38 +57,28 @@ for (const folder of folders) {
 
   // ---------- Files
   for (const name of files) {
-    const path = join(dir, name);
-    if (name.endsWith(".astro") && !name.startsWith(family)) {
-      // A family may have one differently named root (Toaster for toast) when the script says so.
-      const root = name.replace(".astro", "");
-      const script = files.includes(`${folder}.ts`)
-        ? readFileSync(join(dir, `${folder}.ts`), "utf8")
-        : "";
-      if (!script.includes(`function create${root}(`))
-        report(
-          path,
-          -1,
-          "",
-          `Files: component name must start with "${family}"`,
-        );
-    }
+    if (name.endsWith(".astro") && !name.startsWith(family))
+      report(
+        join(dir, name),
+        -1,
+        "",
+        `Files: component name must start with "${family}"`,
+      );
   }
 
   const scriptName = `${folder}.ts`;
-  if (UI_SDK.has(folder)) {
-    const root = files.find(
-      (name) => name === `${family}.astro` || name === "Toaster.astro",
-    );
-    if (root) {
-      const text = readFileSync(join(dir, root), "utf8");
-      if (!text.includes("@ui-sdk/web/"))
-        report(
-          join(dir, root),
-          -1,
-          "",
-          "Scripts: a UI-SDK component must import its @ui-sdk/web entry",
-        );
-    }
+  const root = files.includes(`${family}.astro`)
+    ? readFileSync(join(dir, `${family}.astro`), "utf8")
+    : "";
+  // Its behaviour comes from the SDK, so it has no script of its own.
+  if (/^<ui-/m.test(root)) {
+    if (!root.includes("@ui-sdk/web/"))
+      report(
+        join(dir, `${family}.astro`),
+        -1,
+        "",
+        "Scripts: a UI-SDK component must import its @ui-sdk/web entry",
+      );
   } else if (files.includes(scriptName)) {
     const path = join(dir, scriptName);
     const text = readFileSync(path, "utf8");
@@ -159,10 +123,21 @@ for (const path of walk(UI)) {
       `Files: import "./${m[1]}" relatively inside its own folder`,
     );
 
-  // ---------- Styling: icons only through <Icon>, which is the one place that renders an <svg>
-  if (folder !== "icon")
+  // ---------- Styling: icons only through <Icon>. A code draws its value, which is not an icon
+  if (!["icon", "qr-code", "barcode"].includes(folder))
     for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]/g))
       report(path, m.index, text, "Styling: draw icons with <Icon name=…>");
+
+  // ---------- DOM contract: variant and size are on the element. One that renders a Button hands them on
+  if (path.endsWith(".astro") && !/<Button\b/.test(text))
+    for (const m of text.matchAll(/^\t(variant|size)\?:/gm))
+      if (!text.includes(`data-${m[1]}={${m[1]}}`))
+        report(
+          path,
+          m.index,
+          text,
+          `DOM contract: write data-${m[1]}={${m[1]}} on the element`,
+        );
 
   // ---------- Comments: {/* */} in markup, since <!-- --> ships to the page
   if (path.endsWith(".astro"))
@@ -284,7 +259,7 @@ function checkAstro(path, text) {
       .slice(inside.indexOf("{...rest}") + "{...rest}".length)
       .replace(/set:html=\{[^}]*\}/, "")
       .trim();
-    const native = /^[a-z]/.test(tag) || tag === "Tag" || tag === "Heading";
+    const native = /^[a-z]/.test(tag) || tag === "Tag";
     if (native && after)
       report(
         path,
@@ -346,14 +321,13 @@ function checkTs(path, text) {
       const ok =
         /Class$/.test(id) ||
         /Variants$/.test(id) ||
-        /IconSize$/.test(id) ||
-        /^[A-Z]\w*(Size|Variant|Align)$/.test(id);
+        /^[A-Z]\w*(Size|Variant|Align|Orientation)$/.test(id);
       if (!ok)
         report(
           path,
           m.index,
           text,
-          `Styling: variants.ts exports <name>Class, <name>Variants, <name>IconSize or a <Name>Size/Variant type ("${id}")`,
+          `Styling: variants.ts exports <name>Class, <name>Variants or a <Name>Size/Variant type ("${id}")`,
         );
     }
     for (const m of text.matchAll(/export type (\w+Size) =([^;]+);/g)) {

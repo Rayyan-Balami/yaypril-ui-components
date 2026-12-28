@@ -1,0 +1,52 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Image from "@/components/ui/image/Image.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Message>
+		<MessageAvatar aria-hidden="true">
+			<Avatar>
+				<AvatarImage src="/avatar/four.png" alt="" />
+				<AvatarFallback>M</AvatarFallback>
+			</Avatar>
+		</MessageAvatar>
+		<MessageContent>
+			<MessageHeader>Maya</MessageHeader>
+			<Image
+				src="/lightbox/five.avif"
+				alt="Village street lined with flowering vines"
+				class="aspect-video w-56 rounded-lg object-cover"
+			/>
+			<Bubble variant="muted">
+				<BubbleContent>The street by the hotel.</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+	<Message align="end">
+		<MessageContent>
+			<Bubble variant="outline">
+				<BubbleContent
+					href="/dots.svg"
+					download="map.svg"
+					class="flex items-center gap-2"
+				>
+					<Icon name="file" />
+					map.svg
+				</BubbleContent>
+			</Bubble>
+			<Bubble>
+				<BubbleContent>Here is the way back.</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+</div>

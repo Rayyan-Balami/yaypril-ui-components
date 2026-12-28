@@ -1,0 +1,54 @@
+---
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+const WEEKS = 20;
+// Longer walks as the trek gets closer, longest on Saturdays, with a rest on Mondays.
+const values = Array.from({ length: WEEKS * 7 }, (_, i) => {
+	const week = Math.floor(i / 7);
+	const day = i % 7;
+	const rest = day === 0 || (i * 7) % 11 === 3;
+	const effort = day === 5 ? 2 : 0.6 + ((i * 5) % 4) / 5;
+	const km = rest ? 0 : Math.round((2 + week * 0.45) * effort);
+	return {
+		value: km,
+		label: `Week ${week + 1}: ${km ? `${km} km` : "rest"}`,
+	};
+});
+const total = values.reduce((sum, { value }) => sum + value, 0);
+const longest = Math.max(...values.map(({ value }) => value));
+---
+
+<ExampleCard
+	title="Training"
+	description={`${WEEKS} weeks of taking the long way home.`}
+>
+	<div class="flex flex-col gap-6">
+		<dl class="flex justify-between">
+			{[
+				["Walked", total],
+				["Longest day", longest],
+			].map(([name, km]) => (
+				<div class="last:text-end">
+					<dt class="text-muted-foreground">{name}</dt>
+					<dd class="text-4xl font-semibold tracking-tight tabular-nums">
+						{km}
+						<span class="ms-1.5 text-base font-normal tracking-normal text-muted-foreground">
+							km
+						</span>
+					</dd>
+				</div>
+			))}
+		</dl>
+		<Heatmap
+			interactive
+			size="lg"
+			aria-label={`Kilometres walked each day for ${WEEKS} weeks, more every week`}
+			values={values}
+			class="[--heatmap:var(--brand)]"
+		>
+			<HeatmapLegend slot="legend" class="self-end" />
+		</Heatmap>
+	</div>
+</ExampleCard>

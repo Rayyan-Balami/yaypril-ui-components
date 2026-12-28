@@ -64,6 +64,8 @@ const {
 			tabindex={disabled && focusableWhenDisabled ? 0 : undefined}
 			aria-disabled={disabled || undefined}
 			data-disabled={disabled || undefined}
+			data-variant={variant}
+			data-size={size}
 			class={classes}
 			{...anchorRest}
 		>
@@ -78,6 +80,8 @@ const {
 		<button
 			id={id}
 			type={type ?? "button"}
+			data-variant={variant}
+			data-size={size}
 			class={classes}
 			// Off before the script runs, too.
 			disabled={(disabled && !focusableWhenDisabled) || undefined}

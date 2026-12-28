@@ -1,7 +1,7 @@
 import "@ui-sdk/web/combobox";
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
-import { onPropertySet, uid } from "@/lib/ui/utils";
+import { showOnTrigger, uid } from "@/lib/ui/utils";
 
 // What popup mode leaves to the page: anchor the content, move focus in and back, and name
 // the chosen values on the trigger. The SDK clears the query and labels its input itself.
@@ -32,47 +32,12 @@ const triggerButton = (root: HTMLElement) =>
     ":scope > ui-combobox-trigger button, :scope > div ui-combobox-trigger button",
   );
 
-const wireTriggerLabel = (
-  root: ComboboxRoot,
-  button: HTMLButtonElement,
-  signal: AbortSignal,
-) => {
-  const label = button.querySelector<HTMLElement>("[data-combobox-label]");
-  if (!label) return;
-  // Kept on the element: after a reconnect the label already shows a value.
-  label.dataset.emptyText ??= label.textContent?.trim() ?? "";
-  const placeholder = label.dataset.emptyText;
-  // A trigger with a name of its own keeps it, followed by the value it would otherwise hide.
-  button.dataset.ownName ??= button.getAttribute("aria-label") ?? "";
-  const name = button.dataset.ownName;
-  const paint = (value: ComboboxRoot["value"] = root.value) => {
-    const text = [value ?? []]
-      .flat()
-      .filter(Boolean)
-      .map((entry) => labelOf(root, entry))
-      .join(", ");
-    label.textContent = text || placeholder;
-    label.toggleAttribute("data-placeholder", !text);
-    if (name)
-      button.setAttribute("aria-label", text ? `${name}: ${text}` : name);
-  };
-  paint();
-  root.addEventListener(
-    "valuechange",
-    (event) => {
-      paint((event as CustomEvent<{ value: string | null }>).detail.value);
-    },
-    { signal },
-  );
-  signal.addEventListener(
-    "abort",
-    onPropertySet(root, "value", () => paint()),
-  );
-  // Nor does setting the attribute.
-  const attribute = new MutationObserver(() => paint());
-  attribute.observe(root, { attributeFilter: ["value"] });
-  signal.addEventListener("abort", () => attribute.disconnect());
-};
+const textOf = (root: HTMLElement, value: unknown) =>
+  [value ?? []]
+    .flat()
+    .filter(Boolean)
+    .map((entry) => labelOf(root, String(entry)))
+    .join(", ");
 
 const wire = (root: ComboboxRoot, signal: AbortSignal) => {
   const content = root.querySelector<HTMLElement>("ui-combobox-content");
@@ -116,7 +81,9 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
   if (!button) return;
   button.id ||= uid("combobox-trigger");
   content.setAttribute("anchor", `#${CSS.escape(button.id)}`);
-  wireTriggerLabel(root, button, signal);
+  const label = button.querySelector<HTMLElement>("[data-combobox-label]");
+  if (label)
+    showOnTrigger(root, button, label, (value) => textOf(root, value), signal);
 
   // A required field with nothing chosen: the browser cannot focus the hidden control itself.
   root.addEventListener(

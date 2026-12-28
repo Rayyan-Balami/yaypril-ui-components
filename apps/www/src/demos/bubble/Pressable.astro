@@ -1,0 +1,19 @@
+---
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleGroup from "@/components/ui/bubble/BubbleGroup.astro";
+---
+
+<BubbleGroup class="max-w-sm">
+	<Bubble variant="muted">
+		<BubbleContent>What would you like to know?</BubbleContent>
+	</Bubble>
+	<Bubble variant="outline" align="end">
+		<BubbleContent as="button">How do I install it?</BubbleContent>
+	</Bubble>
+	<Bubble variant="outline" align="end">
+		<BubbleContent href="/docs/components/">
+			Show me every component
+		</BubbleContent>
+	</Bubble>
+</BubbleGroup>

@@ -1,0 +1,83 @@
+---
+title: Bubble
+description: A chat bubble with colors, sides, reactions, and links or buttons to press.
+search: Message Bubble (Chat Bubble)
+group: Display
+---
+
+<Demo name="bubble/Default" />
+
+## Installation
+
+<Install item="bubble" />
+
+## Usage in Astro
+
+```ts
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
+```
+
+```astro
+<Bubble variant="muted">
+  <BubbleContent>Did the train leave without us?</BubbleContent>
+</Bubble>
+<Bubble align="end">
+  <BubbleContent>It did.</BubbleContent>
+  <BubbleReactions aria-label="1 thumbs up">👍 1</BubbleReactions>
+</Bubble>
+```
+
+For a name, an avatar or a time around the bubble, put it in a [Message](/docs/components/message/).
+
+## Anatomy
+
+```txt
+BubbleGroup          bubbles sent in a row
+└─ Bubble            color and side
+   ├─ BubbleContent  the box: text, or a link or button
+   └─ BubbleReactions
+```
+
+## Examples
+
+### Variants
+
+<Demo name="bubble/Variants" />
+
+### Reactions
+
+They hang over an edge of the bubble, which leaves room for them. Buttons work too.
+
+<Demo name="bubble/Reactions" />
+
+### Links and buttons
+
+With `href` the box is a link. With `as="button"` it is a button, such as a suggested reply.
+
+<Demo name="bubble/Pressable" />
+
+## API reference
+
+<PropsTable component="bubble" />
+
+## Styling
+
+A bubble is as wide as its text, up to 80% of the row. Pass `class` to `Bubble` to change that, and to `BubbleContent` to change the box.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-variant", "Bubble", "Always: its variant."],
+  ["data-align", "Bubble", "It has an align."],
+  ["data-side", "BubbleReactions", "Always: top or bottom."],
+]} />
+
+## Keyboard and accessibility
+
+Color and side do not say who is speaking to someone who cannot see them. Name the sender in the text or in a `MessageHeader`.
+
+Give reactions an `aria-label` that says them in words, such as "3 hearts". Leave it off when they are buttons, and name each button instead. Links and buttons are reached with Tab.
+
+## Dependencies
+
+<Dependencies item="bubble" />

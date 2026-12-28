@@ -1,0 +1,16 @@
+---
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleGroup from "@/components/ui/bubble/BubbleGroup.astro";
+import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
+---
+
+<BubbleGroup class="max-w-sm gap-3">
+	<Bubble variant="muted">
+		<BubbleContent>Did the train leave without us?</BubbleContent>
+	</Bubble>
+	<Bubble align="end">
+		<BubbleContent>It did. The next one has a dining car.</BubbleContent>
+		<BubbleReactions aria-label="2 party poppers">🎉 2</BubbleReactions>
+	</Bubble>
+</BubbleGroup>

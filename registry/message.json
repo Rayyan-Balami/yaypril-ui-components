@@ -1,0 +1,43 @@
+{
+  "name": "message",
+  "title": "Message",
+  "description": "A chat message with an avatar, a name, a bubble, and a time or actions under it.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/message/Message.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** The side it sits on: \"start\" for other people, \"end\" for the reader. Defaults to \"start\". */\n\talign?: \"start\" | \"end\";\n};\n\nconst { align = \"start\", class: className, ...rest } = Astro.props;\n---\n\n<yp-message\n\tdata-slot=\"message\"\n\tdata-align={align}\n\tclass={cn(\n\t\t\"group/message flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-message>\n\n<script>\nimport \"./message\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/message/MessageAvatar.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Level with the bubble, not the reactions or footer under it. Empty, it still keeps its width, so the messages of a group line up. */}\n<yp-message-avatar\n\tdata-slot=\"message-avatar\"\n\tclass={cn(\n\t\t\"flex min-w-8 shrink-0 items-end justify-center self-end group-has-[[data-slot=bubble-reactions][data-side=bottom]]/message:mb-4 group-has-data-[slot=message-footer]/message:mb-5 group-has-[[data-slot=bubble-reactions][data-side=bottom]]/message:group-has-data-[slot=message-footer]/message:mb-9\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-message-avatar>\n"
+    },
+    {
+      "path": "components/ui/message/MessageContent.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-message-content\n\tdata-slot=\"message-content\"\n\tclass={cn(\n\t\t\"flex min-w-0 flex-1 flex-col gap-1 group-data-[align=end]/message:items-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-message-content>\n"
+    },
+    {
+      "path": "components/ui/message/MessageFooter.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-message-footer\n\tdata-slot=\"message-footer\"\n\tclass={cn(\n\t\t\"flex min-h-4 items-center gap-2 px-3 text-xs text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-message-footer>\n"
+    },
+    {
+      "path": "components/ui/message/MessageGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-message-group\n\tdata-slot=\"message-group\"\n\tclass={cn(\"flex w-full min-w-0 flex-col gap-1\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-message-group>\n\n<script>\nimport \"./message\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/message/MessageHeader.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-message-header\n\tdata-slot=\"message-header\"\n\tclass={cn(\n\t\t\"flex items-center gap-2 px-3 text-xs text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-message-header>\n"
+    },
+    {
+      "path": "components/ui/message/message.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** One message of a chat: who sent it, what they said, and when. */\nconst message = definePrimitive({\n  name: \"message\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    avatar: slot({}),\n    content: slot({}),\n    header: slot({}),\n    footer: slot({}),\n  }),\n});\n\ncreateParts(message, {\n  root: \"yp-message\",\n  avatar: \"yp-message-avatar\",\n  content: \"yp-message-content\",\n  header: \"yp-message-header\",\n  footer: \"yp-message-footer\",\n});\n\n/** Messages one person sent in a row. */\nconst messageGroup = definePrimitive({\n  name: \"message-group\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(messageGroup, { root: \"yp-message-group\" });\n"
+    }
+  ]
+}

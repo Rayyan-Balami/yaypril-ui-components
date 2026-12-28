@@ -2,17 +2,13 @@ import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
 
 /** Native control styles for `variant="panel"`. */
-export function comboboxPanelInputVariants(
-  opts: { size?: FieldSize; class?: string } = {},
-) {
-  const { size = "default" } = opts;
+export function comboboxPanelInputVariants({ size }: { size: FieldSize }) {
   return cn(
     "w-full border-0 bg-transparent text-foreground shadow-none outline-none select-none",
     "rounded-none placeholder:text-muted-foreground focus-visible:outline-none",
     "disabled:cursor-default disabled:opacity-40",
     "aria-invalid:text-destructive user-invalid:text-destructive",
     fieldSizeClass[size],
-    opts.class,
   );
 }
 

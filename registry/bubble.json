@@ -1,0 +1,39 @@
+{
+  "name": "bubble",
+  "title": "Bubble",
+  "description": "A chat bubble with colors, sides, reactions, and links or buttons to press.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/bubble/Bubble.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type BubbleAlign, type BubbleVariant, bubbleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Colours. Defaults to \"default\". \"ghost\" has no box and takes the whole width. */\n\tvariant?: BubbleVariant;\n\t/** The side it sits on. Defaults to \"start\", or the side of the Message around it. */\n\talign?: BubbleAlign;\n};\n\nconst { variant = \"default\", align, class: className, ...rest } = Astro.props;\n---\n\n<yp-bubble\n\tdata-slot=\"bubble\"\n\tdata-variant={variant}\n\tdata-align={align}\n\tclass={cn(bubbleClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-bubble>\n\n<script>\nimport \"./bubble\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/bubble/BubbleContent.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { bubbleContentClass, bubblePressableClass } from \"./variants\";\n\ntype Props = (\n\t| HTMLAttributes<\"div\">\n\t| HTMLAttributes<\"a\">\n\t| HTMLAttributes<\"button\">\n) & {\n\t/** Renders the box as a link to this URL. */\n\thref?: string;\n\t/** The element of the box: a \"button\" for a reply to pick. Defaults to \"div\", or a link with href. */\n\tas?: \"div\" | \"button\";\n};\n\nconst { href, as = \"div\", class: className, ...rest } = Astro.props;\nconst Tag = href ? \"a\" : as;\n---\n\n<yp-bubble-content class=\"contents\">\n\t<Tag\n\t\tdata-slot=\"bubble-content\"\n\t\thref={href}\n\t\t// Without a type it would send the form around it.\n\t\t{...Tag === \"button\" && { type: \"button\" }}\n\t\tclass={cn(\n\t\t\tbubbleContentClass,\n\t\t\tTag !== \"div\" && bubblePressableClass,\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest as HTMLAttributes<\"div\">}\n\t>\n\t\t<slot />\n\t</Tag>\n</yp-bubble-content>\n"
+    },
+    {
+      "path": "components/ui/bubble/BubbleGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-bubble-group\n\tdata-slot=\"bubble-group\"\n\tclass={cn(\"flex w-full min-w-0 flex-col gap-1\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-bubble-group>\n\n<script>\nimport \"./bubble\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/bubble/BubbleReactions.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport type { BubbleAlign } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** What the emoji say, such as \"2 thumbs up\". Leave it out when they are buttons with their own names. */\n\t\"aria-label\"?: string;\n\t/** The edge of the bubble they hang over. Defaults to \"bottom\". */\n\tside?: \"top\" | \"bottom\";\n\t/** The corner they sit at. Defaults to \"end\". */\n\talign?: BubbleAlign;\n};\n\nconst {\n\t\"aria-label\": ariaLabel,\n\tside = \"bottom\",\n\talign = \"end\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<yp-bubble-reactions\n\tdata-slot=\"bubble-reactions\"\n\tdata-side={side}\n\tdata-align={align}\n\trole={ariaLabel ? \"img\" : undefined}\n\taria-label={ariaLabel}\n\tclass={cn(\n\t\t\"absolute flex h-6 items-center gap-1 rounded-full border bg-card px-1.5 text-xs whitespace-nowrap text-card-foreground tabular-nums\",\n\t\t\"data-[side=bottom]:-bottom-4 data-[side=top]:-top-4 data-[align=end]:end-2 data-[align=start]:start-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-bubble-reactions>\n"
+    },
+    {
+      "path": "components/ui/bubble/bubble.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** The box around a chat message, with its reactions. */\nconst bubble = definePrimitive({\n  name: \"bubble\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}), content: slot({}), reactions: slot({}) }),\n});\n\ncreateParts(bubble, {\n  root: \"yp-bubble\",\n  content: {\n    tag: \"yp-bubble-content\",\n    target: wrappedChild('[data-slot=\"bubble-content\"]'),\n    display: \"contents\",\n  },\n  reactions: \"yp-bubble-reactions\",\n});\n\n/** Bubbles one person sent in a row. */\nconst bubbleGroup = definePrimitive({\n  name: \"bubble-group\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(bubbleGroup, { root: \"yp-bubble-group\" });\n"
+    },
+    {
+      "path": "components/ui/bubble/variants.ts",
+      "content": "/** Colours of a bubble. */\nexport type BubbleVariant =\n  | \"default\"\n  | \"brand\"\n  | \"secondary\"\n  | \"muted\"\n  | \"tinted\"\n  | \"outline\"\n  | \"ghost\"\n  | \"destructive\";\n\n/** The side a bubble sits on: \"start\" for other people, \"end\" for the reader. */\nexport type BubbleAlign = \"start\" | \"end\";\n\n/** As wide as its text, up to most of the row. Inside a Message it takes the message's side. */\nexport const bubbleClass =\n  \"group/bubble relative block w-fit max-w-[80%] data-[align=end]:ms-auto group-data-[align=end]/message:ms-auto data-[variant=ghost]:max-w-full \" +\n  // Room for the reactions, which hang over the edge.\n  \"has-data-[slot=bubble-reactions]:has-data-[side=bottom]:mb-4 has-data-[slot=bubble-reactions]:has-data-[side=top]:mt-4\";\n\nconst content =\n  \"block w-fit max-w-full rounded-lg border border-transparent px-3 py-2 text-start text-sm wrap-anywhere no-underline\";\n\nconst colors =\n  \"group-data-[variant=default]/bubble:bg-primary group-data-[variant=default]/bubble:text-primary-foreground \" +\n  \"group-data-[variant=brand]/bubble:bg-brand group-data-[variant=brand]/bubble:text-brand-foreground \" +\n  \"group-data-[variant=secondary]/bubble:bg-secondary group-data-[variant=secondary]/bubble:text-secondary-foreground \" +\n  \"group-data-[variant=muted]/bubble:bg-muted \" +\n  \"group-data-[variant=tinted]/bubble:bg-brand/15 \" +\n  \"group-data-[variant=outline]/bubble:border-border group-data-[variant=outline]/bubble:bg-card \" +\n  \"group-data-[variant=ghost]/bubble:px-0 group-data-[variant=ghost]/bubble:py-0 \" +\n  \"group-data-[variant=destructive]/bubble:bg-destructive/10 group-data-[variant=destructive]/bubble:text-destructive\";\n\n/** The coloured box, whose colours come from the Bubble around it. */\nexport const bubbleContentClass = `${content} ${colors}`;\n\n/** Added to the box when it is a link or a button. */\nexport const bubblePressableClass =\n  \"cursor-pointer outline-offset-2 outline-ring transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] hover:opacity-85 focus-visible:outline-2 motion-reduce:transition-none\";\n"
+    }
+  ]
+}

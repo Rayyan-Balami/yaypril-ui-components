@@ -1,0 +1,74 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import ButtonGroupText from "@/components/ui/button-group/ButtonGroupText.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+const menu = [
+	["Dal bhat", "Free refills", 650, 1],
+	["Momo", "Ten, steamed", 450, 2],
+	["Garlic soup", "Everyone swears by it", 350, 0],
+	["Milk tea", "A small pot", 300, 1],
+] as const;
+const total = menu.reduce((sum, [, , price, count]) => sum + price * count, 0);
+---
+
+<ExampleCard title="Tea house" description="Order now, eat when you arrive.">
+	<ul class="flex flex-col gap-4" data-example="tea-house">
+		{menu.map(([dish, about, price, count]) => (
+			<li class="flex items-center justify-between gap-3" data-price={price}>
+				<div class="min-w-0">
+					<p class="font-medium">{dish}</p>
+					<p class="truncate text-muted-foreground">{`Rs ${price}. ${about}`}</p>
+				</div>
+				<ButtonGroup aria-label={dish}>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label={`One less ${dish}`}
+						data-step="-1"
+					>
+						<Icon name="minus" />
+					</Button>
+					<ButtonGroupText class="w-9 justify-center bg-card px-0 tabular-nums">
+						<output>{count}</output>
+					</ButtonGroupText>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label={`One more ${dish}`}
+						data-step="1"
+					>
+						<Icon name="plus" />
+					</Button>
+				</ButtonGroup>
+			</li>
+		))}
+		<li class="flex items-center justify-between border-t pt-4">
+			<span class="text-muted-foreground">Total</span>
+			<output data-total class="text-xl font-semibold tabular-nums">
+				{`Rs ${total.toLocaleString("en")}`}
+			</output>
+		</li>
+	</ul>
+</ExampleCard>
+
+<script>
+for (const order of document.querySelectorAll('[data-example="tea-house"]')) {
+	const total = order.querySelector("[data-total]");
+	order.addEventListener("click", (event) => {
+		const step = (event.target as Element).closest<HTMLElement>("[data-step]");
+		const count = step?.closest("li")?.querySelector("output");
+		if (!(step && count)) return;
+		const next = Number(count.textContent) + Number(step.dataset.step);
+		count.textContent = String(Math.min(9, Math.max(0, next)));
+		let sum = 0;
+		for (const dish of order.querySelectorAll<HTMLElement>("[data-price]"))
+			sum +=
+				Number(dish.dataset.price) *
+				Number(dish.querySelector("output")?.textContent);
+		if (total) total.textContent = `Rs ${sum.toLocaleString("en")}`;
+	});
+}
+</script>

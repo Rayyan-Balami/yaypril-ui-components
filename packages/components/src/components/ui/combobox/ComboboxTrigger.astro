@@ -2,7 +2,11 @@
 import type { HTMLAttributes } from "astro/types";
 import type { ButtonVariant } from "@/components/ui/button/variants";
 import { buttonVariants } from "@/components/ui/button/variants";
-import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
+import {
+	type FieldSize,
+	fieldSizeClass,
+	fieldTriggerClass,
+} from "@/components/ui/field/variants";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
 
@@ -35,11 +39,12 @@ const {
 >
 	<button
 		type={type}
+		data-variant={variant}
+		data-size={size}
 		class={cn(
 			buttonVariants({ variant, size }),
 			fieldSizeClass[size],
-			"w-full justify-between text-start font-normal",
-			"aria-invalid:border-destructive",
+			fieldTriggerClass,
 			className,
 		)}
 		{...rest}

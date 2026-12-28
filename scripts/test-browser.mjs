@@ -4,47 +4,32 @@
  * Once per machine: `pnpm exec playwright install chromium`.
  */
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, extname, join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { SITE_URL } from "../apps/www/src/lib/site.ts";
+import { ORIGIN, SITE, serve } from "./site.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const SITE = join(ROOT, "apps/www/dist");
 const SDK = dirname(
   createRequire(join(ROOT, "packages/components/package.json")).resolve(
     "@ui-sdk/core",
   ),
 );
-const ORIGIN = "http://yaypril.test";
-const TYPES = {
-  ".css": "text/css",
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-};
-
-/** The built site, and under /__sdk/ the SDK's own modules, with no server to start. */
-function serve(route) {
+/** The SDK's own modules, for its testing tools. The one alias in them means nothing to a browser. */
+const serveSdk = (route) => {
   const { pathname } = new URL(route.request().url());
-  let file = pathname.startsWith("/__sdk/")
-    ? join(SDK, pathname.slice("/__sdk/".length))
-    : join(SITE, pathname);
-  if (existsSync(file) && statSync(file).isDirectory())
-    file = join(file, "index.html");
-  if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-  let body = readFileSync(file);
-  // The package's one internal alias, which a browser cannot resolve.
-  if (pathname.startsWith("/__sdk/"))
-    body = body
-      .toString()
-      .replaceAll(/(["'])#dev\1/g, '"/__sdk/foundation/kernel/dev.js"');
-  return route.fulfill({ body, contentType: TYPES[extname(file)] });
-}
+  return route.fulfill({
+    contentType: "text/javascript",
+    body: readFileSync(
+      join(SDK, pathname.slice("/__sdk/".length)),
+      "utf8",
+    ).replaceAll(/(["'])#dev\1/g, '"/__sdk/foundation/kernel/dev.js"'),
+  });
+};
 
 let browser;
 before(async () => {
@@ -61,6 +46,7 @@ async function open(name, options = {}) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route(`${ORIGIN}/**`, serve);
+  await page.route(`${ORIGIN}/__sdk/**`, serveSdk);
   await page.goto(`${ORIGIN}/docs/components/${name}`, {
     waitUntil: "networkidle",
   });
@@ -88,10 +74,10 @@ const lightboxGroup = (page, demos) =>
     .locator("yp-lightbox")
     .filter({ has: page.locator("yp-lightbox-trigger").nth(2) });
 
-/** The page for an address that does not exist. */
-async function openNotFound() {
+/** A page of the site that is not about one component. */
+async function openPage(path) {
   const opened = await open("button");
-  await opened.page.goto(`${ORIGIN}/404.html`);
+  await opened.page.goto(`${ORIGIN}${path}`);
   return opened;
 }
 
@@ -121,23 +107,35 @@ test("image: fades in once loaded", async () => {
 test("theme toggle: a menu that applies and remembers the choice", async () => {
   const { page, demos, done } = await open("theme-toggle");
   const toggle = demos.locator("yp-theme-toggle").first();
+  const isDark = () =>
+    page.evaluate(() => document.documentElement.classList.contains("dark"));
+  const chosen = (theme) =>
+    demos
+      .locator(`ui-menu-radio-group[value="${theme}"]`)
+      .first()
+      .waitFor({ state: "attached" });
+  // The site's defaultTheme, on a device set to light.
+  assert.equal(await isDark(), true);
+  await chosen("dark");
   await toggle.locator("button").first().click();
   await checkPattern(toggle, "menu");
   await page.keyboard.press("Escape");
   await toggle.locator("button").first().click();
-  await toggle.getByRole("menuitemradio", { name: "Dark" }).click();
+  await toggle.getByRole("menuitemradio", { name: "Light" }).click();
+  await chosen("light");
+  assert.equal(await isDark(), false);
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await isDark(), false);
+  await chosen("light");
+  await toggle.locator("button").first().click();
+  await toggle.getByRole("menuitemradio", { name: "System" }).click();
+  await chosen("system");
+  assert.equal(await isDark(), false);
+  // The browser tells the page about it a moment later.
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.waitForFunction(() =>
     document.documentElement.classList.contains("dark"),
   );
-  await page.reload({ waitUntil: "networkidle" });
-  assert.equal(
-    await page.evaluate(() => localStorage.getItem("theme")),
-    "dark",
-  );
-  await demos
-    .locator('ui-menu-radio-group[value="dark"]')
-    .first()
-    .waitFor({ state: "attached" });
   await done();
 });
 
@@ -197,6 +195,25 @@ test("heatmap: keys read cells, the legend pins a level", async () => {
   await done();
 });
 
+test("icon: every logo on a page has its own gradients", async () => {
+  const { page, done } = await open("icon");
+  const broken = await page.evaluate(() =>
+    [...document.querySelectorAll("svg")].flatMap((svg) =>
+      [...svg.innerHTML.matchAll(/url\(#([^)]+)\)/g)]
+        .map(([, id]) => id)
+        // A select copies the chosen icon into its trigger, so the first one may be a twin.
+        .filter(
+          (id) =>
+            !svg
+              .querySelector(`[id="${id}"]`)
+              ?.isEqualNode(document.getElementById(id)),
+        ),
+    ),
+  );
+  assert.deepEqual(broken, []);
+  await done();
+});
+
 test("lightbox: a cropped picture is enlarged as it looks", async () => {
   const { page, demos, done } = await open("lightbox");
   const picture = demos.locator("img.rounded-md").first();
@@ -242,15 +259,19 @@ test("lightbox: a new item replaces the old at once, moving in from that side", 
         };
       }),
     );
+  // Off the middle of the screen, for the open sidebar.
+  const [{ x: middle }] = await frames();
   await page.keyboard.press("ArrowRight");
   const early = await frames();
   assert.equal(early.length, 1, "an old item is left behind");
   assert.ok(early[0].opacity >= 0.5, `it faded to ${early[0].opacity}`);
-  assert.ok(early[0].x >= 0 && early[0].x <= 30, `it was ${early[0].x}px away`);
+  const away = early[0].x - middle;
+  assert.ok(away > -1 && away <= 30, `it was ${away}px away`);
   await page.waitForTimeout(600);
   const [settled] = await frames();
   assert.equal(settled.opacity, 1);
-  assert.ok(Math.abs(settled.x) < 1, `it stopped ${settled.x}px off`);
+  const off = settled.x - middle;
+  assert.ok(Math.abs(off) < 1, `it stopped ${off}px off`);
   await done();
 });
 
@@ -293,7 +314,7 @@ test("site: every page is ready for search engines", async () => {
     // Google reads the first 2 MB of a page.
     if (html.length > 1.9 * 1024 * 1024) problems.push(`${file}: too big`);
     if (file === "404.html") continue;
-    const url = `https://ui.yaypril.com/${file.replace(/index\.html$/, "")}`;
+    const url = `${SITE_URL}/${file.replace(/index\.html$/, "")}`;
     if (!html.includes(`<link rel="canonical" href="${url}">`))
       problems.push(`${file}: wrong canonical`);
     const title = html.match(/<title>([^<]+)/)?.[1];
@@ -330,7 +351,7 @@ test("site: every page is ready for search engines", async () => {
 });
 
 test("site: the footer is at the bottom of a short page", async () => {
-  const { page, done } = await openNotFound();
+  const { page, done } = await openPage("/404.html");
   for (const viewport of [
     { width: 1280, height: 900 },
     { width: 390, height: 844 },
@@ -345,8 +366,195 @@ test("site: the footer is at the bottom of a short page", async () => {
   await done();
 });
 
+test("site: the header is clear until something scrolls under it", async () => {
+  const { page, done } = await openPage("/");
+  const opacity = () =>
+    page
+      .locator("body header")
+      .first()
+      .evaluate((el) => Number(getComputedStyle(el, "::before").opacity));
+  assert.equal(await opacity(), 0);
+  await page.evaluate(() => scrollTo(0, 400));
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector("body header"), "::before")
+        .opacity === "1",
+  );
+  await done();
+});
+
+test("site: the examples on the home page work", async () => {
+  const { page, done } = await openPage("/");
+  const example = (name) => page.locator(`[data-example="${name}"]`);
+
+  await example("boarding-pass")
+    .getByRole("button", { name: "Check in" })
+    .click();
+  await page.getByText("You are checked in").first().waitFor();
+
+  await page.getByRole("button", { name: "Show °F" }).click();
+  await example("weather").getByText("25°").first().waitFor();
+
+  await example("tea-house")
+    .getByRole("button", { name: "One more Dal bhat" })
+    .click();
+  await example("tea-house").getByText("Rs 2,500").waitFor();
+
+  await example("chat").getByRole("textbox").fill("Coffee first");
+  await example("chat").getByRole("textbox").press("Enter");
+  await example("chat").getByRole("log").getByText("Coffee first").waitFor();
+
+  await example("postcard").getByRole("button", { name: "Post it" }).click();
+  await page.getByText("Postcard sent").first().waitFor();
+  await done();
+});
+
+test("codes: drawn again for a new value, and blank for one they cannot hold", async () => {
+  for (const [name, good, bad] of [
+    ["qr-code", "Zażółć", "x".repeat(3000)],
+    ["barcode", "Room 7", "é"],
+  ]) {
+    const { page, done } = await openPage(`/docs/components/${name}/`);
+    const demo = page.locator(`[data-demo="${name}-live"]`);
+    const code = demo.locator(`yp-${name}`);
+    const drawing = () => code.locator("path").getAttribute("d");
+    const before = await drawing();
+    // Set on the element: the field of the barcode example stops at 16 characters.
+    const set = (value) =>
+      code.evaluate((el, next) => el.setAttribute("value", next), value);
+    await set(bad);
+    await demo.locator("[data-invalid]").waitFor();
+    assert.equal(await drawing(), "");
+    await set(good);
+    await demo.locator(`yp-${name}:not([data-invalid])`).waitFor();
+    assert.ok(await drawing());
+    assert.notEqual(await drawing(), before);
+    await done();
+  }
+});
+
+test("barcode: the thinnest bar keeps the width a scanner needs", async () => {
+  const { page, done } = await openPage("/docs/components/barcode/");
+  const widths = await page
+    .locator("main yp-barcode svg")
+    .evaluateAll((all) =>
+      all.map(
+        (svg) => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width,
+      ),
+    );
+  assert.ok(widths.length >= 5);
+  for (const width of widths) assert.ok(width >= 1.99, `${width}px`);
+  await done();
+});
+
+test("input: the button of a file input sits in the middle", async () => {
+  const { demos, done } = await open("input");
+  const { field, content } = await demos
+    .locator('input[type="file"]')
+    .evaluate((el) => {
+      const { lineHeight, paddingTop, height } = getComputedStyle(el);
+      return {
+        field: Number.parseFloat(height),
+        content:
+          Number.parseFloat(lineHeight) + 2 * Number.parseFloat(paddingTop) + 2,
+      };
+    });
+  assert.ok(Math.abs(field - content) <= 1, `${content} in ${field}`);
+  await done();
+});
+
+test("site: a link in On this page glides to its section", async () => {
+  const { page, done } = await openPage("/docs/components/dialog/");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const top = () => page.evaluate(() => scrollY);
+  await page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Events" })
+    .click();
+  const passed = new Set();
+  for (let i = 0; i < 100 && passed.size < 4; i++) {
+    passed.add(await top());
+    await page.waitForTimeout(16);
+  }
+  assert.ok(passed.size >= 4, "it jumped");
+  await page.waitForFunction(() => {
+    const { top } = document.getElementById("events").getBoundingClientRect();
+    return top >= 60 && top < innerHeight;
+  });
+  await done();
+});
+
+test("input: only our own clear button shows", async () => {
+  const { page, demos, done } = await open("input");
+  const group = demos.locator("ui-input-group:has(ui-input-clear)");
+  const input = group.locator('input[type="search"]');
+  await input.fill("Hollis");
+  // The browser's button would be at the end of the input. Its style cannot be read, so press there.
+  const { x, y, width, height } = await input.boundingBox();
+  await page.mouse.click(x + width - 8, y + height / 2);
+  assert.equal(await input.inputValue(), "Hollis");
+  await group.getByRole("button", { name: "Clear search" }).click();
+  assert.equal(await input.inputValue(), "");
+  await done();
+});
+
+test("examples: a sent message joins the chat", async () => {
+  const { page, done } = await openPage("/docs/components/message/");
+  const demo = page.locator('[data-demo="message-send"]');
+  await demo.getByRole("textbox").fill("Dal bhat");
+  await demo.getByRole("button", { name: "Send" }).click();
+  await demo.getByRole("log").getByText("Dal bhat").waitFor();
+  await done();
+});
+
+test("examples: a dialog's form checks itself, then closes the dialog", async () => {
+  const { page, done } = await openPage("/docs/components/dialog/");
+  const demo = page.locator('[data-demo="dialog-form"]');
+  await demo.getByRole("button", { name: "New project" }).click();
+  await page.getByRole("button", { name: "Create" }).click();
+  await page
+    .getByRole("dialog")
+    .getByText("Give the project a name.")
+    .waitFor();
+  await page.getByRole("dialog").getByRole("textbox").fill("Atlas");
+  await page.getByRole("button", { name: "Create" }).click();
+  await demo.getByText("Created Atlas.").waitFor();
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  await done();
+});
+
+test("examples: a select in a form, with options from a server", async () => {
+  const { page, done } = await openPage("/docs/components/select/");
+  const form = page.locator('[data-demo="select-form"]');
+  await form.getByRole("button", { name: "Save" }).click();
+  await form.getByText("Choose a region.").waitFor();
+  await form.getByRole("combobox", { name: "Region" }).click();
+  await page.getByRole("option", { name: "Europe" }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await form.getByText("Sent: plan=pro&region=eu").waitFor();
+
+  const loading = page.locator('[data-demo="select-async"]');
+  await loading.getByRole("combobox").click();
+  await page.locator("ui-select-status", { hasText: "Loading" }).waitFor();
+  await page.getByRole("option", { name: "Grace Hopper" }).click();
+  await loading.getByRole("combobox").getByText("Grace Hopper").waitFor();
+  await done();
+});
+
+test("examples: a command menu searches a server", async () => {
+  const { page, done } = await openPage("/docs/components/command/");
+  const demo = page.locator('[data-demo="command-async"]');
+  await demo.getByRole("combobox").fill("slow");
+  await demo.getByText("1 issue", { exact: true }).waitFor();
+  assert.deepEqual(await demo.getByRole("option").allTextContents(), [
+    "Slow search",
+  ]);
+  await done();
+});
+
 test("site: the 404 lights up under the pointer, then cools down", async () => {
-  const { page, done } = await openNotFound();
+  const { page, done } = await openPage("/404.html");
   await page.getByRole("img", { name: "404" }).hover();
   const lit = page.locator("[data-trail] [data-lit]");
   await lit.first().waitFor();
@@ -356,7 +564,7 @@ test("site: the 404 lights up under the pointer, then cools down", async () => {
 });
 
 test("site: the 404 search opens the component you pick", async () => {
-  const { page, done } = await openNotFound();
+  const { page, done } = await openPage("/404.html");
   const input = page.getByRole("combobox", { name: "Search components" });
   await input.click();
   await input.pressSequentially("date");
@@ -393,6 +601,7 @@ test("docs: the Manual tab loads the files when it is opened", async () => {
   const files = install.locator("[data-files]");
   assert.equal(await files.locator("yp-code-block").count(), 0);
   await install.getByRole("tab", { name: "Manual" }).click();
+  await install.getByText("npx astro add tailwind").waitFor();
   await files.getByText("src/components/ui/button/Button.astro").waitFor();
   await files.getByRole("button", { name: "Show more" }).first().click();
   await done();
@@ -424,7 +633,7 @@ test("docs: the chosen framework is shown and remembered", async () => {
   const text = await shown.textContent();
   assert.match(text, /@ui-sdk\/vue/);
   // The docs it links to are pages this build has.
-  const links = text.match(/https:\/\/ui\.yaypril\.com[^\s)]+/g);
+  const links = text.match(new RegExp(`${SITE_URL}[^\\s)]+`, "g"));
   assert.equal(links.length, 2);
   for (const link of links)
     assert.ok(existsSync(join(SITE, new URL(link).pathname)), link);
@@ -454,8 +663,12 @@ test("lightbox: a dialog that moves through its items", async () => {
 
   await trigger.click();
   await content.and(page.locator("[data-open]")).waitFor();
-  await group.locator('[data-part="sidebar-trigger"]').click();
   const thumbs = group.locator('[data-part="item-trigger"]:not(template *)');
+  const inert = page.locator("[inert] *");
+  // The sidebar starts open in this example. Its button closes it and opens it again.
+  await group.locator('[data-part="sidebar-trigger"]').click();
+  await thumbs.nth(2).and(inert).waitFor({ state: "attached" });
+  await group.locator('[data-part="sidebar-trigger"]').click();
   await thumbs.nth(2).click();
   assert.equal(await thumbs.nth(2).getAttribute("aria-current"), "true");
   await page.keyboard.press("ArrowRight");
@@ -658,6 +871,7 @@ test("every component page: no errors, no sideways scroll on a phone", async () 
         problems.push(`${name}: ${response.status()} ${response.url()}`);
     });
     await page.route(`${ORIGIN}/**`, serve);
+    await page.route(`${ORIGIN}/__sdk/**`, serveSdk);
     await page.goto(`${ORIGIN}/docs/components/${name}`, {
       waitUntil: "load",
     });

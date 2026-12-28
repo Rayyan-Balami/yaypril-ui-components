@@ -3,12 +3,6 @@ import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
 import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
 import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
-import Select from "@/components/ui/select/Select.astro";
-import SelectContent from "@/components/ui/select/SelectContent.astro";
-import SelectItem from "@/components/ui/select/SelectItem.astro";
-import SelectList from "@/components/ui/select/SelectList.astro";
-import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
-import SelectValue from "@/components/ui/select/SelectValue.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
@@ -19,8 +13,9 @@ import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro"
 import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
 import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
 import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
-import { astro, frameworks, ported, source } from "../../lib/frameworks";
+import { astro, ported, source } from "../../lib/frameworks";
 import { chain, packages } from "../../lib/registry";
+import FrameworkSelect from "./FrameworkSelect.astro";
 import PackageCommand from "./PackageCommand.astro";
 import Prompt from "./Prompt.astro";
 
@@ -29,9 +24,7 @@ type Props = {
 	item: string;
 };
 const name = Astro.props.item;
-const deps = Object.entries(packages(name))
-	.map(([pkg, version]) => `${pkg}@${version}`)
-	.join(" ");
+const deps = packages(name).join(" ");
 const alias = `{
   "compilerOptions": {
     "paths": { "@/*": ["./src/*"] }
@@ -52,19 +45,8 @@ const steps = [
 {/* Astro has a command and files to copy. Any other framework gets a prompt for a coding agent. */}
 <div class="docs-block relative" data-install data-pagefind-ignore>
 	{/* Beside the tabs, and above them on a phone, where both do not fit. */}
-	<div class="mb-3 w-32 sm:absolute sm:end-0 sm:top-0 sm:z-10 sm:mb-0">
-		<Select defaultValue={astro.id} data-framework>
-			<SelectTrigger class="w-full min-w-0" aria-label="Framework">
-				<SelectValue />
-			</SelectTrigger>
-			<SelectContent>
-				<SelectList>
-					{frameworks.map(({ id, label }) => (
-						<SelectItem value={id}>{label}</SelectItem>
-					))}
-				</SelectList>
-			</SelectContent>
-		</Select>
+	<div class="mb-3 w-36 sm:absolute sm:end-0 sm:top-0 sm:z-10 sm:mb-0">
+		<FrameworkSelect />
 	</div>
 	<div data-for={astro.id}>
 		<Tabs defaultValue="command" class="w-full">
@@ -75,7 +57,7 @@ const steps = [
 				<TabsIndicator />
 			</TabsList>
 			<TabsPanel value="command" defaultSelected>
-				<PackageCommand run={`yaypril@latest add ${name}`} />
+				<PackageCommand run={`add ${name}`} />
 			</TabsPanel>
 			<TabsPanel value="prompt">
 				<Prompt item={name} framework={astro.id} />
@@ -89,7 +71,7 @@ const steps = [
 							<TimelineTitle>{title}</TimelineTitle>
 							<div class="mt-3 flex min-w-0 flex-col gap-3">
 								{step === "tailwind" && (
-									<PackageCommand run="astro add tailwind" />
+									<PackageCommand bin="astro" run="add tailwind" />
 								)}
 								{step === "packages" && <PackageCommand add={deps} />}
 								{step === "alias" && (
@@ -177,7 +159,6 @@ for (const install of document.querySelectorAll<HTMLElement>(
 	const select = install.querySelector<SelectElement>("[data-framework]");
 	if (!select) continue;
 	select.addEventListener("valuechange", (event) => {
-		if (event.target !== select) return;
 		const { value } = (event as CustomEvent<{ value: string }>).detail;
 		show(install, value);
 		localStorage.setItem(KEY, value);

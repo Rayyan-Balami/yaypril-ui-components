@@ -7,14 +7,19 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
+{/* A dot, unless it is given a number, a letter, an <Icon> or an <Avatar>, which fills it. */}
 <ui-timeline-marker
 	data-slot="timeline-marker"
 	class={cn(
-		"col-start-1! row-start-1 flex size-7 items-center justify-center rounded-full corner-round border border-transparent bg-muted text-xs font-medium text-foreground [&_svg]:size-3.5",
+		"col-start-1! row-start-1 flex size-7 items-center justify-center rounded-full border border-transparent bg-muted text-xs font-medium text-foreground [&_svg]:size-3.5 [&>ui-avatar]:size-full [&>ui-avatar]:border-0",
 		"data-complete:bg-primary data-complete:text-primary-foreground data-current:border-foreground data-upcoming:text-muted-foreground",
 		className,
 	)}
 	{...rest}
 >
-	<slot />
+	<slot>
+		<span
+			class="size-2 rounded-full bg-muted-foreground/30 in-data-complete:bg-current in-data-current:bg-current"
+		></span>
+	</slot>
 </ui-timeline-marker>

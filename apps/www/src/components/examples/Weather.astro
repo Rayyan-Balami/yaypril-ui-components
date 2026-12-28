@@ -1,0 +1,68 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+// The highest and lowest of each day, in Celsius.
+const days = [
+	["Mon", 6, -4],
+	["Tue", 8, -2],
+	["Wed", 3, -7],
+	["Thu", 1, -10],
+	["Fri", 5, -6],
+	["Sat", 9, -3],
+] as const;
+const top = Math.max(...days.map(([, high]) => high));
+const bottom = Math.min(...days.map(([, , low]) => low));
+/** How far down the chart a temperature is. */
+const down = (celsius: number) => ((top - celsius) / (top - bottom)) * 100;
+---
+
+<ExampleCard title="Weather" description="Namche Bazaar, clear until noon.">
+	<Button slot="action" variant="outline" size="sm" data-unit>Show °F</Button>
+	<div class="flex flex-col gap-6" data-example="weather">
+		<p class="text-5xl font-semibold tracking-tight tabular-nums">
+			<span data-celsius="-4">-4°</span>
+			<span
+				class="ms-1 text-base font-normal tracking-normal text-muted-foreground"
+			>
+				tonight. Bring the good socks.
+			</span>
+		</p>
+		<ul class="flex justify-between text-center tabular-nums">
+			{days.map(([day, high, low]) => (
+				<li class="flex flex-col items-center gap-2">
+					<span class="text-muted-foreground">{day}</span>
+					<span class="font-medium" data-celsius={high}>{`${high}°`}</span>
+					<span
+						class="relative h-28 w-2 rounded-full bg-muted"
+						aria-hidden="true"
+					>
+						<span
+							class="absolute inset-x-0 rounded-full bg-linear-to-t from-brand/40 to-brand"
+							style={`top:${down(high)}%;bottom:${100 - down(low)}%`}
+						></span>
+					</span>
+					<span class="text-muted-foreground" data-celsius={low}>
+						{`${low}°`}
+					</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</ExampleCard>
+
+<script>
+for (const weather of document.querySelectorAll('[data-example="weather"]')) {
+	const card = weather.closest("yp-card");
+	const button = card?.querySelector("button[data-unit]");
+	let fahrenheit = false;
+	button?.addEventListener("click", () => {
+		fahrenheit = !fahrenheit;
+		button.textContent = fahrenheit ? "Show °C" : "Show °F";
+		for (const el of weather.querySelectorAll<HTMLElement>("[data-celsius]")) {
+			const celsius = Number(el.dataset.celsius);
+			el.textContent = `${fahrenheit ? Math.round(celsius * 1.8 + 32) : celsius}°`;
+		}
+	});
+}
+</script>

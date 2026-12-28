@@ -1,7 +1,4 @@
-import {
-  type ButtonSize,
-  buttonVariants,
-} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
 import type { FieldSize } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
 
@@ -10,25 +7,11 @@ export const inputGroupControlClass =
   "min-w-0 flex-1 rounded-none border-0 bg-transparent text-foreground shadow-none outline-none " +
   "focus-visible:ring-0 placeholder:text-muted-foreground disabled:cursor-default";
 
-/** The square icon-button size for an addon in a group of each size. */
-const inputGroupIconSize: Record<FieldSize, ButtonSize> = {
-  xs: "icon-xs",
-  sm: "icon-xs",
-  default: "icon-xs",
-  lg: "icon-sm",
-};
-
 /** Ghost icon button in an inline-end `InputGroupAddon`, matching `InputGroupButton`. */
-export function inputGroupIconButtonVariants(
-  opts: { size?: FieldSize; class?: string } = {},
-) {
-  const { size = "default" } = opts;
-  return cn(
-    buttonVariants({ variant: "ghost", size: inputGroupIconSize[size] }),
-    "rounded-sm",
-    opts.class,
-  );
-}
+export const inputGroupIconButtonClass = cn(
+  buttonVariants({ variant: "ghost", size: "icon-xs" }),
+  "rounded-sm",
+);
 
 /** Where an addon sits relative to the control. */
 export type InputGroupAlign =

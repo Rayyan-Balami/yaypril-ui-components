@@ -1,0 +1,40 @@
+---
+import Card from "@/components/ui/card/Card.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Image from "@/components/ui/image/Image.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+
+const photos = [
+	["two", "Prayer flags around a white stupa"],
+	["one", "Stone shrines under a large tree"],
+	["five", "Village street lined with flowering vines"],
+	["three", "Snow peak above green hills"],
+	["six", "Painted dragon coiled around a pillar"],
+	["four", "Tiled temple roofs with red trim"],
+] as const;
+---
+
+<Card class="overflow-hidden border pt-0">
+	<Lightbox defaultSidebarOpen class="grid grid-cols-5 gap-1">
+		{photos.map(([file, alt], i) => (
+			<LightboxTrigger
+				class={i === 0 ? "col-span-5 aspect-3/2" : "aspect-square"}
+			>
+				<Image
+					src={`/lightbox/${file}.avif`}
+					alt={alt}
+					class="size-full object-cover"
+				/>
+			</LightboxTrigger>
+		))}
+	</Lightbox>
+	<CardHeader>
+		<CardTitle>Day one</CardTitle>
+		<CardDescription>
+			Walk around the stupa clockwise. Then lose an hour to the side streets.
+		</CardDescription>
+	</CardHeader>
+</Card>

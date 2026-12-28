@@ -1,0 +1,71 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<form
+	class="flex w-full max-w-xs flex-col items-start gap-4"
+	data-demo="select-form"
+>
+	<Field class="w-full">
+		<FieldLabel>Plan</FieldLabel>
+		<Select name="plan" defaultValue="pro">
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="free">Free</SelectItem>
+					<SelectItem value="pro">Pro</SelectItem>
+					<SelectItem value="team">Team</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+	</Field>
+	<Field class="w-full">
+		<FieldLabel>Region</FieldLabel>
+		<Select name="region" placeholder="Choose a region" required>
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="eu">Europe</SelectItem>
+					<SelectItem value="us">United States</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+		<FieldError match="valueMissing">Choose a region.</FieldError>
+	</Field>
+	<div class="flex gap-3">
+		<Button type="submit" size="sm">Save</Button>
+		<Button type="reset" size="sm" variant="secondary">Reset</Button>
+	</div>
+	<output class="text-sm text-muted-foreground"></output>
+</form>
+
+<script>
+for (const form of document.querySelectorAll<HTMLFormElement>(
+	'[data-demo="select-form"]',
+)) {
+	const output = form.querySelector("output");
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const data = new URLSearchParams(
+			new FormData(form) as unknown as Record<string, string>,
+		);
+		if (output) output.value = `Sent: ${data.toString()}`;
+	});
+	form.addEventListener("reset", () => {
+		if (output) output.value = "";
+	});
+}
+</script>

@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { portedNames } from "../lib/frameworks";
 import { markdownHref } from "../lib/markdown";
 import { navigation } from "../lib/nav";
+import { NAME } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const groups = (await navigation()).map(({ name, pages }) =>
@@ -16,7 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
     ].join("\n"),
   );
   return new Response(
-    `# yaypril/ui
+    `# ${NAME}
 
 > Accessible UI components that you copy into your project. The source is Astro. Each component page has steps for rebuilding it in ${portedNames("disjunction")}.
 

@@ -9,7 +9,10 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-card-footer
 	data-slot="card-footer"
-	class={cn("flex items-center gap-2 px-5", className)}
+	class={cn(
+		"flex items-center gap-2 px-5 group-data-[size=sm]/card:px-4",
+		className,
+	)}
 	{...rest}
 >
 	<slot />

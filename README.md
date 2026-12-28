@@ -38,7 +38,7 @@ packages/components/   the components: the one source
 packages/cli/          the yaypril command
 apps/www/              the site and docs
 registry/              generated from the components, read by the command
-scripts/               registry build, convention checks and browser tests
+scripts/               registry build, convention checks, browser tests and link preview pictures
 ```
 
 ```
@@ -47,6 +47,7 @@ pnpm dev        # the site
 pnpm build
 pnpm check      # lint, conventions, registry, types, tests
 pnpm registry   # rebuild registry/ after changing a component
+pnpm og         # redraw the link preview pictures, after changing how a component looks or adding a page
 pnpm test:browser   # behaviour and ARIA patterns in Chromium (once: pnpm exec playwright install chromium)
 ```
 

@@ -10,18 +10,18 @@ import FieldLabel from "@/components/ui/field/FieldLabel.astro";
 	<Field class="w-full">
 		<FieldLabel>Fixed six weeks with outside days</FieldLabel>
 		<DatePicker showOutsideDays fixedWeeks defaultMonth="2027-02">
-			<DatePickerTrigger aria-label="Fixed six weeks with outside days"
-				>Pick a date</DatePickerTrigger
-			>
+			<DatePickerTrigger aria-label="Fixed six weeks with outside days">
+				Pick a date
+			</DatePickerTrigger>
 			<DatePickerContent />
 		</DatePicker>
 	</Field>
 	<Field class="w-full">
 		<FieldLabel>Stays open after a pick</FieldLabel>
 		<DatePicker closeOnSelect={false}>
-			<DatePickerTrigger aria-label="Stays open after a pick"
-				>Pick a date</DatePickerTrigger
-			>
+			<DatePickerTrigger aria-label="Stays open after a pick">
+				Pick a date
+			</DatePickerTrigger>
 			<DatePickerContent />
 		</DatePicker>
 	</Field>

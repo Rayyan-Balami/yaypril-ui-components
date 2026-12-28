@@ -1,14 +1,22 @@
 ---
-import { TAGLINE } from "../../lib/site";
+import { EMAIL, NAME, TAGLINE } from "../../lib/site";
 ---
 
 <footer
-	class="mt-auto flex flex-wrap items-center justify-between gap-2 py-8 text-sm text-muted-foreground"
+	class="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-8 text-sm text-muted-foreground"
 	data-pagefind-ignore
 >
 	<p>
-		<span class="font-medium text-foreground">yaypril/ui</span>
+		<span class="font-medium text-foreground">{NAME}</span>
 		{` ${TAGLINE}`}
 	</p>
-	<p>Built on UI SDK. Free under the MIT license.</p>
+	<div class="flex items-center gap-6">
+		<p>Built on UI SDK</p>
+		<a
+			href={`mailto:${EMAIL}`}
+			class="text-muted-foreground no-underline hover:text-foreground"
+		>
+			Contact us
+		</a>
+	</div>
 </footer>

@@ -1,0 +1,39 @@
+---
+import BoardingPass from "./BoardingPass.astro";
+import Chat from "./Chat.astro";
+import Photos from "./Photos.astro";
+import Phrases from "./Phrases.astro";
+import Postcard from "./Postcard.astro";
+import Route from "./Route.astro";
+import TeaHouse from "./TeaHouse.astro";
+import Training from "./Training.astro";
+import Weather from "./Weather.astro";
+
+const columns = [
+	[BoardingPass, Phrases, Postcard],
+	[Route, Photos, Training],
+	[Weather, TeaHouse, Chat],
+];
+---
+
+{/* One trip, planned with the components. Each card is as tall as what it holds. To add one, make a file here and put it in a column. */}
+<section aria-labelledby="examples" class="flex flex-col gap-8 pb-16">
+	<div class="flex flex-col gap-2">
+		<h2 id="examples" class="text-2xl font-semibold tracking-tight">
+			We planned a trek with it
+		</h2>
+		<p class="text-muted-foreground">
+			Every piece works. Check in, learn a word, order lunch.
+		</p>
+	</div>
+	{/* With room for two columns, the third goes under them, side by side. */}
+	<div class="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+		{columns.map((examples) => (
+			<div class="flex min-w-0 flex-col gap-4 md:max-lg:last:col-span-2 md:max-lg:last:grid md:max-lg:last:grid-cols-2 md:max-lg:last:[&>:last-of-type]:col-span-2">
+				{examples.map((Example) => (
+					<Example />
+				))}
+			</div>
+		))}
+	</div>
+</section>

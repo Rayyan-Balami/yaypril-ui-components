@@ -44,6 +44,9 @@ FieldSet                  a fieldset that names and disables a group
       ├─ your control
       ├─ FieldDescription describes the control
       └─ FieldError       shows a validation message
+
+FieldContent              holds the text of a field whose control is beside it
+FieldSeparator            divides the fields of a group
 ```
 
 ## Examples
@@ -62,7 +65,7 @@ Set `invalid` for an error your app decides, such as one from a server. Give tha
 
 ### Field set
 
-Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legend first.
+Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legend first. A set inside another takes `variant="label"` on its legend.
 
 <Demo name="field/Set" />
 
@@ -71,6 +74,12 @@ Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legen
 Textarea, checkbox, switch and radio group work inside a field too. Pressing the label toggles a checkbox or switch.
 
 <Demo name="field/Controls" />
+
+### Beside the label
+
+`orientation="horizontal"` puts the control beside its text, and `responsive` does once the `FieldGroup` around it is wide enough. Put a label and its description in `FieldContent`. `FieldSeparator` divides a group, with or without text.
+
+<Demo name="field/Orientation" />
 
 ### Disabled
 
@@ -87,6 +96,7 @@ A disabled field or field set disables its controls and leaves them out of the f
 Pass `class` to any part. Every part of a field gets the same state attributes, so a label can change with its control.
 
 <Table head={["Attribute", "On", "When"]} rows={[
+  ["data-orientation", "field", "Always: vertical, horizontal or responsive."],
   ["data-invalid", "field parts and control", "While the field shows as invalid."],
   ["data-valid", "field parts and control", "Once shown, while the value passes validation."],
   ["data-disabled", "field, field set, legend and their parts", "While disabled."],

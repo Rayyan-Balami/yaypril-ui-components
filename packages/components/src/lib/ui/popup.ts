@@ -1,5 +1,16 @@
 import { cn } from "@/lib/ui/utils";
 
+/** The side of its trigger a popup opens on. "start" and "end" follow the text direction. */
+export type PopupSide =
+  | "top"
+  | "bottom"
+  | "left"
+  | "right"
+  | "start"
+  | "end"
+  | "inline-start"
+  | "inline-end";
+
 /** Vertical stack for grouped list rows (combobox list, select groups). */
 export const listStackClass = "flex flex-col gap-px";
 

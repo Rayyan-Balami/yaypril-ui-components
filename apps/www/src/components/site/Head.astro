@@ -3,12 +3,13 @@ import sans from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2
 import mono from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.astro";
 import { imageHref } from "../../lib/nav";
+import { NAME } from "../../lib/site";
 
 type Props = {
 	/** Text for the browser tab. */
 	title: string;
 	/** For search engines and link previews. */
-	description?: string;
+	description: string;
 	/** Keep the page out of search results. */
 	noindex?: boolean;
 	/** What the page is, as schema.org data for search engines. */
@@ -25,17 +26,17 @@ const picture = new URL(image ?? imageHref("home"), Astro.site).href;
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	{description && <meta name="description" content={description}>}
+	<meta name="description" content={description}>
 	{noindex ? (
 		<meta name="robots" content="noindex">
 	) : (
 		<link rel="canonical" href={url}>
 	)}
 	<link rel="sitemap" href="/sitemap-index.xml">
-	<meta property="og:site_name" content="yaypril/ui">
+	<meta property="og:site_name" content={NAME}>
 	<meta property="og:type" content="website">
 	<meta property="og:title" content={title}>
-	{description && <meta property="og:description" content={description}>}
+	<meta property="og:description" content={description}>
 	<meta property="og:url" content={url}>
 	<meta property="og:image" content={picture}>
 	<meta property="og:image:width" content="1200">
@@ -59,5 +60,5 @@ const picture = new URL(image ?? imageHref("home"), Astro.site).href;
 		/>
 	)}
 	<title>{title}</title>
-	<ThemeToggleScript />
+	<ThemeToggleScript defaultTheme="dark" />
 </head>

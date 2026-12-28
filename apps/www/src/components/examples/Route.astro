@@ -1,0 +1,58 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+const stops = [
+	["Lukla", "2,860 m", "complete"],
+	["Namche Bazaar", "3,440 m", "current"],
+	["Tengboche", "3,867 m", "upcoming"],
+	["Dingboche", "4,410 m", "upcoming"],
+	["Everest Base Camp", "5,364 m", "upcoming"],
+] as const;
+---
+
+<ExampleCard
+	title="The way up"
+	description="Two nights in Namche, to get used to the air."
+>
+	<Timeline aria-label="Stops on the way up">
+		{stops.map(([place, height, status]) => (
+			<TimelineItem status={status}>
+				{status === "complete" && (
+					<TimelineMarker>
+						<Icon name="check" />
+					</TimelineMarker>
+				)}
+				{status === "current" && (
+					<TimelineMarker>
+						<Avatar>
+							<AvatarImage src="/avatar/five.png" alt="" />
+							<AvatarFallback aria-hidden="true">You</AvatarFallback>
+						</Avatar>
+					</TimelineMarker>
+				)}
+				{status === "upcoming" && <TimelineMarker />}
+				<TimelineConnector />
+				<TimelineTitle class="flex-row items-center justify-between gap-3">
+					<span>
+						{place}
+						{status === "current" && (
+							<span class="ms-1 font-normal text-muted-foreground">(you)</span>
+						)}
+					</span>
+					<span class="font-normal text-muted-foreground tabular-nums">
+						{height}
+					</span>
+				</TimelineTitle>
+			</TimelineItem>
+		))}
+	</Timeline>
+</ExampleCard>

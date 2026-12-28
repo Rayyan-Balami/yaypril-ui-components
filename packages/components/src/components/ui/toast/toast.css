@@ -131,10 +131,6 @@
   [data-slot="toast"]:not([data-front], [data-expanded]) {
     height: var(--toast-height);
   }
-
-  [data-slot="toast"][data-ending-style] {
-    transition-duration: var(--duration-out);
-  }
 }
 
 /* A toast that stays until it is dismissed has no timer, so it shows no progress bar. */

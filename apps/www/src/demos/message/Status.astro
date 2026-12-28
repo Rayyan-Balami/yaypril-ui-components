@@ -1,0 +1,42 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import Button from "@/components/ui/button/Button.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageFooter from "@/components/ui/message/MessageFooter.astro";
+import Spinner from "@/components/ui/spinner/Spinner.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Message align="end">
+		<MessageContent>
+			<Bubble variant="destructive">
+				<BubbleContent>Are you coming down?</BubbleContent>
+			</Bubble>
+			<MessageFooter>
+				Not sent
+				<Button variant="link" size="xs" class="h-auto px-0">Try again</Button>
+			</MessageFooter>
+		</MessageContent>
+	</Message>
+	<Message>
+		<MessageAvatar aria-hidden="true">
+			<Avatar>
+				<AvatarImage src="/avatar/four.png" alt="" />
+				<AvatarFallback>M</AvatarFallback>
+			</Avatar>
+		</MessageAvatar>
+		<MessageContent>
+			<Bubble variant="muted">
+				<BubbleContent class="flex min-h-9 items-center">
+					<Spinner aria-label="Maya is typing" />
+				</BubbleContent>
+			</Bubble>
+		</MessageContent>
+	</Message>
+</div>

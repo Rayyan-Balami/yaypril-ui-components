@@ -1,7 +1,7 @@
 import { definePrimitive, type Store } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
 
-/** Also false for a broken image, so it never shows: no broken-image icon, and an Avatar falls back to its initials. */
+/** Also false for a broken image, so it never shows: there is no broken-image icon. */
 function read(el: EventTarget | null, store: Store<{ loaded: boolean }>) {
   const image = el as HTMLImageElement;
   store.set({ loaded: image.complete && image.naturalWidth > 0 });

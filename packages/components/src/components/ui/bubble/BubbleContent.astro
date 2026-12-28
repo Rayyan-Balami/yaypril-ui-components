@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { bubbleContentClass, bubblePressableClass } from "./variants";
+
+type Props = (
+	| HTMLAttributes<"div">
+	| HTMLAttributes<"a">
+	| HTMLAttributes<"button">
+) & {
+	/** Renders the box as a link to this URL. */
+	href?: string;
+	/** The element of the box: a "button" for a reply to pick. Defaults to "div", or a link with href. */
+	as?: "div" | "button";
+};
+
+const { href, as = "div", class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : as;
+---
+
+<yp-bubble-content class="contents">
+	<Tag
+		data-slot="bubble-content"
+		href={href}
+		// Without a type it would send the form around it.
+		{...Tag === "button" && { type: "button" }}
+		class={cn(
+			bubbleContentClass,
+			Tag !== "div" && bubblePressableClass,
+			className,
+		)}
+		{...rest as HTMLAttributes<"div">}
+	>
+		<slot />
+	</Tag>
+</yp-bubble-content>

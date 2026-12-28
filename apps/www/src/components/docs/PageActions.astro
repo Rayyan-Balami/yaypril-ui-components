@@ -34,12 +34,7 @@ const arrows = [
 
 <div class="flex shrink-0 gap-2" data-pagefind-ignore>
 	<ButtonGroup aria-label="Page actions">
-		<CopyButton
-			value={markdown(page)}
-			label="Copy page"
-			variant="secondary"
-			size="sm"
-		>
+		<CopyButton value={markdown(page)} variant="secondary" size="sm">
 			<Icon name="copy" class="in-data-copied:hidden" />
 			<Icon name="check" class="hidden in-data-copied:block" />
 			Copy page

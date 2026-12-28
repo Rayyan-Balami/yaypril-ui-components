@@ -25,7 +25,7 @@ const WHEEL_RISE = 1.8;
 /** The content: the only place that zooms and pans. */
 export const CONTENT = '[data-slot="lightbox-frame"]';
 /** The panels beside the content. */
-export const PANELS =
+const PANELS =
   '[data-slot="lightbox-sidebar"], [data-slot="lightbox-toolbar"], [data-slot="lightbox-nav"]';
 /** The controls: a press on them is theirs, not a gesture on the content. */
 export const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-slot="lightbox-sidebar-backdrop"], [data-slot="lightbox-count"]`;

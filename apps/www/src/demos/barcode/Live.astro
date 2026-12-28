@@ -1,0 +1,26 @@
+---
+import Barcode from "@/components/ui/barcode/Barcode.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<div
+	class="flex w-full max-w-xs flex-col items-center gap-6"
+	data-demo="barcode-live"
+>
+	<Barcode value="Room 12" showValue />
+	<Field>
+		<FieldLabel>Text</FieldLabel>
+		<Input value="Room 12" maxlength="16" />
+	</Field>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="barcode-live"]')) {
+	const code = demo.querySelector("yp-barcode");
+	demo.querySelector("input")?.addEventListener("input", (event) => {
+		code?.setAttribute("value", (event.target as HTMLInputElement).value);
+	});
+}
+</script>

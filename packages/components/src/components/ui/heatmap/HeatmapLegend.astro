@@ -32,6 +32,7 @@ const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 
 <yp-heatmap-legend
 	data-slot="heatmap-legend"
+	data-size={size}
 	class={cn(
 		"inline-flex items-center text-xs text-muted-foreground",
 		heatmapLegendSizeClass[size],

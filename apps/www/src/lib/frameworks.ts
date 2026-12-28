@@ -1,10 +1,14 @@
 /** The frameworks a component can be added to, and what an agent is told for each. */
+import type { IconName } from "@/components/ui/icon/registry";
 import { item, needs } from "./registry";
-import { RAW_REGISTRY, REPO } from "./site";
+import { CLI, NAME, RAW_REGISTRY, REPO, SITE_URL } from "./site";
 
-export const astro = { id: "astro", label: "Astro" };
+/** Its id is also the name of its logo. */
+export type Framework = { id: IconName; label: string };
+
+export const astro: Framework = { id: "astro", label: "Astro" };
 /** The ones an agent rebuilds a component for. */
-export const ported = [
+export const ported: Framework[] = [
   { id: "react", label: "React" },
   { id: "vue", label: "Vue" },
   { id: "angular", label: "Angular" },
@@ -17,8 +21,6 @@ export const frameworks = [astro, ...ported];
 export const portedNames = (type: "conjunction" | "disjunction") =>
   new Intl.ListFormat("en-GB", { type }).format(ported.map((f) => f.label));
 
-export type Framework = (typeof frameworks)[number];
-
 /** A framework by its id. */
 export function frameworkOf(id: string): Framework {
   const found = frameworks.find((framework) => framework.id === id);
@@ -26,13 +28,17 @@ export function frameworkOf(id: string): Framework {
   return found;
 }
 
-/** The same source, for people. */
+/** The page that sets a framework up. */
+export const guideHref = ({ id }: Framework) =>
+  id === astro.id ? "/docs/installation" : `/docs/${id}`;
+
+/** A component's registry file on GitHub, for people. The prompts link to the raw one. */
 export const source = (name: string) =>
   `${REPO}/blob/main/registry/${name}.json`;
 
 /** A component's docs page. With .md after it, the same page as Markdown. */
 const docs = (name: string) =>
-  new URL(`/docs/components/${name}`, import.meta.env.SITE).href;
+  new URL(`/docs/components/${name}`, SITE_URL).href;
 
 const bullets = (names: string[]) =>
   names.map((name) => `- ${RAW_REGISTRY}/${name}.json`).join("\n");
@@ -57,12 +63,12 @@ ${bullets([name])}`;
     ? `\n\nIt builds on these. Read them too, and reuse what the project already has:\n${bullets(builtOn)}`
     : "";
   if (id === astro.id)
-    return `Add the yaypril/ui "${name}" component to this Astro project.
+    return `Add the ${NAME} "${name}" component to this Astro project.
 
 ${reading}${shared}
 
 ${steps([
-  `If src/styles/globals.css is missing, run: npx yaypril@latest init. Then run: npx yaypril@latest add ${name}`,
+  `If src/styles/globals.css is missing, run: npx ${CLI} init. Then run: npx ${CLI} add ${name}`,
   'If the command cannot run, copy every file above into src/ at its "path", and install the packages listed under "dependencies" at those versions.',
   'Import "@/styles/globals.css" once, in the layout. It already imports Tailwind, so remove any second Tailwind import.',
   "Keep files I have changed. Ask before overwriting one.",
@@ -70,7 +76,7 @@ ${steps([
 ])}`;
 
   const own = item(name).files.some((file) => file.content.includes("<yp-"));
-  return `Add the yaypril/ui "${name}" component to this ${label} project.
+  return `Add the ${NAME} "${name}" component to this ${label} project.
 
 ${reading}${shared}
 

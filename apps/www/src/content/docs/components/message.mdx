@@ -1,0 +1,108 @@
+---
+title: Message
+description: A chat message with an avatar, a name, a bubble, and a time or actions under it.
+search: Message (Chat)
+group: Display
+---
+
+<Demo name="message/Default" />
+
+## Installation
+
+<Install item="message" />
+
+## Usage in Astro
+
+```ts
+import Message from "@/components/ui/message/Message.astro";
+import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageFooter from "@/components/ui/message/MessageFooter.astro";
+import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+```
+
+```astro
+<Message>
+  <MessageContent>
+    <MessageHeader>Maya</MessageHeader>
+    <Bubble variant="muted">
+      <BubbleContent>The hut has two beds left.</BubbleContent>
+    </Bubble>
+    <MessageFooter>09:40</MessageFooter>
+  </MessageContent>
+</Message>
+```
+
+Install [Bubble](/docs/components/bubble/) for the box around the text.
+
+## Anatomy
+
+```txt
+MessageGroup            messages sent in a row
+└─ Message              the side
+   ├─ MessageAvatar     level with the last bubble
+   └─ MessageContent
+      ├─ MessageHeader  the sender
+      ├─ Bubble         or a picture, a card, plain text
+      └─ MessageFooter  the time, or actions
+```
+
+## Examples
+
+### Several in a row
+
+Show the avatar on the last one. An empty `MessageAvatar` keeps the others in line.
+
+<Demo name="message/Group" />
+
+### Reactions
+
+Put `BubbleReactions` in the bubble. The avatar stays level with the bubble, not with what hangs under it.
+
+<Demo name="message/Reactions" />
+
+### Pictures and files
+
+A picture goes beside the bubble in `MessageContent`. A file is a bubble with a link.
+
+<Demo name="message/Attachment" />
+
+### Typing and not sent
+
+A `Spinner` with an `aria-label` says who is typing. A message that failed says so in words, with a way to send it again.
+
+<Demo name="message/Status" />
+
+### Sending
+
+A `template` holds an empty message, and the script fills in a copy. `role="log"` has screen readers read it out.
+
+<Demo name="message/Send" />
+
+### Actions
+
+A `ghost` bubble has no box, which suits a long answer from an assistant.
+
+<Demo name="message/Actions" />
+
+## API reference
+
+<PropsTable component="message" />
+
+## Styling
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-align", "Message", "Always: start or end. The bubble, header and footer follow it."],
+]} />
+
+## Keyboard and accessibility
+
+Put the messages in an element with `role="log"` and an `aria-label`. Screen readers then read each new message as it arrives.
+
+Name the sender in the header. Next to that name an avatar is decoration, so put `aria-hidden="true"` on `MessageAvatar`.
+
+## Dependencies
+
+<Dependencies item="message" />

@@ -12,7 +12,7 @@ The kit is still changing fast and each user owns their copy, so nothing is kept
 
 1. Use `@ui-sdk/web` for every component the kit ships that UI-SDK already has: Button, Dialog, Select, and the rest of that set. Import the matching `@ui-sdk/web/<name>` entry so the custom elements register in the browser.
 2. `@ui-sdk/core` is the peer package. It holds the behaviours those elements run, `layer.css`, and the primitives (`definePrimitive`, `createParts`) for a component UI-SDK does not ship yet.
-3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
+3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, QrCode, Barcode, Bubble, Message, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
 4. Style the native control or the UI-SDK part. Put classes on the inner `button` or `input` when the part wraps one.
 5. Compose the exact parts in the UI-SDK docs. Field is `Field`, `FieldLabel`, the control, `FieldDescription` and `FieldError`. Related fields go in `FieldSet`, `FieldLegend`, and `FieldGroup`. Checkbox, Switch and Radio are the control only; wrap them in a label at the call site. Group labels are their own parts: `SelectGroupLabel`, `ComboboxGroupLabel`, `MenuGroupLabel`.
 6. Put each UI-SDK part at the call site: `DialogBackdrop` beside `DialogContent`, `SelectValue` inside `SelectTrigger`, `SelectList` inside `SelectContent`, `AccordionHeader` around `AccordionTrigger`, `TabsTab` and `TabsPanel`, `TooltipTrigger` and `TooltipContent`. `DatePickerContent` holds the calendar markup the date-picker docs write out. A trigger wraps a native `button` or link, including `TooltipTrigger`. `Toaster` keeps the region template baked in.
@@ -33,7 +33,7 @@ The kit is not installed as a package: the `yaypril` command copies a folder int
 
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
-- `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, `onPropertySet`) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.
+- `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.
 - A UI-SDK part writes only the attributes it renames or changes (`default-value={defaultValue}`, `disabled={disabled || undefined}`) and then spreads `{...rest}`, which carries the others: never `debug={debug}`. A boolean the SDK turns on by default is written as `"false"` when off: `loop={loop === false ? "false" : loop}`.
 - A hook is a helper a script calls to start something and stop it later, named `use…`. It lives in `src/hooks/ui`. `use-breakpoint` (`useBreakpoint("md:max-lg")`) gives scripts Tailwind's breakpoint names, read from the theme.
 - A UI-SDK component imports `@ui-sdk/web/<name>` from the root component's `<script>`. Closed popups keep `hidden` until the elements upgrade.
@@ -64,6 +64,7 @@ const { defaultOpen = false, class: className, ...rest } = Astro.props;
   - Group headings are their own parts: `MenuGroupLabel`, `SelectGroupLabel`, `ComboboxGroupLabel`. A form control is named by `FieldLabel`. `aria-label` is the name a screen reader uses when there is no visible text.
   - Booleans are positive and off by default where possible: `disabled`, `required`, `multiple`.
   - `size` uses `xs | sm | default | lg`, `variant` uses `default | secondary | ghost | outline | destructive | …` as each component supports.
+  - A name comes from UI-SDK first and shadcn second: `AccordionPanel` and `DialogBackdrop`, as in UI-SDK, and `Bubble`, `Card` and `variant="ghost"`, as in shadcn. Only what neither has gets a name of our own.
   - Floating panels take `side`, `align` and `sideOffset` on the content part, matching UI-SDK.
 
 ## DOM contract
@@ -74,13 +75,14 @@ The markup is the interface between a component, UI-SDK, and anyone styling it.
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | `ui-<name>`                                                      | A UI-SDK custom element. The kebab-case name of the component or part.                                                             | `ui-select`, `ui-select-item` |
 | `data-slot="<name>"`, `"<name>-<part>"`                          | UI-SDK's own marker for a root and its parts. Custom components write it in the markup too, so it is there before the script runs. | `data-slot="card-title"`      |
+| `data-variant`, `data-size`, `data-align`, `data-orientation`    | The props of the same name, on the element with `data-slot`, so a parent or your own CSS can react to them.                        | `data-variant="ghost"`        |
 | `data-part="<part>"`                                             | Only on a UI-SDK component used inside a custom one, whose `data-slot` is already taken.                                           | `trigger`, `content`, `item`  |
 | `data-open`, `data-checked`, `data-highlighted`, `data-selected` | State UI-SDK writes. Style with `data-open:`, `data-checked:`, and the rest.                                                       |                               |
 | `--anchor-width`, `--available-height`                           | Popup size hooks from UI-SDK.                                                                                                      |                               |
 
 Where an `yp-` element wraps a native one (`<kbd>`, `<img>`, `<table>`, a list, a link or a paragraph), `class` and the other attributes go on the native element.
 
-Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it. Calendar weeks keep the SDK table layout.
+Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it. The SDK lays calendar weeks out with flex; `date-picker.css` makes them table rows again.
 
 ## Scripts
 
@@ -113,13 +115,13 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 
 - Import `@ui-sdk/core/layer.css` before Tailwind, and `@ui-sdk/core/web.css` in `layer(components)` after it. Start from the SDK look and animations; add CSS only for what they do not cover. `theme.css` maps the `--ui-*` variables to the kit tokens.
 - Tailwind classes in the markup. A `<style>` block only when the CSS needs maths that would be unreadable as classes. Scope it with `:where([data-slot="<name>"])` so it adds no specificity.
-- Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets) under a name of our own, and used by that name. Swapping the drawing behind a name never touches a component. Size and colour come from classes; `size-4` is the default.
+- Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). `QrCode` and `Barcode` are the exception: their `<svg>` draws a value, not an icon. A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets, or for one it does not have, a component in `icon/svg` built on `Svg`) under a name of our own, and used by that name. Swapping the drawing behind a name never touches a component. Size and colour come from classes; `size-4` is the default.
 - Popups, dialogs and their backdrops take their surface from `web.css`. Corners follow the kit scale: `rounded-md` for panels, `rounded-sm` for rows, `rounded-lg` for a dialog. Rounded corners are squircles; add `corner-round` to opt one element out.
 - Motion uses the theme tokens (`--duration-in`, `--duration-out`, `--ease-in`, …) and honours `prefers-reduced-motion` in CSS.
 - `variants.ts` holds styling only:
   - `<name>Variants(options)`: builds classes from options.
   - `<name>Class`: a fixed class string, or a map of them keyed by size or variant.
-  - Types: `<Name>Size`, `<Name>Variant`.
+  - Types: `<Name>Size`, `<Name>Variant`, `<Name>Align`, `<Name>Orientation`.
   - Shared list styling for every popover-based component lives in `lib/ui/popup.ts`.
 
 ## Comments
@@ -127,6 +129,7 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - `/** … */` on every export and every prop: what it is, in one line.
 - `//` inside code explains why, never what.
 - In markup, comments are `{/* … */}`, which Astro drops. `<!-- … -->` is shipped to every page that uses the component, so it is never used (Biome suppressions included).
+- No en or em dashes, in comments or text. Use a comma, a colon or a new sentence.
 - An exception to these rules carries a comment that says what it works around.
 
 ## Docs

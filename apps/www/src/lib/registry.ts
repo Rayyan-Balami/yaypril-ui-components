@@ -18,7 +18,8 @@ const byName = new Map(items.map((item) => [item.name, item]));
 /** A registry item by name. Fails the build for a name that does not exist. */
 export function item(name: string): Item {
   const found = byName.get(name);
-  if (!found) throw new Error(`No registry item "${name}"`);
+  if (!found)
+    throw new Error(`No registry item "${name}". Run "pnpm registry".`);
   return found;
 }
 
@@ -39,6 +40,8 @@ export function needs(name: string): string[] {
 /** A component after everything it needs, so each file's imports already exist. */
 export const chain = (name: string) => [...needs(name), name];
 
-/** The packages a component and everything it needs bring in. */
-export const packages = (name: string): Record<string, string> =>
-  Object.assign({}, ...chain(name).map((n) => item(n).dependencies));
+/** The packages a component and everything it needs bring in, each with its version. */
+export const packages = (name: string) =>
+  Object.entries(
+    Object.assign({}, ...chain(name).map((n) => item(n).dependencies)),
+  ).map(([pkg, version]) => `${pkg}@${version}`);

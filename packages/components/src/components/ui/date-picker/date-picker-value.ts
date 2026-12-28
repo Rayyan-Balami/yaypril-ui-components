@@ -2,7 +2,7 @@ import "@ui-sdk/web/date-picker";
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
-import { onPropertySet } from "@/lib/ui/utils";
+import { showOnTrigger } from "@/lib/ui/utils";
 
 type DatePickerRoot = HTMLElement & {
   value?: string | [string, string] | null;
@@ -18,19 +18,17 @@ const formatIso = (iso: string, locale: string) => {
 };
 
 const labelForValue = (root: DatePickerRoot, value: unknown) => {
-  const locale = root.locale || document.documentElement.lang || undefined;
+  const locale = root.locale || document.documentElement.lang || "en";
   if (value == null) return "";
   if (root.mode === "range" && Array.isArray(value)) {
     const [start, end] = value;
     if (!start && !end) return "";
     if (start && end) {
-      return `${formatIso(start, locale ?? "en")} - ${formatIso(end, locale ?? "en")}`;
+      return `${formatIso(start, locale)} - ${formatIso(end, locale)}`;
     }
-    return start
-      ? formatIso(start, locale ?? "en")
-      : formatIso(end, locale ?? "en");
+    return start ? formatIso(start, locale) : formatIso(end, locale);
   }
-  if (typeof value === "string") return formatIso(value, locale ?? "en");
+  if (typeof value === "string") return formatIso(value, locale);
   return String(value);
 };
 
@@ -55,39 +53,17 @@ const wire = (root: DatePickerRoot) => {
   }
 
   const button = root.querySelector<HTMLButtonElement>(
-    ":scope > ui-date-picker-trigger button, :scope ui-date-picker-trigger button",
+    "ui-date-picker-trigger button",
   );
   const label = button?.querySelector<HTMLElement>("[data-date-picker-label]");
   if (!button || !label) return cleanup;
-  // Kept on the element: after a reconnect the label already shows a value.
-  label.dataset.emptyText ??= label.textContent?.trim() ?? "";
-  const placeholder = label.dataset.emptyText;
-  // A trigger with a name of its own keeps it, followed by the date it would otherwise hide.
-  button.dataset.ownName ??= button.getAttribute("aria-label") ?? "";
-  const name = button.dataset.ownName;
-  const paint = (value: unknown = root.value) => {
-    const text = labelForValue(root, value);
-    label.textContent = text || placeholder;
-    label.toggleAttribute("data-placeholder", !text);
-    if (name)
-      button.setAttribute("aria-label", text ? `${name}: ${text}` : name);
-  };
-  paint();
-  root.addEventListener(
-    "valuechange",
-    (event) => {
-      paint((event as CustomEvent<{ value: unknown }>).detail.value);
-    },
-    { signal },
+  showOnTrigger(
+    root,
+    button,
+    label,
+    (value) => labelForValue(root, value),
+    signal,
   );
-  signal.addEventListener(
-    "abort",
-    onPropertySet(root, "value", () => paint()),
-  );
-  // Nor does setting the attribute.
-  const attribute = new MutationObserver(() => paint());
-  attribute.observe(root, { attributeFilter: ["value"] });
-  signal.addEventListener("abort", () => attribute.disconnect());
   return cleanup;
 };
 

@@ -1,12 +1,24 @@
 /** Height and text size shared by every form field. */
 export type FieldSize = "xs" | "sm" | "default" | "lg";
 
+/** Where the control of a field sits: under its label, beside it, or by the room there is. */
+export type FieldOrientation = "vertical" | "horizontal" | "responsive";
+
+/** The direction of a field. Beside several lines of text the control lines up with the first. */
+export const fieldOrientationClass: Record<FieldOrientation, string> = {
+  vertical: "",
+  horizontal:
+    "flex-row items-center gap-3 has-data-[slot=field-content]:items-start *:data-[slot=field-label]:flex-auto",
+  responsive:
+    "@md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-3 @md/field-group:has-data-[slot=field-content]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto",
+};
+
 /** Height and padding for Input-sized fields. */
 export const fieldSizeClass: Record<FieldSize, string> = {
-  xs: "h-7 px-2 text-xs",
-  sm: "h-8 px-2.5 text-sm",
-  default: "h-9 px-3 text-sm",
-  lg: "h-10 px-4 text-base",
+  xs: "h-7 px-2 text-xs [--file-line:1.75rem]",
+  sm: "h-8 px-2.5 text-sm [--file-line:2rem]",
+  default: "h-9 px-3 text-sm [--file-line:2.25rem]",
+  lg: "h-10 px-4 text-base [--file-line:2.5rem]",
 };
 
 /** Min height and padding for Textarea. */
@@ -21,8 +33,14 @@ export const fieldAreaSizeClass: Record<FieldSize, string> = {
 export const fieldControlClass =
   "w-full rounded-md border border-input bg-card text-foreground placeholder:text-muted-foreground " +
   "transition-colors duration-(--duration-ui) ease-[var(--ease-in)] not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none " +
+  // A file input: a line as tall as the box puts its button and its text in the middle.
+  "[[type=file]&]:leading-[calc(var(--file-line)-2px)] [[type=file]&]:py-0 [[type=file]&]:text-muted-foreground file:me-3 file:border-0 file:bg-transparent file:p-0 file:font-medium file:text-foreground " +
   "outline-none " +
   "aria-invalid:border-destructive user-invalid:border-destructive disabled:cursor-default disabled:opacity-40";
+
+/** A button that opens a popup and shows its value: a field's width, with the icon at the end. */
+export const fieldTriggerClass =
+  "w-full min-w-0 justify-between text-start font-normal aria-invalid:border-destructive";
 
 /** Inputs keep a strong border for as long as they are focused. */
 export const fieldFocusClass = "focus:border-border-strong";

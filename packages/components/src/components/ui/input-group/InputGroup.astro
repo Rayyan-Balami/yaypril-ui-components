@@ -21,6 +21,7 @@ const {
 
 <ui-input-group
 	data-slot="input-group"
+	data-size={size}
 	debug={debug || undefined}
 	class={cn(
 		"relative flex w-full min-w-0 items-center rounded-md border border-input bg-card text-foreground outline-none",
@@ -33,6 +34,8 @@ const {
 		inputGroupSizeClass[size],
 		// The group pads, so the control inside does not pad again.
 		"[&_input]:px-0 [&_textarea]:px-0",
+		// With a clear button of ours, a search input does not also show the browser's.
+		"has-[ui-input-clear]:[&_input::-webkit-search-cancel-button]:hidden",
 		"has-[textarea]:h-auto",
 		"has-[ui-combobox-chips]:h-auto",
 		"has-[[data-align=inline-start]>svg]:ps-2.5",

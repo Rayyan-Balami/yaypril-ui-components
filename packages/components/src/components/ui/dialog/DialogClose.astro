@@ -32,6 +32,8 @@ const {
 <ui-dialog-close for={htmlFor} class="contents" value={value}>
 	<button
 		type={type}
+		data-variant={variant}
+		data-size={size}
 		class={cn(buttonVariants({ variant, size }), className)}
 		{...rest}
 	>

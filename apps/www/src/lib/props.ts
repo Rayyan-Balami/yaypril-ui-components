@@ -24,7 +24,10 @@ const astro = import.meta.glob<string>(
   { eager: true, query: "?raw", import: "default" },
 );
 const scripts = import.meta.glob<string>(
-  "../../../../packages/components/src/components/ui/*/*.ts",
+  [
+    "../../../../packages/components/src/components/ui/*/*.ts",
+    "../../../../packages/components/src/lib/ui/*.ts",
+  ],
   { eager: true, query: "?raw", import: "default" },
 );
 
@@ -139,7 +142,7 @@ function read(path: string, source: string): Part {
   for (const key of Object.keys(COMMON))
     if (props.delete(key)) inherits.push(key);
 
-  return { name, props: [...props.values()], inherits };
+  return { name, props: [...props.values()], inherits: [...new Set(inherits)] };
 }
 
 /** One sentence for the common props that these parts take. */

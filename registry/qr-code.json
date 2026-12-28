@@ -1,0 +1,28 @@
+{
+  "name": "qr-code",
+  "title": "QR code",
+  "description": "A QR code of any link or text, with an optional logo in the middle.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26",
+    "uqr": "^0.1.3"
+  },
+  "files": [
+    {
+      "path": "components/ui/qr-code/QrCode.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { encodeQrCode, type QrCodeErrorCorrection } from \"./encode\";\n\ntype Props = Omit<HTMLAttributes<\"div\">, \"role\"> & {\n\t/** What a scan gives: a link, plain text, or a format phones know, such as \"WIFI:\" or \"tel:\". */\n\tvalue: string;\n\t/** What the code is for, such as \"QR code for the menu\". */\n\t\"aria-label\": string;\n\t/** How much can be lost before it stops scanning, from \"L\" to \"H\". Defaults to \"M\", or \"H\" with a logo. */\n\terrorCorrection?: QrCodeErrorCorrection;\n};\n\nconst hasLogo = Astro.slots.has(\"default\");\nconst {\n\tvalue,\n\terrorCorrection = hasLogo ? \"H\" : \"M\",\n\tclass: className,\n\t...rest\n} = Astro.props;\nconst { path, size } = encodeQrCode(value, errorCorrection);\n---\n\n{/* Black on white in both themes: many scanners cannot read a light code on a dark page. */}\n<yp-qr-code\n\tdata-slot=\"qr-code\"\n\trole=\"img\"\n\tvalue={value}\n\terror-correction={errorCorrection}\n\tclass={cn(\n\t\t\"relative inline-block aspect-square size-40 max-w-full shrink-0 overflow-hidden rounded-lg bg-white align-top text-black\",\n\t\t// Also in print and in a high contrast mode, which would change or drop these colours.\n\t\t\"forced-color-adjust-none [print-color-adjust:exact]\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t{/* Not an icon: this drawing is the value itself. */}\n\t<svg\n\t\tviewBox={`0 0 ${size} ${size}`}\n\t\tfill=\"currentColor\"\n\t\taria-hidden=\"true\"\n\t\tclass=\"block size-full\"\n\t>\n\t\t<path d={path}></path>\n\t</svg>\n\t{hasLogo && (\n\t\t<yp-qr-code-logo\n\t\t\tdata-slot=\"qr-code-logo\"\n\t\t\tclass=\"absolute inset-0 m-auto flex size-1/5 items-center justify-center rounded-sm bg-white p-[3%] *:size-full\"\n\t\t>\n\t\t\t<slot />\n\t\t</yp-qr-code-logo>\n\t)}\n</yp-qr-code>\n\n<script>\nimport \"./qr-code\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/qr-code/encode.ts",
+      "content": "import { encode } from \"uqr\";\n\n/** How much of a code can be lost before it stops scanning: about 7, 15, 25 or 30 percent. */\nexport type QrCodeErrorCorrection = \"L\" | \"M\" | \"Q\" | \"H\";\n\n/** The light edge a scanner needs to find the code, in modules. */\nconst QUIET_ZONE = 4;\n\n/** The dark modules of the QR code for `value` as one SVG path, and how many modules a side has. */\nexport function encodeQrCode(value: string, ecc: QrCodeErrorCorrection) {\n  const { data, size } = encode(value, { ecc, border: QUIET_ZONE });\n  let path = \"\";\n  for (const [y, row] of data.entries()) {\n    for (let x = 0; x < size; x++) {\n      if (!row[x]) continue;\n      const start = x;\n      while (row[x + 1]) x++;\n      const width = x + 1 - start;\n      path += `M${start} ${y}h${width}v1h-${width}z`;\n    }\n  }\n  return { path, size };\n}\n"
+    },
+    {
+      "path": "components/ui/qr-code/qr-code.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\nimport type { QrCodeErrorCorrection } from \"./encode\";\n\ntype QrCodeOptions = {\n  /** What a scan gives. */\n  value?: string;\n  /** How much of the code can be lost before it stops scanning. */\n  errorCorrection?: QrCodeErrorCorrection;\n};\n\n/** A QR code. It arrives drawn, and is drawn again when its `value` changes. */\nconst qrCode = definePrimitive({\n  name: \"qr-code\",\n  options: { value: \"string\", errorCorrection: \"string\" },\n  state: (_options: QrCodeOptions) => ({ invalid: false }),\n  api: (context) => {\n    let drawn = JSON.stringify(context.options());\n    const draw = async (options: QrCodeOptions) => {\n      const wanted = JSON.stringify(options);\n      if (wanted === drawn) return;\n      drawn = wanted;\n      // Only a code that changes loads the encoder.\n      const { encodeQrCode } = await import(\"./encode\");\n      // The value changed again while it loaded.\n      if (wanted !== drawn) return;\n      const svg = context.element(\"root\")?.querySelector(\"svg\");\n      const path = svg?.querySelector(\"path\");\n      try {\n        const code = encodeQrCode(\n          options.value ?? \"\",\n          options.errorCorrection ?? \"M\",\n        );\n        svg?.setAttribute(\"viewBox\", `0 0 ${code.size} ${code.size}`);\n        path?.setAttribute(\"d\", code.path);\n        context.store.set({ invalid: false });\n      } catch {\n        // Too long for a QR code. The old one would scan as something else, so it goes.\n        path?.setAttribute(\"d\", \"\");\n        context.store.set({ invalid: true });\n      }\n    };\n    context.onOptions((options) => {\n      void draw(options);\n    });\n    return {};\n  },\n  slots: (slot) => ({\n    root: slot({\n      attrs: (state) => ({ \"data-invalid\": state.invalid ? \"\" : undefined }),\n    }),\n    logo: slot({}),\n  }),\n});\n\ncreateParts(qrCode, { root: \"yp-qr-code\", logo: \"yp-qr-code-logo\" });\n"
+    }
+  ]
+}

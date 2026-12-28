@@ -1,18 +1,8 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { GROUPS } from "./groups";
 
 /** A docs page. */
 export type Page = CollectionEntry<"docs">;
-
-const GROUPS = [
-  "Getting started",
-  "Frameworks",
-  "Actions",
-  "Forms",
-  "Overlays",
-  "Display",
-  "Navigation",
-  "Feedback",
-] as const;
 
 /** Where a page lives. The introduction is the front page of the docs. */
 export const href = (page: Page) =>

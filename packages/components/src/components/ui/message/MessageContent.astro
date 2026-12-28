@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<yp-message-content
+	data-slot="message-content"
+	class={cn(
+		"flex min-w-0 flex-1 flex-col gap-1 group-data-[align=end]/message:items-end",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</yp-message-content>

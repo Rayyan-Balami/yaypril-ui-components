@@ -40,7 +40,7 @@ import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
 ```txt
 Timeline                     the list
 └─ TimelineItem              one event
-   ├─ TimelineMarker         the dot, number or icon on the line
+   ├─ TimelineMarker         a dot, number, letter, icon or avatar
    ├─ TimelineConnector      the line to the next event
    ├─ TimelineTitle          names the event
    ├─ TimelineTime           wraps a time element
@@ -50,6 +50,12 @@ Timeline                     the list
 Every part inside an item is optional. The connector hides itself on the last event.
 
 ## Examples
+
+### Markers
+
+An empty `TimelineMarker` is a dot. Put a number, a letter, an `Icon` or an `Avatar` in it instead. An avatar fills the circle, with a picture or initials. Leave its `alt` empty when the title already names the person.
+
+<Demo name="timeline/Markers" />
 
 ### Horizontal
 

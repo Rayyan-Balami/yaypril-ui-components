@@ -4,6 +4,7 @@ import Toaster from "@/components/ui/toast/Toaster.astro";
 import Footer from "../components/site/Footer.astro";
 import Head from "../components/site/Head.astro";
 import Header from "../components/site/Header.astro";
+import { NAME } from "../lib/site";
 
 type Props = {
 	/** Page name. The site name is added. */
@@ -23,7 +24,7 @@ const { title, description, noindex, schema, image } = Astro.props;
 <!doctype html>
 <html lang="en">
 	<Head
-		title={`${title} · yaypril/ui`}
+		title={`${title} · ${NAME}`}
 		description={description}
 		noindex={noindex}
 		schema={schema}

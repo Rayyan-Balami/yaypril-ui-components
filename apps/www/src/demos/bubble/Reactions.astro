@@ -1,0 +1,43 @@
+---
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleGroup from "@/components/ui/bubble/BubbleGroup.astro";
+import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<BubbleGroup class="max-w-sm gap-6">
+	<Bubble variant="muted">
+		<BubbleContent>Lunch is on me today.</BubbleContent>
+		<BubbleReactions aria-label="3 hearts and 1 tear of joy">
+			❤️ 3 😂 1
+		</BubbleReactions>
+	</Bubble>
+	<Bubble variant="muted">
+		<BubbleContent>I may have booked the wrong week.</BubbleContent>
+		<BubbleReactions side="top" aria-label="1 face with open mouth">
+			😮 1
+		</BubbleReactions>
+	</Bubble>
+	<Bubble align="end">
+		<BubbleContent>Shall we walk there?</BubbleContent>
+		<BubbleReactions align="start" class="px-0.5">
+			<Button
+				variant="ghost"
+				size="xs"
+				class="h-5 rounded-full px-1.5"
+				aria-label="Agree"
+			>
+				👍
+			</Button>
+			<Button
+				variant="ghost"
+				size="xs"
+				class="h-5 rounded-full px-1.5"
+				aria-label="Disagree"
+			>
+				👎
+			</Button>
+		</BubbleReactions>
+	</Bubble>
+</BubbleGroup>

@@ -1,0 +1,55 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<div class="flex flex-col items-center gap-3" data-demo="dialog-form">
+	<Dialog>
+		<DialogTrigger>New project</DialogTrigger>
+		<DialogBackdrop />
+		<DialogContent>
+			<form method="dialog" class="flex flex-col gap-4">
+				<DialogHeader>
+					<DialogTitle>New project</DialogTitle>
+					<DialogDescription>You can rename it later.</DialogDescription>
+				</DialogHeader>
+				<Field>
+					<FieldLabel>Name</FieldLabel>
+					<Input name="project" required autocomplete="off" />
+					<FieldError match="valueMissing">Give the project a name.</FieldError>
+				</Field>
+				<DialogFooter>
+					<DialogClose>Cancel</DialogClose>
+					<Button type="submit" value="create">Create</Button>
+				</DialogFooter>
+			</form>
+		</DialogContent>
+	</Dialog>
+	<output class="text-sm text-muted-foreground">No project yet.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="dialog-form"]')) {
+	const output = demo.querySelector("output");
+	const form = demo.querySelector("form");
+	demo.querySelector("ui-dialog")?.addEventListener("openchange", (event) => {
+		const { returnValue } = (event as CustomEvent<{ returnValue?: string }>)
+			.detail;
+		if (!(output && form && returnValue === "create")) return;
+		output.value = `Created ${new FormData(form).get("project")}.`;
+		form.reset();
+	});
+}
+</script>

@@ -35,10 +35,7 @@ const shared = note(found);
 		{part.inherits.length > 0 && (
 			<p class="mt-1 text-sm text-muted-foreground">
 				Also accepts{" "}
-				<span class="font-mono text-xs">
-					{[...new Set(part.inherits)].join(", ")}
-				</span>
-				.
+				<span class="font-mono text-xs">{part.inherits.join(", ")}</span>.
 			</p>
 		)}
 		{part.props.length > 0 && (

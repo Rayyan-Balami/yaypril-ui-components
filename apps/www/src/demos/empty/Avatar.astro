@@ -1,6 +1,7 @@
 ---
 import Avatar from "@/components/ui/avatar/Avatar.astro";
 import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
 import Button from "@/components/ui/button/Button.astro";
 import Empty from "@/components/ui/empty/Empty.astro";
 import EmptyContent from "@/components/ui/empty/EmptyContent.astro";
@@ -13,12 +14,15 @@ import EmptyTitle from "@/components/ui/empty/EmptyTitle.astro";
 <Empty class="max-w-md">
 	<EmptyHeader>
 		<EmptyMedia>
-			<Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+			<Avatar>
+				<AvatarImage src="/avatar/four.png" alt="" />
+				<AvatarFallback aria-hidden="true">AL</AvatarFallback>
+			</Avatar>
 		</EmptyMedia>
 		<EmptyTitle>Ada is offline</EmptyTitle>
-		<EmptyDescription
-			>Leave a message and she will see it later.</EmptyDescription
-		>
+		<EmptyDescription>
+			Leave a message and she will see it later.
+		</EmptyDescription>
 	</EmptyHeader>
 	<EmptyContent>
 		<Button size="sm">Send message</Button>

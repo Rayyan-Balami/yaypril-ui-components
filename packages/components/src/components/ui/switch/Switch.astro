@@ -5,12 +5,14 @@ import SwitchThumb from "./SwitchThumb.astro";
 
 type Props = Omit<
 	HTMLAttributes<"input">,
-	"class" | "type" | "role" | "checked" | "readonly"
+	"class" | "type" | "role" | "checked" | "readonly" | "size"
 > & {
 	/** On when the page loads. */
 	defaultChecked?: boolean;
 	/** Focusable and sent with the form, but cannot be changed. */
 	readOnly?: boolean;
+	/** Size of the switch. Defaults to "default". */
+	size?: "sm" | "default";
 	/** Classes for the switch. */
 	class?: string;
 	/** Whether it is on. Set it to control the switch. */
@@ -32,6 +34,7 @@ type Props = Omit<
 const {
 	defaultChecked = false,
 	readOnly = false,
+	size = "default",
 	class: className,
 	checked,
 	disabled,
@@ -44,15 +47,17 @@ const on = checked ?? defaultChecked;
 
 <ui-switch
 	data-slot="switch"
+	data-size={size}
 	default-checked={defaultChecked || undefined}
 	data-checked={on || undefined}
 	data-unchecked={!on || undefined}
 	data-disabled={disabled || undefined}
 	read-only={readOnly || undefined}
 	class={cn(
-		"relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0",
+		"group/switch relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0 data-[size=sm]:h-5 data-[size=sm]:w-8",
 		inLabelClass,
-		"[--control-size:1.5rem]",
+		// --switch-travel is how far the thumb moves.
+		"[--control-size:1.5rem] [--switch-travel:19px] data-[size=sm]:[--control-size:1.25rem] data-[size=sm]:[--switch-travel:15px]",
 		"transition-[background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
 		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus-visible:hover:border-border-hover",
 		// Keyboard focus reads as on a field: a stronger border, no outline. A click leaves no mark.

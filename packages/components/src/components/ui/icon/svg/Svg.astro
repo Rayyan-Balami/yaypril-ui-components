@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"svg"> & {
+	/** The size of the drawing, "0 0 24 24". Any size fits: the icon's own size comes from classes. */
+	viewBox: string;
+};
+
+const { "aria-label": ariaLabel, class: className, ...rest } = Astro.props;
+---
+
+<svg
+	fill="currentColor"
+	role={ariaLabel ? "img" : undefined}
+	aria-label={ariaLabel}
+	aria-hidden={ariaLabel ? undefined : "true"}
+	class={cn("size-4 shrink-0", className)}
+	{...rest}
+>
+	<slot />
+</svg>

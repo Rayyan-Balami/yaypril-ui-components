@@ -1,7 +1,7 @@
 import { createChange, elements, type PrimitiveContext } from "@ui-sdk/core";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
 import { contentOf, copyOf, createThumbnails, labelOf } from "./content";
-import { bindGestures, CONTENT, CONTROLS, PANELS } from "./gestures";
+import { bindGestures, CONTENT, CONTROLS } from "./gestures";
 import type { LightboxOptions, LightboxState } from "./lightbox";
 import { createZoom, MAX_ZOOM } from "./zoom";
 
@@ -331,12 +331,12 @@ export function createStage(
     return shown;
   };
 
-  // The next visible trigger in that direction, wrapping around. Sideways, it slides in from
-  // that side; along "y", from above or below.
+  // Sideways, the new item slides in from that side; along "y", from above or below.
   // `side` is -1 or 1 on screen: where the new item comes from.
   const swapAlong = (i: number, axis: "x" | "y", side: number) =>
     swap(i, axis === "x" ? side : 0, axis === "y" ? side : 0);
 
+  // The next visible trigger in that direction, wrapping around.
   const step = (by: number, axis: "x" | "y" = "x") => {
     if (!host?.open || closing || alone()) return;
     const n = triggers.length;
@@ -441,9 +441,7 @@ export function createStage(
     dialog.addEventListener(
       "click",
       (event) => {
-        const on = (event.target as Element).closest(
-          `${CONTENT}, ${PANELS}, ${CONTROLS}`,
-        );
+        const on = (event.target as Element).closest(`${CONTENT}, ${CONTROLS}`);
         if (
           (options.closeOnOutsidePress ?? true) &&
           !on &&

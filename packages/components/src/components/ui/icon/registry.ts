@@ -1,7 +1,7 @@
 /**
  * Semantic icon registry.
  * Only this file talks to the icon library (Remix Icon, remixicon.com).
- * Swap imports here to change libraries later.
+ * Swap imports here to change libraries later. SVGs of our own are components in svg/.
  */
 
 import caretDown from "remixicon/icons/Arrows/arrow-down-s-fill.svg?raw";
@@ -45,11 +45,19 @@ import zoomOut from "remixicon/icons/System/zoom-out-line.svg?raw";
 import user from "remixicon/icons/User & Faces/user-line.svg?raw";
 import moon from "remixicon/icons/Weather/moon-line.svg?raw";
 import sun from "remixicon/icons/Weather/sun-line.svg?raw";
+import Angular from "./svg/Angular.astro";
+import Astro from "./svg/Astro.astro";
+import React from "./svg/React.astro";
+import Solid from "./svg/Solid.astro";
+import Svelte from "./svg/Svelte.astro";
+import Vue from "./svg/Vue.astro";
 
-/** Friendly name → raw 24 × 24 SVG. Add new icons here with plain names. */
+/** Friendly name → a raw 24 × 24 SVG, or a component from svg/. Add new icons here with plain names. */
 export const icons = {
+  angular: Angular,
   "arrow-left": arrowLeft,
   "arrow-right": arrowRight,
+  astro: Astro,
   bell,
   calendar,
   "caret-down": caretDown,
@@ -76,16 +84,20 @@ export const icons = {
   minus,
   moon,
   plus,
+  react: React,
   refresh,
   search,
   share,
   shield,
   "panel-left": panelLeft,
   "panel-right": panelRight,
+  solid: Solid,
   spinner: circleNotch,
   sun,
+  svelte: Svelte,
   terminal,
   user,
+  vue: Vue,
   warning,
   "zoom-in": zoomIn,
   "zoom-out": zoomOut,

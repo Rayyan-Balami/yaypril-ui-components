@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
-import { inputGroupIconButtonVariants } from "@/components/ui/input-group/variants";
+import { inputGroupIconButtonClass } from "@/components/ui/input-group/variants";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"button"> & {
@@ -21,7 +21,7 @@ const {
 	<button
 		type={type}
 		aria-label={rest["aria-label"] ?? "Clear value"}
-		class={cn(inputGroupIconButtonVariants(), "data-empty:hidden", className)}
+		class={cn(inputGroupIconButtonClass, "data-empty:hidden", className)}
 		{...rest}
 	>
 		<slot>

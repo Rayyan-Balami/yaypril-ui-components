@@ -3,6 +3,13 @@
 /* The kit lives outside this app, so Tailwind is told to read its classes too. */
 @source "../../../../packages/components/src";
 
+/* A link to a section glides there. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* The one width of the site. The layout puts it around every page and the header uses it too. */
 @utility page-width {
   width: 100%;
@@ -11,6 +18,42 @@
   padding-inline: 1rem;
   @variant sm {
     padding-inline: 2.5rem;
+  }
+}
+
+/* The patches of small squares behind the home page, as on the link preview pictures. */
+@utility dots {
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  mask: url("/dots.svg");
+}
+
+/* The header is clear at the top of a page, and gets its background as something scrolls under it.
+   The background hangs below the bar and thins out early, so it does not read as a glow. */
+@utility header-bar {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--background) calc(100% - 2rem),
+      color-mix(in oklab, var(--background) 50%, transparent)
+        calc(100% - 1.3rem),
+      transparent
+    );
+    /* Without scroll timelines it is always there. */
+    @supports (animation-timeline: scroll()) {
+      animation: header-bar 1ms linear both;
+      /* The variable stops the CSS minifier folding this into the shorthand, which no browser reads. */
+      animation-timeline: scroll(root var(--header-bar-axis, block));
+      animation-range: 0 3rem;
+    }
+  }
+}
+@keyframes header-bar {
+  from {
+    opacity: 0;
   }
 }
 

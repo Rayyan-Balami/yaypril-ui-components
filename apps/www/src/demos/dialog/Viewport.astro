@@ -18,9 +18,9 @@ const notes = Array.from({ length: 24 }, (_, i) => i + 1);
 	<DialogViewport>
 		<DialogContent class="m-auto" initialFocus="content">
 			<DialogTitle>Release notes</DialogTitle>
-			<DialogDescription
-				>The whole dialog scrolls over the page.</DialogDescription
-			>
+			<DialogDescription>
+				The whole dialog scrolls over the page.
+			</DialogDescription>
 			{notes.map((n) => (
 				<p class="text-sm text-muted-foreground">
 					Change {n}. Small fixes to spacing, focus rings and keyboard support.

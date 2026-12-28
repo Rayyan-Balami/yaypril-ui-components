@@ -2,6 +2,7 @@
 /** yaypril: copy the theme into any project, and components into an Astro one. */
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { DEFAULT_REGISTRY, DOCS } from "./links.mjs";
 import {
   addAlias,
   addTailwind,
@@ -11,16 +12,7 @@ import {
   install,
   readProject,
 } from "./project.mjs";
-import {
-  collect,
-  DEFAULT_REGISTRY,
-  index,
-  packagesOf,
-  write,
-} from "./registry.mjs";
-
-/** Every component has a page here, with a prompt for the frameworks "add" does not cover. */
-const DOCS = "https://ui.yaypril.com/docs/components";
+import { collect, index, packagesOf, write } from "./registry.mjs";
 
 const HELP = `yaypril: add UI components to your project
 

@@ -72,6 +72,12 @@ Select                    holds the value and the open state
 
 <Demo name="select/Groups" />
 
+### Icons
+
+`SelectItemIcon` keeps an icon out of the item's name and the search. `SelectValueIcon` shows the chosen item's icon in the trigger.
+
+<Demo name="select/Icons" />
+
 ### Sizes
 
 The trigger takes the same sizes as the other form fields.
@@ -96,6 +102,18 @@ A button cannot hold another button, so `SelectClear` sits beside the trigger. I
 
 <Demo name="select/Clear" />
 
+### Placement and arrow
+
+By default the list opens over the trigger, with the chosen item in place. Set `alignItemWithTrigger={false}` to open it on a `side`.
+
+<Demo name="select/Placement" />
+
+### Loading options
+
+Set `items` and `status` on the `ui-select` element from a script. The `template` is the markup of each item.
+
+<Demo name="select/Async" />
+
 ### Scrolling
 
 The arrows scroll a long list while the mouse rests on them.
@@ -107,6 +125,24 @@ The arrows scroll a long list while the mouse rests on them.
 Inside a `Field` the field's label names the trigger, and its error describes it.
 
 <Demo name="select/States" />
+
+### Form
+
+`required` stops the form until something is chosen.
+
+<Demo name="select/Form" />
+
+### Sheet
+
+`presentation="sheet"` shows the list as a sheet. `"auto"` does that only on small touch screens.
+
+<Demo name="select/Sheet" />
+
+### Reacting to changes
+
+`SelectLabel` names the trigger when there is no `Field` around it.
+
+<Demo name="select/Events" />
 
 ## API reference
 

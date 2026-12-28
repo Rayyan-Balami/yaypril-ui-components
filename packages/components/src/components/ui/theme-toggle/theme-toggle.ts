@@ -5,10 +5,14 @@ import {
 } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
 
+type Theme = "light" | "dark" | "system";
+// ThemeToggleScript.astro puts it there.
+const { defaultTheme = "system" } = document.documentElement.dataset;
+
 /** The person's choice, kept between visits and shared by every toggle on the page. */
 const theme = createPreference({
   values: ["light", "dark", "system"],
-  defaultValue: "system",
+  defaultValue: defaultTheme as Theme,
   attribute: "data-theme",
   global: true,
   // ThemeToggleScript.astro reads the same key.
@@ -23,7 +27,7 @@ const themeToggle = definePrimitive({
   name: "theme-toggle",
   state: () => ({ theme: theme.initialState }),
   api: () => ({
-    setTheme: (value: "light" | "dark" | "system") => theme.set(value),
+    setTheme: (value: Theme) => theme.set(value),
   }),
   agent: { actions: ["setTheme"] },
   slots: (slot) => ({

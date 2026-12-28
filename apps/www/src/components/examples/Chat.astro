@@ -1,0 +1,104 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarGroup from "@/components/ui/avatar/AvatarGroup.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
+import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+const people = [
+	["Pemba", "two"],
+	["Maya", "four"],
+	["Jun", "three"],
+] as const;
+const messages = [
+	["Pemba", "Fog is lifting. Leave at six?"],
+	["Maya", "Six in the morning?"],
+	["Pemba", "The mountain does not do evenings."],
+] as const;
+---
+
+<ExampleCard title="Rope team" description="Pemba, Maya, Jun and you.">
+	<AvatarGroup slot="action" aria-hidden="true">
+		{people.map(([name, picture]) => (
+			<Avatar>
+				<AvatarImage src={`/avatar/${picture}.png`} alt="" />
+				<AvatarFallback>{name[0]}</AvatarFallback>
+			</Avatar>
+		))}
+	</AvatarGroup>
+	<div class="flex flex-col gap-4" data-example="chat">
+		<div
+			role="log"
+			aria-label="Messages"
+			class="flex h-72 flex-col gap-2 overflow-y-auto scroll-fade-y scrollbar-thin"
+		>
+			{messages.map(([name, text]) => (
+				<Message>
+					<MessageContent>
+						<MessageHeader>{name}</MessageHeader>
+						<Bubble variant="muted">
+							<BubbleContent>{text}</BubbleContent>
+						</Bubble>
+					</MessageContent>
+				</Message>
+			))}
+			<Message align="end">
+				<MessageContent>
+					<Bubble>
+						<BubbleContent>Fine. Someone wake Jun.</BubbleContent>
+						<BubbleReactions aria-label="2 sleeping faces">
+							😴 2
+						</BubbleReactions>
+					</Bubble>
+				</MessageContent>
+			</Message>
+		</div>
+		<form>
+			<InputGroup>
+				<InputGroupInput
+					name="message"
+					aria-label="Message"
+					autocomplete="off"
+					placeholder="Say something brave"
+				/>
+				<InputGroupAddon align="inline-end">
+					<InputGroupButton type="submit" size="icon-xs" aria-label="Send">
+						<Icon name="arrow-right" />
+					</InputGroupButton>
+				</InputGroupAddon>
+			</InputGroup>
+		</form>
+	</div>
+</ExampleCard>
+
+<script>
+for (const chat of document.querySelectorAll('[data-example="chat"]')) {
+	const log = chat.querySelector('[role="log"]');
+	const form = chat.querySelector("form");
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const text = String(new FormData(form).get("message")).trim();
+		const message = log?.lastElementChild?.cloneNode(true) as
+			| Element
+			| undefined;
+		const content = message?.querySelector('[data-slot="bubble-content"]');
+		if (!(log && message && content && text)) return;
+		content.textContent = text;
+		message.querySelector('[data-slot="bubble-reactions"]')?.remove();
+		log.append(message);
+		log.scrollTop = log.scrollHeight;
+		form.reset();
+	});
+}
+</script>

@@ -1,0 +1,53 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import Image from "@/components/ui/image/Image.astro";
+---
+
+<Card class="gap-0 overflow-hidden border py-0">
+	<Image
+		src="/lightbox/three.avif"
+		alt="Snow peak above green hills"
+		loading="lazy"
+		class="h-36 w-full object-cover object-[50%_35%]"
+	/>
+	<form
+		class="grid grid-cols-[minmax(0,1fr)_8rem] gap-4 p-5"
+		data-example="postcard"
+	>
+		{/* Ruled like paper: each line of text sits on a line. */}
+		<textarea
+			name="message"
+			aria-label="Message"
+			maxlength="140"
+			class="size-full min-h-42 resize-none bg-[repeating-linear-gradient(transparent_0_1.6875rem,var(--border)_1.6875rem_1.75rem)] text-sm leading-7 outline-none"
+		>
+Dear Mum, my legs have filed a complaint. The view has replied. Home on the 20th.</textarea>
+		<div class="flex flex-col items-end justify-between border-s ps-4">
+			<Image
+				src="/lightbox/six.avif"
+				alt=""
+				loading="lazy"
+				class="h-16 w-13 rotate-3 border bg-card shadow-md object-cover p-1"
+			/>
+			<p class="w-full text-sm leading-7">
+				<span class="block border-b">Mum</span>
+				<span class="block border-b">Blue door, Hill Rd</span>
+			</p>
+			<Button type="submit" size="sm">Post it</Button>
+		</div>
+	</form>
+</Card>
+
+<script>
+import { toast } from "@/components/ui/toast/toast";
+
+for (const form of document.querySelectorAll('[data-example="postcard"]'))
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		toast({
+			title: "Postcard sent",
+			description: "It leaves by yak. Allow three weeks.",
+		});
+	});
+</script>

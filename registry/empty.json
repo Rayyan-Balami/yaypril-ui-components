@@ -29,7 +29,7 @@
     },
     {
       "path": "components/ui/empty/EmptyMedia.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-media\n\tdata-slot=\"empty-media\"\n\tclass={cn(\n\t\t\"mb-1 flex shrink-0 items-center justify-center\",\n\t\temptyMediaClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-media>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-media\n\tdata-slot=\"empty-media\"\n\tdata-variant={variant}\n\tclass={cn(\n\t\t\"mb-1 flex shrink-0 items-center justify-center\",\n\t\temptyMediaClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-media>\n"
     },
     {
       "path": "components/ui/empty/EmptyTitle.astro",

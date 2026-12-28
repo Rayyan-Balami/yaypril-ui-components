@@ -5,7 +5,11 @@ import {
 	type ButtonVariant,
 	buttonVariants,
 } from "@/components/ui/button/variants";
-import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
+import {
+	type FieldSize,
+	fieldSizeClass,
+	fieldTriggerClass,
+} from "@/components/ui/field/variants";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
 
@@ -39,6 +43,8 @@ const isIconOnly = iconSizes.includes(size as ButtonSize);
 	{isIconOnly ? (
 		<button
 			type={type}
+			data-variant={variant}
+			data-size={size}
 			class={cn(
 				buttonVariants({ variant, size: size as ButtonSize }),
 				className,
@@ -50,11 +56,12 @@ const isIconOnly = iconSizes.includes(size as ButtonSize);
 	) : (
 		<button
 			type={type}
+			data-variant={variant}
+			data-size={size}
 			class={cn(
 				buttonVariants({ variant, size: size as FieldSize }),
 				fieldSizeClass[size as FieldSize],
-				"w-full justify-between text-start font-normal",
-				"aria-invalid:border-destructive",
+				fieldTriggerClass,
 				className,
 			)}
 			{...rest}

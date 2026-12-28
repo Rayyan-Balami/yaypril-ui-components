@@ -29,6 +29,8 @@ const {
 <ui-popover-close for={htmlFor} class="contents">
 	<button
 		type={type}
+		data-variant={variant}
+		data-size={size}
 		class={cn(buttonVariants({ variant, size }), className)}
 		{...rest}
 	>

@@ -53,6 +53,46 @@ export function onPropertySet(
   };
 }
 
+/**
+ * Keeps the text of a popup's trigger on the value of its root, or on the placeholder it was
+ * written with while there is none. A trigger with a name of its own keeps it, followed by the
+ * value it would otherwise hide.
+ */
+export function showOnTrigger(
+  root: HTMLElement & { value?: unknown },
+  button: HTMLButtonElement,
+  label: HTMLElement,
+  textOf: (value: unknown) => string,
+  signal: AbortSignal,
+) {
+  // Kept on the elements: after a reconnect they already show a value.
+  label.dataset.emptyText ??= label.textContent?.trim() ?? "";
+  button.dataset.ownName ??= button.getAttribute("aria-label") ?? "";
+  const { emptyText } = label.dataset;
+  const { ownName } = button.dataset;
+  const paint = (value: unknown = root.value) => {
+    const text = textOf(value);
+    label.textContent = text || emptyText;
+    label.toggleAttribute("data-placeholder", !text);
+    if (ownName)
+      button.setAttribute("aria-label", text ? `${ownName}: ${text}` : ownName);
+  };
+  paint();
+  root.addEventListener(
+    "valuechange",
+    (event) => paint((event as CustomEvent<{ value: unknown }>).detail.value),
+    { signal },
+  );
+  signal.addEventListener(
+    "abort",
+    onPropertySet(root, "value", () => paint()),
+  );
+  // Nor does setting the attribute.
+  const attribute = new MutationObserver(() => paint());
+  attribute.observe(root, { attributeFilter: ["value"] });
+  signal.addEventListener("abort", () => attribute.disconnect());
+}
+
 /** Attributes that stop password managers offering to fill a field that holds no credential. */
 export const passwordManagerIgnore = {
   "data-1p-ignore": true,

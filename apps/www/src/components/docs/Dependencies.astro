@@ -11,7 +11,6 @@ const documented = new Set(
 	(await getCollection("docs")).map((page) => page.id),
 );
 const uses = needs(name);
-const deps = Object.entries(packages(name));
 ---
 
 <div class="docs-block flex flex-col gap-2 text-sm" data-pagefind-ignore>
@@ -35,8 +34,6 @@ const deps = Object.entries(packages(name));
 	</p>
 	<p>
 		<span class="font-medium">Packages:</span>{" "}
-		<span class="font-mono text-xs"
-			>{deps.map(([pkg, v]) => `${pkg}@${v}`).join(", ")}</span
-		>
+		<span class="font-mono text-xs">{packages(name).join(", ")}</span>
 	</p>
 </div>

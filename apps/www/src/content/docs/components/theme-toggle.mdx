@@ -50,6 +50,14 @@ It is an outline icon button by default. Every toggle on a page shares one choic
 
 <Demo name="theme-toggle/Variants" />
 
+### Default theme
+
+Until someone chooses, the page follows their device. Pass `defaultTheme` to start in one theme instead, as this site does with dark.
+
+```astro
+<ThemeToggleScript defaultTheme="dark" />
+```
+
 ### Setting the theme from a script
 
 Call `api.setTheme` on an `yp-theme-toggle` element with "light", "dark" or "system".

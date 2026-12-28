@@ -53,6 +53,19 @@
       }
     },
     {
+      "name": "barcode",
+      "title": "Barcode",
+      "description": "A barcode that scans, for tickets, parcels, stock and products.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "description": "Breadcrumb links that show the trail of pages above the current one.",
@@ -72,6 +85,19 @@
       "description": "A browser window mockup drawn around a screenshot or a video.",
       "registryDependencies": [
         "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "bubble",
+      "title": "Bubble",
+      "description": "A chat bubble with colors, sides, reactions, and links or buttons to press.",
+      "registryDependencies": [
         "theme",
         "utils"
       ],
@@ -249,10 +275,12 @@
       "title": "Field",
       "description": "Ties a form control to its label, description and validation errors, and groups related fields.",
       "registryDependencies": [
+        "separator",
         "theme",
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -383,6 +411,19 @@
       }
     },
     {
+      "name": "message",
+      "title": "Message",
+      "description": "A chat message with an avatar, a name, a bubble, and a time or actions under it.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "panel-button",
       "title": "Panel button",
       "description": "An icon button for opening a sidebar, which shows the side it is on.",
@@ -404,6 +445,7 @@
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -413,6 +455,20 @@
         "utils"
       ],
       "dependencies": {}
+    },
+    {
+      "name": "qr-code",
+      "title": "QR code",
+      "description": "A QR code of any link or text, with an optional logo in the middle.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26",
+        "uqr": "^0.1.3"
+      }
     },
     {
       "name": "radio-group",

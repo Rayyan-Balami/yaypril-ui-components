@@ -1,0 +1,40 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectItemIcon from "@/components/ui/select/SelectItemIcon.astro";
+import SelectItemIndicator from "@/components/ui/select/SelectItemIndicator.astro";
+import SelectItemText from "@/components/ui/select/SelectItemText.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+import SelectValueIcon from "@/components/ui/select/SelectValueIcon.astro";
+import { listItemVariants } from "@/lib/ui/popup";
+import { astro, frameworks } from "../../lib/frameworks";
+---
+
+{/* Install.astro listens to it. */}
+<Select defaultValue={astro.id} data-framework>
+	<SelectTrigger aria-label="Framework">
+		<span class="flex min-w-0 items-center gap-2">
+			<SelectValueIcon />
+			<SelectValue />
+		</span>
+	</SelectTrigger>
+	<SelectContent>
+		<SelectList>
+			{frameworks.map(({ id, label }) => (
+				<SelectItem value={id} label={label} asChild>
+					<div class={listItemVariants({ class: "gap-2" })}>
+						<SelectItemIcon>
+							<Icon name={id} />
+						</SelectItemIcon>
+						<SelectItemText>{label}</SelectItemText>
+						<SelectItemIndicator />
+					</div>
+				</SelectItem>
+			))}
+		</SelectList>
+	</SelectContent>
+</Select>

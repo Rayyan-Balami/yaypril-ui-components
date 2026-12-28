@@ -1,0 +1,28 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectArrow from "@/components/ui/select/SelectArrow.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select placeholder="Opens above">
+	<SelectTrigger aria-label="Plan" class="w-44">
+		<SelectValue />
+	</SelectTrigger>
+	<SelectContent
+		side="top"
+		align="center"
+		sideOffset={10}
+		alignItemWithTrigger={false}
+	>
+		<SelectArrow />
+		<SelectList>
+			<SelectItem value="free">Free</SelectItem>
+			<SelectItem value="pro">Pro</SelectItem>
+			<SelectItem value="team">Team</SelectItem>
+		</SelectList>
+	</SelectContent>
+</Select>

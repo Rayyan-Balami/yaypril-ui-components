@@ -10,14 +10,17 @@ import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import { CLI } from "../../lib/site";
 
 type Props = {
-	/** Run a package: what follows npx, such as "yaypril@latest add button". */
+	/** Run a command, such as "add button". */
 	run?: string;
+	/** The package whose command it is. The kit's own unless you say otherwise. */
+	bin?: string;
 	/** Install packages, such as "clsx@^2.1.1". */
 	add?: string;
 };
-const { run, add } = Astro.props;
+const { run, bin = CLI, add } = Astro.props;
 const managers = [
 	["npm", "npx", "npm install"],
 	["pnpm", "pnpm dlx", "pnpm add"],
@@ -29,7 +32,7 @@ const managers = [
 <CodeBlock>
 	<Tabs defaultValue="npm" class="w-full gap-0" data-package-manager>
 		<CodeBlockHeader class="ps-3">
-			<Icon name="terminal" class="size-4 text-muted-foreground" />
+			<Icon name="terminal" class="text-muted-foreground" />
 			<TabsList aria-label="Package manager" variant="ghost">
 				{managers.map(([name]) => (
 					<TabsTab
@@ -44,7 +47,7 @@ const managers = [
 			</TabsList>
 		</CodeBlockHeader>
 		{managers.map(([name, exec, install]) => {
-			const command = run ? `${exec} ${run}` : `${install} ${add}`;
+			const command = run ? `${exec} ${bin} ${run}` : `${install} ${add}`;
 			return (
 				<TabsPanel value={name} defaultSelected={name === "npm"}>
 					<CodeBlockContent lang="bash" code={command} wrap />

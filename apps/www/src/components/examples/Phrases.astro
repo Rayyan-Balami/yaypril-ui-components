@@ -1,0 +1,43 @@
+---
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import ExampleCard from "./ExampleCard.astro";
+
+const phrases = [
+	["Hello", "नमस्ते", "Namaste", "Palms together. It works for goodbye too."],
+	["Thanks", "धन्यवाद", "Dhanyabaad", "A smile does the same job."],
+	["Slowly", "बिस्तारै", "Bistaarai", "The best advice on any steep path."],
+	["Tea", "चिया", "Chiya", "Milky, sweet, and never far away."],
+] as const;
+---
+
+<ExampleCard title="Phrasebook" description="Four words that go a long way.">
+	<Tabs defaultValue="Hello" class="w-full">
+		<TabsList aria-label="Phrase">
+			{phrases.map(([meaning], i) => (
+				<TabsTab value={meaning} defaultSelected={i === 0}>
+					{meaning}
+				</TabsTab>
+			))}
+			<TabsIndicator />
+		</TabsList>
+		{phrases.map(([meaning, word, sound, note], i) => (
+			<TabsPanel value={meaning} defaultSelected={i === 0}>
+				<div class="flex flex-col items-center gap-2 py-6 text-center">
+					<p lang="ne" class="text-6xl leading-normal font-semibold">
+						{word}
+					</p>
+					<p class="flex items-center gap-1 text-base font-medium">
+						{sound}
+						<CopyButton value={word} label={`Copy ${sound}`} />
+					</p>
+					<p class="text-muted-foreground">{note}</p>
+				</div>
+			</TabsPanel>
+		))}
+	</Tabs>
+</ExampleCard>

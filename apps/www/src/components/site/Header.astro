@@ -8,6 +8,7 @@ import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
 import { REPO } from "../../lib/site";
+import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
 import Sidebar from "./Sidebar.astro";
@@ -27,11 +28,7 @@ const links = [
 ];
 ---
 
-{/* The fade hangs under the solid bar and thins out early, so it does not read as a glow. */}
-<header
-	class="sticky top-0 z-30 bg-background after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-background after:via-background/50 after:via-35% after:to-transparent"
-	data-pagefind-ignore
->
+<header class="header-bar sticky top-0 z-30" data-pagefind-ignore>
 	<div class="page-width flex h-17.5 items-center gap-3">
 		<Dialog>
 			<DialogTrigger
@@ -55,11 +52,7 @@ const links = [
 				<Sidebar />
 			</DialogContent>
 		</Dialog>
-		<a
-			href="/"
-			class="font-semibold tracking-tight text-foreground no-underline"
-			>yaypril/ui</a
-		>
+		<a href="/" class="no-underline"><Logo /></a>
 		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 sm:flex">
 			{links.map((link) => (
 				<a
@@ -79,7 +72,7 @@ const links = [
 			<Button href={REPO} variant="outline" size="icon-sm" aria-label="GitHub">
 				<Icon name="github" />
 			</Button>
-			<ThemeToggle variant="outline" size="icon-sm" />
+			<ThemeToggle size="icon-sm" />
 		</div>
 	</div>
 </header>

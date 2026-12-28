@@ -1,17 +1,9 @@
 ---
+import type { ComponentProps } from "astro/types";
 import Sidebar from "../components/site/Sidebar.astro";
 import Site from "./Site.astro";
 
-type Props = {
-	/** Page name. The site name is added. */
-	title: string;
-	/** For search engines and link previews. */
-	description: string;
-	/** What the page is, as schema.org data for search engines. */
-	schema?: object;
-	/** The picture in link previews. */
-	image?: string;
-};
+type Props = Omit<ComponentProps<typeof Site>, "noindex">;
 const column =
 	"sticky top-17.5 hidden h-[calc(100dvh-4.375rem)] overflow-y-auto pt-10 pb-8 scroll-fade-y scrollbar-thin";
 ---

@@ -19,7 +19,7 @@ const classes = kbdVariants({ size, class: className });
 ---
 
 <yp-kbd class="contents">
-	<kbd class={classes} {...rest}>
+	<kbd data-size={size} class={classes} {...rest}>
 		{ariaLabel ? (
 			<>
 				<span aria-hidden="true">

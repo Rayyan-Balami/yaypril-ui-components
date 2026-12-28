@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The side it sits on: "start" for other people, "end" for the reader. Defaults to "start". */
+	align?: "start" | "end";
+};
+
+const { align = "start", class: className, ...rest } = Astro.props;
+---
+
+<yp-message
+	data-slot="message"
+	data-align={align}
+	class={cn(
+		"group/message flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</yp-message>
+
+<script>
+import "./message";
+</script>

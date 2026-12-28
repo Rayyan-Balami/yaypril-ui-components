@@ -1,21 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { popupClass } from "@/lib/ui/popup";
+import { type PopupSide, popupClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the panel when it has no PopoverTitle. */
 	"aria-label"?: string;
 	/** Side of the trigger the panel opens on. Defaults to "bottom". */
-	side?:
-		| "top"
-		| "bottom"
-		| "left"
-		| "right"
-		| "start"
-		| "end"
-		| "inline-start"
-		| "inline-end";
+	side?: PopupSide;
 	/** Alignment along that side. Defaults to "center". */
 	align?: "start" | "center" | "end";
 	/** Gap between the trigger and the panel, in pixels. */

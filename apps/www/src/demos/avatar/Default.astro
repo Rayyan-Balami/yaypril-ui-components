@@ -6,18 +6,18 @@ import Icon from "@/components/ui/icon/Icon.astro";
 ---
 
 <Avatar>
-	<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-	<AvatarFallback
-		><span aria-hidden="true">AL</span
-		><span class="sr-only">Avery Lane</span></AvatarFallback
-	>
+	<AvatarImage src="/avatar/one.png" alt="Avery Lane" />
+	<AvatarFallback>
+		<span aria-hidden="true">AL</span>
+		<span class="sr-only">Avery Lane</span>
+	</AvatarFallback>
 </Avatar>
 <Avatar>
 	<AvatarImage src="/missing-avatar.png" alt="Jordan Kim" />
-	<AvatarFallback
-		><span aria-hidden="true">JK</span
-		><span class="sr-only">Jordan Kim</span></AvatarFallback
-	>
+	<AvatarFallback>
+		<span aria-hidden="true">JK</span>
+		<span class="sr-only">Jordan Kim</span>
+	</AvatarFallback>
 </Avatar>
 <Avatar>
 	<AvatarFallback><Icon name="user" aria-label="Guest" /></AvatarFallback>

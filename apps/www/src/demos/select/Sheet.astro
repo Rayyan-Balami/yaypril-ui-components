@@ -1,0 +1,23 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select placeholder="Choose a language" presentation="auto">
+	<SelectTrigger aria-label="Language" class="max-w-xs">
+		<SelectValue />
+	</SelectTrigger>
+	<SelectContent>
+		<SelectList>
+			<SelectItem value="en">English</SelectItem>
+			<SelectItem value="ne">Nepali</SelectItem>
+			<SelectItem value="ja">Japanese</SelectItem>
+			<SelectItem value="de">German</SelectItem>
+			<SelectItem value="es">Spanish</SelectItem>
+		</SelectList>
+	</SelectContent>
+</Select>

@@ -1,0 +1,76 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { demo } from "../../lib/demos";
+import { frameworks, guideHref, portedNames } from "../../lib/frameworks";
+import { TAGLINE } from "../../lib/site";
+import PackageCommand from "../docs/PackageCommand.astro";
+
+const { Example, source } = await demo("lightbox/Default");
+// Without the imports.
+const code = source.split(/^---$/m).at(-1)?.trim();
+---
+
+{/* Laid out like the link preview pictures of scripts/og.mjs, with a component that works. */}
+<section
+	class="grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-2 lg:gap-16"
+>
+	<div class="flex min-w-0 flex-col items-start gap-6">
+		<h1
+			class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
+		>
+			{TAGLINE}
+		</h1>
+		<p class="max-w-lg text-lg text-pretty text-muted-foreground">
+			{`Accessible, free and easy to make your own. Add them to Astro with a command, or give your coding agent a prompt for ${portedNames("disjunction")}.`}
+		</p>
+		<nav aria-label="Frameworks" class="flex flex-wrap gap-5">
+			{frameworks.map((framework) => (
+				<a
+					href={guideHref(framework)}
+					title={framework.label}
+					aria-label={framework.label}
+					class="text-foreground transition-opacity hover:opacity-70"
+				>
+					<Icon name={framework.id} class="size-7" />
+				</a>
+			))}
+		</nav>
+		<div class="flex flex-wrap gap-3">
+			<Button href="/docs" size="lg">Get started</Button>
+			<Button href="/docs/components" size="lg" variant="outline">
+				Browse components
+			</Button>
+		</div>
+		<div class="w-full max-w-md">
+			<PackageCommand run="init" />
+		</div>
+	</div>
+
+	<div class="min-w-0">
+		<div
+			class="me-6 h-96 overflow-hidden rounded-xl border bg-background sm:me-12 lg:h-112"
+		>
+			<div
+				class="mx-5 flex h-12 items-center justify-between border-b text-sm text-muted-foreground"
+			>
+				lightbox.astro
+				<span class="flex gap-2" aria-hidden="true">
+					{[1, 2, 3].map(() => (
+						<span class="size-2.5 rounded-full border border-border-strong"></span>
+					))}
+				</span>
+			</div>
+			<CodeBlockContent
+				code={code}
+				class="h-full overflow-hidden px-1 [tab-size:2]"
+			/>
+		</div>
+		<div
+			class="relative ms-auto -mt-44 w-fit max-w-[calc(100%-1.5rem)] rounded-xl border bg-card p-6 shadow-popup sm:p-8"
+		>
+			<Example />
+		</div>
+	</div>
+</section>

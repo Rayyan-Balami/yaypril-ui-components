@@ -1,0 +1,69 @@
+---
+import Barcode from "@/components/ui/barcode/Barcode.astro";
+import Button from "@/components/ui/button/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+const details = [
+	["Boards", "06:15"],
+	["Lands", "06:50"],
+	["Gate", "4"],
+	["Seat", "4A"],
+];
+---
+
+<Card class="gap-6 border" data-example="boarding-pass">
+	<div class="flex items-center justify-between px-5 text-sm">
+		<span class="font-semibold">Boarding pass</span>
+		<span class="text-muted-foreground">Mountains on the left</span>
+	</div>
+	<div class="flex items-center gap-4 px-5">
+		<p>
+			<span class="block text-3xl font-semibold tracking-tight">KTM</span>
+			<span class="text-sm text-muted-foreground">Kathmandu</span>
+		</p>
+		<span
+			class="flex flex-1 items-center text-muted-foreground before:flex-1 before:border-t before:border-dashed before:border-border-strong"
+		>
+			<Icon name="arrow-right" />
+		</span>
+		<p class="text-end">
+			<span class="block text-3xl font-semibold tracking-tight">LUA</span>
+			<span class="text-sm text-muted-foreground">Lukla</span>
+		</p>
+	</div>
+	<dl class="grid grid-cols-4 px-5 text-sm">
+		{details.map(([name, value]) => (
+			<div class="last:text-end">
+				<dt class="text-muted-foreground">{name}</dt>
+				<dd class="font-medium tabular-nums">{value}</dd>
+			</div>
+		))}
+	</dl>
+	{/* Where the ticket tears. Each notch covers the card's border and shows only its inner half. */}
+	<div class="relative" aria-hidden="true">
+		<div class="mx-5 border-t border-dashed border-border-strong"></div>
+		<span
+			class="absolute -start-2.5 -top-2.5 size-5 rounded-full border bg-background [clip-path:inset(0_0_0_45%)]"
+		> </span>
+		<span
+			class="absolute -end-2.5 -top-2.5 size-5 rounded-full border bg-background [clip-path:inset(0_45%_0_0)]"
+		> </span>
+	</div>
+	<div class="flex items-center gap-4 px-5">
+		<Barcode value="KTMLUA4A" class="h-14 min-w-0 flex-1" />
+		<Button data-check-in>Check in</Button>
+	</div>
+</Card>
+
+<script>
+import { toast } from "@/components/ui/toast/toast";
+
+for (const button of document.querySelectorAll("[data-check-in]"))
+	button.addEventListener("click", () =>
+		toast({
+			title: "You are checked in",
+			description: "Seat 4A. The window is all yours.",
+		}),
+	);
+</script>

@@ -1,0 +1,26 @@
+---
+import Bubble from "@/components/ui/bubble/Bubble.astro";
+import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
+import BubbleGroup from "@/components/ui/bubble/BubbleGroup.astro";
+---
+
+<BubbleGroup class="max-w-sm gap-3">
+	<Bubble variant="default">
+		<BubbleContent>Default, for the reader</BubbleContent>
+	</Bubble>
+	<Bubble variant="brand"><BubbleContent>Brand</BubbleContent></Bubble>
+	<Bubble variant="secondary"><BubbleContent>Secondary</BubbleContent></Bubble>
+	<Bubble variant="muted">
+		<BubbleContent>Muted, for other people</BubbleContent>
+	</Bubble>
+	<Bubble variant="tinted"><BubbleContent>Tinted</BubbleContent></Bubble>
+	<Bubble variant="outline"><BubbleContent>Outline</BubbleContent></Bubble>
+	<Bubble variant="ghost">
+		<BubbleContent>
+			Ghost has no box, for long text such as an assistant's answer.
+		</BubbleContent>
+	</Bubble>
+	<Bubble variant="destructive">
+		<BubbleContent>Destructive: this was not sent</BubbleContent>
+	</Bubble>
+</BubbleGroup>

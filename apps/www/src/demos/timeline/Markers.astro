@@ -1,0 +1,50 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+---
+
+<Timeline aria-label="Project history" class="w-full max-w-sm">
+	<TimelineItem>
+		<TimelineMarker>
+			<Avatar>
+				<AvatarImage src="/avatar/one.png" alt="" />
+				<AvatarFallback aria-hidden="true">AL</AvatarFallback>
+			</Avatar>
+		</TimelineMarker>
+		<TimelineConnector />
+		<TimelineTitle>Avery Lane joined</TimelineTitle>
+		<TimelineDescription>An avatar fills the marker.</TimelineDescription>
+	</TimelineItem>
+	<TimelineItem>
+		<TimelineMarker><Icon name="check" /></TimelineMarker>
+		<TimelineConnector />
+		<TimelineTitle>Design approved</TimelineTitle>
+		<TimelineDescription>An icon.</TimelineDescription>
+	</TimelineItem>
+	<TimelineItem>
+		<TimelineMarker>2</TimelineMarker>
+		<TimelineConnector />
+		<TimelineTitle>Second draft</TimelineTitle>
+		<TimelineDescription>A number.</TimelineDescription>
+	</TimelineItem>
+	<TimelineItem>
+		<TimelineMarker>A</TimelineMarker>
+		<TimelineConnector />
+		<TimelineTitle>Option A chosen</TimelineTitle>
+		<TimelineDescription>A letter.</TimelineDescription>
+	</TimelineItem>
+	<TimelineItem>
+		<TimelineMarker />
+		<TimelineConnector />
+		<TimelineTitle>Project started</TimelineTitle>
+		<TimelineDescription>A dot, when it is left empty.</TimelineDescription>
+	</TimelineItem>
+</Timeline>

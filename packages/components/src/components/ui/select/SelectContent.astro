@@ -1,19 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listPanelClass, popupClass } from "@/lib/ui/popup";
+import { listPanelClass, type PopupSide, popupClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the trigger the list opens on. Defaults to "bottom". */
-	side?:
-		| "top"
-		| "bottom"
-		| "left"
-		| "right"
-		| "start"
-		| "end"
-		| "inline-start"
-		| "inline-end";
+	side?: PopupSide;
 	/** Alignment along that side. Defaults to "start". */
 	align?: "start" | "center" | "end";
 	/** Gap between the trigger and the list, in pixels. */

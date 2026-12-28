@@ -1,12 +1,19 @@
 ---
 // Put this in <head>. It runs before the page is painted, so a dark page never flashes light.
+type Props = {
+	/** The theme until the person chooses one. */
+	defaultTheme?: "light" | "dark" | "system";
+};
+const { defaultTheme = "system" } = Astro.props;
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ defaultTheme }}>
 (() => {
+	// For ThemeToggle, which shows it as the choice.
+	document.documentElement.dataset.defaultTheme = defaultTheme;
 	const system = matchMedia("(prefers-color-scheme: dark)");
 	const apply = () => {
-		const theme = localStorage.getItem("theme");
+		const theme = localStorage.getItem("theme") ?? defaultTheme;
 		document.documentElement.classList.toggle(
 			"dark",
 			theme === "dark" || (theme !== "light" && system.matches),

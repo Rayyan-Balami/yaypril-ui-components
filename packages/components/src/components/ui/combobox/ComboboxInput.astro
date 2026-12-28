@@ -47,6 +47,8 @@ const {
 		aria-label={ariaLabel ?? (variant === "panel" ? placeholder : undefined)}
 		placeholder={placeholder}
 		{...passwordManagerIgnore}
+		data-variant={variant}
+		data-size={size}
 		class={cn(
 			variant === "panel"
 				? comboboxPanelInputVariants({ size })

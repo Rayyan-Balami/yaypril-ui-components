@@ -1,0 +1,82 @@
+---
+title: QR code
+description: A QR code of any link or text, with an optional logo in the middle.
+search: QR Code Generator
+group: Display
+---
+
+<Demo name="qr-code/Default" />
+
+## Installation
+
+<Install item="qr-code" />
+
+## Usage in Astro
+
+```ts
+import QrCode from "@/components/ui/qr-code/QrCode.astro";
+```
+
+```astro
+<QrCode value="https://example.com/menu" aria-label="QR code for the menu" />
+```
+
+The code is drawn when the page is built or served, so it needs no script to show.
+
+## Anatomy
+
+```txt
+QrCode
+├─ <svg>       the code, with the light edge a scanner needs
+└─ your logo   optional, on a white square in the middle
+```
+
+## Examples
+
+### Logo
+
+Anything inside goes in the middle. The code is then made with the most error correction, so it still scans with that part covered.
+
+<Demo name="qr-code/Logo" />
+
+### Sizes
+
+Set the size with `class`. The longer the value, the finer the pattern, so give a long link more room.
+
+<Demo name="qr-code/Sizes" />
+
+### Wi-Fi, email and phone
+
+A phone acts on text in a format it knows.
+
+<Demo name="qr-code/Formats" />
+
+### Changing the value
+
+Set the `value` attribute from a script and the code is drawn again. The part that makes codes loads only then.
+
+<Demo name="qr-code/Live" />
+
+## API reference
+
+<PropsTable component="qr-code" />
+
+`errorCorrection` trades detail for safety: about 7% of the code can be lost at `L`, 15% at `M`, 25% at `Q` and 30% at `H`. Raise it for a code that will be printed small or get dirty.
+
+## Styling
+
+The code stays black on white in both themes, because many scanners cannot read a light code on a dark page. If you change its colors, keep the pattern much darker than what is behind it.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-invalid", "QrCode", "A script set a value that is too long for a QR code. The code is blank."],
+]} />
+
+A value that is too long when the page is built stops the build with an error. The limit is about 2,300 letters with the default error correction, but a code that dense is hard to scan.
+
+## Keyboard and accessibility
+
+Screen readers hear it as an image with your `aria-label`, so say what the code is for. Someone already on their phone cannot scan it: put the same link next to it as text.
+
+## Dependencies
+
+<Dependencies item="qr-code" />

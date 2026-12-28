@@ -1,0 +1,26 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+import QrCode from "@/components/ui/qr-code/QrCode.astro";
+---
+
+<div
+	class="flex w-full max-w-xs flex-col items-center gap-6"
+	data-demo="qr-code-live"
+>
+	<QrCode value="https://example.com" aria-label="QR code for what you typed" />
+	<Field>
+		<FieldLabel>Link or text</FieldLabel>
+		<Input value="https://example.com" />
+	</Field>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="qr-code-live"]')) {
+	const code = demo.querySelector("yp-qr-code");
+	demo.querySelector("input")?.addEventListener("input", (event) => {
+		code?.setAttribute("value", (event.target as HTMLInputElement).value);
+	});
+}
+</script>
