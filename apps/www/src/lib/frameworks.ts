@@ -1,19 +1,27 @@
 /** The frameworks a component can be added to, and what an agent is told for each. */
 import type { IconName } from "@/components/ui/icon/registry";
-import { item, needs } from "./registry";
+import { chain, item, needs } from "./registry";
 import { CLI, NAME, RAW_REGISTRY, REPO, SITE_URL } from "./site";
 
-/** Its id is also the name of its logo. */
-export type Framework = { id: IconName; label: string };
+/** Its id is also the name of its logo. "helpers" are libraries its projects may already get behaviour from. */
+export type Framework = { id: IconName; label: string; helpers?: string };
 
 export const astro: Framework = { id: "astro", label: "Astro" };
 /** The ones an agent rebuilds a component for. */
 export const ported: Framework[] = [
-  { id: "react", label: "React" },
-  { id: "vue", label: "Vue" },
-  { id: "angular", label: "Angular" },
-  { id: "svelte", label: "Svelte" },
-  { id: "solid", label: "Solid" },
+  {
+    id: "react",
+    label: "React",
+    helpers: "Base UI, Radix, React Aria, Ark UI or Headless UI",
+  },
+  { id: "vue", label: "Vue", helpers: "Reka UI, Ark UI or Headless UI" },
+  {
+    id: "angular",
+    label: "Angular",
+    helpers: "Angular CDK, Angular Aria or spartan/ui",
+  },
+  { id: "svelte", label: "Svelte", helpers: "Bits UI, Melt UI or Ark UI" },
+  { id: "solid", label: "Solid", helpers: "Kobalte, Corvu or Ark UI" },
 ];
 export const frameworks = [astro, ...ported];
 
@@ -48,8 +56,14 @@ const steps = (lines: (string | false)[]) =>
     .map((line, i) => `${i + 1}. ${line}`)
     .join("\n");
 
+/** UI SDK's stylesheet, for a project that gets its behaviour from another library. */
+const webCss = `https://unpkg.com/@ui-sdk/core@${item("theme").dependencies["@ui-sdk/core"]}/dist/web.css`;
+
 /** What to paste into a coding agent to get a component into a project. */
-export function prompt(name: string, { id, label }: Framework): string {
+export function prompt(
+  name: string,
+  { id, label, helpers }: Framework,
+): string {
   const builtOn = needs(name);
   const reading = `Read the docs and the source before you write anything.
 
@@ -75,21 +89,37 @@ ${steps([
   "Run the project's type check, then show me a short usage example.",
 ])}`;
 
-  const own = item(name).files.some((file) => file.content.includes("<yp-"));
+  const code = chain(name)
+    .flatMap((each) => item(each).files)
+    .map((file) => file.content)
+    .join("\n");
+  const behaviour = code.includes("<ui-");
   return `Add the ${NAME} "${name}" component to this ${label} project.
 
 ${reading}${shared}
 
-The source is written for Astro and Tailwind CSS 4. Rebuild it as native ${label} code. Do not add Astro.
+The source is written for Astro and Tailwind CSS 4. Rebuild it as native ${label} code. Do not add Astro or @ui-sdk/web.
 
 ${steps([
-  "Look at this project first: language, folders, import aliases, Tailwind setup, theme tokens and existing components. Follow its conventions over the source's.",
-  `Make one ${label} component per .astro part. Keep the part names, props, defaults, classes and data attributes.`,
-  `Behaviour comes from UI SDK. Where the source uses @ui-sdk/web (the ui-* elements), use @ui-sdk/${id}, which has the same components. Install it with @ui-sdk/core, then read node_modules/@ui-sdk/${id}/docs/llms.txt before writing code.`,
-  own &&
-    `The yp-* elements are the kit's own. Port the .ts files behind them to ${label}, and clean up listeners when the component unmounts.`,
-  "Add the tokens and utilities it needs from theme.json to the project's global stylesheet. Keep the project's own values where a name is already taken.",
+  `Look at this project first: language, folders, import aliases, Tailwind setup, theme tokens and existing components${behaviour ? ", and the library those get their behaviour from" : ""}. Follow its conventions over the source's. If it already has a "${name}" component, ask before you replace it.`,
+  behaviour &&
+    `Choose one library for behaviour (focus, keyboard, open and close). The ui-* elements in the source mark where it is needed.
+   - If the project's components already use one, such as ${helpers}, use that. Match each ui-* element to its part there.
+   - If they use none, or theirs has no match for this component, install @ui-sdk/${id} and @ui-sdk/core. Read the start of node_modules/@ui-sdk/${id}/docs/llms.txt, then the page of each component you use in docs/components.`,
+  `Make one ${label} component per .astro part of "${name}". Keep the part names, props, defaults, classes and data-slot values. From what it builds on, port only what it uses.`,
+  behaviour &&
+    `Where the library differs from the source, follow the library: its prop names, its way to do "asChild" and "for", and its state attributes and CSS variables in the classes (the source uses names such as data-open and --anchor-width). If it has no such part, use a plain element with the same data-slot.`,
+  "Where a class targets a ui-* or yp-* tag, target its data-slot instead. Those tags will not exist here.",
+  code.includes("<yp-") &&
+    `The yp-* elements are the kit's own and need no library. Use a plain element with the same data-slot. If a .ts file gives one behaviour, port that to ${label} and clean up its listeners on unmount.`,
+  id === "vue" &&
+    "Give optional boolean props a default of undefined. Vue turns a missing one into false, which would switch features off.",
+  `Set up the styles in the project's global stylesheet, unless the ${NAME} theme.css is already there.
+   - ${behaviour ? "With UI SDK, import" : "If the project uses UI SDK, import"} @ui-sdk/core/layer.css and @ui-sdk/core/web.css in the order globals.css in theme.json does.
+   - ${behaviour ? "With another library" : "If not"}, copy the rules for the data-slot values you use, and the general [data-slot] rules, from ${webCss} into the components layer.
+   - Add only the tokens and utilities it needs from theme.json. Keep the project's own fonts, page styles and way of doing dark mode, and its value where a name is taken.`,
+  'Install any other package the code you port imports, at the version under "dependencies".',
   "Keep keyboard support, focus handling, screen reader names and reduced motion working as in the source.",
-  "Run the project's type check and linter. Then show me a short usage example, and list anything you could not match.",
+  "Run the project's type check and linter, and try the component in a browser if you can. Then show me a short usage example, and list anything you could not match or test.",
 ])}`;
 }

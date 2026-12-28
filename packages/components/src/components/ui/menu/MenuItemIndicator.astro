@@ -32,9 +32,10 @@ const {
 	{...rest}
 >
 	<slot>
+		{/* With its margin the dot is as wide as the check, so both share a centre. */}
 		<Icon
 			name={kind === "dot" ? "dot" : "check"}
-			class={kind === "dot" ? "size-1.75" : undefined}
+			class={kind === "dot" ? "mx-[4.5px] size-1.75" : undefined}
 		/>
 	</slot>
 </ui-menu-item-indicator>

@@ -5,20 +5,27 @@ import { type KbdSize, kbdVariants } from "./variants";
 type Props = HTMLAttributes<"kbd"> & {
 	/** Height and text size. Defaults to "default". */
 	size?: KbdSize;
+	/** Lights the key up while it is held on the keyboard. Reads the key from the text, or takes its name, such as "Escape". */
+	listen?: boolean | string;
 	/** What a screen reader says instead of the symbol, such as "Command" for ⌘. */
 	"aria-label"?: string;
 };
 
 const {
 	size = "default",
+	listen = false,
 	"aria-label": ariaLabel,
 	class: className,
 	...rest
 } = Astro.props;
+const cap =
+	listen === true
+		? (await Astro.slots.render("default"))?.replace(/<[^>]*>/g, "").trim()
+		: listen;
 const classes = kbdVariants({ size, class: className });
 ---
 
-<yp-kbd class="contents">
+<yp-kbd listen={cap || undefined} class="contents">
 	<kbd data-size={size} class={classes} {...rest}>
 		{ariaLabel ? (
 			<>

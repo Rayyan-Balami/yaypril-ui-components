@@ -4,7 +4,7 @@
  */
 export const NAME = "yaypril/ui";
 /** The line under the name. */
-export const TAGLINE = "Beautiful UI components for your framework";
+export const TAGLINE = "UI components your agent can build.";
 export const SITE_URL = "https://ui.yaypril.com";
 export const EMAIL = "hello@rayyanbalami.com.np";
 /** The command, as run with npx. */

@@ -1,0 +1,43 @@
+---
+title: Compared with shadcn/ui
+description: How yaypril/ui and shadcn/ui differ in frameworks, components and setup, and when to choose each one.
+search: A shadcn/ui Alternative for Astro, Vue and Svelte
+group: Getting started
+order: 4
+---
+
+Both put the source of a component in your project, where you can change it. The main difference is the framework. [shadcn/ui](https://ui.shadcn.com) is written in React. yaypril/ui is written in Astro, with a prompt that rebuilds each component in React, Vue, Angular, Svelte or Solid.
+
+## Which one to choose
+
+**Choose yaypril/ui if** you want the same kind of components in the framework you already use. In Astro a command adds them. In React, Vue, Angular, Svelte and Solid your coding agent reads our source and rebuilds it in your project, with the same parts, props and look.
+
+**Choose shadcn/ui if** you work in React and want a command to copy ready files, with no agent involved.
+
+yaypril/ui is growing: more components are coming, and blocks and templates too.
+
+## Side by side
+
+<Table plain head={["", "yaypril/ui", "shadcn/ui"]} rows={[
+  ["You own the code", "Yes", "Yes"],
+  ["Price", "Free, MIT", "Free, MIT"],
+  ["Written in", "Astro", "React"],
+  ["In Astro", "Astro files, no React", "React components, with React added"],
+  ["In React", "A prompt for your coding agent", "A command"],
+  ["In other frameworks", "A prompt for Vue, Angular, Svelte and Solid", "Not from the project itself"],
+  ["Behaviour from", "UI SDK, in beta, or the library you already use outside Astro", "Base UI, Radix or React Aria"],
+  ["Styling", "Tailwind CSS 4", "Tailwind CSS"],
+  ["Not in the other", "QR code, barcode, lightbox, heatmap, timeline", "Charts, sidebar, data table, carousel"],
+]} />
+
+This was checked in December 2026. If something has changed, [tell us](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).
+
+## In Astro
+
+shadcn/ui works in Astro too. Its components are React, so you add Astro's React integration, and an interactive one needs a `client:` directive to load React in the browser. The components here are `.astro` files. They arrive as HTML, and only the interactive ones load a small script.
+
+## Moving between them
+
+The parts have the same names where both have the component, such as `DialogTrigger` and `DialogContent`, and so do the theme variables, such as `--primary` and `--muted`. A theme made for one is a good start for the other.
+
+You can also use both in one project, if you keep them in separate folders.

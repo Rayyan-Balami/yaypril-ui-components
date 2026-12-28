@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
   return new Response(
     `# ${NAME}
 
-> Accessible UI components that you copy into your project. The source is Astro. Each component page has steps for rebuilding it in ${portedNames("disjunction")}.
+> Free, accessible UI components that you copy into your project and own. Astro projects add them with a command, as .astro files. For ${portedNames("conjunction")}, each component page has a prompt that a coding agent follows to rebuild it. Styled with Tailwind CSS 4. MIT license.
 
 ${groups.join("\n\n")}
 `,

@@ -69,10 +69,12 @@ const links = [
 				Quickstart
 			</Button>
 			<Search />
-			<Button href={REPO} variant="outline" size="icon-sm" aria-label="GitHub">
-				<Icon name="github" />
-			</Button>
-			<ThemeToggle size="icon-sm" />
+			<div class="flex gap-2">
+				<Button href={REPO} variant="ghost" size="icon-sm" aria-label="GitHub">
+					<Icon name="github" />
+				</Button>
+				<ThemeToggle variant="ghost" size="icon-sm" />
+			</div>
 		</div>
 	</div>
 </header>

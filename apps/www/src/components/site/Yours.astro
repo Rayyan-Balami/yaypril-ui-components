@@ -1,0 +1,159 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+import Button from "@/components/ui/button/Button.astro";
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import { astro, frameworks, prompt } from "../../lib/frameworks";
+import { CLI } from "../../lib/site";
+import ExampleCard from "../examples/ExampleCard.astro";
+
+/** What each look takes out of the theme and puts in. The example is styled by the lines it shows. */
+const looks = [
+	{ name: "Rounder", out: ["--radius: 1rem;"], in: ["--radius: 2rem;"] },
+	{ name: "Sharper", out: ["--radius: 1rem;"], in: ["--radius: 0rem;"] },
+	{
+		name: "Bluer",
+		out: [],
+		in: ["--primary: var(--brand);", "--primary-foreground: white;"],
+	},
+];
+
+const ways = frameworks.map((framework) => {
+	const isAstro = framework.id === astro.id;
+	return {
+		...framework,
+		isAstro,
+		text: isAstro
+			? `npx ${CLI} init\nnpx ${CLI} add button`
+			: prompt("button", framework),
+	};
+});
+
+const keys = [
+	["Next stop", ["Tab"]],
+	["Up and down a list", ["↑", "↓"]],
+	["Straight to either end", ["Home", "End"]],
+	["Yes, that one", ["Enter"]],
+	["Turn back", ["Esc"]],
+] as const;
+---
+
+{/* What you get, shown the way the examples above it are. */}
+<section aria-labelledby="yours" class="flex flex-col gap-8 pt-8 pb-16">
+	<div class="flex flex-col gap-2">
+		<h2 id="yours" class="text-2xl font-semibold tracking-tight">
+			Now plan your own
+		</h2>
+		<p class="text-muted-foreground">
+			The code goes into your project, and from there it is yours.
+		</p>
+	</div>
+	<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+		<ExampleCard
+			title="Change anything"
+			description="Edit your theme, and every piece follows."
+		>
+			<Tabs defaultValue={looks[0].name} class="w-full">
+				<TabsList aria-label="Change to the theme">
+					{looks.map(({ name }, i) => (
+						<TabsTab value={name} defaultSelected={i === 0}>
+							{name}
+						</TabsTab>
+					))}
+					<TabsIndicator />
+				</TabsList>
+				{looks.map((look, i) => (
+					<TabsPanel value={look.name} defaultSelected={i === 0}>
+						<div
+							class="flex h-28 items-center justify-center gap-3"
+							style={look.in.join("")}
+						>
+							<Button href="/docs/components/button">Book it</Button>
+							<Button href="/docs/components/button" variant="outline">
+								Not yet
+							</Button>
+							<Badge>2 left</Badge>
+						</div>
+						<CodeBlock>
+							<CodeBlockContent
+								lang="css"
+								code={[...look.out, ...look.in].join("\n")}
+								removed={look.out.map((_, line) => line + 1)}
+								added={look.in.map((_, line) => look.out.length + line + 1)}
+							/>
+						</CodeBlock>
+					</TabsPanel>
+				))}
+			</Tabs>
+		</ExampleCard>
+
+		<ExampleCard
+			title="Bring your framework"
+			description="A command for Astro, a prompt for the rest."
+		>
+			<Tabs defaultValue={astro.id} class="w-full">
+				<TabsList aria-label="Framework">
+					{ways.map(({ id, label, isAstro }) => (
+						<TabsTab
+							value={id}
+							defaultSelected={isAstro}
+							aria-label={label}
+							title={label}
+						>
+							<Icon name={id} />
+						</TabsTab>
+					))}
+					<TabsIndicator />
+				</TabsList>
+				{ways.map(({ id, label, isAstro, text }) => (
+					<TabsPanel value={id} defaultSelected={isAstro}>
+						<CodeBlock>
+							<CodeBlockContent
+								lang={isAstro ? "bash" : "md"}
+								code={text}
+								wrap
+								class="h-32"
+							/>
+						</CodeBlock>
+						<div class="mt-4 flex items-center justify-between gap-3">
+							<span class="font-medium">{label}</span>
+							<CopyButton value={text} variant="outline" size="sm">
+								<Icon name="copy" class="in-data-copied:hidden" />
+								<Icon name="check" class="hidden in-data-copied:block" />
+								{isAstro ? "Copy commands" : "Copy prompt"}
+							</CopyButton>
+						</div>
+					</TabsPanel>
+				))}
+			</Tabs>
+		</ExampleCard>
+
+		<div class="grid md:max-lg:col-span-2">
+			<ExampleCard
+				title="Leave the mouse at home"
+				description="The keys people expect. Press one."
+			>
+				<dl class="flex flex-col">
+					{keys.map(([does, caps]) => (
+						<div class="flex h-11 items-center justify-between gap-3 border-b last:border-b-0">
+							<dt>{does}</dt>
+							<dd class="flex gap-1">
+								{caps.map((cap) => (
+									<Kbd listen={cap}>{cap}</Kbd>
+								))}
+							</dd>
+						</div>
+					))}
+				</dl>
+			</ExampleCard>
+		</div>
+	</div>
+</section>

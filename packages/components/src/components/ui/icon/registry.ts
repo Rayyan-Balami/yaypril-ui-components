@@ -22,7 +22,6 @@ import file from "remixicon/icons/Document/file-line.svg?raw";
 import fileText from "remixicon/icons/Document/file-text-line.svg?raw";
 import markdown from "remixicon/icons/Document/markdown-line.svg?raw";
 import claude from "remixicon/icons/Logos/claude-line.svg?raw";
-import github from "remixicon/icons/Logos/github-fill.svg?raw";
 import chatgpt from "remixicon/icons/Logos/openai-line.svg?raw";
 import fitScreen from "remixicon/icons/Media/fullscreen-line.svg?raw";
 import bell from "remixicon/icons/Media/notification-3-line.svg?raw";
@@ -47,6 +46,7 @@ import moon from "remixicon/icons/Weather/moon-line.svg?raw";
 import sun from "remixicon/icons/Weather/sun-line.svg?raw";
 import Angular from "./svg/Angular.astro";
 import Astro from "./svg/Astro.astro";
+import GitHub from "./svg/GitHub.astro";
 import React from "./svg/React.astro";
 import Solid from "./svg/Solid.astro";
 import Svelte from "./svg/Svelte.astro";
@@ -75,7 +75,7 @@ export const icons = {
   file,
   "file-text": fileText,
   box,
-  github,
+  github: GitHub,
   "dots-three": dotsThree,
   "fit-screen": fitScreen,
   info,

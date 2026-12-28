@@ -39,7 +39,9 @@ const SAMPLES = {
   "/": "lightbox",
   "/docs/": "date-picker",
   "/docs/components/": "command",
+  "/docs/faq/": "accordion",
   "/docs/installation/": "tabs",
+  "/docs/shadcn-ui/": "select",
 };
 /** These are placed against the screen, not their button, which is left out. */
 const ALONE = new Set(["dialog", "toast"]);
@@ -208,7 +210,7 @@ const style = `<style>
     color: oklch(0.985 0 0); background: var(--background);
     font: 600 34px/1 Geist; letter-spacing: -0.025em; -webkit-font-smoothing: antialiased }
   .dots { position: absolute; inset: 0; background: oklch(1 0 0 / 11%); mask: url(data:image/svg+xml;base64,${dots}) }
-  h1 { font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -0.025em }
+  h1 { margin-inline-end: -36px; font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -0.025em }
   p { font-size: 26px; font-weight: 400; line-height: 1.4; letter-spacing: -0.01em;
     color: oklch(0.708 0 0); text-wrap: pretty }
   .brand { display: flex; align-items: center; gap: 0.35em }

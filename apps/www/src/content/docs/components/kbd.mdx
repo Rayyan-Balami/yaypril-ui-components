@@ -34,6 +34,12 @@ KbdGroup       keys pressed together, kept side by side
 
 ## Examples
 
+### Lights up when pressed
+
+`listen` lights a key up while it is held on the keyboard. It reads the key from the text. When the text says something else, give it the [name of the key](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values).
+
+<Demo name="kbd/Listen" />
+
 ### Sizes
 
 <Demo name="kbd/Sizes" />
@@ -56,9 +62,13 @@ A screen reader may not say a symbol the way you mean it. `aria-label` gives it 
 
 Pass `class` to either part to change the look of a key or the space between keys.
 
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-pressed", "kbd", "Its key is held. Only with listen."],
+]} />
+
 ## Keyboard and accessibility
 
-Keys are plain `kbd` elements and never take focus. They only show a shortcut: you still add the key handling yourself.
+Keys are plain `kbd` elements and never take focus. They only show a shortcut, and `listen` only lights it up: what the shortcut does is up to your own code.
 
 ## Dependencies
 

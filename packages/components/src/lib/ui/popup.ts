@@ -66,7 +66,7 @@ export const listGroupLabelClass =
 
 /** Every popup: white surface, soft shadow, and it grows out of its trigger as it fades. */
 export const popupClass = [
-  "border-border bg-popover text-popover-foreground shadow-popup",
+  "border-border bg-popover text-start text-popover-foreground shadow-popup",
   "data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
   "transition-[opacity,scale] duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none",
 ].join(" ");

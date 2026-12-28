@@ -553,6 +553,69 @@ test("examples: a command menu searches a server", async () => {
   await done();
 });
 
+test("site: the last section of the home page works", async () => {
+  const { page, done } = await openPage("/");
+  const section = page.getByRole("region", { name: "Now plan your own" });
+  const corner = () =>
+    section
+      .getByRole("link", { name: "Book it" })
+      .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  const round = await corner();
+  await section.getByRole("tab", { name: "Sharper" }).click();
+  assert.notEqual(round, "0px");
+  assert.equal(await corner(), "0px");
+
+  await section.getByRole("tab", { name: "Vue" }).click();
+  await section.getByText("component to this Vue project").waitFor();
+  await section.getByRole("button", { name: "Copy prompt" }).waitFor();
+  // On a phone the long links in it wrap too.
+  await page.setViewportSize({ width: 390, height: 800 });
+  const hidden = await section
+    .locator("[data-slot=code-block-content]:visible")
+    .evaluateAll((all) => all.map((el) => el.scrollWidth - el.clientWidth));
+  assert.deepEqual(hidden, [0, 0]);
+
+  const lit = section.locator("[data-slot=kbd][data-pressed]");
+  await page.keyboard.down("Escape");
+  assert.deepEqual(await lit.allTextContents(), ["Esc"]);
+  await page.keyboard.up("Escape");
+  assert.equal(await lit.count(), 0);
+  await done();
+});
+
+test("examples: a kbd that listens lights up while its key is held", async () => {
+  const { page, done } = await openPage("/docs/components/kbd");
+  const demo = page
+    .locator('[data-slot="kbd-group"]')
+    .filter({ hasText: "Shift" })
+    .filter({ hasText: "A" })
+    .last();
+  const lit = demo.locator("[data-pressed]");
+  await page.locator("yp-kbd:defined").first().waitFor({ state: "attached" });
+  await page.keyboard.down("Shift");
+  await page.keyboard.down("A");
+  assert.deepEqual(await lit.allTextContents(), ["Shift", "A"]);
+  await page.keyboard.up("A");
+  assert.deepEqual(await lit.allTextContents(), ["Shift"]);
+  await page.keyboard.up("Shift");
+  assert.equal(await lit.count(), 0);
+
+  // A Mac says nothing when a key held with Command is let go.
+  const all = page.locator('[data-slot="kbd"][data-pressed]');
+  await page.evaluate(() => {
+    const send = (type, key) =>
+      window.dispatchEvent(new KeyboardEvent(type, { key }));
+    send("keydown", "Meta");
+    send("keydown", "a");
+  });
+  assert.ok((await all.count()) > 1);
+  await page.evaluate(() =>
+    window.dispatchEvent(new KeyboardEvent("keyup", { key: "Meta" })),
+  );
+  assert.equal(await all.count(), 0);
+  await done();
+});
+
 test("site: the 404 lights up under the pointer, then cools down", async () => {
   const { page, done } = await openPage("/404.html");
   await page.getByRole("img", { name: "404" }).hover();

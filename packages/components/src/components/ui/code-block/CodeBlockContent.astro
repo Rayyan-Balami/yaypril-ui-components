@@ -80,7 +80,8 @@ const written =
 		"[&_[data-variant=added]]:bg-emerald-500/12 [&_[data-variant=added]]:after:content-['+'] [&_[data-variant=removed]]:bg-destructive/12 [&_[data-variant=removed]]:after:content-['-'] [&_code>*]:after:absolute [&_code>*]:after:start-1.5",
 		lineNumbers &&
 			"[&_pre]:[counter-reset:line_var(--code-line)] [&_code>*]:ps-14 [&_code>*]:after:start-11.5 [&_code>*]:[counter-increment:line] [&_code>*]:before:absolute [&_code>*]:before:start-0 [&_code>*]:before:w-10 [&_code>*]:before:select-none [&_code>*]:before:text-end [&_code>*]:before:text-muted-foreground [&_code>*]:before:content-[counter(line)]",
-		wrap && "[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_pre]:break-words",
+		// On the code: the highlighter sets its own wrapping on the pre, which lets a long link widen it.
+		wrap && "[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_code]:wrap-anywhere",
 		"scroll-fade-xy",
 		// Collapsed code fades at the bottom however little is hidden.
 		collapsible &&

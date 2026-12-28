@@ -1,6 +1,6 @@
 # yaypril/ui
 
-Beautiful, accessible and free UI components that you copy into your project. For Astro, React, Vue, Angular, Svelte and Solid. Behaviour comes from [UI SDK](https://ui-sdk.dev).
+Free, accessible UI components that you copy into your project and own. One command for Astro, one prompt for React, Vue, Angular, Svelte and Solid. Behaviour comes from [UI SDK](https://ui-sdk.dev).
 
 - **Astro**: a command copies the components as `.astro` files.
 - **React, Vue, Angular, Svelte and Solid**: every component page has a prompt for your coding agent.

@@ -1,34 +1,16 @@
 ---
 import Examples from "../components/examples/Examples.astro";
 import Hero from "../components/site/Hero.astro";
+import Yours from "../components/site/Yours.astro";
 import Site from "../layouts/Site.astro";
 import { portedNames } from "../lib/frameworks";
 import { NAME } from "../lib/site";
-
-const features = [
-	[
-		"You own the code",
-		"Components are copied into your project. Change any class, with no version to fight.",
-	],
-	[
-		"Works with your framework",
-		`A command for Astro, and prompts for ${portedNames("conjunction")}.`,
-	],
-	[
-		"Accessible behaviour",
-		"Keyboard, focus and screen reader support come from UI SDK.",
-	],
-	[
-		"Ready for agents",
-		"Short files, the same paths everywhere, and a command that shows any component's source.",
-	],
-];
 ---
 
 <Site
 	title="Free UI Components for React, Vue, Angular and Astro"
 	schema={{ "@type": "WebSite", name: NAME, url: Astro.site }}
-	description={`Beautiful, accessible UI components. Add them to Astro with a command, or use an AI prompt for ${portedNames("conjunction")}.`}
+	description={`Free, accessible UI components you own. One command for Astro, one AI prompt for ${portedNames("conjunction")}.`}
 >
 	<div class="dots fixed inset-0 -z-10" aria-hidden="true"></div>
 	<main id="content">
@@ -36,13 +18,6 @@ const features = [
 
 		<Examples />
 
-		<section class="grid gap-4 border-t py-16 sm:grid-cols-2 lg:grid-cols-4">
-			{features.map(([title, text]) => (
-				<div class="flex flex-col gap-2">
-					<h2 class="font-semibold">{title}</h2>
-					<p class="text-sm text-muted-foreground">{text}</p>
-				</div>
-			))}
-		</section>
+		<Yours />
 	</main>
 </Site>

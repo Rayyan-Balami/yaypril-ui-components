@@ -1,0 +1,59 @@
+---
+title: Questions
+description: Short answers about yaypril/ui. What it costs, where it works, what the AI prompts do and how updates work.
+search: "UI Components FAQ: Price, Frameworks and AI Prompts"
+group: Getting started
+order: 3
+---
+
+## What is yaypril/ui?
+
+yaypril/ui is a free set of accessible UI components that you copy into your project and own. Astro projects add them with a command. React, Vue, Angular, Svelte and Solid projects add them with a prompt for a coding agent.
+
+## Is it free?
+
+Yes. It is open source under the MIT license, for personal and commercial work.
+
+## Does it work with Next.js or Nuxt?
+
+Yes, with a prompt. Your coding agent rebuilds the component as React code for [Next.js](/docs/react#nextjs) or as Vue code for [Nuxt](/docs/vue#nuxt). There is no command that installs ready React or Vue files.
+
+## Do I need Astro?
+
+No. The source is written in Astro, but the prompt tells your agent to rebuild it as native code for your framework and not to add Astro.
+
+## What does the prompt do?
+
+It links your agent to the docs and the full source of one component, and lists the steps to rebuild it: same parts, same props, same keyboard support. It works with any coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
+
+## I already use Base UI, Radix or Reka UI. Do I need UI SDK?
+
+No. The prompt tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component.
+
+## Is the rebuilt component the same as the original?
+
+It should look and behave the same, but an agent writes it, so review it like any other change. The prompt asks the agent to run your type check and to list anything it could not match.
+
+## Do I need Tailwind CSS?
+
+Yes, Tailwind CSS 4. The components are styled with its classes, and the theme is a set of CSS variables.
+
+## Are the components accessible?
+
+Keyboard support, focus handling and screen reader names come from UI SDK, or from your own library if you keep it. The page of each interactive component lists its keys, and automated tests check them in Chromium. That is not a formal audit, so test your own pages too.
+
+## How do I update a component?
+
+In Astro, run the `add` command again with `--overwrite`. It replaces your copy, so commit your own changes first. In other frameworks, give your agent the prompt again.
+
+## Is it ready for production?
+
+The code is yours, so nothing changes under you. The behaviour comes from UI SDK, which is still in beta, so pin its version and test before you upgrade it.
+
+## Are blocks and templates coming?
+
+Yes. More components, blocks and templates are on the way. There is no date yet.
+
+## How is it different from shadcn/ui?
+
+Both give you code to own. shadcn/ui is written for React, and a command copies its files. yaypril/ui has native Astro files that need no React, and a prompt that rebuilds them in five other frameworks, React included. See [the full comparison](/docs/shadcn-ui).

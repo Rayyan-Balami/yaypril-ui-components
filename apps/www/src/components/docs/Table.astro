@@ -11,8 +11,10 @@ type Props = {
 	head: string[];
 	/** One array of cells per row. The first cell is shown as code. */
 	rows: string[][];
+	/** Shows the first cell as words, not code. */
+	plain?: boolean;
 };
-const { head, rows } = Astro.props;
+const { head, rows, plain = false } = Astro.props;
 ---
 
 <div class="docs-table docs-block">
@@ -25,9 +27,13 @@ const { head, rows } = Astro.props;
 		<TableBody>
 			{rows.map(([first, ...rest]) => (
 				<TableRow>
-					<TableCell class="whitespace-nowrap">
-						<code class="docs-chip">{first}</code>
-					</TableCell>
+					{plain ? (
+						<TableCell class="font-medium">{first}</TableCell>
+					) : (
+						<TableCell class="whitespace-nowrap">
+							<code class="docs-chip">{first}</code>
+						</TableCell>
+					)}
 					{rest.map((cell) => (
 						<TableCell>{cell}</TableCell>
 					))}

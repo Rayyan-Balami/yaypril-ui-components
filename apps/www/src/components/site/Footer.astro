@@ -1,5 +1,5 @@
 ---
-import { EMAIL, NAME, TAGLINE } from "../../lib/site";
+import { EMAIL, NAME } from "../../lib/site";
 ---
 
 <footer
@@ -7,14 +7,13 @@ import { EMAIL, NAME, TAGLINE } from "../../lib/site";
 	data-pagefind-ignore
 >
 	<p>
-		<span class="font-medium text-foreground">{NAME}</span>
-		{` ${TAGLINE}`}
+		<span class="font-medium text-foreground">{NAME}</span> Free and open source
 	</p>
 	<div class="flex items-center gap-6">
 		<p>Built on UI SDK</p>
 		<a
 			href={`mailto:${EMAIL}`}
-			class="text-muted-foreground no-underline hover:text-foreground"
+			class="text-muted-foreground underline decoration-current decoration-dotted underline-offset-4 hover:text-foreground"
 		>
 			Contact us
 		</a>
