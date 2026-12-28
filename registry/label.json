@@ -1,7 +1,7 @@
 {
   "name": "label",
   "title": "Label",
-  "description": "Names a control, and passes a press on the text to it.",
+  "description": "A form label that names a control, and passes a click on its text to it.",
   "registryDependencies": [
     "theme",
     "utils"

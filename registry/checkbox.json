@@ -1,7 +1,7 @@
 {
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "Turns an option on or off, alone or in a group with a parent checkbox.",
+  "description": "Turns an option on or off, alone or in a group with a select all box.",
   "registryDependencies": [
     "icon",
     "theme",

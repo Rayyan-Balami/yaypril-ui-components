@@ -313,7 +313,11 @@ test("site: every page is ready for search engines", async () => {
     }
     if (!sitemap.includes(`<loc>${url}</loc>`))
       problems.push(`${file}: not in the sitemap`);
-    for (const text of [title, about]) {
+    // Each page has a picture of its own.
+    const picture = html.match(/"og:image" content="[^"]*(\/og\/[^"]+)/)?.[1];
+    if (!picture || !existsSync(join(SITE, picture)))
+      problems.push(`${file}: no link preview picture`);
+    for (const text of [title, about, picture]) {
       if (!text || seen.has(text))
         problems.push(
           `${file}: "${text}" is missing or also on ${seen.get(text)}`,
@@ -323,7 +327,6 @@ test("site: every page is ready for search engines", async () => {
   }
   assert.deepEqual(problems, []);
   assert.ok(!sitemap.includes("/docs/files/"));
-  assert.ok(existsSync(join(SITE, "og.png")));
 });
 
 test("site: the footer is at the bottom of a short page", async () => {

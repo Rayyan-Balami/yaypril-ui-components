@@ -1,7 +1,7 @@
 {
   "name": "field",
   "title": "Field",
-  "description": "Connects a form control to its label, description and errors, and groups related fields.",
+  "description": "Ties a form control to its label, description and validation errors, and groups related fields.",
   "registryDependencies": [
     "theme",
     "utils"

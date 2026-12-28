@@ -1,7 +1,7 @@
 {
   "name": "menu",
   "title": "Menu",
-  "description": "A popup list of actions and choices, with submenus and context menus.",
+  "description": "A dropdown menu of actions, with submenus, checkboxes and a right click menu.",
   "registryDependencies": [
     "button",
     "icon",

@@ -1,7 +1,7 @@
 {
   "name": "card",
   "title": "Card",
-  "description": "A surface that groups a title, content and actions.",
+  "description": "A content box that groups a title, text, pictures and actions.",
   "registryDependencies": [
     "theme",
     "utils"

@@ -1,0 +1,59 @@
+---
+title: React
+description: Add accessible UI components to React, Next.js or Vite with a prompt for your coding agent.
+search: UI Components for React and Next.js
+group: Frameworks
+order: 1
+---
+
+There is a ready prompt for React on every component page. Your coding agent uses it to rebuild the component as React code in your project, with your folders and naming.
+
+## Requirements
+
+React 19 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides). With TypeScript, `@types/react` 19.2.10 or newer.
+
+## Add the theme
+
+In your project folder:
+
+<PackageCommand run="yaypril@latest init" />
+
+It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once: in `app/layout.tsx` in Next.js, or in `main.tsx` in a Vite app. It already imports Tailwind, so remove any other Tailwind import.
+
+## Add a component
+
+Open any [component](/docs/components), choose React under Installation and copy the prompt. This is the one for [Dialog](/docs/components/dialog):
+
+<Prompt item="dialog" framework="react" />
+
+Your agent reads the source and writes React components into your project. Review them as you would any other change.
+
+## What it is built on
+
+Behaviour comes from `@ui-sdk/react`. Each part is a component, such as this dialog:
+
+```tsx
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/react/dialog";
+
+export function Share() {
+  return (
+    <Dialog>
+      <DialogTrigger>Share</DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent>
+        <DialogTitle>Share link</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+## Next.js
+
+The UI SDK modules already include `"use client"`, so a server component can render them directly. Add it to your own component when that uses state or event handlers.

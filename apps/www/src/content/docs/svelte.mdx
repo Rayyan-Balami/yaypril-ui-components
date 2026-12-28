@@ -1,0 +1,53 @@
+---
+title: Svelte
+description: Add accessible UI components to Svelte 5 or SvelteKit with a prompt for your coding agent.
+search: UI Components for Svelte and SvelteKit
+group: Frameworks
+order: 4
+---
+
+There is a ready prompt for Svelte on every component page. Your coding agent uses it to rebuild the component as Svelte 5 files in your project.
+
+## Requirements
+
+Svelte 5.33 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides).
+
+## Add the theme
+
+In your project folder:
+
+<PackageCommand run="yaypril@latest init" />
+
+It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once: in `src/routes/+layout.svelte` in SvelteKit, or in `main.ts` in a Vite app. It already imports Tailwind, so remove any other Tailwind import.
+
+## Add a component
+
+Open any [component](/docs/components), choose Svelte under Installation and copy the prompt. This is the one for [Dialog](/docs/components/dialog):
+
+<Prompt item="dialog" framework="svelte" />
+
+Your agent reads the source and writes Svelte components into your project. Review them as you would any other change.
+
+## What it is built on
+
+Behaviour comes from `@ui-sdk/svelte`. Each part is a component, such as this dialog:
+
+```svelte
+<script lang="ts">
+  import {
+    Dialog,
+    DialogBackdrop,
+    DialogContent,
+    DialogTitle,
+    DialogTrigger,
+  } from "@ui-sdk/svelte/dialog";
+</script>
+
+<Dialog>
+  <DialogTrigger>Share</DialogTrigger>
+  <DialogBackdrop />
+  <DialogContent>
+    <DialogTitle>Share link</DialogTitle>
+  </DialogContent>
+</Dialog>
+```

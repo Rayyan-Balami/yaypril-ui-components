@@ -1,7 +1,7 @@
 {
   "name": "skeleton",
   "title": "Skeleton",
-  "description": "A pulsing placeholder shaped like the content that is loading.",
+  "description": "A pulsing loading placeholder, shaped like the content on its way.",
   "registryDependencies": [
     "theme",
     "utils"

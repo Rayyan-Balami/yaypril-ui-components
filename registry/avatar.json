@@ -1,7 +1,7 @@
 {
   "name": "avatar",
   "title": "Avatar",
-  "description": "A picture of a person, with initials or an icon when there is none.",
+  "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
   "registryDependencies": [
     "theme",
     "utils"

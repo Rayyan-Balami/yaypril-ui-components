@@ -1,19 +1,21 @@
 ---
 import PageHeader from "../../../components/docs/PageHeader.astro";
 import Docs from "../../../layouts/Docs.astro";
-import { componentGroups, href } from "../../../lib/nav";
+import { componentGroups, href, imageHref } from "../../../lib/nav";
 
 const groups = await componentGroups();
+const count = groups.flatMap((group) => group.pages).length;
 ---
 
 <Docs
-	title="Components"
-	description="Every component in yaypril/ui, with live examples, props and keyboard support: buttons, forms, overlays, navigation and more."
+	title="All UI Components: Buttons, Forms, Modals and More"
+	description={`${count} free UI components with live examples: buttons, forms, modals, dropdowns, date pickers and more, for React, Vue, Angular, Svelte and Astro.`}
+	image={imageHref("components")}
 >
 	<article class="prose">
 		<PageHeader
 			title="Components"
-			description="Every component in yaypril/ui."
+			description={`${count} accessible components, each with live examples, code and full docs.`}
 			parents={[{ title: "Docs", href: "/docs" }]}
 		/>
 		{groups.map((group) => (

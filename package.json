@@ -15,7 +15,7 @@
     "registry": "node scripts/build-registry.mjs",
     "check:registry": "node scripts/build-registry.mjs --check",
     "test": "pnpm --filter yaypril test",
-    "test:browser": "pnpm build && node scripts/test-browser.mjs"
+    "test:browser": "pnpm build && node --test scripts/test-browser.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

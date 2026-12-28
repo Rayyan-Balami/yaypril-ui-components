@@ -11,7 +11,7 @@ export const inputGroupControlClass =
   "focus-visible:ring-0 placeholder:text-muted-foreground disabled:cursor-default";
 
 /** The square icon-button size for an addon in a group of each size. */
-export const inputGroupIconSize: Record<FieldSize, ButtonSize> = {
+const inputGroupIconSize: Record<FieldSize, ButtonSize> = {
   xs: "icon-xs",
   sm: "icon-xs",
   default: "icon-xs",

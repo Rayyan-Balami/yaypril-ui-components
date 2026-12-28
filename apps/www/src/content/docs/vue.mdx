@@ -1,0 +1,59 @@
+---
+title: Vue
+description: Add accessible UI components to Vue 3 or Nuxt with a prompt for your coding agent.
+search: UI Components for Vue and Nuxt
+group: Frameworks
+order: 2
+---
+
+There is a ready prompt for Vue on every component page. Your coding agent uses it to rebuild the component as single file components in your project.
+
+## Requirements
+
+Vue 3.5 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides).
+
+## Add the theme
+
+In your project folder:
+
+<PackageCommand run="yaypril@latest init" />
+
+It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once in `main.ts`, or list it under `css` in `nuxt.config.ts`. It already imports Tailwind, so remove any other Tailwind import.
+
+## Add a component
+
+Open any [component](/docs/components), choose Vue under Installation and copy the prompt. This is the one for [Dialog](/docs/components/dialog):
+
+<Prompt item="dialog" framework="vue" />
+
+Your agent reads the source and writes Vue components into your project. Review them as you would any other change.
+
+## What it is built on
+
+Behaviour comes from `@ui-sdk/vue`. Each part is a component, such as this dialog:
+
+```vue
+<script setup lang="ts">
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/vue/dialog";
+</script>
+
+<template>
+  <Dialog>
+    <DialogTrigger>Share</DialogTrigger>
+    <DialogBackdrop />
+    <DialogContent>
+      <DialogTitle>Share link</DialogTitle>
+    </DialogContent>
+  </Dialog>
+</template>
+```
+
+## Nuxt
+
+Add `@ui-sdk/vue` to `modules` in `nuxt.config.ts`, and its parts are imported for you. If a name clashes with one of your components, yours is used.

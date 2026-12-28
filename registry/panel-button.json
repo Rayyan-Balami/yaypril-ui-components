@@ -1,7 +1,7 @@
 {
   "name": "panel-button",
   "title": "Panel button",
-  "description": "An icon button that shows which side panel it opens.",
+  "description": "An icon button for opening a sidebar, which shows the side it is on.",
   "registryDependencies": [
     "button",
     "icon",

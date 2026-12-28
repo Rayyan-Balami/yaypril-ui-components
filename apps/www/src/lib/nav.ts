@@ -5,6 +5,7 @@ export type Page = CollectionEntry<"docs">;
 
 const GROUPS = [
   "Getting started",
+  "Frameworks",
   "Actions",
   "Forms",
   "Overlays",
@@ -16,6 +17,9 @@ const GROUPS = [
 /** Where a page lives. The introduction is the front page of the docs. */
 export const href = (page: Page) =>
   page.id === "introduction" ? "/docs" : `/docs/${page.id}`;
+
+/** The picture a link preview shows for a page. */
+export const imageHref = (page: string) => `/og/${page}.png`;
 
 /** Whether a page documents a component. */
 export const isComponent = (page: Page) => page.id.startsWith("components/");

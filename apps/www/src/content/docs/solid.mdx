@@ -1,0 +1,43 @@
+---
+title: Solid
+description: Add accessible UI components to a SolidJS 2 app with a prompt for your coding agent.
+search: UI Components for SolidJS
+group: Frameworks
+order: 5
+---
+
+There is a ready prompt for Solid on every component page. Your coding agent uses it to rebuild the component as Solid code in your project.
+
+## Requirements
+
+Solid 2, with both `solid-js` and `@solidjs/web` at 2.0.0 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/using-vite). Solid 1 is not supported.
+
+## Add the theme
+
+In your project folder:
+
+<PackageCommand run="yaypril@latest init" />
+
+It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once, in `src/App.tsx`. It already imports Tailwind, so remove any other Tailwind import.
+
+## Set up Vite
+
+Leave `@ui-sdk/core` out of pre-bundling, or the components throw an error in development:
+
+```ts title="vite.config.ts"
+export default defineConfig({
+  optimizeDeps: { exclude: ["@ui-sdk/core"] },
+});
+```
+
+## Add a component
+
+Open any [component](/docs/components), choose Solid under Installation and copy the prompt. This is the one for [Dialog](/docs/components/dialog):
+
+<Prompt item="dialog" framework="solid" />
+
+Your agent reads the source and writes Solid components into your project. Review them as you would any other change.
+
+## What it is built on
+
+Behaviour comes from `@ui-sdk/solid`. Each part is a component, imported from its own entry, such as `@ui-sdk/solid/dialog`.

@@ -1,19 +1,22 @@
 # yaypril/ui
 
-Accessible components for Tailwind CSS that you copy into your project and own. Behaviour comes from [UI SDK](https://ui-sdk.dev).
+Beautiful, accessible and free UI components that you copy into your project. For Astro, React, Vue, Angular, Svelte and Solid. Behaviour comes from [UI SDK](https://ui-sdk.dev).
 
-The source is written in Astro, and a command copies it. For React, Vue, Svelte, Solid and Angular, every component page has a prompt for your coding agent.
+- **Astro**: a command copies the components as `.astro` files.
+- **React, Vue, Angular, Svelte and Solid**: every component page has a prompt for your coding agent.
 
 ## Use it
 
-In an Astro project (Node 22.23.4 or newer):
+You need Tailwind CSS 4 and Node 22.23.4 or newer. In an Astro project:
 
 ```
 npx yaypril@latest init
 npx yaypril@latest add button
 ```
 
-`init` sets up Tailwind, the `@/*` alias and the theme. Then import the theme once, in your layout. It already imports Tailwind.
+`init` sets up Tailwind, the `@/*` alias and the theme. In any other framework it copies the theme, and the prompt on a component's page does the rest.
+
+Import the theme once, in your layout. It already imports Tailwind.
 
 ```astro
 ---
@@ -35,7 +38,7 @@ packages/components/   the components: the one source
 packages/cli/          the yaypril command
 apps/www/              the site and docs
 registry/              generated from the components, read by the command
-scripts/               registry build and convention checks
+scripts/               registry build, convention checks and browser tests
 ```
 
 ```

@@ -1,7 +1,7 @@
 {
   "name": "lightbox",
   "title": "Lightbox",
-  "description": "Enlarges pictures or any content in place, with zoom, swipe and thumbnails.",
+  "description": "An image gallery lightbox that enlarges pictures, with zoom, swipe and thumbnails.",
   "registryDependencies": [
     "button",
     "dialog",

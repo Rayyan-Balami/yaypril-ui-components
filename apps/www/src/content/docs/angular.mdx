@@ -1,0 +1,59 @@
+---
+title: Angular
+description: Add accessible UI components to Angular 21 or newer with a prompt for your coding agent.
+search: UI Components for Angular
+group: Frameworks
+order: 3
+---
+
+There is a ready prompt for Angular on every component page. Your coding agent uses it to rebuild the component as standalone Angular code in your project.
+
+## Requirements
+
+Angular 21 or newer, with or without Zone.js, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides/angular).
+
+## Add the theme
+
+In your project folder:
+
+<PackageCommand run="yaypril@latest init" />
+
+It copies the colours, radius and motion into `src/styles` and installs the packages they need. Add `src/styles/globals.css` to `styles` in `angular.json`. It already imports Tailwind, so remove any other Tailwind import.
+
+## Add a component
+
+Open any [component](/docs/components), choose Angular under Installation and copy the prompt. This is the one for [Dialog](/docs/components/dialog):
+
+<Prompt item="dialog" framework="angular" />
+
+Your agent reads the source and writes Angular components into your project. Review them as you would any other change.
+
+## What it is built on
+
+Behaviour comes from `@ui-sdk/angular`. Each part is a directive on an element you write, such as this dialog:
+
+```ts
+import { Component } from "@angular/core";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@ui-sdk/angular/dialog";
+
+@Component({
+  selector: "app-share",
+  imports: [Dialog, DialogBackdrop, DialogContent, DialogTitle, DialogTrigger],
+  template: `
+    <ng-container uiDialog>
+      <button uiDialogTrigger>Share</button>
+      <div *uiDialogBackdrop></div>
+      <div *uiDialogContent>
+        <h2 uiDialogTitle>Share link</h2>
+      </div>
+    </ng-container>
+  `,
+})
+export class Share {}
+```

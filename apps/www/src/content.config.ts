@@ -8,8 +8,11 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** What people search for, when the title alone does not say it. */
+    search: z.string().optional(),
     group: z.enum([
       "Getting started",
+      "Frameworks",
       "Actions",
       "Forms",
       "Overlays",

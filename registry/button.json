@@ -1,7 +1,7 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "Runs an action, shows that it is working, and can stay focusable while disabled.",
+  "description": "Buttons in every size and variant, with icons and a loading state.",
   "registryDependencies": [
     "icon",
     "theme",

@@ -3,7 +3,7 @@
     {
       "name": "accordion",
       "title": "Accordion",
-      "description": "Stacked headings that show and hide their content.",
+      "description": "Collapsible sections that show and hide their content, such as an FAQ.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -16,7 +16,7 @@
     {
       "name": "alert",
       "title": "Alert",
-      "description": "A message that stands out on the page, with an icon and actions if you need them.",
+      "description": "An alert box for a message that stands out, with an icon and actions if you need them.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -29,7 +29,7 @@
     {
       "name": "avatar",
       "title": "Avatar",
-      "description": "A picture of a person, with initials or an icon when there is none.",
+      "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -42,7 +42,7 @@
     {
       "name": "badge",
       "title": "Badge",
-      "description": "A small label for a status, a count or a category.",
+      "description": "A small label or tag for a status, a count or a category.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -55,7 +55,7 @@
     {
       "name": "breadcrumb",
       "title": "Breadcrumb",
-      "description": "Shows the trail of pages above the current one.",
+      "description": "Breadcrumb links that show the trail of pages above the current one.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -69,7 +69,7 @@
     {
       "name": "browser-frame",
       "title": "Browser frame",
-      "description": "A browser window drawn around a screenshot or a video.",
+      "description": "A browser window mockup drawn around a screenshot or a video.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -83,7 +83,7 @@
     {
       "name": "button",
       "title": "Button",
-      "description": "Runs an action, shows that it is working, and can stay focusable while disabled.",
+      "description": "Buttons in every size and variant, with icons and a loading state.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -109,7 +109,7 @@
     {
       "name": "card",
       "title": "Card",
-      "description": "A surface that groups a title, content and actions.",
+      "description": "A content box that groups a title, text, pictures and actions.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -122,7 +122,7 @@
     {
       "name": "checkbox",
       "title": "Checkbox",
-      "description": "Turns an option on or off, alone or in a group with a parent checkbox.",
+      "description": "Turns an option on or off, alone or in a group with a select all box.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -135,7 +135,7 @@
     {
       "name": "code-block",
       "title": "Code block",
-      "description": "Highlighted code with a title, copy button, marked lines and Show more.",
+      "description": "A code snippet with syntax colours, a title, a copy button and marked lines.",
       "registryDependencies": [
         "button",
         "copy-button",
@@ -150,7 +150,7 @@
     {
       "name": "combobox",
       "title": "Combobox",
-      "description": "A searchable list to choose one value or several, with groups, chips, new items and form support.",
+      "description": "A searchable dropdown to pick one value or several, with autocomplete and chips.",
       "registryDependencies": [
         "button",
         "field",
@@ -168,7 +168,7 @@
     {
       "name": "command",
       "title": "Command",
-      "description": "A search field over a list of actions or links, on its own or in a dialog as a command menu.",
+      "description": "A command palette to search actions and links, inline or opened with Cmd K.",
       "registryDependencies": [
         "dialog",
         "icon",
@@ -186,7 +186,7 @@
     {
       "name": "copy-button",
       "title": "Copy button",
-      "description": "Copies a piece of text to the clipboard and shows that it worked.",
+      "description": "A button that copies text to the clipboard and shows that it worked.",
       "registryDependencies": [
         "button",
         "icon",
@@ -200,7 +200,7 @@
     {
       "name": "date-picker",
       "title": "Date picker",
-      "description": "A button that opens a calendar to choose a date or a range, with presets, limits and form support.",
+      "description": "A calendar datepicker for one date or a range, with presets and limits.",
       "registryDependencies": [
         "button",
         "combobox",
@@ -220,7 +220,7 @@
     {
       "name": "dialog",
       "title": "Dialog",
-      "description": "A window over the page for a task or a question, with focus kept inside.",
+      "description": "A modal window over the page for a task or a question, with focus kept inside.",
       "registryDependencies": [
         "button",
         "theme",
@@ -234,7 +234,7 @@
     {
       "name": "empty",
       "title": "Empty",
-      "description": "What a list or page shows when there is nothing in it yet.",
+      "description": "An empty state for a list or page with nothing in it yet, with an action to start.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -247,7 +247,7 @@
     {
       "name": "field",
       "title": "Field",
-      "description": "Connects a form control to its label, description and errors, and groups related fields.",
+      "description": "Ties a form control to its label, description and validation errors, and groups related fields.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -259,7 +259,7 @@
     {
       "name": "heatmap",
       "title": "Heatmap",
-      "description": "A grid of coloured cells that shows how a value changes over many days or slots.",
+      "description": "A grid of coloured cells like GitHub's contribution graph, for many days or slots.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -272,7 +272,7 @@
     {
       "name": "icon",
       "title": "Icon",
-      "description": "Draws a named icon inline, sized and coloured like the text around it.",
+      "description": "Draws a named SVG icon inline, sized and coloured like the text around it.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -284,7 +284,7 @@
     {
       "name": "image",
       "title": "Image",
-      "description": "An image that fades in once it has loaded.",
+      "description": "An image that fades in once it has loaded, and never shows a broken icon.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -297,7 +297,7 @@
     {
       "name": "input",
       "title": "Input",
-      "description": "A single line text field that works with fields, forms and a clear button.",
+      "description": "A text input for forms and search, with sizes, error states and a clear button.",
       "registryDependencies": [
         "field",
         "icon",
@@ -312,7 +312,7 @@
     {
       "name": "input-group",
       "title": "Input group",
-      "description": "Places icons, text and buttons inside the border of an input or textarea.",
+      "description": "Places icons, text and buttons inside the border of a text input or textarea.",
       "registryDependencies": [
         "button",
         "field",
@@ -327,7 +327,7 @@
     {
       "name": "kbd",
       "title": "Kbd",
-      "description": "Shows a key or a shortcut as keycaps.",
+      "description": "Shows a keyboard key or a shortcut as keycaps, such as Cmd K.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -340,7 +340,7 @@
     {
       "name": "label",
       "title": "Label",
-      "description": "Names a control, and passes a press on the text to it.",
+      "description": "A form label that names a control, and passes a click on its text to it.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -352,7 +352,7 @@
     {
       "name": "lightbox",
       "title": "Lightbox",
-      "description": "Enlarges pictures or any content in place, with zoom, swipe and thumbnails.",
+      "description": "An image gallery lightbox that enlarges pictures, with zoom, swipe and thumbnails.",
       "registryDependencies": [
         "button",
         "dialog",
@@ -370,7 +370,7 @@
     {
       "name": "menu",
       "title": "Menu",
-      "description": "A popup list of actions and choices, with submenus and context menus.",
+      "description": "A dropdown menu of actions, with submenus, checkboxes and a right click menu.",
       "registryDependencies": [
         "button",
         "icon",
@@ -385,7 +385,7 @@
     {
       "name": "panel-button",
       "title": "Panel button",
-      "description": "An icon button that shows which side panel it opens.",
+      "description": "An icon button for opening a sidebar, which shows the side it is on.",
       "registryDependencies": [
         "button",
         "icon",
@@ -396,7 +396,7 @@
     {
       "name": "popover",
       "title": "Popover",
-      "description": "A panel beside its button for extra details, controls or a short form.",
+      "description": "A floating panel beside its button, for details, controls or a short form.",
       "registryDependencies": [
         "button",
         "popup",
@@ -417,7 +417,7 @@
     {
       "name": "radio-group",
       "title": "Radio group",
-      "description": "Chooses one option from a set, with arrow key movement and form support.",
+      "description": "Radio buttons to choose one option from a set, with arrow keys and form support.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -430,7 +430,7 @@
     {
       "name": "select",
       "title": "Select",
-      "description": "Chooses one value or several from a popup list, with search, groups and form support.",
+      "description": "A custom select dropdown for one value or several, with search and groups.",
       "registryDependencies": [
         "button",
         "field",
@@ -447,7 +447,7 @@
     {
       "name": "separator",
       "title": "Separator",
-      "description": "A line that divides groups of content, across or down.",
+      "description": "A divider line between groups of content, horizontal or vertical.",
       "registryDependencies": [
         "theme"
       ],
@@ -458,7 +458,7 @@
     {
       "name": "skeleton",
       "title": "Skeleton",
-      "description": "A pulsing placeholder shaped like the content that is loading.",
+      "description": "A pulsing loading placeholder, shaped like the content on its way.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -471,7 +471,7 @@
     {
       "name": "spinner",
       "title": "Spinner",
-      "description": "A turning icon for work in progress.",
+      "description": "A turning loading icon for work in progress, in any size and colour.",
       "registryDependencies": [
         "icon",
         "theme",
@@ -485,7 +485,7 @@
     {
       "name": "switch",
       "title": "Switch",
-      "description": "Turns a setting on or off at once.",
+      "description": "A toggle switch that turns a setting on or off at once, with form support.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -497,7 +497,7 @@
     {
       "name": "table",
       "title": "Table",
-      "description": "Rows and columns of data that scroll sideways when they do not fit.",
+      "description": "A table with selectable rows, which scrolls sideways when it does not fit.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -510,7 +510,7 @@
     {
       "name": "tabs",
       "title": "Tabs",
-      "description": "Shows one panel at a time, chosen from a row or column of tabs.",
+      "description": "Tabs that show one panel at a time, as a segmented control, a line or a column.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -522,7 +522,7 @@
     {
       "name": "textarea",
       "title": "Textarea",
-      "description": "A multiline text field with auto resize and a submit shortcut.",
+      "description": "A multiline text box that grows as you type, with a keyboard shortcut to submit.",
       "registryDependencies": [
         "field",
         "theme",
@@ -545,7 +545,7 @@
     {
       "name": "theme-toggle",
       "title": "Theme toggle",
-      "description": "A menu that switches between light, dark and the system theme, and remembers the choice.",
+      "description": "A dark mode switcher for light, dark and system, which remembers the choice.",
       "registryDependencies": [
         "icon",
         "menu",
@@ -559,7 +559,7 @@
     {
       "name": "timeline",
       "title": "Timeline",
-      "description": "Dated events in order, such as an activity feed or the progress of an order, with arrow keys between them.",
+      "description": "A timeline for an activity feed, order progress or steps, down or across.",
       "registryDependencies": [
         "theme",
         "utils"
@@ -571,7 +571,7 @@
     {
       "name": "toast",
       "title": "Toast",
-      "description": "Short messages that stack, announce themselves and go away on their own.",
+      "description": "Toast notifications that stack, announce themselves and go away on their own.",
       "registryDependencies": [
         "icon",
         "theme",

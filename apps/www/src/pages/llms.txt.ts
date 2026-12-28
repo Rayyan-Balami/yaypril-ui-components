@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
   return new Response(
     `# yaypril/ui
 
-> Accessible Tailwind CSS components that you copy into your project and own. The source is Astro. Each component page has steps for rebuilding it in ${portedNames("disjunction")}.
+> Accessible UI components that you copy into your project. The source is Astro. Each component page has steps for rebuilding it in ${portedNames("disjunction")}.
 
 ${groups.join("\n\n")}
 `,

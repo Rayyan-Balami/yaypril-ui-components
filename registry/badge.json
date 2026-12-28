@@ -1,7 +1,7 @@
 {
   "name": "badge",
   "title": "Badge",
-  "description": "A small label for a status, a count or a category.",
+  "description": "A small label or tag for a status, a count or a category.",
   "registryDependencies": [
     "theme",
     "utils"

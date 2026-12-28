@@ -17,7 +17,7 @@ import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import Kbd from "@/components/ui/kbd/Kbd.astro";
 import { matchClass } from "@/lib/ui/popup";
-import { href, navigation } from "../../lib/nav";
+import { href, isComponent, navigation } from "../../lib/nav";
 
 const groups = await navigation();
 ---
@@ -60,11 +60,7 @@ const groups = await navigation();
 							>
 								<a href={href(page)}>
 									<CommandItemIcon>
-										<Icon
-											name={
-												group.name === "Getting started" ? "file-text" : "box"
-											}
-										/>
+										<Icon name={isComponent(page) ? "box" : "file-text"} />
 									</CommandItemIcon>
 									<CommandItemText>{page.data.title}</CommandItemText>
 								</a>

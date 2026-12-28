@@ -9,11 +9,18 @@ import PackageCommand from "../../components/docs/PackageCommand.astro";
 import PageActions from "../../components/docs/PageActions.astro";
 import PageHeader from "../../components/docs/PageHeader.astro";
 import Pre from "../../components/docs/Pre.astro";
+import Prompt from "../../components/docs/Prompt.astro";
 import PropsTable from "../../components/docs/PropsTable.astro";
 import Table from "../../components/docs/Table.astro";
 import Toc from "../../components/site/Toc.astro";
 import Docs from "../../layouts/Docs.astro";
-import { href, isComponent, navigation, type Page } from "../../lib/nav";
+import {
+	href,
+	imageHref,
+	isComponent,
+	navigation,
+	type Page,
+} from "../../lib/nav";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("docs");
@@ -30,25 +37,26 @@ const all = (await navigation()).flatMap((group) => group.pages);
 const at = all.findIndex((other) => other.id === page.id);
 const previous = all[at - 1];
 const next = all[at + 1];
+const { title: heading, description: line, search = heading } = page.data;
 const component = isComponent(page);
-// What people search for: "Button" alone could be anything.
-const title = component
-	? `${page.data.title} component for Tailwind CSS`
-	: page.data.title;
+// What people search for: "Dialog" alone could be anything.
+const title = component ? `${search} for React, Vue and Astro` : search;
 const parents = [
 	{ title: "Docs", href: "/docs" },
 	...(component ? [{ title: "Components", href: "/docs/components" }] : []),
 ];
-// Search results show more than the line under the title, when there is room for it.
-const more = `${page.data.description} Copy the Tailwind CSS source for Astro, or a prompt for React, Vue and more.`;
+// Search results have room for more than the line under the title.
 const description =
-	component && more.length <= 160 ? more : page.data.description;
+	[
+		`${line} Free Astro code, and AI prompts for React, Vue, Angular and Svelte.`,
+		`${line} For Astro, React, Vue, Angular and Svelte.`,
+	].find((text) => component && text.length <= 160) ?? line;
 // The trail above the title, for search results.
 const schema = {
 	"@type": "BreadcrumbList",
 	itemListElement: [
 		...parents,
-		{ title: page.data.title, href: Astro.url.pathname },
+		{ title: heading, href: Astro.url.pathname },
 	].map((crumb, i) => ({
 		"@type": "ListItem",
 		position: i + 1,
@@ -61,19 +69,21 @@ const components = {
 	Dependencies,
 	Install,
 	PackageCommand,
+	Prompt,
 	PropsTable,
 	Table,
 	pre: Pre,
 };
 ---
 
-<Docs title={title} description={description} schema={schema}>
+<Docs
+	title={title}
+	description={description}
+	schema={schema}
+	image={imageHref(page.id)}
+>
 	<article class="prose" data-pagefind-body>
-		<PageHeader
-			title={page.data.title}
-			description={page.data.description}
-			parents={parents}
-		>
+		<PageHeader title={heading} description={line} parents={parents}>
 			<PageActions slot="actions" page={page} previous={previous} next={next} />
 		</PageHeader>
 		<Content components={components} />

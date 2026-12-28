@@ -1,7 +1,7 @@
 {
   "name": "code-block",
   "title": "Code block",
-  "description": "Highlighted code with a title, copy button, marked lines and Show more.",
+  "description": "A code snippet with syntax colours, a title, a copy button and marked lines.",
   "registryDependencies": [
     "button",
     "copy-button",

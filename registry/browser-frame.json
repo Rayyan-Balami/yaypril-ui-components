@@ -1,7 +1,7 @@
 {
   "name": "browser-frame",
   "title": "Browser frame",
-  "description": "A browser window drawn around a screenshot or a video.",
+  "description": "A browser window mockup drawn around a screenshot or a video.",
   "registryDependencies": [
     "icon",
     "theme",

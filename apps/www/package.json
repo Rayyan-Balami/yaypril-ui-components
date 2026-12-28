@@ -16,11 +16,12 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
-    "pagefind": "^1.6.0",
-    "tailwindcss": "^4.3.5"
+    "pagefind": "^1.6.0"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
+    "astro-og-canvas": "^0.13.3",
+    "canvaskit-wasm": "^0.42.0",
     "typescript": "^7.1.2"
   }
 }

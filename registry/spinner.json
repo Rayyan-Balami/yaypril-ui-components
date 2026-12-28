@@ -1,7 +1,7 @@
 {
   "name": "spinner",
   "title": "Spinner",
-  "description": "A turning icon for work in progress.",
+  "description": "A turning loading icon for work in progress, in any size and colour.",
   "registryDependencies": [
     "icon",
     "theme",

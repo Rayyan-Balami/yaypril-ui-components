@@ -1,14 +1,9 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
-import { ported, portedNames, prompt } from "./frameworks";
+import { demoSource } from "./demos";
+import { frameworkOf, ported, portedNames, prompt } from "./frameworks";
 import type { Page } from "./nav";
 import { note, parts } from "./props";
 import { chain, item, needs, packages } from "./registry";
-
-const demos = import.meta.glob<string>("../demos/*/*.astro", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-});
 
 const [example] = ported;
 
@@ -34,12 +29,7 @@ const attribute = (tag: string, name: string) =>
   tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
 
 const writers: Record<string, (tag: string) => string> = {
-  Demo(tag) {
-    const name = attribute(tag, "name");
-    const source = demos[`../demos/${name}.astro`];
-    if (!source) throw new Error(`No demo "${name}"`);
-    return fence("astro", source);
-  },
+  Demo: (tag) => fence("astro", demoSource(attribute(tag, "name"))),
   PackageCommand(tag) {
     const run = attribute(tag, "run");
     return fence(
@@ -47,10 +37,16 @@ const writers: Record<string, (tag: string) => string> = {
       run ? `npx ${run}` : `npm install ${attribute(tag, "add")}`,
     );
   },
+  Prompt: (tag) =>
+    fence(
+      "md",
+      prompt(attribute(tag, "item"), frameworkOf(attribute(tag, "framework"))),
+    ),
   Install(tag) {
     const name = attribute(tag, "item");
     const files = chain(name).flatMap((n) => item(n).files);
     return [
+      "In Astro:",
       fence("bash", `npx yaypril@latest add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
       `For ${portedNames("conjunction")}, hand a coding agent this, with the framework's name in place of ${example.label}:`,

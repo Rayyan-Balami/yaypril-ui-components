@@ -1,7 +1,7 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "A single line text field that works with fields, forms and a clear button.",
+  "description": "A text input for forms and search, with sizes, error states and a clear button.",
   "registryDependencies": [
     "field",
     "icon",

@@ -10,10 +10,10 @@ export type Prop = {
   description: string;
 };
 /** The props of one part, and what else it accepts. */
-export type Part = { name: string; props: Prop[]; inherits: string[] };
+type Part = { name: string; props: Prop[]; inherits: string[] };
 
 /** Props that mean the same on every part: explained once, then only named. */
-export const COMMON: Record<string, string> = {
+const COMMON: Record<string, string> = {
   for: "names the root when the part sits outside it",
   asChild: "binds the part to its first child",
   debug: "logs state changes to the console, in development builds",

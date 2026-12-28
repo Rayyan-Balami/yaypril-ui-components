@@ -1,7 +1,7 @@
 {
   "name": "radio-group",
   "title": "Radio group",
-  "description": "Chooses one option from a set, with arrow key movement and form support.",
+  "description": "Radio buttons to choose one option from a set, with arrow keys and form support.",
   "registryDependencies": [
     "icon",
     "theme",

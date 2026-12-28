@@ -1,14 +1,15 @@
 ---
-import { type Framework, prompt } from "../../lib/frameworks";
+import { frameworkOf, prompt } from "../../lib/frameworks";
 import CodePanel from "./CodePanel.astro";
 
 type Props = {
 	/** Registry item name. */
 	item: string;
 	/** The framework to add it to. */
-	framework: Framework;
+	framework: string;
 };
-const { item, framework } = Astro.props;
+const { item } = Astro.props;
+const framework = frameworkOf(Astro.props.framework);
 ---
 
 <CodePanel

@@ -7,9 +7,9 @@ export const astro = { id: "astro", label: "Astro" };
 export const ported = [
   { id: "react", label: "React" },
   { id: "vue", label: "Vue" },
+  { id: "angular", label: "Angular" },
   { id: "svelte", label: "Svelte" },
   { id: "solid", label: "Solid" },
-  { id: "angular", label: "Angular" },
 ];
 export const frameworks = [astro, ...ported];
 
@@ -18,6 +18,13 @@ export const portedNames = (type: "conjunction" | "disjunction") =>
   new Intl.ListFormat("en-GB", { type }).format(ported.map((f) => f.label));
 
 export type Framework = (typeof frameworks)[number];
+
+/** A framework by its id. */
+export function frameworkOf(id: string): Framework {
+  const found = frameworks.find((framework) => framework.id === id);
+  if (!found) throw new Error(`No framework "${id}"`);
+  return found;
+}
 
 /** The same source, for people. */
 export const source = (name: string) =>

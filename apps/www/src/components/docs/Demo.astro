@@ -10,23 +10,14 @@ import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import { demo } from "../../lib/demos";
 
 type Props = {
 	/** Which file in src/demos to show, such as "button/Variants". */
 	name: string;
 };
 const { name } = Astro.props;
-const file = `../../demos/${name}.astro`;
-const components = import.meta.glob<{ default: (props: object) => unknown }>(
-	"../../demos/*/*.astro",
-);
-const sources = import.meta.glob<string>("../../demos/*/*.astro", {
-	query: "?raw",
-	import: "default",
-});
-if (!components[file]) throw new Error(`No demo "${name}"`);
-const { default: Example } = await components[file]();
-const source = await sources[file]();
+const { Example, source } = await demo(name);
 ---
 
 <Tabs defaultValue="preview" class="w-full">

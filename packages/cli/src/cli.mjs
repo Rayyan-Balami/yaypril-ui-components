@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** yaypril: copy components into an Astro project. */
+/** yaypril: copy the theme into any project, and components into an Astro one. */
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import {
@@ -19,10 +19,13 @@ import {
   write,
 } from "./registry.mjs";
 
-const HELP = `yaypril: add components to an Astro project
+/** Every component has a page here, with a prompt for the frameworks "add" does not cover. */
+const DOCS = "https://ui.yaypril.com/docs/components";
 
-  yaypril init              set up Tailwind, the @/ alias and the theme
-  yaypril add <name...>     copy components and what they depend on into src/
+const HELP = `yaypril: add UI components to your project
+
+  yaypril init              copy the theme, and in Astro set up Tailwind and the @/ alias
+  yaypril add <name...>     copy components and what they depend on into src/ (Astro)
   yaypril list              every component
   yaypril view <name>       a component's files, without writing anything
 
@@ -64,7 +67,7 @@ async function main() {
     },
   });
   const [command, ...names] = positionals;
-  const { registry, overwrite } = values;
+  const { overwrite, registry } = values;
   const project = process.cwd();
 
   if (values.version) {
@@ -99,7 +102,15 @@ async function main() {
     return;
   }
   if (command === "init") {
-    readProject(project);
+    if (!readProject(project).astro) {
+      copy(project, await fetchItems(registry, ["theme"]));
+      console.log(`
+Done. Import src/styles/globals.css once, in place of any other Tailwind import.
+Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation
+
+To add a component, give your coding agent the prompt on its page: ${DOCS}`);
+      return;
+    }
     assertInstalled(project);
     // Read the registry first, so a failure there leaves the project as it was.
     const wanted = await fetchItems(registry, ["theme", "utils"]);
@@ -117,7 +128,10 @@ It already imports Tailwind and the fonts. Change them in src/styles/theme.css.$
   }
   if (command === "add") {
     if (!names.length) throw new Error("Which component? yaypril add button");
-    readProject(project);
+    if (!readProject(project).astro)
+      throw new Error(
+        `No astro in package.json. In React, Vue, Angular, Svelte or Solid, give your coding agent the prompt on the component's page: ${DOCS}`,
+      );
     const wanted = await fetchItems(registry, names);
     copy(project, wanted, overwrite ? names : []);
     if (!hasTailwind(project) || !hasAlias(project))

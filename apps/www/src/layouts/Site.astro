@@ -14,8 +14,10 @@ type Props = {
 	noindex?: boolean;
 	/** What the page is, as schema.org data for search engines. */
 	schema?: object;
+	/** The picture in link previews. */
+	image?: string;
 };
-const { title, description, noindex, schema } = Astro.props;
+const { title, description, noindex, schema, image } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,6 +27,7 @@ const { title, description, noindex, schema } = Astro.props;
 		description={description}
 		noindex={noindex}
 		schema={schema}
+		image={image}
 	/>
 	<body class="min-h-dvh font-sans antialiased">
 		<a

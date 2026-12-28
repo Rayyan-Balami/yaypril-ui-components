@@ -1,7 +1,7 @@
 {
   "name": "date-picker",
   "title": "Date picker",
-  "description": "A button that opens a calendar to choose a date or a range, with presets, limits and form support.",
+  "description": "A calendar datepicker for one date or a range, with presets and limits.",
   "registryDependencies": [
     "button",
     "combobox",

@@ -1,7 +1,7 @@
 {
   "name": "image",
   "title": "Image",
-  "description": "An image that fades in once it has loaded.",
+  "description": "An image that fades in once it has loaded, and never shows a broken icon.",
   "registryDependencies": [
     "theme",
     "utils"

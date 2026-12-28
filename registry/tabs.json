@@ -1,7 +1,7 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "Shows one panel at a time, chosen from a row or column of tabs.",
+  "description": "Tabs that show one panel at a time, as a segmented control, a line or a column.",
   "registryDependencies": [
     "theme",
     "utils"

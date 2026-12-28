@@ -1,7 +1,7 @@
 {
   "name": "copy-button",
   "title": "Copy button",
-  "description": "Copies a piece of text to the clipboard and shows that it worked.",
+  "description": "A button that copies text to the clipboard and shows that it worked.",
   "registryDependencies": [
     "button",
     "icon",

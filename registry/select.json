@@ -1,7 +1,7 @@
 {
   "name": "select",
   "title": "Select",
-  "description": "Chooses one value or several from a popup list, with search, groups and form support.",
+  "description": "A custom select dropdown for one value or several, with search and groups.",
   "registryDependencies": [
     "button",
     "field",

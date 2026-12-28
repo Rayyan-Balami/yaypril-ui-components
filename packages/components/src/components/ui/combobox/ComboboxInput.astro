@@ -14,7 +14,7 @@ import {
 } from "./variants";
 
 /** Where the input sits. */
-export type ComboboxInputVariant = "default" | "panel" | "grouped";
+type ComboboxInputVariant = "default" | "panel" | "grouped";
 
 type Props = Omit<HTMLAttributes<"input">, "class" | "size"> & {
 	/** Names the root when this part sits outside it. */

@@ -78,7 +78,7 @@ const steps = [
 				<PackageCommand run={`yaypril@latest add ${name}`} />
 			</TabsPanel>
 			<TabsPanel value="prompt">
-				<Prompt item={name} framework={astro} />
+				<Prompt item={name} framework={astro.id} />
 			</TabsPanel>
 			<TabsPanel value="manual">
 				<Timeline aria-label="Manual installation" class="mt-4">
@@ -133,7 +133,7 @@ const steps = [
 			<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
 				Prompt for your coding agent
 			</p>
-			<Prompt item={name} framework={framework} />
+			<Prompt item={name} framework={framework.id} />
 		</div>
 	))}
 </div>

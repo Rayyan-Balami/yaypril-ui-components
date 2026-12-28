@@ -1,7 +1,7 @@
 {
   "name": "separator",
   "title": "Separator",
-  "description": "A line that divides groups of content, across or down.",
+  "description": "A divider line between groups of content, horizontal or vertical.",
   "registryDependencies": [
     "theme"
   ],

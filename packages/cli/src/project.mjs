@@ -33,16 +33,14 @@ function readJson(file) {
   }
 }
 
-/** The project's package.json. Fails unless `dir` is an Astro project. */
+/** What the project has installed, and whether it is an Astro project. */
 export function readProject(dir) {
   const file = join(dir, "package.json");
-  const pkg = existsSync(file) ? readJson(file) : null;
-  const all = { ...pkg?.dependencies, ...pkg?.devDependencies };
-  if (!all.astro)
-    throw new Error(
-      "Run this in an Astro project (no astro in package.json). Make one with: npm create astro@latest",
-    );
-  return { installed: all };
+  if (!existsSync(file))
+    throw new Error("No package.json here. Run this in your app's folder.");
+  const { dependencies, devDependencies } = readJson(file);
+  const installed = { ...dependencies, ...devDependencies };
+  return { installed, astro: Boolean(installed.astro) };
 }
 
 /** Fail unless the project's packages are installed, so Astro's own command can run. */

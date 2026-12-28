@@ -27,19 +27,26 @@ import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import PackageCommand from "../components/docs/PackageCommand.astro";
 import Site from "../layouts/Site.astro";
 import { portedNames } from "../lib/frameworks";
+import { href, navigation } from "../lib/nav";
+import { TAGLINE } from "../lib/site";
 
 const activity = Array.from(
 	{ length: 20 * 7 },
 	(_, i) => ((i % 7) * 3 + Math.floor(i / 7)) % 6,
 );
+const pitch = `Accessible, free and easy to make your own. Add them to Astro with a command, or give your coding agent a prompt for ${portedNames("disjunction")}.`;
+/** The guide of each framework. */
+const guides =
+	(await navigation()).find((group) => group.name === "Frameworks")?.pages ??
+	[];
 const features = [
 	[
 		"You own the code",
-		"Components are copied into your project. Change anything, with no version to fight.",
+		"Components are copied into your project. Change any class, with no version to fight.",
 	],
 	[
 		"Works with your framework",
-		`A command for Astro. A ready prompt for ${portedNames("conjunction")}.`,
+		`A command for Astro, and prompts for ${portedNames("conjunction")}.`,
 	],
 	[
 		"Accessible behaviour",
@@ -53,23 +60,22 @@ const features = [
 ---
 
 <Site
-	title="Tailwind CSS components you own"
+	title="Free UI Components for React, Vue, Angular and Astro"
 	schema={{ "@type": "WebSite", name: "yaypril/ui", url: Astro.site }}
-	description={`Accessible Tailwind CSS components for Astro, ${portedNames("conjunction")}. Copy the source with a command or an AI prompt, and own the code.`}
+	description={`Beautiful, accessible UI components. Add them to Astro with a command, or use an AI prompt for ${portedNames("conjunction")}.`}
 >
 	<main id="content">
 		<section
 			class="mx-auto flex max-w-2xl flex-col items-center gap-5 py-16 text-center sm:py-24"
 		>
 			<h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-				Components you own
+				{TAGLINE}
 			</h1>
 			<p class="text-lg text-balance text-muted-foreground">
-				Accessible, themeable components for Tailwind CSS. Copy the source with
-				a command, or hand your coding agent a prompt.
+				{pitch}
 			</p>
 			<div class="flex flex-wrap justify-center gap-3">
-				<Button href="/docs/installation" size="lg">Get started</Button>
+				<Button href="/docs" size="lg">Get started</Button>
 				<Button href="/docs/components" size="lg" variant="outline"
 					>Browse components</Button
 				>
@@ -98,7 +104,9 @@ const features = [
 						<SelectContent>
 							<SelectList>
 								<SelectItem value="astro">Astro</SelectItem>
-								<SelectItem value="static">Static HTML</SelectItem>
+								<SelectItem value="react">React</SelectItem>
+								<SelectItem value="vue">Vue</SelectItem>
+								<SelectItem value="angular">Angular</SelectItem>
 							</SelectList>
 						</SelectContent>
 					</Select>
@@ -160,6 +168,20 @@ const features = [
 						aria-label="Activity over the last 20 weeks"
 					/>
 				</div>
+			</div>
+		</section>
+
+		<section
+			class="flex flex-col items-center gap-5 border-t py-16 text-center"
+		>
+			<h2 class="text-2xl font-semibold tracking-tight">Pick your framework</h2>
+			<div class="flex flex-wrap justify-center gap-2">
+				<Button href="/docs/installation" variant="outline">Astro</Button>
+				{guides.map((page) => (
+					<Button href={href(page)} variant="outline">
+						{page.data.title}
+					</Button>
+				))}
 			</div>
 		</section>
 

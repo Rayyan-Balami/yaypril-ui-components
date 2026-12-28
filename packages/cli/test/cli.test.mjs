@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,6 +15,7 @@ import {
 import { collect, packagesOf, write } from "../src/registry.mjs";
 
 const registry = fileURLToPath(new URL("../../../registry", import.meta.url));
+const CLI = fileURLToPath(new URL("../src/cli.mjs", import.meta.url));
 const temp = () => mkdtempSync(join(tmpdir(), "yaypril-"));
 const item = (path, content = "new", name = "a") => ({
   name,
@@ -81,8 +83,25 @@ test("the alias is added, and a tsconfig with comments is left alone", () => {
   assert.equal(readFileSync(file, "utf8"), "{ // mine\n }");
 });
 
-test("a folder that is not an Astro project is refused", () => {
-  assert.throws(() => readProject(temp()), /Astro project/);
+test("without Astro, init copies the theme and add points to the prompt", async () => {
+  const dir = temp();
+  assert.throws(() => readProject(dir), /No package\.json/);
+  // Already has the packages, so nothing is installed.
+  const dependencies = packagesOf(await collect(registry, ["theme"]));
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+  const run = (...args) =>
+    spawnSync(process.execPath, [CLI, ...args, "--registry", registry], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+  const init = run("init");
+  assert.equal(init.status, 0, init.stderr);
+  assert.ok(existsSync(join(dir, "src/styles/globals.css")));
+  assert.ok(!existsSync(join(dir, "tsconfig.json")));
+  const add = run("add", "button");
+  assert.equal(add.status, 1);
+  assert.match(add.stderr, /the prompt on the component's page/);
+  assert.ok(!existsSync(join(dir, "src/components")));
 });
 
 test("overwriting one item leaves what it builds on alone", () => {

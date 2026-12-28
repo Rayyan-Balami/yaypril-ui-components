@@ -1,7 +1,7 @@
 {
   "name": "switch",
   "title": "Switch",
-  "description": "Turns a setting on or off at once.",
+  "description": "A toggle switch that turns a setting on or off at once, with form support.",
   "registryDependencies": [
     "theme",
     "utils"

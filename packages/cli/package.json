@@ -1,7 +1,7 @@
 {
   "name": "yaypril",
   "version": "0.1.0",
-  "description": "Add yaypril-ui components to an Astro project. The source is copied in, so you own it.",
+  "description": "Add yaypril/ui components to your project. The source is copied in, so you can change anything.",
   "type": "module",
   "license": "MIT",
   "author": "Rayyan Balami",
@@ -11,10 +11,10 @@
     "directory": "packages/cli"
   },
   "keywords": [
-    "astro",
-    "ui",
     "components",
-    "tailwind"
+    "ui",
+    "astro",
+    "web-components"
   ],
   "bin": {
     "yaypril": "src/cli.mjs"
