@@ -56,8 +56,9 @@ const steps = (lines: (string | false)[]) =>
     .map((line, i) => `${i + 1}. ${line}`)
     .join("\n");
 
-/** UI SDK's stylesheet, for a project that gets its behaviour from another library. */
-const webCss = `https://unpkg.com/@ui-sdk/core@${item("theme").dependencies["@ui-sdk/core"]}/dist/web.css`;
+/** A file of a UI SDK package, for a project that gets its behaviour from another library. */
+const sdkFile = (pkg: "core" | "web", path: string) =>
+  `https://unpkg.com/@ui-sdk/${pkg}@${item("theme").dependencies["@ui-sdk/core"]}/${path}`;
 
 /** What to paste into a coding agent to get a component into a project. */
 export function prompt(
@@ -94,9 +95,21 @@ ${steps([
     .map((file) => file.content)
     .join("\n");
   const behaviour = code.includes("<ui-");
+  const elements = [
+    ...new Set(
+      item(name).files.flatMap((file) =>
+        [...file.content.matchAll(/@ui-sdk\/web\/([a-z-]+)/g)].map(
+          ([, entry]) => sdkFile("web", `docs/components/${entry}.md`),
+        ),
+      ),
+    ),
+  ];
+  const sdk = elements.length
+    ? `\n\nWhat its ui-* elements do:\n${elements.map((url) => `- ${url}`).join("\n")}`
+    : "";
   return `Add the ${NAME} "${name}" component to this ${label} project.
 
-${reading}${shared}
+${reading}${shared}${sdk}
 
 The source is written for Astro and Tailwind CSS 4. Rebuild it as native ${label} code. Do not add Astro or @ui-sdk/web.
 
@@ -104,9 +117,9 @@ ${steps([
   `Look at this project first: language, folders, import aliases, Tailwind setup, theme tokens and existing components${behaviour ? ", and the library those get their behaviour from" : ""}. Follow its conventions over the source's. If it already has a "${name}" component, ask before you replace it.`,
   behaviour &&
     `Choose one library for behaviour (focus, keyboard, open and close). The ui-* elements in the source mark where it is needed.
-   - If the project's components already use one, such as ${helpers}, use that. Match each ui-* element to its part there.
+   - If the project's components already use one, such as ${helpers}, use that. Match each ui-* element to the part there that does the same job, not just one with the same name. If none does, build that part yourself.
    - If they use none, or theirs has no match for this component, install @ui-sdk/${id} and @ui-sdk/core. Read the start of node_modules/@ui-sdk/${id}/docs/llms.txt, then the page of each component you use in docs/components.`,
-  `Make one ${label} component per .astro part of "${name}". Keep the part names, props, defaults, classes and data-slot values. From what it builds on, port only what it uses.`,
+  `Make one ${label} component per .astro part of "${name}". Keep the part names, props, defaults, classes and data-slot values.${behaviour ? ' Where a ui-* element shows no data-slot, it is the tag without "ui-", such as select-trigger, and goes on the button or input inside when it wraps one.' : ""} From what it builds on, port only what it uses.`,
   behaviour &&
     `Where the library differs from the source, follow the library: its prop names, its way to do "asChild" and "for", and its state attributes and CSS variables in the classes (the source uses names such as data-open and --anchor-width). If it has no such part, use a plain element with the same data-slot.`,
   "Where a class targets a ui-* or yp-* tag, target its data-slot instead. Those tags will not exist here.",
@@ -116,10 +129,10 @@ ${steps([
     "Give optional boolean props a default of undefined. Vue turns a missing one into false, which would switch features off.",
   `Set up the styles in the project's global stylesheet, unless the ${NAME} theme.css is already there.
    - ${behaviour ? "With UI SDK, import" : "If the project uses UI SDK, import"} @ui-sdk/core/layer.css and @ui-sdk/core/web.css in the order globals.css in theme.json does.
-   - ${behaviour ? "With another library" : "If not"}, copy the rules for the data-slot values you use, and the general [data-slot] rules, from ${webCss} into the components layer.
-   - Add only the tokens and utilities it needs from theme.json. Keep the project's own fonts, page styles and way of doing dark mode, and its value where a name is taken.`,
+   - ${behaviour ? "With another library" : "If not"}, copy the rules for the data-slot values you use, the general [data-slot] rules and the --ui-* variables they read, from ${sdkFile("core", "dist/web.css")} into the components layer. Point the colour variables at the theme tokens, as theme.css does, and rename state attributes as in your classes.
+   - Add only the tokens and utilities it needs from theme.json. Keep the project's own fonts, page styles and way of doing dark mode, and its value where a name is taken. Changing a Tailwind default such as --radius-md or --ease-in would alter the rest of the project, so write those values into the component's own classes.`,
   'Install any other package the code you port imports, at the version under "dependencies".',
-  "Keep keyboard support, focus handling, screen reader names and reduced motion working as in the source.",
+  `Keep keyboard support, focus handling, screen reader names and reduced motion working as in the source.${behaviour ? " Where your library has its own keyboard behaviour, keep the library's and list the difference." : ""}`,
   "Run the project's type check and linter, and try the component in a browser if you can. Then show me a short usage example, and list anything you could not match or test.",
 ])}`;
 }
