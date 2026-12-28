@@ -11,7 +11,7 @@ const badge = definePrimitive({
 
 createParts(badge, {
   root: {
-    tag: "rb-badge",
+    tag: "yp-badge",
     target: wrappedChild('[data-slot="badge"]'),
     display: "contents",
   },

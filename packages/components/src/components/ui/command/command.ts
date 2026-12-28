@@ -10,5 +10,5 @@ const commandFooter = definePrimitive({
 });
 
 createParts(commandFooter, {
-  root: "rb-command-footer",
+  root: "yp-command-footer",
 });

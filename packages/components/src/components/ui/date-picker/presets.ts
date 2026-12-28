@@ -98,4 +98,4 @@ const datePickerPresets = definePrimitive({
   }),
 });
 
-createParts(datePickerPresets, { root: "rb-date-picker-presets" });
+createParts(datePickerPresets, { root: "yp-date-picker-presets" });

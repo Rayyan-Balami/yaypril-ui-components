@@ -10,7 +10,7 @@ const inputGroupAddon = definePrimitive({
 });
 
 createParts(inputGroupAddon, {
-  root: "rb-input-group-addon",
+  root: "yp-input-group-addon",
 });
 
 /** A line between an addon and the input. */
@@ -22,7 +22,7 @@ const inputGroupSeparator = definePrimitive({
 });
 
 createParts(inputGroupSeparator, {
-  root: "rb-input-group-separator",
+  root: "yp-input-group-separator",
 });
 
 /** Plain text inside the group, such as a unit. */
@@ -34,5 +34,5 @@ const inputGroupText = definePrimitive({
 });
 
 createParts(inputGroupText, {
-  root: "rb-input-group-text",
+  root: "yp-input-group-text",
 });

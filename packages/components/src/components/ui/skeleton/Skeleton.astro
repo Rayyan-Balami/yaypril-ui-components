@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Give it a size with `class`. Screen readers skip it: say that the region is busy on its container. */}
-<rb-skeleton
+<yp-skeleton
 	data-slot="skeleton"
 	aria-hidden="true"
 	class={cn(
@@ -18,7 +18,7 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</rb-skeleton>
+</yp-skeleton>
 
 <script>
 import "./skeleton";

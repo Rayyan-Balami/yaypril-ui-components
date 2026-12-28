@@ -11,7 +11,7 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 ---
 
 {/* biome-ignore lint/a11y/useSemanticElements: A fieldset would bring form behaviour and its own box. */}
-<rb-button-group
+<yp-button-group
 	data-slot="button-group"
 	data-orientation={orientation}
 	role="group"
@@ -22,7 +22,7 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</rb-button-group>
+</yp-button-group>
 
 <script>
 import "./button-group";

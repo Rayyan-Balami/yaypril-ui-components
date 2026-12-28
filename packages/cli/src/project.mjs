@@ -148,7 +148,7 @@ export function addTailwind(dir) {
   const had = existsSync(css);
   if (had && TAILWIND_IMPORT.test(readFileSync(css, "utf8")))
     console.warn(
-      "Note: src/styles/global.css imports Tailwind, and so does raybel.css. Keep one of the two.",
+      "Note: src/styles/global.css imports Tailwind, and so does yaypril.css. Keep one of the two.",
     );
   if (hasTailwind(dir)) return;
   const manager = packageManager(dir);
@@ -160,7 +160,7 @@ export function addTailwind(dir) {
   run(dir, exec[0], [...exec.slice(1), "astro", "add", "tailwind", "--yes"], {
     quiet: true,
   });
-  // raybel.css imports Tailwind itself, so the file Astro just made would load it twice.
+  // yaypril.css imports Tailwind itself, so the file Astro just made would load it twice.
   if (
     !had &&
     existsSync(css) &&

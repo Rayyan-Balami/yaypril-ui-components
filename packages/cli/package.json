@@ -1,13 +1,13 @@
 {
-  "name": "raybel",
+  "name": "yaypril",
   "version": "0.1.0",
-  "description": "Add raybel-ui components to an Astro project. The source is copied in, so you own it.",
+  "description": "Add yaypril-ui components to an Astro project. The source is copied in, so you own it.",
   "type": "module",
   "license": "MIT",
   "author": "Rayyan Balami",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rayyan-Balami/raybel-ui.git",
+    "url": "git+https://github.com/Rayyan-Balami/yaypril-ui.git",
     "directory": "packages/cli"
   },
   "keywords": [
@@ -17,7 +17,7 @@
     "tailwind"
   ],
   "bin": {
-    "raybel": "src/cli.mjs"
+    "yaypril": "src/cli.mjs"
   },
   "files": [
     "src"

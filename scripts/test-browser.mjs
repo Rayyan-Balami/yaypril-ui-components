@@ -18,7 +18,7 @@ const SDK = dirname(
     "@ui-sdk/core",
   ),
 );
-const ORIGIN = "http://raybel.test";
+const ORIGIN = "http://yaypril.test";
 const TYPES = {
   ".css": "text/css",
   ".html": "text/html",
@@ -92,7 +92,7 @@ test("image: fades in once loaded", async () => {
 
 test("theme toggle: a menu that applies and remembers the choice", async () => {
   const { page, demos, done } = await open("theme-toggle");
-  const toggle = demos.locator("rb-theme-toggle").first();
+  const toggle = demos.locator("yp-theme-toggle").first();
   await toggle.locator("button").first().click();
   await checkPattern(toggle, "menu");
   await page.keyboard.press("Escape");
@@ -116,23 +116,23 @@ test("theme toggle: a menu that applies and remembers the choice", async () => {
 test("code block: Show more is a disclosure", async () => {
   const { page, demos, done } = await open("code-block");
   const block = demos
-    .locator("rb-code-block")
-    .filter({ has: page.locator("rb-code-block-expand") })
+    .locator("yp-code-block")
+    .filter({ has: page.locator("yp-code-block-expand") })
     .first();
   await block.scrollIntoViewIfNeeded();
-  await checkPattern(block.locator("rb-code-block-expand"), "disclosure");
+  await checkPattern(block.locator("yp-code-block-expand"), "disclosure");
   await done();
 });
 
 test("code block: only an overflowing one takes focus", async () => {
   const { demos, done } = await open("code-block");
-  const content = demos.locator("rb-code-block-content").first();
+  const content = demos.locator("yp-code-block-content").first();
   assert.equal(await demos.locator("pre[tabindex]").count(), 0);
   await content.evaluate((el) => {
     el.style.width = "80px";
   });
   await demos
-    .locator("rb-code-block-content[tabindex='0']")
+    .locator("yp-code-block-content[tabindex='0']")
     .first()
     .waitFor({ state: "attached" });
   await content.evaluate((el) => {
@@ -144,28 +144,28 @@ test("code block: only an overflowing one takes focus", async () => {
 
 test("heatmap: keys read cells, the legend pins a level", async () => {
   const { page, demos, done } = await open("heatmap");
-  const heatmap = demos.locator("rb-heatmap[interactive]").first();
-  const grid = heatmap.locator("rb-heatmap-grid");
-  const readout = heatmap.locator("rb-heatmap-readout");
+  const heatmap = demos.locator("yp-heatmap[interactive]").first();
+  const grid = heatmap.locator("yp-heatmap-grid");
+  const readout = heatmap.locator("yp-heatmap-readout");
   await grid.focus();
   await page.keyboard.press("Home");
   await assert.doesNotReject(
-    heatmap.locator("rb-heatmap-readout[data-state=open]").waitFor(),
+    heatmap.locator("yp-heatmap-readout[data-state=open]").waitFor(),
   );
   const first = await readout.textContent();
   await page.keyboard.press("ArrowDown");
   assert.notEqual(await readout.textContent(), first);
   assert.equal(
-    await heatmap.locator("rb-heatmap-cell[data-active]").count(),
+    await heatmap.locator("yp-heatmap-cell[data-active]").count(),
     1,
   );
   await page.keyboard.press("Escape");
   assert.equal(await readout.getAttribute("data-state"), "closed");
 
-  const step = heatmap.locator("rb-heatmap-step button").nth(2);
+  const step = heatmap.locator("yp-heatmap-step button").nth(2);
   await step.click();
   assert.equal(await step.getAttribute("aria-pressed"), "true");
-  await heatmap.locator("rb-heatmap-cell[data-dim]").first().waitFor();
+  await heatmap.locator("yp-heatmap-cell[data-dim]").first().waitFor();
   await done();
 });
 
@@ -181,7 +181,7 @@ test("lightbox: a cropped picture is enlarged as it looks", async () => {
   const box = await picture.boundingBox();
   await picture.click();
   await page.waitForFunction((own) => {
-    const frame = [...document.querySelectorAll("rb-lightbox-frame")].find(
+    const frame = [...document.querySelectorAll("yp-lightbox-frame")].find(
       (el) => el.firstElementChild,
     );
     if (!frame) return false;
@@ -200,13 +200,13 @@ test("lightbox: a new item replaces the old at once, moving in from that side", 
   const { page, demos, done } = await open("lightbox", {
     reducedMotion: "no-preference",
   });
-  await demos.locator("rb-lightbox-trigger button").first().click();
+  await demos.locator("yp-lightbox-trigger button").first().click();
   const content = page.locator("[data-part=content][data-shown]");
   await content.waitFor();
   await page.waitForTimeout(600);
   const frames = () =>
     content.evaluate((el) =>
-      [...el.querySelectorAll("rb-lightbox-frame")].map((frame) => {
+      [...el.querySelectorAll("yp-lightbox-frame")].map((frame) => {
         const box = frame.getBoundingClientRect();
         return {
           x: box.left + box.width / 2 - innerWidth / 2,
@@ -229,11 +229,11 @@ test("lightbox: a new item replaces the old at once, moving in from that side", 
 test("lightbox: a dialog that moves through its items", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = demos
-    .locator("rb-lightbox")
-    .filter({ has: page.locator("rb-lightbox-sidebar") })
-    .filter({ has: page.locator("rb-lightbox-trigger").nth(2) })
+    .locator("yp-lightbox")
+    .filter({ has: page.locator("yp-lightbox-sidebar") })
+    .filter({ has: page.locator("yp-lightbox-trigger").nth(2) })
     .first();
-  const trigger = group.locator("rb-lightbox-trigger button").first();
+  const trigger = group.locator("yp-lightbox-trigger button").first();
   const content = group.locator('[data-part="content"]');
   await trigger.click();
   await checkPattern(group.locator('[data-part="dialog"]'), "dialog");
@@ -258,15 +258,15 @@ test("lightbox: a dialog that moves through its items", async () => {
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = demos
-    .locator("rb-lightbox")
-    .filter({ has: page.locator("rb-lightbox-trigger").nth(2) })
+    .locator("yp-lightbox")
+    .filter({ has: page.locator("yp-lightbox-trigger").nth(2) })
     .first();
   const result = await group.evaluate(async (el) => {
     const wait = () => new Promise((resolve) => setTimeout(resolve, 600));
     const open = () => el.querySelector('[data-part="content"][data-open]');
     const current = () =>
-      el.querySelectorAll("rb-lightbox-trigger > [data-active]").length;
-    const trigger = el.querySelector("rb-lightbox-trigger button");
+      el.querySelectorAll("yp-lightbox-trigger > [data-active]").length;
+    const trigger = el.querySelector("yp-lightbox-trigger button");
     trigger.click();
     await wait();
     el.api.close();
@@ -285,11 +285,11 @@ test("lightbox: the api waits for it to open, and a cancelled move stays put", a
     await wait();
     el.api.next();
     await wait();
-    const stayed = el.querySelector("rb-lightbox-count")?.textContent;
+    const stayed = el.querySelector("yp-lightbox-count")?.textContent;
     el.api.close();
     await wait();
     // Opening another item is refused before anything says the lightbox opened.
-    el.querySelectorAll("rb-lightbox-trigger button")[1].click();
+    el.querySelectorAll("yp-lightbox-trigger button")[1].click();
     await wait();
     return { whileClosed, stayed, events, open: !!open() };
   });
@@ -420,12 +420,12 @@ test("docs: the sidebar stays where it was across pages", async () => {
 
 test("table: only an overflowing one takes focus", async () => {
   const { demos, done } = await open("table");
-  const scroller = demos.locator("rb-table-scroller").first();
+  const scroller = demos.locator("yp-table-scroller").first();
   assert.equal(await scroller.getAttribute("tabindex"), null);
   await scroller.evaluate((el) => {
     el.style.width = "80px";
   });
-  await demos.locator("rb-table-scroller[tabindex='0']").first().waitFor();
+  await demos.locator("yp-table-scroller[tabindex='0']").first().waitFor();
   await done();
 });
 

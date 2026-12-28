@@ -27,5 +27,5 @@ const image = definePrimitive({
 });
 
 createParts(image, {
-  root: { tag: "rb-image", target: wrappedChild("img"), display: "contents" },
+  root: { tag: "yp-image", target: wrappedChild("img"), display: "contents" },
 });

@@ -50,9 +50,9 @@ const themeToggle = definePrimitive({
 });
 
 createParts(themeToggle, {
-  root: { tag: "rb-theme-toggle", api: ["setTheme"] },
+  root: { tag: "yp-theme-toggle", api: ["setTheme"] },
   group: {
-    tag: "rb-theme-toggle-group",
+    tag: "yp-theme-toggle-group",
     target: wrappedChild("ui-menu-radio-group"),
     display: "contents",
   },

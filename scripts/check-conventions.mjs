@@ -178,23 +178,23 @@ for (const path of walk(UI)) {
   if (path.endsWith(".ts")) checkTs(path, text);
 }
 
-// ---------- Every <rb-…> tag is registered, or it never becomes a part of its component
+// ---------- Every <yp-…> tag is registered, or it never becomes a part of its component
 const registered = new Set();
 const sources = walk(UI);
 for (const path of sources.filter((path) => path.endsWith(".ts"))) {
   // A component passes its tags to createParts, each written out in full.
-  for (const [, tag] of readFileSync(path, "utf8").matchAll(/"rb-([a-z-]+)"/g))
+  for (const [, tag] of readFileSync(path, "utf8").matchAll(/"yp-([a-z-]+)"/g))
     registered.add(tag);
 }
 for (const path of sources.filter((path) => path.endsWith(".astro"))) {
   const text = readFileSync(path, "utf8");
-  for (const m of text.matchAll(/<rb-([a-z-]+)/g))
+  for (const m of text.matchAll(/<yp-([a-z-]+)/g))
     if (!registered.has(m[1]))
       report(
         path,
         m.index,
         text,
-        `Scripts: declare "rb-${m[1]}" with createParts`,
+        `Scripts: declare "yp-${m[1]}" with createParts`,
       );
 }
 

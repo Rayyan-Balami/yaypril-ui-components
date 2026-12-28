@@ -41,7 +41,7 @@ import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
 <script>
 for (const demo of document.querySelectorAll('[data-demo="lightbox-events"]')) {
 	const output = demo.querySelector("output");
-	const lightbox = demo.querySelector("rb-lightbox");
+	const lightbox = demo.querySelector("yp-lightbox");
 	if (!output || !lightbox) continue;
 	for (const type of ["openchange", "indexchange"])
 		lightbox.addEventListener(type, (event) => {

@@ -1,5 +1,5 @@
 {
-  "name": "raybel-ui-workspace",
+  "name": "yaypril-ui-workspace",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,7 @@
     "check:conventions": "node scripts/check-conventions.mjs",
     "registry": "node scripts/build-registry.mjs",
     "check:registry": "node scripts/build-registry.mjs --check",
-    "test": "pnpm --filter raybel test",
+    "test": "pnpm --filter yaypril test",
     "test:browser": "pnpm build && node scripts/test-browser.mjs"
   },
   "devDependencies": {

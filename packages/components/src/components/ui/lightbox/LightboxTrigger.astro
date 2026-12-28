@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* The thumbnail, as a button, so it opens with Enter and Space. Its name is its image's alt text, or aria-label. While its copy is enlarged the original stays in place but invisible, and the copy grows from exactly where it sits. */}
-<rb-lightbox-trigger class="contents">
+<yp-lightbox-trigger class="contents">
 	<button
 		type="button"
 		data-slot="lightbox-trigger"
@@ -23,4 +23,4 @@ const { class: className, ...rest } = Astro.props;
 	>
 		<slot />
 	</button>
-</rb-lightbox-trigger>
+</yp-lightbox-trigger>

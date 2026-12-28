@@ -115,16 +115,16 @@ const codeBlock = definePrimitive({
 });
 
 createParts(codeBlock, {
-  root: "rb-code-block",
+  root: "yp-code-block",
   expand: {
-    tag: "rb-code-block-expand",
+    tag: "yp-code-block-expand",
     target: wrappedButton,
     display: "contents",
   },
-  content: "rb-code-block-content",
-  footer: "rb-code-block-footer",
-  actions: "rb-code-block-actions",
-  header: "rb-code-block-header",
-  line: "rb-code-block-line",
-  title: "rb-code-block-title",
+  content: "yp-code-block-content",
+  footer: "yp-code-block-footer",
+  actions: "yp-code-block-actions",
+  header: "yp-code-block-header",
+  line: "yp-code-block-line",
+  title: "yp-code-block-title",
 });

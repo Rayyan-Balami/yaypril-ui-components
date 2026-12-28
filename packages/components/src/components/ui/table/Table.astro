@@ -8,8 +8,8 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* `class` and the other attributes go on the <table>. */}
-<rb-table class="contents">
-	<rb-table-scroller
+<yp-table class="contents">
+	<yp-table-scroller
 		data-slot="table-scroller"
 		class="block w-full overflow-x-auto outline-ring scrollbar-thin focus-visible:outline-2"
 	>
@@ -20,8 +20,8 @@ const { class: className, ...rest } = Astro.props;
 		>
 			<slot />
 		</table>
-	</rb-table-scroller>
-</rb-table>
+	</yp-table-scroller>
+</yp-table>
 
 <script>
 import "./table";

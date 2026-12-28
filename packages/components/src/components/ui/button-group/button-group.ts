@@ -10,7 +10,7 @@ const buttonGroup = definePrimitive({
 });
 
 createParts(buttonGroup, {
-  root: "rb-button-group",
-  separator: "rb-button-group-separator",
-  text: "rb-button-group-text",
+  root: "yp-button-group",
+  separator: "yp-button-group-separator",
+  text: "yp-button-group-text",
 });

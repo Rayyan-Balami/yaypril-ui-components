@@ -8,11 +8,11 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 <li class="flex">
-	<rb-breadcrumb-item
+	<yp-breadcrumb-item
 		data-slot="breadcrumb-item"
 		class={cn("inline-flex items-center gap-1.5", className)}
 		{...rest}
 	>
 		<slot />
-	</rb-breadcrumb-item>
+	</yp-breadcrumb-item>
 </li>

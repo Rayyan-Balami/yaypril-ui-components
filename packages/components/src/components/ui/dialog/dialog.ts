@@ -10,7 +10,7 @@ const dialogHeader = definePrimitive({
 });
 
 createParts(dialogHeader, {
-  root: "rb-dialog-header",
+  root: "yp-dialog-header",
 });
 
 /** The actions at the bottom of a Dialog. */
@@ -22,5 +22,5 @@ const dialogFooter = definePrimitive({
 });
 
 createParts(dialogFooter, {
-  root: "rb-dialog-footer",
+  root: "yp-dialog-footer",
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** raybel: copy components into an Astro project. */
+/** yaypril: copy components into an Astro project. */
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import {
@@ -19,12 +19,12 @@ import {
   write,
 } from "./registry.mjs";
 
-const HELP = `raybel: add components to an Astro project
+const HELP = `yaypril: add components to an Astro project
 
-  raybel init              set up Tailwind, the @/ alias and the theme
-  raybel add <name...>     copy components and what they depend on into src/
-  raybel list              every component
-  raybel view <name>       a component's files, without writing anything
+  yaypril init              set up Tailwind, the @/ alias and the theme
+  yaypril add <name...>     copy components and what they depend on into src/
+  yaypril list              every component
+  yaypril view <name>       a component's files, without writing anything
 
   --overwrite                 replace your copy of the components you name
   --registry <url or folder>  read components from somewhere else
@@ -83,7 +83,7 @@ async function main() {
     return;
   }
   if (command === "view") {
-    if (!names.length) throw new Error("Which component? raybel view button");
+    if (!names.length) throw new Error("Which component? yaypril view button");
     for (const item of await collect(registry, names)) {
       if (!names.includes(item.name)) continue;
       console.log(`# ${item.name}`);
@@ -110,19 +110,19 @@ async function main() {
     console.log(`
 Done. Import the styles once, in your layout:
 
-  import "@/styles/raybel.css";
+  import "@/styles/yaypril.css";
 
 It already imports Tailwind and the fonts. Change them in src/styles/theme.css.${todo ? `\n\n${todo}` : ""}`);
     return;
   }
   if (command === "add") {
-    if (!names.length) throw new Error("Which component? raybel add button");
+    if (!names.length) throw new Error("Which component? yaypril add button");
     readProject(project);
     const wanted = await fetchItems(registry, names);
     copy(project, wanted, overwrite ? names : []);
     if (!hasTailwind(project) || !hasAlias(project))
       console.warn(
-        'Note: Tailwind or the "@/*" alias is not set up here. Run "raybel init".',
+        'Note: Tailwind or the "@/*" alias is not set up here. Run "yaypril init".',
       );
     return;
   }

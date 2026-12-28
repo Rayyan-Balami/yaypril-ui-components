@@ -1,4 +1,4 @@
-# raybel/ui
+# yaypril/ui
 
 Accessible components for Astro and Tailwind CSS that you copy into your project and own. Behaviour comes from [UI SDK](https://ui-sdk.dev) custom elements. No framework islands.
 
@@ -7,15 +7,15 @@ Accessible components for Astro and Tailwind CSS that you copy into your project
 In an Astro project (Node 22.23.4 or newer):
 
 ```
-npx raybel@latest init
-npx raybel@latest add button
+npx yaypril@latest init
+npx yaypril@latest add button
 ```
 
 `init` sets up Tailwind, the `@/*` alias and the theme. Then import the theme once, in your layout. It already imports Tailwind.
 
 ```astro
 ---
-import "@/styles/raybel.css";
+import "@/styles/yaypril.css";
 import Button from "@/components/ui/button/Button.astro";
 ---
 
@@ -30,7 +30,7 @@ To retheme, edit the `:root` and `.dark` blocks in `src/styles/theme.css`. `<htm
 
 ```
 packages/components/   the components: the one source
-packages/cli/          the raybel command
+packages/cli/          the yaypril command
 apps/www/              the site and docs
 registry/              generated from the components, read by the command
 scripts/               registry build and convention checks

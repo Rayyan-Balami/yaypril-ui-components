@@ -18,15 +18,15 @@ const card = definePrimitive({
 });
 
 createParts(card, {
-  root: "rb-card",
-  action: "rb-card-action",
-  content: "rb-card-content",
+  root: "yp-card",
+  action: "yp-card-action",
+  content: "yp-card-content",
   description: {
-    tag: "rb-card-description",
+    tag: "yp-card-description",
     target: wrappedChild("p"),
     display: "contents",
   },
-  footer: "rb-card-footer",
-  header: "rb-card-header",
-  title: "rb-card-title",
+  footer: "yp-card-footer",
+  header: "yp-card-header",
+  title: "yp-card-title",
 });

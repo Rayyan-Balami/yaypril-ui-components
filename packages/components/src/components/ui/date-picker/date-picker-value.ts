@@ -101,4 +101,4 @@ const datePickerValue = definePrimitive({
   }),
 });
 
-createParts(datePickerValue, { root: "rb-date-picker-value" });
+createParts(datePickerValue, { root: "yp-date-picker-value" });

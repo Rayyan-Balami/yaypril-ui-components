@@ -10,11 +10,11 @@ const { class: className, ...rest } = Astro.props;
 
 {/* An arrow, unless something else is put inside. Screen readers skip it. */}
 <li class="flex" role="presentation" aria-hidden="true">
-	<rb-breadcrumb-separator
+	<yp-breadcrumb-separator
 		data-slot="breadcrumb-separator"
 		class={cn("block select-none opacity-60 [&_svg]:size-3.5", className)}
 		{...rest}
 	>
 		<slot><Icon name="caret-right" /></slot>
-	</rb-breadcrumb-separator>
+	</yp-breadcrumb-separator>
 </li>

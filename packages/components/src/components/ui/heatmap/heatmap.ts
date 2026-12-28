@@ -286,15 +286,15 @@ const heatmap = definePrimitive({
 });
 
 createParts(heatmap, {
-  root: "rb-heatmap",
-  grid: "rb-heatmap-grid",
-  cell: "rb-heatmap-cell",
-  gap: "rb-heatmap-gap",
-  legend: "rb-heatmap-legend",
+  root: "yp-heatmap",
+  grid: "yp-heatmap-grid",
+  cell: "yp-heatmap-cell",
+  gap: "yp-heatmap-gap",
+  legend: "yp-heatmap-legend",
   step: {
-    tag: "rb-heatmap-step",
+    tag: "yp-heatmap-step",
     target: wrappedChild("button"),
     display: "contents",
   },
-  readout: "rb-heatmap-readout",
+  readout: "yp-heatmap-readout",
 });

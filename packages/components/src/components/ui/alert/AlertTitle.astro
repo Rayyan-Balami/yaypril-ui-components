@@ -7,10 +7,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<rb-alert-title
+<yp-alert-title
 	data-slot="alert-title"
 	class={cn("block font-medium leading-snug", className)}
 	{...rest}
 >
 	<slot />
-</rb-alert-title>
+</yp-alert-title>

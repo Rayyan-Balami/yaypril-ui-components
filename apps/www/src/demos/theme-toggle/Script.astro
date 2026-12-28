@@ -16,7 +16,7 @@ type Toggle = HTMLElement & {
 };
 
 for (const demo of document.querySelectorAll('[data-demo="theme-set"]')) {
-	const toggle = demo.querySelector<Toggle>("rb-theme-toggle");
+	const toggle = demo.querySelector<Toggle>("yp-theme-toggle");
 	for (const button of demo.querySelectorAll<HTMLElement>(
 		"[data-theme-choice]",
 	))

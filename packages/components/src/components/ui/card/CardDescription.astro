@@ -7,7 +7,7 @@ type Props = HTMLAttributes<"p">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<rb-card-description class="contents">
+<yp-card-description class="contents">
 	<p
 		data-slot="card-description"
 		class={cn("col-start-1 text-sm text-muted-foreground", className)}
@@ -15,4 +15,4 @@ const { class: className, ...rest } = Astro.props;
 	>
 		<slot />
 	</p>
-</rb-card-description>
+</yp-card-description>

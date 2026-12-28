@@ -7,7 +7,7 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<rb-input-group-text
+<yp-input-group-text
 	data-slot="input-group-text"
 	class={cn(
 		// The same size as the text typed beside it, from the variable fields use.
@@ -17,7 +17,7 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</rb-input-group-text>
+</yp-input-group-text>
 
 <script>
 import "./input-group";

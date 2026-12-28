@@ -10,5 +10,5 @@ const datePickerHeader = definePrimitive({
 });
 
 createParts(datePickerHeader, {
-  root: "rb-date-picker-header",
+  root: "yp-date-picker-header",
 });

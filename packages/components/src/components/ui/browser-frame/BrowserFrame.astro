@@ -12,7 +12,7 @@ const { url, class: className, ...rest } = Astro.props;
 ---
 
 {/* A browser window around a screenshot or video. Pure markup: wrap it in a LightboxTrigger to make it open large. data-fluid tells the Lightbox it resizes to its width (its header is in cqw), so the Lightbox lays it out at the enlarged size instead of scaling it, which would thicken every border in it. */}
-<rb-browser-frame
+<yp-browser-frame
 	data-fluid
 	class={cn(
 		"@container block max-w-full overflow-hidden [contain-intrinsic-inline-size:36rem] rounded-md border border-border bg-card",
@@ -22,7 +22,7 @@ const { url, class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	{/* The header is drawn in cqw (1cqw is 1% of the frame's width) from a 1203px wide window, so it scales with the screenshot instead of keeping a fixed height. Each icon has its own size: the glyphs fill their 24px boxes differently (a plus is 14px across, a shield 22px tall), so equal boxes would look unequal. */}
-	<rb-browser-frame-header
+	<yp-browser-frame-header
 		data-part="header"
 		aria-hidden="true"
 		class="grid h-[4.3cqw] grid-cols-[1fr_55.4cqw_1fr] items-center border-b border-border px-[1.8cqw] text-muted-foreground"
@@ -52,9 +52,9 @@ const { url, class: className, ...rest } = Astro.props;
 			<Icon name="plus" class="size-[1.9cqw]" />
 			<Icon name="copy" class="size-[1.5cqw]" />
 		</div>
-	</rb-browser-frame-header>
+	</yp-browser-frame-header>
 	<slot />
-</rb-browser-frame>
+</yp-browser-frame>
 
 <script>
 import "./browser-frame";

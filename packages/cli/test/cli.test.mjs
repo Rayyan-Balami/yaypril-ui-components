@@ -14,7 +14,7 @@ import {
 import { collect, packagesOf, write } from "../src/registry.mjs";
 
 const registry = fileURLToPath(new URL("../../../registry", import.meta.url));
-const temp = () => mkdtempSync(join(tmpdir(), "raybel-"));
+const temp = () => mkdtempSync(join(tmpdir(), "yaypril-"));
 const item = (path, content = "new", name = "a") => ({
   name,
   files: [{ path, content }],

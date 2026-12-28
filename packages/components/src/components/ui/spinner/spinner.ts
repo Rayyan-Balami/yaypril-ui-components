@@ -10,5 +10,5 @@ const spinner = definePrimitive({
 });
 
 createParts(spinner, {
-  root: "rb-spinner",
+  root: "yp-spinner",
 });

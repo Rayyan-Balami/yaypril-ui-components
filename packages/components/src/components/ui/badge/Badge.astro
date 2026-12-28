@@ -14,11 +14,11 @@ const Tag = href ? "a" : "span";
 const classes = badgeVariants({ variant, class: className });
 ---
 
-<rb-badge class="contents">
+<yp-badge class="contents">
 	<Tag data-slot="badge" href={href} class={classes} {...rest}>
 		<slot />
 	</Tag>
-</rb-badge>
+</yp-badge>
 
 <script>
 import "./badge";

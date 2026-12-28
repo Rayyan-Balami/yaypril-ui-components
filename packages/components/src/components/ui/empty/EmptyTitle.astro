@@ -7,10 +7,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<rb-empty-title
+<yp-empty-title
 	data-slot="empty-title"
 	class={cn("block text-base font-semibold", className)}
 	{...rest}
 >
 	<slot />
-</rb-empty-title>
+</yp-empty-title>

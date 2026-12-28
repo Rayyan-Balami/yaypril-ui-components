@@ -18,19 +18,19 @@ const breadcrumb = definePrimitive({
 });
 
 createParts(breadcrumb, {
-  root: "rb-breadcrumb",
-  ellipsis: "rb-breadcrumb-ellipsis",
-  item: "rb-breadcrumb-item",
+  root: "yp-breadcrumb",
+  ellipsis: "yp-breadcrumb-ellipsis",
+  item: "yp-breadcrumb-item",
   link: {
-    tag: "rb-breadcrumb-link",
+    tag: "yp-breadcrumb-link",
     target: wrappedChild("a"),
     display: "contents",
   },
   list: {
-    tag: "rb-breadcrumb-list",
+    tag: "yp-breadcrumb-list",
     target: wrappedChild("ol"),
     display: "contents",
   },
-  page: "rb-breadcrumb-page",
-  separator: "rb-breadcrumb-separator",
+  page: "yp-breadcrumb-page",
+  separator: "yp-breadcrumb-separator",
 });

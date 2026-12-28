@@ -4,7 +4,7 @@ import { dirname, join, resolve, sep } from "node:path";
 
 /** Where components come from unless --registry says otherwise. */
 export const DEFAULT_REGISTRY =
-  "https://raw.githubusercontent.com/Rayyan-Balami/raybel-ui/main/registry";
+  "https://raw.githubusercontent.com/Rayyan-Balami/yaypril-ui/main/registry";
 
 const NAME = /^[a-z0-9-]+$/;
 const PACKAGE = /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/;
@@ -47,7 +47,7 @@ export async function collect(registry, names) {
       `Unknown component: ${unknown.join(", ")}. ${
         close.length
           ? `Did you mean ${close.join(", ")}?`
-          : 'Run "raybel list" to see them.'
+          : 'Run "yaypril list" to see them.'
       }`,
     );
   }

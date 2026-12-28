@@ -198,4 +198,4 @@ const comboboxPopup = definePrimitive({
   }),
 });
 
-createParts(comboboxPopup, { root: "rb-combobox-popup" });
+createParts(comboboxPopup, { root: "yp-combobox-popup" });

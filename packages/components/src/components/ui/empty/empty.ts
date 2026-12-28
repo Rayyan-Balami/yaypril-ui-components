@@ -17,14 +17,14 @@ const empty = definePrimitive({
 });
 
 createParts(empty, {
-  root: "rb-empty",
-  content: "rb-empty-content",
+  root: "yp-empty",
+  content: "yp-empty-content",
   description: {
-    tag: "rb-empty-description",
+    tag: "yp-empty-description",
     target: wrappedChild("p"),
     display: "contents",
   },
-  header: "rb-empty-header",
-  media: "rb-empty-media",
-  title: "rb-empty-title",
+  header: "yp-empty-header",
+  media: "yp-empty-media",
+  title: "yp-empty-title",
 });

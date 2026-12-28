@@ -30,7 +30,7 @@
     },
     {
       "path": "components/ui/command/CommandFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Kbd from \"@/components/ui/kbd/Kbd.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { commandInsetClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst hint = \"flex items-center gap-1.5\";\n---\n\n{/* A strip under the list, with the keys that work there. Hidden on touch screens, which have none. */}\n<rb-command-footer\n\tdata-slot=\"command-footer\"\n\tclass={cn(\n\t\t\"flex flex-wrap items-center gap-4 pt-2 pb-3 text-xs text-muted-foreground pointer-coarse:hidden\",\n\t\tcommandInsetClass,\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot>\n\t\t<span class={hint}>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow up\">↑</Kbd>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow down\">↓</Kbd>\n\t\t\tto move\n\t\t</span>\n\t\t<span class={hint}><Kbd size=\"sm\" aria-label=\"Enter\">↵</Kbd> to open</span>\n\t\t<span class={hint}><Kbd size=\"sm\">Esc</Kbd> to close</span>\n\t</slot>\n</rb-command-footer>\n\n<script>\nimport \"./command\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Kbd from \"@/components/ui/kbd/Kbd.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { commandInsetClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst hint = \"flex items-center gap-1.5\";\n---\n\n{/* A strip under the list, with the keys that work there. Hidden on touch screens, which have none. */}\n<yp-command-footer\n\tdata-slot=\"command-footer\"\n\tclass={cn(\n\t\t\"flex flex-wrap items-center gap-4 pt-2 pb-3 text-xs text-muted-foreground pointer-coarse:hidden\",\n\t\tcommandInsetClass,\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot>\n\t\t<span class={hint}>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow up\">↑</Kbd>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow down\">↓</Kbd>\n\t\t\tto move\n\t\t</span>\n\t\t<span class={hint}><Kbd size=\"sm\" aria-label=\"Enter\">↵</Kbd> to open</span>\n\t\t<span class={hint}><Kbd size=\"sm\">Esc</Kbd> to close</span>\n\t</slot>\n</yp-command-footer>\n\n<script>\nimport \"./command\";\n</script>\n"
     },
     {
       "path": "components/ui/command/CommandGroup.astro",
@@ -78,7 +78,7 @@
     },
     {
       "path": "components/ui/command/command.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The strip of key hints under a Command's list. */\nconst commandFooter = definePrimitive({\n  name: \"command-footer\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(commandFooter, {\n  root: \"rb-command-footer\",\n});\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The strip of key hints under a Command's list. */\nconst commandFooter = definePrimitive({\n  name: \"command-footer\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(commandFooter, {\n  root: \"yp-command-footer\",\n});\n"
     },
     {
       "path": "components/ui/command/variants.ts",

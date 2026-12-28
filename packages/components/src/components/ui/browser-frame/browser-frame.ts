@@ -10,6 +10,6 @@ const browserFrame = definePrimitive({
 });
 
 createParts(browserFrame, {
-  root: "rb-browser-frame",
-  header: "rb-browser-frame-header",
+  root: "yp-browser-frame",
+  header: "yp-browser-frame-header",
 });

@@ -28,6 +28,6 @@ const table = definePrimitive({
 });
 
 createParts(table, {
-  root: { tag: "rb-table", target: wrappedChild("table"), display: "contents" },
-  scroller: "rb-table-scroller",
+  root: { tag: "yp-table", target: wrappedChild("table"), display: "contents" },
+  scroller: "yp-table-scroller",
 });

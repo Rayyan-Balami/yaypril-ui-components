@@ -172,4 +172,4 @@ const datePickerCalendar = definePrimitive({
   }),
 });
 
-createParts(datePickerCalendar, { root: "rb-date-picker-calendar" });
+createParts(datePickerCalendar, { root: "yp-date-picker-calendar" });

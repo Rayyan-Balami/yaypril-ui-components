@@ -48,7 +48,7 @@ const writers: Record<string, (tag: string) => string> = {
     const name = attribute(tag, "item");
     const files = [...needs(name), name].flatMap((n) => item(n).files);
     return [
-      fence("bash", `npx raybel@latest add ${name}`),
+      fence("bash", `npx yaypril@latest add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
     ].join("\n\n");
   },

@@ -10,7 +10,7 @@ const avatarBadge = definePrimitive({
 });
 
 createParts(avatarBadge, {
-  root: "rb-avatar-badge",
+  root: "yp-avatar-badge",
 });
 
 /** Avatars that overlap, with a count of the rest. */
@@ -22,6 +22,6 @@ const avatarGroup = definePrimitive({
 });
 
 createParts(avatarGroup, {
-  root: "rb-avatar-group",
-  count: "rb-avatar-group-count",
+  root: "yp-avatar-group",
+  count: "yp-avatar-group-count",
 });

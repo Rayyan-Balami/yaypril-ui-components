@@ -30,7 +30,7 @@ const {
 const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 ---
 
-<rb-heatmap-legend
+<yp-heatmap-legend
 	data-slot="heatmap-legend"
 	class={cn(
 		"inline-flex items-center text-xs text-muted-foreground",
@@ -41,7 +41,7 @@ const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 >
 	<span class="me-1">{less}</span>
 	{steps.map((level) => (
-		<rb-heatmap-step value={level} class="contents">
+		<yp-heatmap-step value={level} class="contents">
 			<button
 				type="button"
 				data-slot="heatmap-step"
@@ -56,7 +56,7 @@ const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 				)}
 				style={`--heat:${heatmapHeat(level, levels)}`}
 			/>
-		</rb-heatmap-step>
+		</yp-heatmap-step>
 	))}
 	<span class="ms-1">{more}</span>
-</rb-heatmap-legend>
+</yp-heatmap-legend>

@@ -24,7 +24,7 @@ import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
 
 ```txt
 CopyButton
-└─ <rb-copy-button>     copies the text, carries data-copied
+└─ <yp-copy-button>     copies the text, carries data-copied
    └─ Button            your classes and attributes land here
       └─ copy and check icons, or your content
 ```
@@ -54,7 +54,7 @@ Your content replaces both icons, so add them back and switch them with `in-data
 ## Styling
 
 <Table head={["Attribute", "On", "When"]} rows={[
-  ["data-copied", "rb-copy-button", "For two seconds after a copy."],
+  ["data-copied", "yp-copy-button", "For two seconds after a copy."],
 ]} />
 
 ## Keyboard and accessibility
@@ -68,7 +68,7 @@ The `label` prop is the accessible name. Without it the button is named by its t
 
 ## Events
 
-Listen on the `rb-copy-button` element around the button. The event does not bubble.
+Listen on the `yp-copy-button` element around the button. The event does not bubble.
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["copy", "value", "The text is on the clipboard."],

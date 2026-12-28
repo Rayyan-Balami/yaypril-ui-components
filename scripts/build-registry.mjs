@@ -1,5 +1,5 @@
 /**
- * Writes registry/: one JSON file per installable item, which the raybel command copies into a
+ * Writes registry/: one JSON file per installable item, which the yaypril command copies into a
  * project. An item's files are its source; what it depends on is read from their imports, so there is
  * no list to keep by hand. With --check, fails when registry/ no longer matches the source.
  */

@@ -14,7 +14,7 @@ function own<T extends HTMLElement = HTMLElement>(
   selector: string,
 ): T | undefined {
   return [...root.querySelectorAll<T>(selector)].find(
-    (el) => el.parentElement?.closest("rb-lightbox") === root,
+    (el) => el.parentElement?.closest("yp-lightbox") === root,
   );
 }
 

@@ -8,7 +8,7 @@ const { variant = "link", size = "xs", ...rest } = Astro.props;
 ---
 
 {/* Opens a `collapsible` CodeBlockContent. Its footer hides when the code already fits. */}
-<rb-code-block-expand class="contents">
+<yp-code-block-expand class="contents">
 	<Button
 		{...rest}
 		variant={variant}
@@ -19,4 +19,4 @@ const { variant = "link", size = "xs", ...rest } = Astro.props;
 		<span class="in-aria-expanded:hidden">Show more</span>
 		<span class="hidden in-aria-expanded:inline">Show less</span>
 	</Button>
-</rb-code-block-expand>
+</yp-code-block-expand>

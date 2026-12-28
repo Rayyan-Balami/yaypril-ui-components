@@ -8,13 +8,13 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds DialogTitle and DialogDescription. */}
-<rb-dialog-header
+<yp-dialog-header
 	data-slot="dialog-header"
 	class={cn("flex flex-col gap-1.5 text-start", className)}
 	{...rest}
 >
 	<slot />
-</rb-dialog-header>
+</yp-dialog-header>
 
 <script>
 import "./dialog";

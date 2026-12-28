@@ -9,7 +9,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Stands for the pages left out of a long trail. */}
-<rb-breadcrumb-ellipsis
+<yp-breadcrumb-ellipsis
 	data-slot="breadcrumb-ellipsis"
 	class={cn(
 		"flex size-5 items-center justify-center [&_svg]:size-4",
@@ -19,4 +19,4 @@ const { class: className, ...rest } = Astro.props;
 >
 	<Icon name="dots-three" />
 	<span class="sr-only">More pages</span>
-</rb-breadcrumb-ellipsis>
+</yp-breadcrumb-ellipsis>

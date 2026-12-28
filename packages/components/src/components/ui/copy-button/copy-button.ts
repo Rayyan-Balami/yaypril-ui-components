@@ -45,4 +45,4 @@ const copyButton = definePrimitive({
   }),
 });
 
-createParts(copyButton, { root: "rb-copy-button" });
+createParts(copyButton, { root: "yp-copy-button" });

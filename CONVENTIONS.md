@@ -29,7 +29,7 @@ packages/components/src/components/ui/<name>/
   <topic>.ts             any other shared code, named for what it holds: heatmap/scale.ts
 ```
 
-The kit is not installed as a package: the `raybel` command copies a folder into the user's `src/`, so `@/components/ui/…` is the path both here and there.
+The kit is not installed as a package: the `yaypril` command copies a folder into the user's `src/`, so `@/components/ui/…` is the path both here and there.
 
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
@@ -78,7 +78,7 @@ The markup is the interface between a component, UI-SDK, and anyone styling it.
 | `data-open`, `data-checked`, `data-highlighted`, `data-selected` | State UI-SDK writes. Style with `data-open:`, `data-checked:`, and the rest.                                                       |                               |
 | `--anchor-width`, `--available-height`                           | Popup size hooks from UI-SDK.                                                                                                      |                               |
 
-Where an `rb-` element wraps a native one (`<kbd>`, `<img>`, `<table>`, a list, a link or a paragraph), `class` and the other attributes go on the native element.
+Where an `yp-` element wraps a native one (`<kbd>`, `<img>`, `<table>`, a list, a link or a paragraph), `class` and the other attributes go on the native element.
 
 Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it. Calendar weeks keep the SDK table layout.
 
@@ -94,10 +94,10 @@ const card = definePrimitive({
   slots: (slot) => ({ root: slot({}), title: slot({}) }),
 });
 
-createParts(card, { root: "rb-card", title: "rb-card-title" });
+createParts(card, { root: "yp-card", title: "yp-card-title" });
 ```
 
-- `name` is the folder's name. It prefixes each part's `data-slot` (`card-title`), and the tags are `rb-<name>` and `rb-<name>-<part>`. Write the `data-slot` in the markup too, so the part is styled before the script runs.
+- `name` is the folder's name. It prefixes each part's `data-slot` (`card-title`), and the tags are `yp-<name>` and `yp-<name>-<part>`. Write the `data-slot` in the markup too, so the part is styled before the script runs.
 - Every part is a slot. A part that needs a native element (`p`, `ol`, `a`, `img`) wraps it: `{ tag, target: wrappedChild("p"), display: "contents" }`. A part that wraps a `<Button>` uses `target: wrappedButton`, which reaches past `<ui-button>` to the button itself. Table rows and cells stay native: the HTML parser allows no other element inside a table.
 - What a component knows is `state`; what it does is `api`. A slot turns state into attributes (`attrs`) and input into calls (`press`, `on`). Never set an attribute or add a click listener by hand where a slot can.
 - What comes from markup is an `option`, or a part's `prop`. A change people should hear about goes through `createChange`, which fires `<key>change` and lets it be cancelled.
@@ -106,8 +106,8 @@ createParts(card, { root: "rb-card", title: "rb-card-title" });
 - Reach for the core's helpers first: `announce`, `isRTL`, `elements`, `createPreference`, `createLocalStorage`.
 - Durations live in CSS only. To wait for an exit, wait on `el.getAnimations()`; never a timer of your own.
 - Script state that styles depend on is a presence attribute (`data-closing`), not a class.
-- Behaviour a UI-SDK component needs from us (the combobox's anchor and label, the date picker's trigger text) is a primitive too: a hidden `rb-` element placed last inside it, whose `bind` wires `el.parentElement` and returns the cleanup.
-- Methods listed in `createParts`' `api` are on `element.api`: `document.querySelector("rb-lightbox").api.next()`.
+- Behaviour a UI-SDK component needs from us (the combobox's anchor and label, the date picker's trigger text) is a primitive too: a hidden `yp-` element placed last inside it, whose `bind` wires `el.parentElement` and returns the cleanup.
+- Methods listed in `createParts`' `api` are on `element.api`: `document.querySelector("yp-lightbox").api.next()`.
 
 ## Styling
 

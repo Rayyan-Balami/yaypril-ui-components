@@ -10,5 +10,5 @@ const skeleton = definePrimitive({
 });
 
 createParts(skeleton, {
-  root: "rb-skeleton",
+  root: "yp-skeleton",
 });

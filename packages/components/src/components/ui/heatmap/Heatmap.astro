@@ -59,7 +59,7 @@ const grid = cn(
 const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows:repeat(${rows},auto)`;
 ---
 
-<rb-heatmap
+<yp-heatmap
 	id={id}
 	data-slot="heatmap"
 	rows={rows}
@@ -71,7 +71,7 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 	{...rest}
 >
 	{interactive ? (
-		<rb-heatmap-grid
+		<yp-heatmap-grid
 			data-slot="heatmap-grid"
 			role="application"
 			aria-label={ariaLabel}
@@ -80,10 +80,10 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 		>
 			{cells.map((c, index) => {
 				if (c.value === null)
-					return <rb-heatmap-gap data-slot="heatmap-gap"></rb-heatmap-gap>;
+					return <yp-heatmap-gap data-slot="heatmap-gap"></yp-heatmap-gap>;
 				const level = heatmapLevel(c.value, top, levels);
 				return (
-					<rb-heatmap-cell
+					<yp-heatmap-cell
 						data-slot="heatmap-cell"
 						data-level={level}
 						value={index}
@@ -91,12 +91,12 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 						label={("label" in c && c.label) || String(c.value)}
 						class={heatmapCellClass}
 						style={`--heat:${heatmapHeat(level, levels)}`}
-					></rb-heatmap-cell>
+					></yp-heatmap-cell>
 				);
 			})}
-		</rb-heatmap-grid>
+		</yp-heatmap-grid>
 	) : (
-		<rb-heatmap-grid
+		<yp-heatmap-grid
 			data-slot="heatmap-grid"
 			role="img"
 			aria-label={ariaLabel}
@@ -105,10 +105,10 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 		>
 			{cells.map((c, index) => {
 				if (c.value === null)
-					return <rb-heatmap-gap data-slot="heatmap-gap"></rb-heatmap-gap>;
+					return <yp-heatmap-gap data-slot="heatmap-gap"></yp-heatmap-gap>;
 				const level = heatmapLevel(c.value, top, levels);
 				return (
-					<rb-heatmap-cell
+					<yp-heatmap-cell
 						data-slot="heatmap-cell"
 						data-level={level}
 						value={index}
@@ -116,16 +116,16 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 						title={"label" in c ? c.label : undefined}
 						class={heatmapCellClass}
 						style={`--heat:${heatmapHeat(level, levels)}`}
-					></rb-heatmap-cell>
+					></yp-heatmap-cell>
 				);
 			})}
-		</rb-heatmap-grid>
+		</yp-heatmap-grid>
 	)}
 	<slot name="legend" />
 	{interactive && (
 		<>
 			{/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: This element cannot take focus. */}
-			<rb-heatmap-readout
+			<yp-heatmap-readout
 				data-slot="heatmap-readout"
 				data-state="closed"
 				aria-hidden="true"
@@ -134,10 +134,10 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 					"pointer-events-none absolute top-0 left-0 tabular-nums",
 					"opacity-0 transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none data-[state=open]:opacity-100",
 				)}
-			></rb-heatmap-readout>
+			></yp-heatmap-readout>
 		</>
 	)}
-</rb-heatmap>
+</yp-heatmap>
 
 <script>
 import "./heatmap";

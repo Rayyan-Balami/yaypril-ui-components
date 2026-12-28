@@ -3,8 +3,8 @@
 /** The element that gets enlarged: the trigger's content, not the button around it. */
 export function contentOf(trigger: HTMLElement): HTMLElement {
   const child = trigger.firstElementChild as HTMLElement | null;
-  // <rb-image> has no box of its own: the picture inside it is what gets enlarged.
-  const picture = child?.matches("rb-image")
+  // <yp-image> has no box of its own: the picture inside it is what gets enlarged.
+  const picture = child?.matches("yp-image")
     ? (child.firstElementChild as HTMLElement | null)
     : child;
   return picture ?? trigger;
@@ -66,7 +66,7 @@ export function createThumbnails(
 ) {
   // Each button is wrapped in its part, which marks the current one and picks it on press.
   const thumbs = triggers.map((trigger, i) => {
-    const item = document.createElement("rb-lightbox-item-trigger");
+    const item = document.createElement("yp-lightbox-item-trigger");
     item.setAttribute("value", String(i));
     const thumb = button.cloneNode(true) as HTMLElement;
     thumb.setAttribute("aria-label", labelOf(trigger, `Item ${i + 1}`));

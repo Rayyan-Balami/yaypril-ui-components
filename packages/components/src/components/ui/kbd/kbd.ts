@@ -10,7 +10,7 @@ const kbd = definePrimitive({
 });
 
 createParts(kbd, {
-  root: { tag: "rb-kbd", target: wrappedChild("kbd"), display: "contents" },
+  root: { tag: "yp-kbd", target: wrappedChild("kbd"), display: "contents" },
 });
 
 /** Several keys pressed together. */
@@ -23,7 +23,7 @@ const kbdGroup = definePrimitive({
 
 createParts(kbdGroup, {
   root: {
-    tag: "rb-kbd-group",
+    tag: "yp-kbd-group",
     target: wrappedChild("kbd"),
     display: "contents",
   },

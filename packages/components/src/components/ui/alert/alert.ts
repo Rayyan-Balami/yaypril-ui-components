@@ -15,8 +15,8 @@ const alert = definePrimitive({
 });
 
 createParts(alert, {
-  root: "rb-alert",
-  action: "rb-alert-action",
-  description: "rb-alert-description",
-  title: "rb-alert-title",
+  root: "yp-alert",
+  action: "yp-alert-action",
+  description: "yp-alert-description",
+  title: "yp-alert-title",
 });

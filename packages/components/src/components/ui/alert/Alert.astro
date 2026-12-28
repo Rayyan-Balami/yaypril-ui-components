@@ -11,7 +11,7 @@ type Props = HTMLAttributes<"div"> & {
 const { variant = "default", class: className, ...rest } = Astro.props;
 ---
 
-<rb-alert
+<yp-alert
 	data-slot="alert"
 	role="alert"
 	class={cn(
@@ -23,7 +23,7 @@ const { variant = "default", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</rb-alert>
+</yp-alert>
 
 <script>
 import "./alert";
