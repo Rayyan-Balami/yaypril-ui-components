@@ -14,7 +14,9 @@
   ],
   "compilerOptions": {
     "paths": {
-      "@/*": ["../../packages/components/src/*"]
+      "@/*": ["../../packages/components/src/*"],
+      // Their entry file expects a type error that .astro support has fixed, so it is skipped.
+      "@vercel/*/astro": ["./node_modules/@vercel/*/dist/astro/index.astro"]
     }
   }
 }

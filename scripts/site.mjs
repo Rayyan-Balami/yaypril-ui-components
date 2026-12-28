@@ -9,6 +9,9 @@ export const ORIGIN = "http://yaypril.test";
 /** Answers a request that Playwright caught with the file the site has for it. */
 export function serve(route) {
   const { pathname } = new URL(route.request().url());
+  // Vercel adds its analytics scripts when it hosts the site.
+  if (pathname.startsWith("/_vercel/"))
+    return route.fulfill({ contentType: "text/javascript", body: "" });
   const file = join(SITE, decodeURIComponent(pathname));
   if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
   return route.fulfill({

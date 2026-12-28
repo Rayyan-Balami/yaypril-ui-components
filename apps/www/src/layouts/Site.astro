@@ -1,5 +1,7 @@
 ---
 import "../styles/site.css";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import Toaster from "@/components/ui/toast/Toaster.astro";
 import Footer from "../components/site/Footer.astro";
 import Head from "../components/site/Head.astro";
@@ -44,6 +46,9 @@ const { title, description, noindex, schema, image } = Astro.props;
 			<Footer />
 		</div>
 		<Toaster />
+		{/* Visits and loading times, shown in the Vercel dashboard. */}
+		<Analytics />
+		<SpeedInsights />
 	</body>
 </html>
 
