@@ -7,7 +7,7 @@
   "author": "Rayyan Balami",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rayyan-Balami/yaypril-ui.git",
+    "url": "git+https://github.com/Rayyan-Balami/yaypril-ui-components.git",
     "directory": "packages/cli"
   },
   "keywords": [

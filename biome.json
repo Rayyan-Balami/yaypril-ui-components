@@ -20,7 +20,7 @@
     }
   },
   "tailwind": {
-    "stylesheet": "./packages/components/src/styles/yaypril.css"
+    "stylesheet": "./packages/components/src/styles/globals.css"
   },
   "linter": {
     "enabled": true,

@@ -110,7 +110,7 @@ async function main() {
     console.log(`
 Done. Import the styles once, in your layout:
 
-  import "@/styles/yaypril.css";
+  import "@/styles/globals.css";
 
 It already imports Tailwind and the fonts. Change them in src/styles/theme.css.${todo ? `\n\n${todo}` : ""}`);
     return;

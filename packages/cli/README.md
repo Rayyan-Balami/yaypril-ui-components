@@ -1,6 +1,6 @@
 # yaypril
 
-Copies [yaypril-ui](https://github.com/Rayyan-Balami/yaypril-ui) components into your Astro project. You own the code.
+Copies [yaypril-ui](https://github.com/Rayyan-Balami/yaypril-ui-components) components into your Astro project. You own the code.
 
 ```
 npx yaypril@latest init

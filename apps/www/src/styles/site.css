@@ -1,4 +1,4 @@
-@import "../../../../packages/components/src/styles/yaypril.css";
+@import "../../../../packages/components/src/styles/globals.css";
 
 /* The kit lives outside this app, so Tailwind is told to read its classes too. */
 @source "../../../../packages/components/src";

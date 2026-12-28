@@ -15,7 +15,7 @@ npx yaypril@latest add button
 
 ```astro
 ---
-import "@/styles/yaypril.css";
+import "@/styles/globals.css";
 import Button from "@/components/ui/button/Button.astro";
 ---
 
