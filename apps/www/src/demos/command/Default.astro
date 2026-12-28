@@ -6,6 +6,7 @@ import CommandGroupLabel from "@/components/ui/command/CommandGroupLabel.astro";
 import CommandInput from "@/components/ui/command/CommandInput.astro";
 import CommandItem from "@/components/ui/command/CommandItem.astro";
 import CommandItemIcon from "@/components/ui/command/CommandItemIcon.astro";
+import CommandItemText from "@/components/ui/command/CommandItemText.astro";
 import CommandList from "@/components/ui/command/CommandList.astro";
 import CommandSeparator from "@/components/ui/command/CommandSeparator.astro";
 import CommandShortcut from "@/components/ui/command/CommandShortcut.astro";
@@ -20,15 +21,15 @@ import Icon from "@/components/ui/icon/Icon.astro";
 			<CommandGroupLabel>Suggestions</CommandGroupLabel>
 			<CommandItem value="calendar">
 				<CommandItemIcon><Icon name="calendar" /></CommandItemIcon>
-				Calendar
+				<CommandItemText>Calendar</CommandItemText>
 			</CommandItem>
 			<CommandItem value="notifications" keywords="alerts">
 				<CommandItemIcon><Icon name="bell" /></CommandItemIcon>
-				Notifications
+				<CommandItemText>Notifications</CommandItemText>
 			</CommandItem>
 			<CommandItem value="share" disabled>
 				<CommandItemIcon><Icon name="share" /></CommandItemIcon>
-				Share
+				<CommandItemText>Share</CommandItemText>
 			</CommandItem>
 		</CommandGroup>
 		<CommandSeparator />
@@ -36,7 +37,7 @@ import Icon from "@/components/ui/icon/Icon.astro";
 			<CommandGroupLabel>Settings</CommandGroupLabel>
 			<CommandItem value="copy" shortcut="mod+b">
 				<CommandItemIcon><Icon name="copy" /></CommandItemIcon>
-				Copy link
+				<CommandItemText>Copy link</CommandItemText>
 				<CommandShortcut />
 			</CommandItem>
 		</CommandGroup>

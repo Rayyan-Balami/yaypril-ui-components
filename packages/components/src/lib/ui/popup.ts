@@ -42,6 +42,13 @@ export function listItemVariants(
   return cn(listItemBase, listItemVariant[variant], opts.class);
 }
 
+/** What matched a search is bold, not the browser's yellow. */
+export const matchClass =
+  "[&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit";
+
+/** A row's text. */
+export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
+
 /** Shared label chrome for list groups. */
 export const listGroupLabelClass =
   "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground select-none";

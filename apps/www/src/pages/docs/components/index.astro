@@ -1,14 +1,15 @@
 ---
 import PageHeader from "../../../components/docs/PageHeader.astro";
 import Docs from "../../../layouts/Docs.astro";
-import { href, navigation } from "../../../lib/nav";
+import { componentGroups, href } from "../../../lib/nav";
 
-const groups = (await navigation()).filter(
-	(group) => group.name !== "Getting started",
-);
+const groups = await componentGroups();
 ---
 
-<Docs title="Components" description="Every component in yaypril/ui.">
+<Docs
+	title="Components"
+	description="Every component in yaypril/ui, with live examples, props and keyboard support: buttons, forms, overlays, navigation and more."
+>
 	<article class="prose">
 		<PageHeader
 			title="Components"

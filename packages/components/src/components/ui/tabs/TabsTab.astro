@@ -33,12 +33,14 @@ const {
 		type="button"
 		data-selected={defaultSelected || undefined}
 		class={cn(
-			"m-0 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-3 text-sm font-medium text-muted-foreground",
+			"m-0 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent px-3 text-sm font-medium text-muted-foreground",
 			"transition-[color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none hover:text-foreground data-selected:text-foreground",
 			"outline-none focus-visible:border-border-strong",
 			// The sliding indicator needs the script, so until then the tab carries the fill.
 			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:bg-card",
 			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:bg-muted",
+			// With the list's padding and border, as tall as a button.
+			"group-data-[variant=default]/tabs-list:h-7",
 			"group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:px-0",
 			"disabled:pointer-events-none disabled:opacity-40 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:size-4",
 			className,

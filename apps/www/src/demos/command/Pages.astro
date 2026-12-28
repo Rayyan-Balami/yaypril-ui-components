@@ -3,6 +3,7 @@ import Command from "@/components/ui/command/Command.astro";
 import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
 import CommandInput from "@/components/ui/command/CommandInput.astro";
 import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemText from "@/components/ui/command/CommandItemText.astro";
 import CommandList from "@/components/ui/command/CommandList.astro";
 import CommandPage from "@/components/ui/command/CommandPage.astro";
 ---
@@ -12,13 +13,23 @@ import CommandPage from "@/components/ui/command/CommandPage.astro";
 	<CommandEmpty />
 	<CommandList>
 		<CommandPage>
-			<CommandItem value="theme" page="theme">Change theme</CommandItem>
-			<CommandItem value="sign-out">Sign out</CommandItem>
+			<CommandItem value="theme" page="theme">
+				<CommandItemText>Change theme</CommandItemText>
+			</CommandItem>
+			<CommandItem value="sign-out">
+				<CommandItemText>Sign out</CommandItemText>
+			</CommandItem>
 		</CommandPage>
 		<CommandPage value="theme">
-			<CommandItem value="light">Light</CommandItem>
-			<CommandItem value="dark">Dark</CommandItem>
-			<CommandItem value="system">System</CommandItem>
+			<CommandItem value="light">
+				<CommandItemText>Light</CommandItemText>
+			</CommandItem>
+			<CommandItem value="dark">
+				<CommandItemText>Dark</CommandItemText>
+			</CommandItem>
+			<CommandItem value="system">
+				<CommandItemText>System</CommandItemText>
+			</CommandItem>
 		</CommandPage>
 	</CommandList>
 </Command>

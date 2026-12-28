@@ -1,0 +1,21 @@
+---
+import { type Framework, prompt } from "../../lib/frameworks";
+import CodePanel from "./CodePanel.astro";
+
+type Props = {
+	/** Registry item name. */
+	item: string;
+	/** The framework to add it to. */
+	framework: Framework;
+};
+const { item, framework } = Astro.props;
+---
+
+<CodePanel
+	title="Paste into Claude Code, Cursor or Codex"
+	icon="terminal"
+	code={prompt(item, framework)}
+	lang="md"
+	wrap
+	copyLabel="Copy prompt"
+/>

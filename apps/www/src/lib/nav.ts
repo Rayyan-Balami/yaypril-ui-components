@@ -17,6 +17,9 @@ const GROUPS = [
 export const href = (page: Page) =>
   page.id === "introduction" ? "/docs" : `/docs/${page.id}`;
 
+/** Whether a page documents a component. */
+export const isComponent = (page: Page) => page.id.startsWith("components/");
+
 /** Every page, grouped and in reading order. */
 export async function navigation() {
   const pages = await getCollection("docs");
@@ -31,3 +34,9 @@ export async function navigation() {
       ),
   })).filter((group) => group.pages.length);
 }
+
+/** The same, with only the pages that document a component. */
+export const componentGroups = async () =>
+  (await navigation())
+    .map(({ name, pages }) => ({ name, pages: pages.filter(isComponent) }))
+    .filter((group) => group.pages.length);

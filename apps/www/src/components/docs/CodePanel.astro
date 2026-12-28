@@ -1,0 +1,50 @@
+---
+import type { ComponentProps } from "astro/types";
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+type Content = ComponentProps<typeof CodeBlockContent>;
+type Props = {
+	/** The text shown and copied. */
+	code: string;
+	/** Highlighting language. */
+	lang: Content["lang"];
+	/** What the header says. */
+	title: string;
+	/** The icon before the title. */
+	icon: ComponentProps<typeof Icon>["name"];
+	/** Wraps long lines instead of scrolling sideways. */
+	wrap?: boolean;
+	/** What a screen reader says for the copy button. */
+	copyLabel?: string;
+};
+const { code, lang, title, icon, wrap, copyLabel } = Astro.props;
+---
+
+{/* A long piece of text under a title, cut short until Show more. */}
+<CodeBlock>
+	<CodeBlockHeader>
+		<CodeBlockTitle>
+			<Icon name={icon} slot="icon" />
+			{title}
+		</CodeBlockTitle>
+		<CodeBlockActions>
+			<CodeBlockCopyButton value={code} label={copyLabel} />
+		</CodeBlockActions>
+	</CodeBlockHeader>
+	<CodeBlockContent
+		code={code}
+		lang={lang}
+		wrap={wrap}
+		collapsible
+		class="max-h-40"
+	/>
+	<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+</CodeBlock>

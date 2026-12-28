@@ -1,6 +1,6 @@
 {
   "name": "input-group",
-  "title": "Input Group",
+  "title": "Input group",
   "description": "Places icons, text and buttons inside the border of an input or textarea.",
   "registryDependencies": [
     "button",

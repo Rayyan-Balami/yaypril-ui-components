@@ -26,6 +26,7 @@ import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import PackageCommand from "../components/docs/PackageCommand.astro";
 import Site from "../layouts/Site.astro";
+import { portedNames } from "../lib/frameworks";
 
 const activity = Array.from(
 	{ length: 20 * 7 },
@@ -37,12 +38,12 @@ const features = [
 		"Components are copied into your project. Change anything, with no version to fight.",
 	],
 	[
-		"Astro, and only Astro",
-		"Plain .astro files and small scripts. No framework islands to ship.",
+		"Works with your framework",
+		`A command for Astro. A ready prompt for ${portedNames("conjunction")}.`,
 	],
 	[
 		"Accessible behaviour",
-		"Keyboard, focus and screen reader support come from UI SDK custom elements.",
+		"Keyboard, focus and screen reader support come from UI SDK.",
 	],
 	[
 		"Ready for agents",
@@ -52,19 +53,20 @@ const features = [
 ---
 
 <Site
-	title="Astro components you own"
-	description="Accessible components for Astro that you copy into your project and own."
+	title="Tailwind CSS components you own"
+	schema={{ "@type": "WebSite", name: "yaypril/ui", url: Astro.site }}
+	description={`Accessible Tailwind CSS components for Astro, ${portedNames("conjunction")}. Copy the source with a command or an AI prompt, and own the code.`}
 >
 	<main id="content">
 		<section
 			class="mx-auto flex max-w-2xl flex-col items-center gap-5 py-16 text-center sm:py-24"
 		>
 			<h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-				Astro components you own
+				Components you own
 			</h1>
 			<p class="text-lg text-balance text-muted-foreground">
-				Accessible, themeable components for Astro and Tailwind. One command
-				copies the source into your project.
+				Accessible, themeable components for Tailwind CSS. Copy the source with
+				a command, or hand your coding agent a prompt.
 			</p>
 			<div class="flex flex-wrap justify-center gap-3">
 				<Button href="/docs/installation" size="lg">Get started</Button>

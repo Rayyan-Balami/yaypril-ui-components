@@ -82,6 +82,34 @@ const checkPattern = (element, pattern) =>
     await testing.checkPattern(el, name);
   }, pattern);
 
+/** The lightboxes that hold at least three items. */
+const lightboxGroup = (page, demos) =>
+  demos
+    .locator("yp-lightbox")
+    .filter({ has: page.locator("yp-lightbox-trigger").nth(2) });
+
+/** The page for an address that does not exist. */
+async function openNotFound() {
+  const opened = await open("button");
+  await opened.page.goto(`${ORIGIN}/404.html`);
+  return opened;
+}
+
+/** What matched a search is bold in the text's own colour, not the browser's yellow. */
+async function assertBold(mark) {
+  await mark.first().waitFor();
+  const style = await mark.first().evaluate((el) => {
+    const { backgroundColor, color, fontWeight } = getComputedStyle(el);
+    const parent = getComputedStyle(el.parentElement).color;
+    return { backgroundColor, fontWeight, inherits: color === parent };
+  });
+  assert.deepEqual(style, {
+    backgroundColor: "rgba(0, 0, 0, 0)",
+    fontWeight: "600",
+    inherits: true,
+  });
+}
+
 test("image: fades in once loaded", async () => {
   const { demos, done } = await open("image");
   const image = demos.locator('img[data-slot="image"]').first();
@@ -226,12 +254,195 @@ test("lightbox: a new item replaces the old at once, moving in from that side", 
   await done();
 });
 
+test("lightbox: a swipe during the last one's momentum still counts", async () => {
+  const { page, demos, done } = await open("lightbox");
+  const group = lightboxGroup(page, demos).first();
+  await group.locator("yp-lightbox-trigger button").first().click();
+  const content = page.locator("[data-part=content][data-shown]");
+  await content.waitFor();
+  const moves = await content.evaluate(async (el) => {
+    let count = 0;
+    document.addEventListener("indexchange", () => count++, true);
+    // Quick, gentle, then soft, each cutting off the coasting of the one before.
+    const swipes = [
+      [30, 80, 75, 70, 66, 62, 58, 54, 50, 46, 42, 39, 36, 33, 30, 27, 24],
+      [2, 5, 9, 12, 14, 14, 13, 12, 11, 10, 10, 9, 9, 8, 8, 7, 7],
+      [1, 3, 5, 7, 8, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1],
+    ];
+    for (const deltaX of swipes.flat()) {
+      const init = { deltaX, bubbles: true, cancelable: true };
+      el.dispatchEvent(new WheelEvent("wheel", init));
+      await new Promise((resolve) => setTimeout(resolve, 16));
+    }
+    return count;
+  });
+  assert.equal(moves, 3);
+  await done();
+});
+
+test("site: every page is ready for search engines", async () => {
+  const pages = readdirSync(SITE, { recursive: true }).filter(
+    (file) => file.endsWith(".html") && !/^(docs\/files|pagefind)\//.test(file),
+  );
+  assert.ok(pages.length > 40);
+  const seen = new Map();
+  const problems = [];
+  const sitemap = readFileSync(join(SITE, "sitemap-0.xml"), "utf8");
+  for (const file of pages) {
+    const html = readFileSync(join(SITE, file), "utf8");
+    // Google reads the first 2 MB of a page.
+    if (html.length > 1.9 * 1024 * 1024) problems.push(`${file}: too big`);
+    if (file === "404.html") continue;
+    const url = `https://ui.yaypril.com/${file.replace(/index\.html$/, "")}`;
+    if (!html.includes(`<link rel="canonical" href="${url}">`))
+      problems.push(`${file}: wrong canonical`);
+    const title = html.match(/<title>([^<]+)/)?.[1];
+    const about = html.match(/<meta name="description" content="([^"]+)/)?.[1];
+    if (!(about?.length >= 70 && about.length <= 160))
+      problems.push(`${file}: a description of ${about?.length} characters`);
+    // Every page under a section says where it sits.
+    if (
+      /^docs\/(components\/)?[^/]+\/index\.html$/.test(file) &&
+      file !== "docs/components/index.html"
+    ) {
+      const schema = html.match(
+        /<script type="application\/ld\+json">(.*?)<\/script>/,
+      );
+      if (JSON.parse(schema?.[1] ?? "{}").itemListElement?.at(-1).item !== url)
+        problems.push(`${file}: wrong breadcrumb data`);
+    }
+    if (!sitemap.includes(`<loc>${url}</loc>`))
+      problems.push(`${file}: not in the sitemap`);
+    for (const text of [title, about]) {
+      if (!text || seen.has(text))
+        problems.push(
+          `${file}: "${text}" is missing or also on ${seen.get(text)}`,
+        );
+      seen.set(text, file);
+    }
+  }
+  assert.deepEqual(problems, []);
+  assert.ok(!sitemap.includes("/docs/files/"));
+  assert.ok(existsSync(join(SITE, "og.png")));
+});
+
+test("site: the footer is at the bottom of a short page", async () => {
+  const { page, done } = await openNotFound();
+  for (const viewport of [
+    { width: 1280, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const footer = await page.locator("body footer").boundingBox();
+    assert.ok(
+      Math.abs(footer.y + footer.height - viewport.height) <= 1,
+      `it ends at ${footer.y + footer.height} of ${viewport.height}`,
+    );
+  }
+  await done();
+});
+
+test("site: the 404 lights up under the pointer, then cools down", async () => {
+  const { page, done } = await openNotFound();
+  await page.getByRole("img", { name: "404" }).hover();
+  const lit = page.locator("[data-trail] [data-lit]");
+  await lit.first().waitFor();
+  await page.mouse.move(0, 0);
+  await lit.first().waitFor({ state: "detached" });
+  await done();
+});
+
+test("site: the 404 search opens the component you pick", async () => {
+  const { page, done } = await openNotFound();
+  const input = page.getByRole("combobox", { name: "Search components" });
+  await input.click();
+  await input.pressSequentially("date");
+  await assertBold(
+    page.getByRole("option", { name: "Date picker" }).locator("mark"),
+  );
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/docs\/components\/date-picker$/);
+  await done();
+});
+
+test("command: what matched is bold, in the demos and the site search", async () => {
+  const { page, done } = await open("command");
+  await page
+    .getByRole("combobox", { name: "Search commands" })
+    .first()
+    .pressSequentially("cal");
+  await assertBold(
+    page.getByRole("option", { name: "Calendar" }).first().locator("mark"),
+  );
+  await page.keyboard.press("ControlOrMeta+k");
+  const search = page.getByRole("dialog", { name: "Search the docs" });
+  await search.getByRole("combobox").pressSequentially("date");
+  await assertBold(
+    search.getByRole("option", { name: "Date picker" }).first().locator("mark"),
+  );
+  await assertBold(search.locator("[data-excerpt] mark"));
+  await done();
+});
+
+test("docs: the Manual tab loads the files when it is opened", async () => {
+  const { page, done } = await open("button");
+  const install = page.locator("[data-install]");
+  const files = install.locator("[data-files]");
+  assert.equal(await files.locator("yp-code-block").count(), 0);
+  await install.getByRole("tab", { name: "Manual" }).click();
+  await files.getByText("src/components/ui/button/Button.astro").waitFor();
+  await files.getByRole("button", { name: "Show more" }).first().click();
+  await done();
+});
+
+test("docs: the chosen framework is shown and remembered", async () => {
+  const { page, done } = await open("button");
+  const install = page.locator("[data-install]");
+  const shown = install.locator("[data-for]:not([hidden])");
+  assert.equal(await shown.getAttribute("data-for"), "astro");
+  // The select sits beside the tabs, or above them on a phone: never on top.
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const list = await install.getByRole("tablist").first().boundingBox();
+    const select = await install.getByRole("combobox").boundingBox();
+    assert.ok(
+      select.x >= list.x + list.width || select.y + select.height <= list.y,
+      `the framework select covers the tabs at ${width}px`,
+    );
+    const block = await install.boundingBox();
+    assert.ok(
+      select.x + select.width <= block.x + block.width + 1,
+      `the framework select sticks out at ${width}px`,
+    );
+  }
+  await install.getByRole("combobox", { name: "Framework" }).click();
+  await page.getByRole("option", { name: "Vue" }).click();
+  assert.equal(await shown.getAttribute("data-for"), "vue");
+  const text = await shown.textContent();
+  assert.match(text, /@ui-sdk\/vue/);
+  // The docs it links to are pages this build has.
+  const links = text.match(/https:\/\/ui\.yaypril\.com[^\s)]+/g);
+  assert.equal(links.length, 2);
+  for (const link of links)
+    assert.ok(existsSync(join(SITE, new URL(link).pathname)), link);
+  // Its panel was hidden when the page loaded: Show more must still find what is cut off.
+  const box = shown.locator("yp-code-block-content");
+  const cut = await box.evaluate((el) => el.clientHeight);
+  await shown.getByRole("button", { name: "Show more" }).click();
+  await page.waitForFunction(
+    ([el, was]) => el.clientHeight > was,
+    [await box.elementHandle(), cut],
+  );
+  await page.goto(`${ORIGIN}/docs/components/lightbox`);
+  assert.equal(await shown.getAttribute("data-for"), "vue");
+  await install.getByText("Vue", { exact: true }).first().waitFor();
+  await done();
+});
+
 test("lightbox: a dialog that moves through its items", async () => {
   const { page, demos, done } = await open("lightbox");
-  const group = demos
-    .locator("yp-lightbox")
+  const group = lightboxGroup(page, demos)
     .filter({ has: page.locator("yp-lightbox-sidebar") })
-    .filter({ has: page.locator("yp-lightbox-trigger").nth(2) })
     .first();
   const trigger = group.locator("yp-lightbox-trigger button").first();
   const content = group.locator('[data-part="content"]');
@@ -257,10 +468,7 @@ test("lightbox: a dialog that moves through its items", async () => {
 
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
   const { page, demos, done } = await open("lightbox");
-  const group = demos
-    .locator("yp-lightbox")
-    .filter({ has: page.locator("yp-lightbox-trigger").nth(2) })
-    .first();
+  const group = lightboxGroup(page, demos).first();
   const result = await group.evaluate(async (el) => {
     const wait = () => new Promise((resolve) => setTimeout(resolve, 600));
     const open = () => el.querySelector('[data-part="content"][data-open]');

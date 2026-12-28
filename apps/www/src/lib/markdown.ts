@@ -1,13 +1,16 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
+import { ported, portedNames, prompt } from "./frameworks";
 import type { Page } from "./nav";
 import { note, parts } from "./props";
-import { item, needs, packages } from "./registry";
+import { chain, item, needs, packages } from "./registry";
 
 const demos = import.meta.glob<string>("../demos/*/*.astro", {
   eager: true,
   query: "?raw",
   import: "default",
 });
+
+const [example] = ported;
 
 /** Where a page's Markdown lives. */
 export const markdownHref = (page: Page) => `/docs/${page.id}.md`;
@@ -46,10 +49,12 @@ const writers: Record<string, (tag: string) => string> = {
   },
   Install(tag) {
     const name = attribute(tag, "item");
-    const files = [...needs(name), name].flatMap((n) => item(n).files);
+    const files = chain(name).flatMap((n) => item(n).files);
     return [
       fence("bash", `npx yaypril@latest add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
+      `For ${portedNames("conjunction")}, hand a coding agent this, with the framework's name in place of ${example.label}:`,
+      fence("md", prompt(name, example)),
     ].join("\n\n");
   },
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),

@@ -7,6 +7,7 @@ import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
 import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import { REPO } from "../../lib/site";
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
 import Sidebar from "./Sidebar.astro";
@@ -75,12 +76,7 @@ const links = [
 				Quickstart
 			</Button>
 			<Search />
-			<Button
-				href="https://github.com/Rayyan-Balami/yaypril-ui-components"
-				variant="outline"
-				size="icon-sm"
-				aria-label="GitHub"
-			>
+			<Button href={REPO} variant="outline" size="icon-sm" aria-label="GitHub">
 				<Icon name="github" />
 			</Button>
 			<ThemeToggle variant="outline" size="icon-sm" />

@@ -1,6 +1,8 @@
 # yaypril/ui
 
-Accessible components for Astro and Tailwind CSS that you copy into your project and own. Behaviour comes from [UI SDK](https://ui-sdk.dev) custom elements. No framework islands.
+Accessible components for Tailwind CSS that you copy into your project and own. Behaviour comes from [UI SDK](https://ui-sdk.dev).
+
+The source is written in Astro, and a command copies it. For React, Vue, Svelte, Solid and Angular, every component page has a prompt for your coding agent.
 
 ## Use it
 

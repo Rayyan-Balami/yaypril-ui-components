@@ -5,6 +5,7 @@ import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
 import CommandFooter from "@/components/ui/command/CommandFooter.astro";
 import CommandInput from "@/components/ui/command/CommandInput.astro";
 import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemText from "@/components/ui/command/CommandItemText.astro";
 import CommandList from "@/components/ui/command/CommandList.astro";
 import Dialog from "@/components/ui/dialog/Dialog.astro";
 import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
@@ -22,9 +23,15 @@ import Kbd from "@/components/ui/kbd/Kbd.astro";
 			</CommandInput>
 			<CommandEmpty />
 			<CommandList>
-				<CommandItem value="new-file">New file</CommandItem>
-				<CommandItem value="new-folder">New folder</CommandItem>
-				<CommandItem value="rename">Rename</CommandItem>
+				<CommandItem value="new-file">
+					<CommandItemText>New file</CommandItemText>
+				</CommandItem>
+				<CommandItem value="new-folder">
+					<CommandItemText>New folder</CommandItemText>
+				</CommandItem>
+				<CommandItem value="rename">
+					<CommandItemText>Rename</CommandItemText>
+				</CommandItem>
 			</CommandList>
 			<CommandFooter />
 		</Command>

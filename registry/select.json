@@ -61,7 +61,7 @@
     },
     {
       "path": "components/ui/select/SelectItemText.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-item-text\n\tdata-slot={asChild ? undefined : \"select-item-text\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"min-w-0 flex-1 truncate\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-select-item-text>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemTextClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-item-text\n\tdata-slot={asChild ? undefined : \"select-item-text\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listItemTextClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-select-item-text>\n"
     },
     {
       "path": "components/ui/select/SelectLabel.astro",

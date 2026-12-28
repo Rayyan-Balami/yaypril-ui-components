@@ -13,7 +13,7 @@ import PropsTable from "../../components/docs/PropsTable.astro";
 import Table from "../../components/docs/Table.astro";
 import Toc from "../../components/site/Toc.astro";
 import Docs from "../../layouts/Docs.astro";
-import { href, navigation, type Page } from "../../lib/nav";
+import { href, isComponent, navigation, type Page } from "../../lib/nav";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("docs");
@@ -30,12 +30,32 @@ const all = (await navigation()).flatMap((group) => group.pages);
 const at = all.findIndex((other) => other.id === page.id);
 const previous = all[at - 1];
 const next = all[at + 1];
+const component = isComponent(page);
+// What people search for: "Button" alone could be anything.
+const title = component
+	? `${page.data.title} component for Tailwind CSS`
+	: page.data.title;
 const parents = [
 	{ title: "Docs", href: "/docs" },
-	...(page.id.startsWith("components/")
-		? [{ title: "Components", href: "/docs/components" }]
-		: []),
+	...(component ? [{ title: "Components", href: "/docs/components" }] : []),
 ];
+// Search results show more than the line under the title, when there is room for it.
+const more = `${page.data.description} Copy the Tailwind CSS source for Astro, or a prompt for React, Vue and more.`;
+const description =
+	component && more.length <= 160 ? more : page.data.description;
+// The trail above the title, for search results.
+const schema = {
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		...parents,
+		{ title: page.data.title, href: Astro.url.pathname },
+	].map((crumb, i) => ({
+		"@type": "ListItem",
+		position: i + 1,
+		name: crumb.title,
+		item: new URL(crumb.href.replace(/\/?$/, "/"), Astro.site),
+	})),
+};
 const components = {
 	Demo,
 	Dependencies,
@@ -47,7 +67,7 @@ const components = {
 };
 ---
 
-<Docs title={page.data.title} description={page.data.description}>
+<Docs title={title} description={description} schema={schema}>
 	<article class="prose" data-pagefind-body>
 		<PageHeader
 			title={page.data.title}

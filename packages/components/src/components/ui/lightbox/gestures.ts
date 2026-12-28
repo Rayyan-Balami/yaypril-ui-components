@@ -10,14 +10,18 @@ const FLICK = 0.5;
 const FLICK_MIN = 20;
 /** Pixels two fingers must move apart or together before it counts as a pinch. */
 const PINCH_MIN = 24;
+/** Zoom below which the content counts as fitted: a stray pinch must not turn swipes into pans. */
+const ZOOMED = 1.05;
+/** Pixels a trackpad must scroll to count as a swipe. */
+const WHEEL_SWIPE = 30;
 /** Milliseconds without a wheel event after which the next one starts a new swipe. */
 const WHEEL_PAUSE = 150;
 /** Least milliseconds between two swipes that run into each other. */
 const WHEEL_GAP = 200;
 /** Least size of a wheel event that can start a swipe while the last one is still coasting. */
-const WHEEL_PUSH = 10;
-/** How many such events in a row it takes: a coasting swipe jumps about, but not that long. */
-const WHEEL_PUSHES = 3;
+const WHEEL_PUSH = 5;
+/** How many times its slowest a coasting swipe must speed up to be a new one. */
+const WHEEL_RISE = 1.8;
 /** The content: the only place that zooms and pans. */
 export const CONTENT = '[data-slot="lightbox-frame"]';
 /** The panels beside the content. */
@@ -56,6 +60,8 @@ export function bindGestures(
   let first = { gap: 1, x: 0, y: 0 };
   let last = first;
   let pinching = false;
+
+  const zoomed = () => zoom.level > ZOOMED;
 
   const pair = () => {
     const [p, q] = [...points.values()];
@@ -97,7 +103,7 @@ export function bindGestures(
       // Swiping fingers drift apart a little, so the gap must also change more than they travel.
       const spread = Math.abs(now.gap - first.gap);
       pinching ||=
-        zoom.level > 1 ||
+        zoomed() ||
         (spread > PINCH_MIN &&
           spread > Math.hypot(now.x - first.x, now.y - first.y));
       if (pinching) {
@@ -105,7 +111,7 @@ export function bindGestures(
         zoom.drag(now.x - last.x, now.y - last.y);
       }
       last = now;
-    } else if (zoom.level > 1) {
+    } else if (zoomed()) {
       zoom.drag(dx, dy);
     }
   };
@@ -113,7 +119,7 @@ export function bindGestures(
   // A swipe goes along an axis the Lightbox uses, whichever way the drag mostly went:
   // sideways like an album, up or down like a feed. A quick flick counts over a shorter distance.
   const swipe = (dx: number, dy: number, time: number) => {
-    if (zoom.level !== 1) return;
+    if (zoomed()) return;
     const across = Math.abs(dx) > Math.abs(dy);
     const reach = Math.abs(across ? dx : dy);
     const flick = reach >= FLICK_MIN && reach / (time || 1) >= FLICK;
@@ -140,32 +146,45 @@ export function bindGestures(
   };
 
   // One trackpad swipe sends a stream of wheel events, momentum included: it moves one item.
-  // After the step: the way it went (`sign`), its fastest event (`peak`), whether it has since
-  // coasted below half of that, and how many events in a row look like a new push.
   const idle = {
-    x: 0,
-    y: 0,
+    /** Pixels scrolled so far, along `across`. */
+    sum: 0,
+    across: false,
+    /** Whether it has moved an item, and when. */
     done: false,
     at: 0,
-    sign: 0,
+    /** The event before this one, signed. */
+    last: 0,
+    /** Its fastest event, whether it has slowed since, and its slowest pace from then on. */
     peak: 0,
     slowed: false,
-    last: 0,
-    pushes: 0,
+    low: 0,
+    /** When the event before this one came. */
+    time: 0,
   };
-  let wheeled = { ...idle, time: 0 };
+  let wheeled = { ...idle };
 
   // The next swipe can start while the last one is still coasting, with no pause to tell them
-  // apart: it keeps turning back, or keeps speeding up after the coasting had slowed.
-  const pushedAgain = (along: number, size: number, time: number) => {
-    const back = Math.sign(along) === -wheeled.sign;
-    const faster = wheeled.slowed && size > wheeled.last;
-    wheeled.pushes =
-      size >= WHEEL_PUSH && (back || faster) ? wheeled.pushes + 1 : 0;
-    wheeled.last = size;
-    if (!wheeled.slowed) wheeled.peak = Math.max(wheeled.peak, size);
-    wheeled.slowed ||= size < wheeled.peak / 2;
-    return wheeled.pushes >= WHEEL_PUSHES && time - wheeled.at > WHEEL_GAP;
+  // apart. Coasting only slows down, so a swipe that turns, or picks up speed again, is a new one.
+  // A single event can be twice or half its neighbours, so it always takes two that agree.
+  const pushedAgain = (along: number, across: boolean, time: number) => {
+    const size = Math.abs(along);
+    const last = Math.abs(wheeled.last);
+    const both = Math.sign(along) === Math.sign(wheeled.last);
+    const least = both ? Math.min(size, last) : 0;
+    const most = Math.max(size, last);
+    const turned = across !== wheeled.across || along * wheeled.sum < 0;
+    const faster =
+      wheeled.slowed &&
+      least >= Math.max(wheeled.low * WHEEL_RISE, wheeled.low + 4);
+    if (!wheeled.slowed) {
+      wheeled.peak = Math.max(wheeled.peak, most);
+      wheeled.slowed = most < wheeled.peak * 0.7;
+      wheeled.low = most;
+    } else if (!turned) wheeled.low = Math.min(wheeled.low, most);
+    return (
+      least >= WHEEL_PUSH && (turned || faster) && time - wheeled.at > WHEEL_GAP
+    );
   };
 
   // A trackpad pinch arrives as a wheel with ctrl held: that zooms. A plain wheel is two
@@ -189,31 +208,22 @@ export function bindGestures(
     const unit = event.deltaMode === 1 ? 40 : 1;
     const dx = event.deltaX * unit;
     const dy = event.deltaY * unit;
-    if (zoom.level > 1) return zoom.drag(-dx, -dy);
+    if (zoomed()) return zoom.drag(-dx, -dy);
     const time = event.timeStamp;
     const across = Math.abs(dx) > Math.abs(dy);
-    const size = Math.abs(across ? dx : dy);
-    if (
-      time - wheeled.time > WHEEL_PAUSE ||
-      (wheeled.done && pushedAgain(across ? dx : dy, size, time))
-    )
-      wheeled = { ...idle, time };
-    wheeled.time = time;
+    const along = across ? dx : dy;
+    // Scrolling along an axis the items do not use is no swipe, and must not hold up the next.
+    if (!(across ? sideways : upDown)) return;
+    if (time - wheeled.time > WHEEL_PAUSE) wheeled = { ...idle };
+    else if (wheeled.done && pushedAgain(along, across, time))
+      wheeled = { ...idle, across, sum: wheeled.last };
+    Object.assign(wheeled, { time, last: along });
     if (wheeled.done) return;
-    wheeled.x += dx;
-    wheeled.y += dy;
-    const sideway = Math.abs(wheeled.x) > Math.abs(wheeled.y);
-    const reach = sideway ? wheeled.x : wheeled.y;
-    if (Math.abs(reach) < SWIPE || !(sideway ? sideways : upDown)) return;
-    const sign = Math.sign(reach);
-    Object.assign(wheeled, {
-      done: true,
-      at: time,
-      sign,
-      peak: size,
-      last: size,
-    });
-    step(sign * (sideway ? dir() : 1), sideway ? "x" : "y");
+    if (across !== wheeled.across) Object.assign(wheeled, { across, sum: 0 });
+    wheeled.sum += along;
+    if (Math.abs(wheeled.sum) < WHEEL_SWIPE) return;
+    Object.assign(wheeled, { done: true, at: time });
+    step(Math.sign(wheeled.sum) * (across ? dir() : 1), across ? "x" : "y");
   };
 
   const doubleClick = (event: MouseEvent) => {

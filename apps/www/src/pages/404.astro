@@ -1,0 +1,138 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxGroup from "@/components/ui/combobox/ComboboxGroup.astro";
+import ComboboxGroupLabel from "@/components/ui/combobox/ComboboxGroupLabel.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import Site from "../layouts/Site.astro";
+import { componentGroups, href } from "../lib/nav";
+
+const groups = await componentGroups();
+
+// The number, drawn in the cells of a Heatmap.
+const art = [
+	".........................",
+	".........................",
+	"...#...#...###...#...#...",
+	"...#...#..#...#..#...#...",
+	"...#...#..#...#..#...#...",
+	"...#####..#...#..#####...",
+	".......#..#...#......#...",
+	".......#..#...#......#...",
+	".......#...###.......#...",
+	".........................",
+	".........................",
+];
+const near = (x: number, y: number) =>
+	[-1, 0, 1].some((i) => [-1, 0, 1].some((j) => art[y + j]?.[x + i] === "#"));
+// A Heatmap fills each column from the top. A few faint cells, clear of the number, fill the space.
+const values = [...art[0]].flatMap((_, x) =>
+	art.map((row, y) => {
+		if (row[x] === "#") return 4;
+		return !near(x, y) && (x * 7 + y * 13 + x * y) % 5 === 0 ? 1 : 0;
+	}),
+);
+---
+
+<Site
+	title="Page not found"
+	description="This page does not exist or has moved."
+	noindex
+>
+	<main
+		id="content"
+		class="flex flex-1 flex-col items-center justify-center gap-8 py-16 text-center"
+	>
+		<Heatmap
+			aria-label="404"
+			values={values}
+			rows={art.length}
+			size="lg"
+			data-trail
+		/>
+		<div class="flex max-w-md flex-col items-center gap-3">
+			<h1 class="text-3xl font-semibold tracking-tight">Page not found</h1>
+			<p class="text-balance text-muted-foreground">
+				It may have moved, or never existed. Find the component you were looking
+				for.
+			</p>
+		</div>
+		<div class="w-full max-w-sm text-start">
+			<Combobox data-find autoHighlight>
+				<InputGroup>
+					<InputGroupAddon>
+						<Icon name="search" />
+					</InputGroupAddon>
+					<ComboboxInput
+						variant="grouped"
+						aria-label="Search components"
+						placeholder="Search components"
+					/>
+				</InputGroup>
+				<ComboboxContent>
+					<ComboboxList>
+						<ComboboxEmpty>No component found.</ComboboxEmpty>
+						{groups.map((group) => (
+							<ComboboxGroup>
+								<ComboboxGroupLabel>{group.name}</ComboboxGroupLabel>
+								{group.pages.map((page) => (
+									<ComboboxItem value={href(page)}>
+										{page.data.title}
+									</ComboboxItem>
+								))}
+							</ComboboxGroup>
+						))}
+					</ComboboxList>
+				</ComboboxContent>
+			</Combobox>
+		</div>
+	</main>
+</Site>
+
+<script>
+// Picking a component opens its page.
+document
+	.querySelector("[data-find]")
+	?.addEventListener("valuechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string | null }>).detail;
+		if (value) location.assign(value);
+	});
+
+// Cells light up under the pointer, then cool down again.
+const COOL = 700;
+const timers = new WeakMap<HTMLElement, number>();
+document
+	.querySelector<HTMLElement>("[data-trail]")
+	?.addEventListener("pointermove", (event) => {
+		// A finger keeps its first cell as the target, so the cell is looked up by position.
+		const cell = document
+			.elementFromPoint(event.clientX, event.clientY)
+			?.closest<HTMLElement>("[data-trail] [data-slot=heatmap-cell]");
+		if (!cell) return;
+		cell.dataset.lit = "";
+		clearTimeout(timers.get(cell));
+		timers.set(
+			cell,
+			window.setTimeout(() => delete cell.dataset.lit, COOL),
+		);
+	});
+</script>
+
+<style is:global>
+/* The colour is the kit's brand colour, so the trail also shows on the number itself. */
+[data-trail] [data-slot="heatmap-cell"] {
+	transition-duration: 600ms;
+}
+[data-trail] [data-slot="heatmap-cell"][data-lit] {
+	border-color: var(--brand);
+	background-color: var(--brand);
+	transition-duration: 0s;
+}
+</style>

@@ -311,7 +311,7 @@
     },
     {
       "name": "input-group",
-      "title": "Input Group",
+      "title": "Input group",
       "description": "Places icons, text and buttons inside the border of an input or textarea.",
       "registryDependencies": [
         "button",
@@ -416,7 +416,7 @@
     },
     {
       "name": "radio-group",
-      "title": "Radio Group",
+      "title": "Radio group",
       "description": "Chooses one option from a set, with arrow key movement and form support.",
       "registryDependencies": [
         "icon",

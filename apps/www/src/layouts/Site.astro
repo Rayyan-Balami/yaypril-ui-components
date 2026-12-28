@@ -10,13 +10,22 @@ type Props = {
 	title: string;
 	/** For search engines and link previews. */
 	description: string;
+	/** Keep the page out of search results. */
+	noindex?: boolean;
+	/** What the page is, as schema.org data for search engines. */
+	schema?: object;
 };
-const { title, description } = Astro.props;
+const { title, description, noindex, schema } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-	<Head title={`${title} · yaypril/ui`} description={description} />
+	<Head
+		title={`${title} · yaypril/ui`}
+		description={description}
+		noindex={noindex}
+		schema={schema}
+	/>
 	<body class="min-h-dvh font-sans antialiased">
 		<a
 			href="#content"
@@ -25,7 +34,8 @@ const { title, description } = Astro.props;
 			Skip to content
 		</a>
 		<Header />
-		<div class="page-width">
+		{/* At least the screen under the header, so the footer is at the bottom of a short page. */}
+		<div class="page-width flex min-h-[calc(100dvh-4.375rem)] flex-col">
 			<slot />
 			<Footer />
 		</div>

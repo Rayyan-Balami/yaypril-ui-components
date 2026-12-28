@@ -19,6 +19,7 @@ import CommandGroup from "@/components/ui/command/CommandGroup.astro";
 import CommandGroupLabel from "@/components/ui/command/CommandGroupLabel.astro";
 import CommandInput from "@/components/ui/command/CommandInput.astro";
 import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemText from "@/components/ui/command/CommandItemText.astro";
 import CommandList from "@/components/ui/command/CommandList.astro";
 ```
 
@@ -29,11 +30,15 @@ import CommandList from "@/components/ui/command/CommandList.astro";
   <CommandList>
     <CommandGroup>
       <CommandGroupLabel>Suggestions</CommandGroupLabel>
-      <CommandItem value="calendar">Calendar</CommandItem>
+      <CommandItem value="calendar">
+        <CommandItemText>Calendar</CommandItemText>
+      </CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>
 ```
+
+Put the text of an item in `CommandItemText`, so the letters that match the search are bold.
 
 Listen for `action` on the command to run what was chosen.
 
@@ -50,7 +55,7 @@ Command                      holds the search text and the highlighted command
 │  │  ├─ CommandGroupLabel
 │  │  └─ CommandItem         one command
 │  │     ├─ CommandItemIcon
-│  │     ├─ CommandItemText  marks the matched letters
+│  │     ├─ CommandItemText  its text, with the matched letters in bold
 │  │     └─ CommandShortcut  shows the item's keys
 │  └─ CommandSeparator
 └─ CommandFooter             key hints under the list
