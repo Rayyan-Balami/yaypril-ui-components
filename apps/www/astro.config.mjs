@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { SITE_URL } from "./src/lib/site.ts";
+import { SOON } from "./src/lib/soon.ts";
 
 /**
  * The docs read the kit and its registry with import.meta.glob. Both are outside this app, where
@@ -27,8 +28,12 @@ export default defineConfig({
   site: SITE_URL,
   integrations: [
     mdx(),
-    // The files behind the Manual tab are not pages.
-    sitemap({ filter: (page) => !page.includes("/docs/files/") }),
+    // The files behind the Manual tab are not pages, and what comes soon is not one yet.
+    sitemap({
+      filter: (page) =>
+        !page.includes("/docs/files/") &&
+        !SOON.some(({ href }) => page === `${SITE_URL}${href}/`),
+    }),
   ],
   markdown: {
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },

@@ -314,8 +314,13 @@ test("site: every page is ready for search engines", async () => {
     const html = readFileSync(join(SITE, file), "utf8");
     // Google reads the first 2 MB of a page.
     if (html.length > 1.9 * 1024 * 1024) problems.push(`${file}: too big`);
-    if (file === "404.html") continue;
     const url = `${SITE_URL}/${file.replace(/index\.html$/, "")}`;
+    // The 404, and what comes soon.
+    if (html.includes('<meta name="robots" content="noindex">')) {
+      if (sitemap.includes(`<loc>${url}</loc>`))
+        problems.push(`${file}: in the sitemap, but not for search engines`);
+      continue;
+    }
     if (!html.includes(`<link rel="canonical" href="${url}">`))
       problems.push(`${file}: wrong canonical`);
     const title = html.match(/<title>([^<]+)/)?.[1];
@@ -625,6 +630,21 @@ test("site: the 404 lights up under the pointer, then cools down", async () => {
   await page.mouse.move(0, 0);
   await lit.first().waitFor({ state: "detached" });
   await done();
+});
+
+test("site: what comes soon has a page, and a link that says where you are", async () => {
+  for (const name of ["Blocks", "Templates"]) {
+    const { page, done } = await openPage("/");
+    const link = page
+      .getByRole("banner")
+      .getByRole("link", { name, exact: true });
+    await link.click();
+    await page
+      .getByRole("heading", { name: `${name} are coming soon` })
+      .waitFor();
+    assert.equal(await link.getAttribute("aria-current"), "page");
+    await done();
+  }
 });
 
 test("site: the 404 search opens the component you pick", async () => {

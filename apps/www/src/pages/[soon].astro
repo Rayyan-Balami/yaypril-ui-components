@@ -1,0 +1,43 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import HeatmapArt from "../components/site/HeatmapArt.astro";
+import Site from "../layouts/Site.astro";
+import { SOON } from "../lib/soon";
+
+export const getStaticPaths = () =>
+	SOON.map((props) => ({ params: { soon: props.href.slice(1) }, props }));
+
+const { name, about } = Astro.props;
+
+const art = [
+	".........................",
+	".........................",
+	"....###..##...##..#..#...",
+	"...#....#..#.#..#.##.#...",
+	"...#....#..#.#..#.##.#...",
+	"....##..#..#.#..#.#.##...",
+	"......#.#..#.#..#.#.##...",
+	"......#.#..#.#..#.#..#...",
+	"...###...##...##..#..#...",
+	".........................",
+	".........................",
+];
+---
+
+<Site title={`${name}, coming soon`} description={about} noindex>
+	<main
+		id="content"
+		class="flex flex-1 flex-col items-center justify-center gap-8 py-16 text-center"
+	>
+		<HeatmapArt label="Soon" art={art} />
+		<div class="flex max-w-md flex-col items-center gap-3">
+			<h1 class="text-3xl font-semibold tracking-tight text-balance">
+				{name} are coming soon
+			</h1>
+			<p class="text-balance text-muted-foreground">
+				{about} Until then, start with the components themselves.
+			</p>
+		</div>
+		<Button href="/docs/components">Browse components</Button>
+	</main>
+</Site>

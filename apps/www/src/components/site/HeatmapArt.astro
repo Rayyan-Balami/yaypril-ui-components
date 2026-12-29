@@ -1,0 +1,63 @@
+---
+/** A word or a number drawn in the cells of a Heatmap, which light up under the pointer. */
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+
+type Props = {
+	/** What it says, for a screen reader. */
+	label: string;
+	/** The rows from the top, with "#" for a hot cell. */
+	art: string[];
+};
+const { label, art } = Astro.props;
+
+const near = (x: number, y: number) =>
+	[-1, 0, 1].some((i) => [-1, 0, 1].some((j) => art[y + j]?.[x + i] === "#"));
+// A Heatmap fills each column from the top. A few faint cells, clear of the drawing, fill the space.
+const values = [...art[0]].flatMap((_, x) =>
+	art.map((row, y) => {
+		if (row[x] === "#") return 4;
+		return !near(x, y) && (x * 7 + y * 13 + x * y) % 5 === 0 ? 1 : 0;
+	}),
+);
+---
+
+<Heatmap
+	aria-label={label}
+	values={values}
+	rows={art.length}
+	size="lg"
+	data-trail
+/>
+
+<script>
+// Cells light up under the pointer, then cool down again.
+const COOL = 700;
+const timers = new WeakMap<HTMLElement, number>();
+document
+	.querySelector<HTMLElement>("[data-trail]")
+	?.addEventListener("pointermove", (event) => {
+		// A finger keeps its first cell as the target, so the cell is looked up by position.
+		const cell = document
+			.elementFromPoint(event.clientX, event.clientY)
+			?.closest<HTMLElement>("[data-trail] [data-slot=heatmap-cell]");
+		if (!cell) return;
+		cell.dataset.lit = "";
+		clearTimeout(timers.get(cell));
+		timers.set(
+			cell,
+			window.setTimeout(() => delete cell.dataset.lit, COOL),
+		);
+	});
+</script>
+
+<style is:global>
+/* The colour is the kit's brand colour, so the trail also shows on the drawing itself. */
+[data-trail] [data-slot="heatmap-cell"] {
+	transition-duration: 600ms;
+}
+[data-trail] [data-slot="heatmap-cell"][data-lit] {
+	border-color: var(--brand);
+	background-color: var(--brand);
+	transition-duration: 0s;
+}
+</style>

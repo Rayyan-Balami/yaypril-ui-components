@@ -8,6 +8,7 @@ import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
 import { REPO } from "../../lib/site";
+import { SOON } from "../../lib/soon";
 import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
@@ -15,7 +16,12 @@ import Sidebar from "./Sidebar.astro";
 import SoundToggle from "./SoundToggle.astro";
 
 const path = Astro.url.pathname;
-const links = [
+const links: {
+	label: string;
+	href: string;
+	active: boolean;
+	class?: string;
+}[] = [
 	{
 		label: "Docs",
 		href: "/docs",
@@ -26,6 +32,13 @@ const links = [
 		href: "/docs/components",
 		active: path.startsWith("/docs/components"),
 	},
+	...SOON.map(({ name, href }) => ({
+		label: name,
+		href,
+		active: path.startsWith(href),
+		// On a smaller screen only the menu has room for them.
+		class: "max-lg:hidden",
+	})),
 ];
 ---
 
@@ -62,7 +75,10 @@ const links = [
 				<a
 					href={link.href}
 					aria-current={link.active ? "page" : undefined}
-					class="text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground"
+					class:list={[
+						"text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground",
+						link.class,
+					]}
 				>
 					{link.label}
 				</a>
