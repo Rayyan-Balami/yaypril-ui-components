@@ -3,7 +3,7 @@ import { demoSource } from "./demos";
 import { frameworkOf, ported, portedNames, prompt } from "./frameworks";
 import type { Page } from "./nav";
 import { note, parts } from "./props";
-import { chain, item, needs, packages } from "./registry";
+import { chain, item, needs, packages, sdk } from "./registry";
 import { CLI } from "./site";
 
 const [example] = ported;
@@ -33,10 +33,9 @@ const writers: Record<string, (tag: string) => string> = {
   Demo: (tag) => fence("astro", demoSource(attribute(tag, "name"))),
   PackageCommand(tag) {
     const run = attribute(tag, "run");
-    return fence(
-      "bash",
-      run ? `npx ${CLI} ${run}` : `npm install ${attribute(tag, "add")}`,
-    );
+    const uiSdk = attribute(tag, "uiSdk");
+    const add = uiSdk ? sdk(uiSdk) : attribute(tag, "add");
+    return fence("bash", run ? `npx ${CLI} ${run}` : `npm install ${add}`);
   },
   Prompt: (tag) =>
     fence(

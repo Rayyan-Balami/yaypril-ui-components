@@ -45,3 +45,7 @@ export const packages = (name: string) =>
   Object.entries(
     Object.assign({}, ...chain(name).map((n) => item(n).dependencies)),
   ).map(([pkg, version]) => `${pkg}@${version}`);
+
+/** A UI SDK package, at the version the components are built with. */
+export const sdk = (name: string) =>
+  `@ui-sdk/${name}@${item("theme").dependencies["@ui-sdk/core"]}`;

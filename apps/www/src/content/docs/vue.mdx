@@ -3,14 +3,36 @@ title: Vue
 description: Add accessible UI components to Vue 3 or Nuxt with a prompt for your coding agent.
 search: UI Components for Vue and Nuxt, by AI Prompt
 group: Frameworks
-order: 2
+order: 3
 ---
 
 There is a ready prompt for Vue on every component page. Your coding agent uses it to rebuild the component as single file components in your project.
 
 ## Requirements
 
-Vue 3.5 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides).
+Vue 3.5 or newer, and Tailwind CSS 4.
+
+## Start a project
+
+Skip this if you have one with [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides). With Nuxt, see [below](#nuxt). With Vite:
+
+```bash
+npm create vite@latest my-app -- --template vue-ts
+cd my-app
+npm install tailwindcss @tailwindcss/vite
+```
+
+Then add Tailwind to `vite.config.ts`:
+
+```ts
+import vue from "@vitejs/plugin-vue";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [vue(), tailwindcss()],
+});
+```
 
 ## Add the theme
 
@@ -18,7 +40,23 @@ In your project folder:
 
 <PackageCommand run="init" />
 
-It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once in `main.ts`, or list it under `css` in `nuxt.config.ts`. It already imports Tailwind, so remove any other Tailwind import.
+It copies the colours, corners and motion into `src/styles` and installs the packages they need. If your project already has a theme you want to keep, skip this step: the prompt tells your agent to add only what a component needs.
+
+Then import it once, in `src/main.ts`. Put it in place of `./style.css`, which holds the starter's own styles:
+
+```ts
+import "./styles/globals.css";
+```
+
+It already imports Tailwind, so remove any other Tailwind import.
+
+To see that it works, put this on a page and start the app. It is a box with a border and round corners:
+
+```html
+<p class="rounded-md border bg-card p-6">It works</p>
+```
+
+For dark mode, put the class `dark` on the `html` element.
 
 ## Add a component
 
@@ -30,7 +68,13 @@ Your agent reads the source and writes Vue components into your project. Review 
 
 ## What it is built on
 
-If your components already use a library such as Reka UI, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/vue`. Each part is a component, such as this dialog:
+If your components already use a library such as Reka UI, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/vue`, which the agent installs.
+
+To use its parts yourself, install it:
+
+<PackageCommand uiSdk="vue" />
+
+Each part is a component, such as this dialog:
 
 ```vue
 <script setup lang="ts">
@@ -56,4 +100,23 @@ import {
 
 ## Nuxt
 
-Add `@ui-sdk/vue` to `modules` in `nuxt.config.ts`, and its parts are imported for you. If a name clashes with one of your components, yours is used.
+```bash
+npm create nuxt@latest my-app
+cd my-app
+npm install tailwindcss @tailwindcss/vite
+```
+
+[Add the theme](#add-the-theme) in the same way, then list it in `nuxt.config.ts`, with Tailwind:
+
+```ts
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineNuxtConfig({
+  css: ["~~/src/styles/globals.css"],
+  vite: { plugins: [tailwindcss()] },
+});
+```
+
+`~~` is the project folder. The theme is there, not in `app`.
+
+If you use UI SDK, add `modules: ["@ui-sdk/vue"]` too, and its parts are imported for you. If a name clashes with one of your components, yours is used.

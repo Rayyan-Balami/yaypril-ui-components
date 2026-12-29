@@ -3,14 +3,23 @@ title: Angular
 description: Add accessible UI components to Angular 21 or newer with a prompt for your coding agent.
 search: UI Components for Angular, by AI Prompt
 group: Frameworks
-order: 3
+order: 4
 ---
 
 There is a ready prompt for Angular on every component page. Your coding agent uses it to rebuild the component as standalone Angular code in your project.
 
 ## Requirements
 
-Angular 21 or newer, with or without Zone.js, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides/angular).
+Angular 21 or newer, with or without Zone.js, and Tailwind CSS 4. Angular 22 needs a recent Node: 22.22.3, 24.15 or 26 at least.
+
+## Start a project
+
+Skip this if you have one with [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides/angular).
+
+```bash
+npx @angular/cli@latest new my-app --style=tailwind
+cd my-app
+```
 
 ## Add the theme
 
@@ -18,7 +27,23 @@ In your project folder:
 
 <PackageCommand run="init" />
 
-It copies the colours, radius and motion into `src/styles` and installs the packages they need. Add `src/styles/globals.css` to `styles` in `angular.json`. It already imports Tailwind, so remove any other Tailwind import.
+It copies the colours, corners and motion into `src/styles` and installs the packages they need. If your project already has a theme you want to keep, skip this step: the prompt tells your agent to add only what a component needs.
+
+Then use it in `angular.json`, in place of `src/styles.css`:
+
+```json
+"styles": ["src/styles/globals.css"]
+```
+
+It already imports Tailwind, so remove any other Tailwind import.
+
+To see that it works, put this on a page and start the app. It is a box with a border and round corners:
+
+```html
+<p class="rounded-md border bg-card p-6">It works</p>
+```
+
+For dark mode, put the class `dark` on the `html` element.
 
 ## Add a component
 
@@ -30,7 +55,13 @@ Your agent reads the source and writes Angular components into your project. Rev
 
 ## What it is built on
 
-If your components already use a library such as Angular CDK, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/angular`. Each part is a directive on an element you write, such as this dialog:
+If your components already use a library such as Angular CDK, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/angular`, which the agent installs.
+
+To use its parts yourself, install it:
+
+<PackageCommand uiSdk="angular" />
+
+Each part is a directive on an element you write, such as this dialog:
 
 ```ts
 import { Component } from "@angular/core";

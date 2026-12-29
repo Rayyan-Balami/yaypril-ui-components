@@ -393,6 +393,21 @@ for (const folder of folders)
       "",
       `Docs: "${folder}" has no docs page`,
     );
+// The usage is what people paste first, so it has to work as it is.
+for (const [name, text] of pages) {
+  const usage = text.split("## Usage in Astro\n")[1]?.split("\n## ")[0] ?? "";
+  const imported = new Set(
+    [...usage.matchAll(/^import (\w+) from/gm)].map(([, part]) => part),
+  );
+  for (const [, tag] of usage.matchAll(/<([A-Z]\w*)/g))
+    if (!imported.has(tag))
+      report(
+        join(PAGES, `${name}.mdx`),
+        -1,
+        "",
+        `Docs: the usage does not import ${tag}`,
+      );
+}
 const shown = [...pages.values()].join("\n");
 for (const path of walk(join(WWW, "demos"))) {
   const name = relative(join(WWW, "demos"), path).replace(".astro", "");

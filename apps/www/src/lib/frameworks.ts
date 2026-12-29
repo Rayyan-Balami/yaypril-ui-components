@@ -1,6 +1,6 @@
 /** The frameworks a component can be added to, and what an agent is told for each. */
 import type { IconName } from "@/components/ui/icon/registry";
-import { chain, item, needs } from "./registry";
+import { chain, item, needs, sdk } from "./registry";
 import { CLI, NAME, RAW_REGISTRY, REPO, SITE_URL } from "./site";
 
 /** Its id is also the name of its logo. "helpers" are libraries its projects may already get behaviour from. */
@@ -37,8 +37,7 @@ export function frameworkOf(id: string): Framework {
 }
 
 /** The page that sets a framework up. */
-export const guideHref = ({ id }: Framework) =>
-  id === astro.id ? "/docs/installation" : `/docs/${id}`;
+export const guideHref = ({ id }: Framework) => `/docs/${id}`;
 
 /** A component's registry file on GitHub, for people. The prompts link to the raw one. */
 export const source = (name: string) =>
@@ -58,7 +57,7 @@ const steps = (lines: (string | false)[]) =>
 
 /** A file of a UI SDK package, for a project that gets its behaviour from another library. */
 const sdkFile = (pkg: "core" | "web", path: string) =>
-  `https://unpkg.com/@ui-sdk/${pkg}@${item("theme").dependencies["@ui-sdk/core"]}/${path}`;
+  `https://unpkg.com/${sdk(pkg)}/${path}`;
 
 /** What to paste into a coding agent to get a component into a project. */
 export function prompt(
@@ -104,12 +103,12 @@ ${steps([
       ),
     ),
   ];
-  const sdk = elements.length
+  const about = elements.length
     ? `\n\nWhat its ui-* elements do:\n${elements.map((url) => `- ${url}`).join("\n")}`
     : "";
   return `Add the ${NAME} "${name}" component to this ${label} project.
 
-${reading}${shared}${sdk}
+${reading}${shared}${about}
 
 The source is written for Astro and Tailwind CSS 4. Rebuild it as native ${label} code. Do not add Astro or @ui-sdk/web.
 

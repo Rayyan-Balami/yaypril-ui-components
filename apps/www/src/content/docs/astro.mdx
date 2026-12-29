@@ -1,0 +1,95 @@
+---
+title: Astro
+description: Add accessible UI components to an Astro project with one command, as .astro files you can edit.
+search: UI Components for Astro
+group: Frameworks
+order: 1
+---
+
+In Astro, a command copies the components into your project as `.astro` files. No React, and no coding agent needed.
+
+## Start a project
+
+Skip this if you have one. You need Node 22.23.4 or newer.
+
+```bash
+npm create astro@latest my-site -- --template minimal
+cd my-site
+```
+
+`minimal` is an empty project, so there are no example styles to remove. Let it install the dependencies when it asks.
+
+## Set up
+
+Run this once, in the project folder:
+
+<PackageCommand run="init" />
+
+It adds Tailwind if you do not have it, points `@/*` at `src/`, and copies the theme into `src/styles`.
+
+## Add components
+
+Name one or several. [See them all](/docs/components).
+
+<PackageCommand run="add button theme-toggle" />
+
+They go into `src/components/ui`, with what they build on and the packages they need.
+
+## Make a layout
+
+Create `src/layouts/Layout.astro`. It imports the styles once, for every page:
+
+```astro
+---
+import "@/styles/globals.css";
+import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.astro";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <ThemeToggleScript />
+  </head>
+  <body>
+    <ThemeToggle />
+    <slot />
+  </body>
+</html>
+```
+
+`globals.css` already imports Tailwind, so do not import it a second time.
+
+## Use them
+
+Replace `src/pages/index.astro`:
+
+```astro
+---
+import Button from "@/components/ui/button/Button.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="Home">
+  <Button>Save</Button>
+</Layout>
+```
+
+Run `npm run dev` and open the address it prints. You should see the button, and a menu that switches between light and dark.
+
+## Make it yours
+
+Colours, corners and motion are in `src/styles/theme.css`. The theme uses Geist, and JetBrains Mono for code. To use other fonts, change the two imports at the top of that file, then `--ui-font-sans` and `--ui-font-mono`.
+
+## Update a component
+
+Run `add` again. A file you have changed is kept. Pass `--overwrite` to replace your copy of the components you name:
+
+<PackageCommand run="add button --overwrite" />
+
+What they build on, such as your theme, is left alone.

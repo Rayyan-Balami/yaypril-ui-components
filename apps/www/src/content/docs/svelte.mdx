@@ -3,14 +3,23 @@ title: Svelte
 description: Add accessible UI components to Svelte 5 or SvelteKit with a prompt for your coding agent.
 search: UI Components for Svelte and SvelteKit, by AI Prompt
 group: Frameworks
-order: 4
+order: 5
 ---
 
 There is a ready prompt for Svelte on every component page. Your coding agent uses it to rebuild the component as Svelte 5 files in your project.
 
 ## Requirements
 
-Svelte 5.33 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides).
+Svelte 5.33 or newer, and Tailwind CSS 4.
+
+## Start a project
+
+Skip this if you have one with [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides). This makes a SvelteKit app with Tailwind:
+
+```bash
+npx sv@latest create my-app --add tailwindcss="plugins:none"
+cd my-app
+```
 
 ## Add the theme
 
@@ -18,7 +27,23 @@ In your project folder:
 
 <PackageCommand run="init" />
 
-It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once: in `src/routes/+layout.svelte` in SvelteKit, or in `main.ts` in a Vite app. It already imports Tailwind, so remove any other Tailwind import.
+It copies the colours, corners and motion into `src/styles` and installs the packages they need. If your project already has a theme you want to keep, skip this step: the prompt tells your agent to add only what a component needs.
+
+Then import it once, in `src/routes/+layout.svelte`, in place of `./layout.css`:
+
+```ts
+import "../styles/globals.css";
+```
+
+In a Vite app without SvelteKit, import `./styles/globals.css` in `src/main.ts`. It already imports Tailwind, so remove any other Tailwind import.
+
+To see that it works, put this on a page and start the app. It is a box with a border and round corners:
+
+```html
+<p class="rounded-md border bg-card p-6">It works</p>
+```
+
+For dark mode, put the class `dark` on the `html` element.
 
 ## Add a component
 
@@ -30,7 +55,13 @@ Your agent reads the source and writes Svelte components into your project. Revi
 
 ## What it is built on
 
-If your components already use a library such as Bits UI, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/svelte`. Each part is a component, such as this dialog:
+If your components already use a library such as Bits UI, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/svelte`, which the agent installs.
+
+To use its parts yourself, install it:
+
+<PackageCommand uiSdk="svelte" />
+
+Each part is a component, such as this dialog:
 
 ```svelte
 <script lang="ts">

@@ -3,14 +3,36 @@ title: React
 description: Add accessible UI components to React, Next.js or Vite with a prompt for your coding agent.
 search: UI Components for React and Next.js, by AI Prompt
 group: Frameworks
-order: 1
+order: 2
 ---
 
 There is a ready prompt for React on every component page. Your coding agent uses it to rebuild the component as React code in your project, with your folders and naming.
 
 ## Requirements
 
-React 19 or newer, and [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides). With TypeScript, `@types/react` 19.2.10 or newer.
+React 19 or newer, and Tailwind CSS 4. With TypeScript, `@types/react` 19.2.10 or newer.
+
+## Start a project
+
+Skip this if you have one with [Tailwind CSS 4](https://tailwindcss.com/docs/installation/framework-guides). With Next.js, see [below](#nextjs). With Vite:
+
+```bash
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install tailwindcss @tailwindcss/vite
+```
+
+Then add Tailwind to `vite.config.ts`:
+
+```ts
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
 
 ## Add the theme
 
@@ -18,7 +40,23 @@ In your project folder:
 
 <PackageCommand run="init" />
 
-It copies the colours, radius and motion into `src/styles` and installs the packages they need. Import `src/styles/globals.css` once: in `app/layout.tsx` in Next.js, or in `main.tsx` in a Vite app. It already imports Tailwind, so remove any other Tailwind import.
+It copies the colours, corners and motion into `src/styles` and installs the packages they need. If your project already has a theme you want to keep, skip this step: the prompt tells your agent to add only what a component needs.
+
+Then import it once, in `src/main.tsx`. Put it in place of `./index.css`, which holds the starter's own styles:
+
+```ts
+import "./styles/globals.css";
+```
+
+It already imports Tailwind, so remove any other Tailwind import.
+
+To see that it works, put this on a page and start the app. It is a box with a border and round corners:
+
+```tsx
+<p className="rounded-md border bg-card p-6">It works</p>
+```
+
+For dark mode, put the class `dark` on the `html` element.
 
 ## Add a component
 
@@ -30,7 +68,13 @@ Your agent reads the source and writes React components into your project. Revie
 
 ## What it is built on
 
-If your components already use a library such as Base UI or Radix, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/react`. Each part is a component, such as this dialog:
+If your components already use a library such as Base UI or Radix, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/react`, which the agent installs.
+
+To use its parts yourself, install it:
+
+<PackageCommand uiSdk="react" />
+
+Each part is a component, such as this dialog:
 
 ```tsx
 import {
@@ -55,5 +99,20 @@ export function Share() {
 ```
 
 ## Next.js
+
+A new project comes with Tailwind:
+
+```bash
+npx create-next-app@latest my-app --yes
+cd my-app
+```
+
+[Add the theme](#add-the-theme) in the same way, then import it in `app/layout.tsx`, in place of `./globals.css`:
+
+```ts
+import "../src/styles/globals.css";
+```
+
+If your `app` folder is inside `src`, the path is `../styles/globals.css`.
 
 The UI SDK modules already include `"use client"`, so a server component can render them directly. Add it to your own component when that uses state or event handlers.

@@ -10,6 +10,7 @@ import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import { sdk } from "../../lib/registry";
 import { CLI } from "../../lib/site";
 
 type Props = {
@@ -19,8 +20,10 @@ type Props = {
 	bin?: string;
 	/** Install packages, such as "clsx@^2.1.1". */
 	add?: string;
+	/** Install UI SDK for a framework, such as "react". */
+	uiSdk?: string;
 };
-const { run, bin = CLI, add } = Astro.props;
+const { run, bin = CLI, uiSdk, add = uiSdk && sdk(uiSdk) } = Astro.props;
 const managers = [
 	["npm", "npx", "npm install"],
 	["pnpm", "pnpm dlx", "pnpm add"],
