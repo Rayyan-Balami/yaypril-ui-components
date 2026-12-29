@@ -26,17 +26,12 @@ const groups = await navigation();
 	<DialogTrigger
 		variant="ghost"
 		size="icon-sm"
-		class="sm:w-48 sm:justify-start sm:border-input sm:bg-card sm:px-3"
+		class="sm:w-48 sm:border-input sm:bg-card sm:ps-3 sm:pe-1.5 md:w-60"
 		shortcut="mod+k"
 	>
 		<Icon name="search" class="sm:hidden" />
-		<span class="sr-only sm:hidden">Search the docs</span>
-		<span class="hidden text-muted-foreground sm:inline">Search the docs</span>
-		<Kbd
-			size="sm"
-			class="ms-auto hidden min-w-9 justify-center sm:inline-flex"
-			aria-hidden="true"
-		>
+		<span class="text-muted-foreground max-sm:sr-only">Search the docs</span>
+		<Kbd size="sm" class="ms-auto max-sm:hidden" aria-hidden="true">
 			<DialogShortcut class="text-inherit tracking-normal" />
 		</Kbd>
 	</DialogTrigger>
