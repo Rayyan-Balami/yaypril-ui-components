@@ -1,58 +1,88 @@
-# yaypril/ui
+<p align="center">
+  <a href="https://ui.yaypril.com">
+    <img
+      src="apps/www/public/og/home.png"
+      alt="yaypril/ui: Let your agent build the UI components."
+      width="720"
+    >
+  </a>
+</p>
 
-Free, accessible UI components that you copy into your project and own. One command for Astro, one prompt for React, Vue, Angular, Svelte and Solid. Behaviour comes from [UI SDK](https://ui-sdk.dev).
+<h1 align="center">yaypril/ui</h1>
 
-- **Astro**: a command copies the components as `.astro` files.
-- **React, Vue, Angular, Svelte and Solid**: every component page has a prompt for your coding agent.
+<p align="center">
+  Free, accessible UI components that you copy into your project and own.
+</p>
 
-## Use it
+<p align="center">
+  <a href="https://ui.yaypril.com">Website</a> ·
+  <a href="https://ui.yaypril.com/docs">Docs</a> ·
+  <a href="https://ui.yaypril.com/docs/components">Components</a> ·
+  <a href="https://www.npmjs.com/package/yaypril">npm</a>
+</p>
 
-You need Tailwind CSS 4 and Node 22.23.4 or newer. In an Astro project:
+## About
 
-```
-npx yaypril@latest init
-npx yaypril@latest add button
-```
+This repository holds the components of yaypril/ui, the command that copies them, and the site that documents them.
 
-`init` sets up Tailwind, the `@/*` alias and the theme. In any other framework it copies the theme, and the prompt on a component's page does the rest.
+- **You own the code.** Components are copied into a project as source files, not installed as a package.
+- **Accessible.** Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.
+- **Styled with Tailwind CSS 4.** Colours, corners and motion come from one theme file.
+- **Made for coding agents too.** Every component page has a prompt that an agent follows to build it in React, Vue, Angular, Svelte or Solid.
 
-Import the theme once, in your layout. It already imports Tailwind.
+To use the components in a project, start with the [installation guide](https://ui.yaypril.com/docs/installation).
 
-```astro
----
-import "@/styles/globals.css";
-import Button from "@/components/ui/button/Button.astro";
----
+## Repository
 
-<Button>Save</Button>
-```
+It is a pnpm workspace.
 
-`add` copies a component and what it builds on into `src/`, and keeps files you have changed unless you name their component with `--overwrite`. `list` shows every component, `view <name>` prints one without writing anything.
+| Path                                         | What it holds                                                                                         |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [`packages/components`](packages/components) | The components, written in Astro and TypeScript. The one source for everything else.                  |
+| [`packages/cli`](packages/cli)               | The `yaypril` command, published on npm.                                                              |
+| [`apps/www`](apps/www)                       | The website and the docs.                                                                             |
+| [`registry`](registry)                       | The components as JSON, which the command and coding agents read. Generated, so never edited by hand. |
+| [`scripts`](scripts)                         | The registry build, convention checks, browser tests and link preview pictures.                       |
 
-To retheme, edit the `:root` and `.dark` blocks in `src/styles/theme.css`. `<html class="dark">` switches to dark.
+## Development
 
-## Work on it
+You need Node 22.23.4 or newer, and pnpm.
 
-```
-packages/components/   the components: the one source
-packages/cli/          the yaypril command
-apps/www/              the site and docs
-registry/              generated from the components, read by the command
-scripts/               registry build, convention checks, browser tests and link preview pictures
-```
-
-```
+```sh
 pnpm install
-pnpm dev        # the site
-pnpm build
-pnpm check      # lint, conventions, registry, types, tests
-pnpm registry   # rebuild registry/ after changing a component
-pnpm og         # redraw the link preview pictures, after changing how a component looks or adding a page
-pnpm test:browser   # behaviour and ARIA patterns in Chromium (once: pnpm exec playwright install chromium)
+pnpm dev
 ```
 
-Every component follows [CONVENTIONS.md](CONVENTIONS.md). Read it before adding or changing one.
+| Command             | What it does                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | Runs the site locally.                                                                                         |
+| `pnpm build`        | Builds the site.                                                                                               |
+| `pnpm check`        | Checks formatting, conventions, the registry and types, and runs the command's tests.                          |
+| `pnpm test:browser` | Builds the site and tests the components in Chromium. Run `pnpm exec playwright install chromium` once before. |
+| `pnpm registry`     | Rebuilds `registry` after a component changes.                                                                 |
+| `pnpm og`           | Redraws the link preview pictures.                                                                             |
+
+## Contributing
+
+Found a bug, or missing something? [Open an issue](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).
+
+For a change to the code:
+
+1. Read [CONVENTIONS.md](CONVENTIONS.md). Every component follows it.
+2. After changing a component, run `pnpm registry` and commit what it generates.
+3. Make sure `pnpm check` and `pnpm test:browser` pass, then open a pull request.
 
 ## License
 
-[MIT](LICENSE)
+The code is under the [MIT license](LICENSE). You can use the components in any project, including commercial ones. If you publish a copy of this project, keep the copyright notice.
+
+The yaypril name, logo and mascot are not covered by that license. Please give your own project its own name and look. Saying that it is built with yaypril/ui is always fine.
+
+<details>
+<summary>Files of the logo and the mascot</summary>
+
+- `apps/www/src/assets/logo.svg`
+- `apps/www/public/favicon.svg` and `favicon.ico`
+- `apps/www/src/components/site/Mascot.astro`, `mascot.ts` and `sounds.ts`
+
+</details>
