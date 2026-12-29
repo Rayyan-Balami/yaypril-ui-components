@@ -58,7 +58,7 @@ function speakers(seconds: number) {
 }
 
 /** Slides from one pitch to another. */
-function glide(
+function bend(
   pitch: AudioParam,
   from: number,
   to: number,
@@ -131,7 +131,7 @@ function tone({
   if (!context) return;
   const at = context.currentTime + delay;
   const note = new OscillatorNode(context, { type, frequency: from });
-  glide(note.frequency, from, to, at, seconds);
+  bend(note.frequency, from, to, at, seconds);
   if (wobble) {
     const wave = sway(note.frequency, wobble, rate);
     wave.start(at);
@@ -152,7 +152,7 @@ function air({
   const context = speakers(delay + seconds);
   if (!context) return;
   const band = new BiquadFilterNode(context, { type: "bandpass", Q: 0.8 });
-  glide(band.frequency, from, to, context.currentTime + delay, seconds);
+  bend(band.frequency, from, to, context.currentTime + delay, seconds);
   const source = noise();
   start(source, source.connect(band), shape);
 }
@@ -358,6 +358,11 @@ export function hop() {
 /** Something goes by. */
 export function whoosh(seconds: number, from = 300, to = 1600) {
   air({ from, to, seconds, volume: 0.5 });
+}
+/** Hovers past: a soft hum, with a little air under it. */
+export function glide(seconds: number, from: number, to: number) {
+  tone({ type: "sine", from, to, seconds, volume: 0.2, wobble: 9, rate: 13 });
+  air({ from: from * 2, to: to * 2, seconds, volume: 0.06 });
 }
 export function sink() {
   tone({ from: near(480), to: 130, seconds: 0.4, volume: 0.35 });

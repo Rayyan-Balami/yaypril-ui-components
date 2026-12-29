@@ -709,7 +709,7 @@ export class Mascot extends HTMLElement {
     yield* over(0.25, (p) =>
       this.#stay({ x: 2 * ease(p), lean: 6 * p, mood: "ahead", lookX: -1 }),
     );
-    sounds.whoosh(seconds);
+    sounds.glide(seconds, 210, 620);
     yield* over(seconds, (p) =>
       this.#stay({
         x: 2 - (left + 2) * p * p,
@@ -719,7 +719,7 @@ export class Mascot extends HTMLElement {
       }),
     );
     yield* over(0.7);
-    sounds.whoosh(seconds * 1.4, 1600, 300);
+    sounds.glide(seconds * 1.4, 620, 210);
     yield* over(seconds * 1.4, (p) =>
       this.#stay({
         x: -left * (1 - settle(p)),
