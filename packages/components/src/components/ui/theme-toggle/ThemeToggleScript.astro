@@ -9,11 +9,13 @@ const { defaultTheme = "system" } = Astro.props;
 
 <script is:inline define:vars={{ defaultTheme }}>
 (() => {
-	// For ThemeToggle, which shows it as the choice.
+	// For ThemeToggle, which starts from it.
 	document.documentElement.dataset.defaultTheme = defaultTheme;
 	const system = matchMedia("(prefers-color-scheme: dark)");
 	const apply = () => {
 		const theme = localStorage.getItem("theme") ?? defaultTheme;
+		// The choice itself, for the icon of ThemeToggle.
+		document.documentElement.dataset.theme = theme;
 		document.documentElement.classList.toggle(
 			"dark",
 			theme === "dark" || (theme !== "light" && system.matches),

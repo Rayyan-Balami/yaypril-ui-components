@@ -1,13 +1,9 @@
 ---
 import type { ComponentProps } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
-import Menu from "@/components/ui/menu/Menu.astro";
-import MenuContent from "@/components/ui/menu/MenuContent.astro";
-import MenuRadioGroup from "@/components/ui/menu/MenuRadioGroup.astro";
-import MenuRadioItem from "@/components/ui/menu/MenuRadioItem.astro";
-import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 
-type Props = ComponentProps<typeof MenuTrigger>;
+type Props = ComponentProps<typeof Button>;
 
 const {
 	variant = "outline",
@@ -18,21 +14,14 @@ const {
 ---
 
 <yp-theme-toggle data-slot="theme-toggle" class="contents">
-	<Menu>
-		<MenuTrigger {...rest} variant={variant} size={size} aria-label={ariaLabel}>
-			<Icon name="sun" class="dark:hidden" />
-			<Icon name="moon" class="hidden dark:block" />
-		</MenuTrigger>
-		<MenuContent align="end" class="min-w-32">
-			<yp-theme-toggle-group data-slot="theme-toggle-group" class="contents">
-				<MenuRadioGroup>
-					<MenuRadioItem value="light" closeOnSelect>Light</MenuRadioItem>
-					<MenuRadioItem value="dark" closeOnSelect>Dark</MenuRadioItem>
-					<MenuRadioItem value="system" closeOnSelect>System</MenuRadioItem>
-				</MenuRadioGroup>
-			</yp-theme-toggle-group>
-		</MenuContent>
-	</Menu>
+	<Button {...rest} variant={variant} size={size} aria-label={ariaLabel}>
+		<Icon
+			name="monitor"
+			class="in-data-[theme=dark]:hidden in-data-[theme=light]:hidden"
+		/>
+		<Icon name="moon" class="hidden in-data-[theme=dark]:block" />
+		<Icon name="sun" class="hidden in-data-[theme=light]:block" />
+	</Button>
 </yp-theme-toggle>
 
 <script>

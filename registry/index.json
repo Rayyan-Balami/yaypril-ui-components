@@ -601,10 +601,10 @@
     {
       "name": "theme-toggle",
       "title": "Theme toggle",
-      "description": "A dark mode switcher for light, dark and system, which remembers the choice.",
+      "description": "A dark mode button that goes through system, dark and light, and remembers the choice.",
       "registryDependencies": [
+        "button",
         "icon",
-        "menu",
         "theme"
       ],
       "dependencies": {

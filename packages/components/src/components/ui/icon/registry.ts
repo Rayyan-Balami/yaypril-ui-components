@@ -17,6 +17,7 @@ import dot from "remixicon/icons/Design/circle-fill.svg?raw";
 import panelLeft from "remixicon/icons/Design/layout-left-2-line.svg?raw";
 import panelRight from "remixicon/icons/Design/layout-right-2-line.svg?raw";
 import terminal from "remixicon/icons/Development/terminal-box-line.svg?raw";
+import monitor from "remixicon/icons/Device/computer-line.svg?raw";
 import copy from "remixicon/icons/Document/file-copy-line.svg?raw";
 import file from "remixicon/icons/Document/file-line.svg?raw";
 import fileText from "remixicon/icons/Document/file-text-line.svg?raw";
@@ -84,6 +85,7 @@ export const icons = {
   markdown,
   lock,
   minus,
+  monitor,
   moon,
   plus,
   react: React,

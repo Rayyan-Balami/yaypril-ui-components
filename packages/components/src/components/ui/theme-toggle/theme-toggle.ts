@@ -1,20 +1,21 @@
 import {
+  announce,
   createLocalStorage,
   createPreference,
   definePrimitive,
 } from "@ui-sdk/core";
-import { createParts, wrappedChild } from "@ui-sdk/web";
+import { createParts } from "@ui-sdk/web";
 
-type Theme = "light" | "dark" | "system";
+type Theme = "system" | "dark" | "light";
 // ThemeToggleScript.astro puts it there.
 const { defaultTheme = "system" } = document.documentElement.dataset;
 
 /** The person's choice, kept between visits and shared by every toggle on the page. */
 const theme = createPreference({
-  values: ["light", "dark", "system"],
+  // In the order a click goes through them.
+  values: ["system", "dark", "light"],
   defaultValue: defaultTheme as Theme,
   attribute: "data-theme",
-  global: true,
   // ThemeToggleScript.astro reads the same key.
   storage: createLocalStorage("theme"),
 });
@@ -22,42 +23,30 @@ const theme = createPreference({
 // ThemeToggleScript applies it: the dark rule is written there and nowhere else.
 theme.subscribe(() => dispatchEvent(new Event("theme-change")));
 
-/** A menu that chooses the light, dark or system theme. */
+/** A button that goes from one theme to the next with every click. */
 const themeToggle = definePrimitive({
   name: "theme-toggle",
-  state: () => ({ theme: theme.initialState }),
+  state: () => ({}),
   api: () => ({
     setTheme: (value: Theme) => theme.set(value),
+    cycle() {
+      const { values } = theme;
+      const next =
+        values[(values.indexOf(theme.get().value) + 1) % values.length];
+      theme.set(next);
+      // The name of the button stays the same, and system can look like the one before it.
+      announce(`Theme: ${next}`);
+    },
   }),
-  agent: { actions: ["setTheme"] },
+  agent: { actions: ["setTheme", "cycle"] },
   slots: (slot) => ({
     root: slot({
-      bind: (_el, part) => theme.follow(part.store, "theme"),
-    }),
-    group: slot({
-      // The event does not bubble, so it is heard on the radio group itself.
-      bind: (el, part) => {
-        const show = () =>
-          el.setAttribute("value", part.store.get().theme.value);
-        const choose = (event: Event) =>
-          part.api.setTheme((event as CustomEvent).detail.value);
-        show();
-        el.addEventListener("valuechange", choose);
-        const stop = part.store.subscribe(show);
-        return () => {
-          el.removeEventListener("valuechange", choose);
-          stop();
-        };
-      },
+      // The root has no box of its own: the click comes from the button inside.
+      on: { click: (_event, { api }) => api.cycle() },
     }),
   }),
 });
 
 createParts(themeToggle, {
-  root: { tag: "yp-theme-toggle", api: ["setTheme"] },
-  group: {
-    tag: "yp-theme-toggle-group",
-    target: wrappedChild("ui-menu-radio-group"),
-    display: "contents",
-  },
+  root: { tag: "yp-theme-toggle", api: ["setTheme", "cycle"] },
 });

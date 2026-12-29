@@ -104,38 +104,39 @@ test("image: fades in once loaded", async () => {
   await done();
 });
 
-test("theme toggle: a menu that applies and remembers the choice", async () => {
+test("theme toggle: a click goes to the next theme and remembers it", async () => {
   const { page, demos, done } = await open("theme-toggle");
-  const toggle = demos.locator("yp-theme-toggle").first();
-  const isDark = () =>
-    page.evaluate(() => document.documentElement.classList.contains("dark"));
-  const chosen = (theme) =>
-    demos
-      .locator(`ui-menu-radio-group[value="${theme}"]`)
-      .first()
-      .waitFor({ state: "attached" });
+  const button = demos.locator("yp-theme-toggle button").first();
+  const theme = async () => [
+    await page.evaluate(() => localStorage.getItem("theme")),
+    await page.evaluate(() =>
+      document.documentElement.classList.contains("dark"),
+    ),
+    // Each has an icon of its own, and only that one shows.
+    await button.locator("svg:visible").count(),
+    await button.locator("svg:visible").innerHTML(),
+  ];
   // The site's defaultTheme, on a device set to light.
-  assert.equal(await isDark(), true);
-  await chosen("dark");
-  await toggle.locator("button").first().click();
-  await checkPattern(toggle, "menu");
-  await page.keyboard.press("Escape");
-  await toggle.locator("button").first().click();
-  await toggle.getByRole("menuitemradio", { name: "Light" }).click();
-  await chosen("light");
-  assert.equal(await isDark(), false);
+  const dark = await theme();
+  assert.deepEqual(dark.slice(0, 3), [null, true, 1]);
+  await button.click();
+  const light = await theme();
+  assert.deepEqual(light.slice(0, 3), ["light", false, 1]);
+  await button.press("Enter");
+  const system = await theme();
+  assert.deepEqual(system.slice(0, 3), ["system", false, 1]);
+  assert.equal(new Set([dark[3], light[3], system[3]]).size, 3);
   await page.reload({ waitUntil: "networkidle" });
-  assert.equal(await isDark(), false);
-  await chosen("light");
-  await toggle.locator("button").first().click();
-  await toggle.getByRole("menuitemradio", { name: "System" }).click();
-  await chosen("system");
-  assert.equal(await isDark(), false);
+  assert.deepEqual(await theme(), system);
   // The browser tells the page about it a moment later.
   await page.emulateMedia({ colorScheme: "dark" });
   await page.waitForFunction(() =>
     document.documentElement.classList.contains("dark"),
   );
+  await button.click();
+  assert.deepEqual(await theme(), ["dark", true, 1, dark[3]]);
+  await demos.getByRole("button", { name: "Use light" }).click();
+  assert.deepEqual(await theme(), light);
   await done();
 });
 
