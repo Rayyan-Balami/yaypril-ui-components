@@ -5,9 +5,10 @@
  * building the site needs no browser.
  */
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { codeToHtml } from "shiki";
 import { NAME } from "../apps/www/src/lib/site.ts";
 import { ORIGIN, SITE, serve } from "./site.mjs";
 
@@ -40,8 +41,18 @@ const SAMPLES = {
   "/docs/": "date-picker",
   "/docs/components/": "command",
   "/docs/faq/": "accordion",
-  "/docs/installation/": "tabs",
+  "/docs/installation/": "card",
   "/docs/shadcn-ui/": "select",
+};
+/** The code shown for a guide: our Image component in its framework, or what the command prints. */
+const GUIDES = {
+  "/docs/angular/": "./og/angular/image.ts",
+  "/docs/astro/": "../packages/components/src/components/ui/image/Image.astro",
+  "/docs/installation/": "./og/installation/Terminal",
+  "/docs/react/": "./og/react/image.tsx",
+  "/docs/solid/": "./og/solid/image.tsx",
+  "/docs/svelte/": "./og/svelte/Image.svelte",
+  "/docs/vue/": "./og/vue/Image.vue",
 };
 /** These are placed against the screen, not their button, which is left out. */
 const ALONE = new Set(["dialog", "toast"]);
@@ -233,33 +244,41 @@ const style = `<style>
     display: grid; place-items: center; color: #171717; background: #fff }
   /* Runs off the bottom edge. */
   .result:has(.cut) { top: 116px; bottom: -20px; place-items: start center }
-  .result svg { width: 220px; height: 220px }
+  /* Small, so the code beside it can be read. */
+  .logo { min-width: 0; min-height: 0; padding: 40px }
+  .logo svg { width: 160px; height: 160px }
 </style>`;
 const brand = `<div class="brand">${mark}${NAME}</div>`;
 const row = `<div class="logos">${Object.values(logos).join("")}</div>`;
 const rings = `<svg class="rings" viewBox="0 0 52 12"><circle cx="6" cy="6" r="5"/><circle cx="26" cy="6" r="5"/><circle cx="46" cy="6" r="5"/></svg>`;
 
-/** Runs in the page: the first lines of its example, without the imports, or of a guide's code. */
-function snippet(isGuide) {
-  const blocks = [
-    // Not a guide's prompt for an agent, or what the code block example itself shows.
-    ...document.querySelectorAll(
-      isGuide ? "pre:not([data-language=md])" : "pre[data-language=astro]",
-    ),
-  ].map((pre) => {
-    const lines = [...pre.querySelectorAll(".line")];
-    const text = lines.map((line) => line.textContent.trim());
-    const imports = text.lastIndexOf("---");
-    // With nothing after the imports this is one line, like a command. A guide shows neither.
-    return lines.slice(text.findIndex((line, i) => line && i > imports));
-  });
-  const lines = isGuide
-    ? blocks.findLast(({ length }) => length > 1)
-    : blocks[0];
+/** Runs in the page: the first lines of its first example, without what comes before the markup. */
+function example() {
+  const lines = [
+    ...document
+      .querySelector("pre[data-language=astro]")
+      .querySelectorAll(".line"),
+  ];
+  const text = lines.map((line) => line.textContent.trim());
+  const imports = text.lastIndexOf("---");
   return lines
-    ?.slice(0, 14)
+    .slice(text.findIndex((line, i) => line && i > imports))
+    .slice(0, 14)
     .map((line) => line.outerHTML)
     .join("\n");
+}
+
+/** The file a guide's picture shows, without its imports and an .astro file's props, highlighted. */
+async function guide(file) {
+  const code = readFileSync(new URL(file, import.meta.url), "utf8")
+    .replace(/^---\n.*?\n---\n/s, "")
+    .replace(/^(\s*import .*|\{\/\*.*)\n+/gm, "")
+    .trim();
+  return codeToHtml(code.split("\n").slice(0, 14).join("\n"), {
+    lang: extname(file).slice(1) || "bash",
+    themes: { light: "github-light", dark: "github-dark" },
+    structure: "inline",
+  });
 }
 
 /** Draws the picture of one page of the site. */
@@ -275,13 +294,9 @@ async function draw(path) {
   const shown = isComponent
     ? path
     : `/docs/components/${SAMPLES[path] ?? SAMPLES["/"]}/`;
-  let code = logo && (await page.evaluate(snippet, true));
-  let file = title;
-  if (!code) {
-    if (shown !== path) await page.goto(ORIGIN + shown);
-    code = await page.evaluate(snippet, false);
-    file = `${shown.split("/").at(-2)}.astro`;
-  }
+  const file = GUIDES[path];
+  if (!file && shown !== path) await page.goto(ORIGIN + shown);
+  const code = file ? await guide(file) : await page.evaluate(example);
   await page.close();
   const result = logo ?? (await photograph(shown));
   const canvas = await browser.newPage({
@@ -290,8 +305,8 @@ async function draw(path) {
   await canvas.setContent(
     `${style}<div class="dots"></div>
     <div class="side">${brand}<h1>${title}</h1>${path === "/" ? "" : description}${logo ? "" : row}</div>
-    <div class="window code"><header>${file}${rings}</header><pre>${code}</pre></div>
-    <div class="window result">${result}</div>`,
+    <div class="window code"><header>${file ? basename(file) : `${shown.split("/").at(-2)}.astro`}${rings}</header><pre>${code}</pre></div>
+    <div class="window result${logo ? " logo" : ""}">${result}</div>`,
   );
   await canvas.evaluate(() => document.fonts.ready);
   const target = join(PUBLIC, new URL(image).pathname);

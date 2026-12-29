@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!**/.astro", "!!registry"]
+    "includes": ["**", "!!**/dist", "!!**/.astro", "!!registry", "!!scripts/og"]
   },
   "formatter": {
     "enabled": true,
