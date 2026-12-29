@@ -1,3 +1,5 @@
+import * as sounds from "./sounds";
+
 /** An eye is five points around its middle, so any one can turn into any other. */
 const line = (x: number, y: number) => [
   -x,
@@ -56,6 +58,8 @@ const STOP = 60;
 const BREAK = 650;
 /** How high the head sits on the board, with its bottom that much above the ground. */
 const SEAT = 9.5;
+/** How high the jetpack holds it over its place before it sets down. */
+const HOLD = 7;
 /** Pixels a press may move, and seconds it may last, and still be a click. */
 const SLOP = 5;
 const PRESS = 0.25;
@@ -117,7 +121,10 @@ const corner = (degrees: number, width: number, height: number) => {
   return (tall - height) / 2;
 };
 
-/** The head or the board while it bounces: `y` is above the floor, `turn` in degrees. */
+/**
+ * The head or the board while it bounces: `y` is above the floor, `turn` in degrees. Calls `lands`
+ * with the speed every time it hits the floor.
+ */
 class Piece {
   turn = 0;
   speedY = 0;
@@ -134,6 +141,7 @@ class Piece {
     public x: number,
     public y: number,
     public speedX: number,
+    public lands: (speed: number) => void = () => {},
   ) {}
 
   /** Up at this speed, to come down at this angle. */
@@ -167,6 +175,7 @@ class Piece {
       this.#rock * Math.sin(Math.PI * p);
     if (this.y > 0 || this.speedY > 0) return;
     const speed = -this.speedY;
+    this.lands(speed);
     this.y = 0;
     this.turn = this.#to;
     this.speedX *= 0.7;
@@ -224,6 +233,7 @@ type Trick = "slide" | "rocket" | "ufo" | "fall" | "flip" | "hide" | "hop";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const dark = matchMedia("(prefers-color-scheme: dark)");
+const serializer = new XMLSerializer();
 
 type Parts = Record<string, SVGElement>;
 const partsOf = (root: Element): Parts =>
@@ -233,6 +243,20 @@ const partsOf = (root: Element): Parts =>
       part,
     ]),
   );
+
+/** Leaves what is already so, or the browser would work it out again for nothing. */
+const set = (part: SVGElement, name: string, value: string | number) => {
+  const text = `${value}`;
+  if (part.getAttribute(name) !== text) part.setAttribute(name, text);
+};
+
+/** What it says when it starts to feel like this. */
+const VOICES: { [mood in Mood]?: (delay: number) => void } = {
+  dizzy: sounds.wuuu,
+  angry: sounds.hmph,
+  scared: sounds.squeak,
+  chill: sounds.sigh,
+};
 
 export class Mascot extends HTMLElement {
   /** Each with how it feels afterwards. */
@@ -248,15 +272,20 @@ export class Mascot extends HTMLElement {
   #life?: Move;
   /** Where it is held, in units from its place. */
   #held?: { x: number; y: number };
-  /** The one to do next, and how many it did of its own list. */
+  /** The one someone asked for, and how far it is in the list of them. */
   #next?: Trick;
   #turn = 0;
   #stop?: AbortController;
 
+  #button = this.querySelector("button") as HTMLButtonElement;
+  #svg = this.querySelector("svg") as SVGElement;
   #parts = partsOf(this);
   /** A copy of it for the tab, outside the page. */
   #copy = this.#svg.cloneNode(true) as SVGElement;
   #copied = partsOf(this.#copy);
+  #icon = document.querySelector<HTMLLinkElement>(
+    "link[rel=icon][type='image/svg+xml']",
+  );
   #pose = { ...STANDING };
   /** The eyes follow the pose, the head follows the eyes, and one mood turns into the next. */
   #look = { x: 0, y: 0 };
@@ -394,12 +423,16 @@ export class Mascot extends HTMLElement {
       if (!press || dragged || calm.matches) return;
       dragged = true;
       hold(press.x, press.y);
+      sounds.listen(true);
       this.#start(this.#hang(), "happy");
+      sounds.bip();
     };
     const release = (time: number) => {
       clearTimeout(timer);
       press = undefined;
       if (!this.#held) return;
+      // For a finger, sound is allowed from here on.
+      sounds.wake();
       this.#held = undefined;
       // As fast as the pointer was in its last moments.
       const recent = trail.filter((at) => time - at.time < 100);
@@ -420,6 +453,7 @@ export class Mascot extends HTMLElement {
         dragged = false;
         trail = [];
         button.setPointerCapture(pointerId);
+        sounds.wake();
         timer = window.setTimeout(grab, PRESS * 1000);
       },
       { signal },
@@ -448,7 +482,9 @@ export class Mascot extends HTMLElement {
       "click",
       ({ detail }) => {
         // Letting go of it is a click too. One from the keyboard has no detail.
-        if (!dragged || !detail) this.play(this.#another());
+        if (dragged && detail) return;
+        sounds.wake();
+        this.play(this.#another());
       },
       { signal },
     );
@@ -457,10 +493,11 @@ export class Mascot extends HTMLElement {
   /** Drops what it was doing, for a move or to stand still. */
   #start(move?: Move, mood?: Mood) {
     const { beam, dust, space, ufo } = this.#parts;
+    sounds.hush();
     this.#burn(0, 0);
-    ufo.setAttribute("visibility", "hidden");
-    beam.setAttribute("opacity", "0");
-    dust.setAttribute("opacity", "0");
+    set(ufo, "visibility", "hidden");
+    set(beam, "opacity", "0");
+    set(dust, "opacity", "0");
     space.removeAttribute("clip-path");
     this.#next = undefined;
     this.#life = this.#live(move, mood);
@@ -471,12 +508,6 @@ export class Mascot extends HTMLElement {
   get #bored() {
     return performance.now() - this.#pointer.moved > BORED * 1000;
   }
-  get #svg() {
-    return this.querySelector("svg") as SVGElement;
-  }
-  get #button() {
-    return this.querySelector("button") as HTMLButtonElement;
-  }
   #box() {
     return this.#button.getBoundingClientRect();
   }
@@ -486,10 +517,7 @@ export class Mascot extends HTMLElement {
    * turns as on the page, but never leaves its place, so the tab always has its icon.
    */
   #showInTab() {
-    const icon = document.querySelector<HTMLLinkElement>(
-      "link[rel=icon][type='image/svg+xml']",
-    );
-    if (!icon) return;
+    if (!this.#icon) return;
     // Smaller while it is turned, and still in the middle, so its corners stay in the picture.
     const turn = radians(this.#pose.turn);
     const scale = 1 / (Math.abs(Math.sin(turn)) + Math.abs(Math.cos(turn)));
@@ -505,14 +533,19 @@ export class Mascot extends HTMLElement {
     });
     // It has no page to take its colours from there.
     this.#copy.style.color = dark.matches ? "#fff" : "#171717";
-    const source = new XMLSerializer().serializeToString(this.#copy);
-    icon.href = `data:image/svg+xml,${encodeURIComponent(source)}`;
+    const source = serializer.serializeToString(this.#copy);
+    this.#icon.href = `data:image/svg+xml,${encodeURIComponent(source)}`;
   }
 
   /** Each trick in turn, so another click shows another. */
   #another() {
     const tricks = Object.keys(this.#tricks) as Trick[];
     return tricks[this.#turn++ % tricks.length];
+  }
+  /** The same by itself, but it never falls unless someone makes it. */
+  #harmless() {
+    const trick = this.#another();
+    return trick === "fall" ? this.#another() : trick;
   }
 
   /** Puts the parts where they are in this pose, with the eyes as they are now. */
@@ -521,24 +554,25 @@ export class Mascot extends HTMLElement {
     const { x, y } = this.#head;
     const look = this.#look;
     // Turns and grows around the middle of the ground.
-    body.setAttribute(
+    set(
+      body,
       "transform",
       `translate(${14 + pose.x} ${28 - pose.lift}) rotate(${pose.turn} 0 -14) scale(${scale * (1 + squash)} ${scale * (1 - squash)}) translate(-14 -28)`,
     );
-    head.setAttribute(
+    set(
+      head,
       "transform",
       `translate(${lean * 0.2 + x * 0.7 + pose.headX} ${y * 0.5 - pose.headLift}) rotate(${lean + pose.headTurn + x * 2} 14 9.75)`,
     );
-    board.setAttribute(
+    set(
+      board,
       "transform",
       `translate(0 ${-pose.boardLift}) rotate(${lean * 0.5 + pose.boardTurn} 14 24.5)`,
     );
-    eyes.setAttribute(
-      "d",
-      path(this.#eyes, 9.2) + path(this.#eyes.slice(10), 18.8),
-    );
-    eyes.setAttribute("stroke-width", `${this.#eyes[20]}`);
-    eyes.setAttribute(
+    set(eyes, "d", path(this.#eyes, 9.2) + path(this.#eyes.slice(10), 18.8));
+    set(eyes, "stroke-width", `${this.#eyes[20]}`);
+    set(
+      eyes,
       "transform",
       `translate(${look.x * 3.2} ${9.75 + look.y * 1.8}) scale(1 ${this.#open}) translate(0 -9.75)`,
     );
@@ -558,8 +592,9 @@ export class Mascot extends HTMLElement {
 
     const eyesTo = MOODS[pose.mood];
     const turned = share(seconds, 8);
-    this.#eyes = this.#eyes.map((n, i) => n + (eyesTo[i] - n) * turned);
-    const changes = this.#eyes.some((n, i) => Math.abs(eyesTo[i] - n) > 0.05);
+    const eyes = this.#eyes.map((n, i) => n + (eyesTo[i] - n) * turned);
+    const changes = eyes.some((n, i) => Math.abs(eyesTo[i] - n) > 0.05);
+    this.#eyes = changes ? eyes : eyesTo;
 
     const blink = (performance.now() - this.#blink) / 1000 / BLINK;
     const blinks = blink >= 0 && blink < 1 && !calm.matches;
@@ -581,10 +616,14 @@ export class Mascot extends HTMLElement {
     if (move) yield* this.#act(move, feels);
     for (;;) {
       yield* this.#stand();
-      const [trick, mood] = this.#tricks[this.#next ?? this.#another()];
+      const asked = this.#next;
       this.#next = undefined;
-      if (calm.matches) yield* this.#feel("happy");
-      else yield* this.#act(trick(), mood);
+      sounds.listen(!!asked);
+      const [trick, mood] = this.#tricks[asked ?? this.#harmless()];
+      if (calm.matches) {
+        sounds.home();
+        yield* this.#feel("happy");
+      } else yield* this.#act(trick(), mood);
     }
   }
   *#act(move: Move, mood: Mood = "own"): Move {
@@ -596,6 +635,7 @@ export class Mascot extends HTMLElement {
 
   /** Shows it with the head as well: it sways, shivers or shakes. */
   *#feel(mood: Mood): Move {
+    VOICES[mood]?.(0.3);
     yield* over(1.4, (p, time) => {
       const sway = {
         dizzy: 9 * Math.sin(time * 6),
@@ -669,6 +709,7 @@ export class Mascot extends HTMLElement {
     yield* over(0.25, (p) =>
       this.#stay({ x: 2 * ease(p), lean: 6 * p, mood: "ahead", lookX: -1 }),
     );
+    sounds.whoosh(seconds);
     yield* over(seconds, (p) =>
       this.#stay({
         x: 2 - (left + 2) * p * p,
@@ -678,6 +719,7 @@ export class Mascot extends HTMLElement {
       }),
     );
     yield* over(0.7);
+    sounds.whoosh(seconds * 1.4, 1600, 300);
     yield* over(seconds * 1.4, (p) =>
       this.#stay({
         x: -left * (1 - settle(p)),
@@ -687,53 +729,113 @@ export class Mascot extends HTMLElement {
         lookX: 1 - p,
       }),
     );
+    sounds.home();
   }
 
-  /** The flame under the board, from out at 0 to full at 1. */
+  /** The two jets under the board, from out at 0 to full at 1. They never burn quite the same. */
   #burn(time: number, power: number) {
-    const { flame } = this.#parts;
-    flame.setAttribute("visibility", power ? "visible" : "hidden");
-    flame.setAttribute(
-      "transform",
-      `translate(0 26.5) scale(1 ${power * (0.85 + 0.15 * Math.sin(time * 50))})`,
-    );
+    const { flame, fire, core } = this.#parts;
+    set(flame, "visibility", power ? "visible" : "hidden");
+    sounds.jet(power);
+    if (!power) return;
+    const jets = [7, 21].map((x) => {
+      const flicker = Math.sin(time * 41 + x) * Math.sin(time * 23 + 2 * x);
+      return { x, long: power * (0.85 + 0.2 * flicker + random(-0.1, 0.1)) };
+    });
+    const draw = (width: number, length: number) =>
+      jets
+        .map(
+          ({ x, long }) =>
+            `M${x - width} 0Q${x} ${length * long} ${x + width} 0Z`,
+        )
+        .join("");
+    set(fire, "d", draw(3.6, 30));
+    set(core, "d", draw(1.7, 15));
   }
 
-  /** Burns until it is out of the window, and comes down on the flame. */
+  /** Out over the top of the window, and back. */
   *#rocket(): Move {
-    // The flame leaves the window too.
+    // The flames leave the window too.
     const up = this.#room().up + OUT + 20;
-    const shake = (time: number) => 0.4 * Math.sin(time * 60);
-    yield* over(0.6, (p, time) => {
-      this.#burn(time, 0.6 * p);
-      this.#stay({ x: shake(time) * p, squash: 0.08 * p, mood: "wide" });
-    });
-    yield* over(0.8, (p, time) => {
-      this.#burn(time, 1);
+    yield* this.#ignite(0, 0);
+    yield* this.#fly(0, 0, up);
+    this.#burn(0, 0);
+    yield* over(0.4);
+    yield* this.#fly(0, up, HOLD);
+    yield* this.#setDown();
+  }
+
+  /** Takes the jetpack straight to its place, from anywhere. */
+  *#flyHome(x: number, lift: number): Move {
+    yield* this.#ignite(x, lift);
+    yield* this.#fly(x, lift, HOLD);
+    yield* this.#setDown();
+  }
+
+  /** Coughs twice before it burns. */
+  *#ignite(x: number, lift: number): Move {
+    yield* over(0.85, (p, time) => {
+      const cough = (from: number, to: number) =>
+        p > from && p < to ? arc((p - from) / (to - from)) : 0;
+      const coughs = cough(0, 0.16) + cough(0.26, 0.44);
+      const power = p > 0.54 ? 0.3 + 0.6 * ease((p - 0.54) / 0.46) : coughs;
+      this.#burn(time, 0.7 * power);
       this.#stay({
-        x: shake(time) * (1 - p),
-        lift: up * p ** 3,
-        mood: "excited",
-        lookY: -1,
+        x: x + 0.5 * Math.sin(time * 60) * power,
+        lift: lift + 1.6 * coughs,
+        squash: 0.1 * p * (1 - coughs),
+        mood: coughs ? "wide" : "excited",
+        lookY: coughs ? 1 : -1,
       });
     });
-    yield* over(0.7);
-    yield* over(1.3, (p, time) => {
-      this.#burn(time, 1 - 0.6 * p);
+  }
+
+  /** Over its place, at this height. It swings below the thrust, and never flies quite straight. */
+  *#fly(x: number, lift: number, to: number): Move {
+    const way = Math.hypot(x, to - lift);
+    yield* over(0.7 + Math.sqrt(way) * 0.035, (p, time) => {
+      this.#burn(time, 0.8 + 0.2 * Math.sin(time * 11));
+      const swing = arc(p) * Math.sin(time * 6);
       this.#stay({
-        lift: up * (1 - settle(p)),
-        lean: 5 * Math.sin(time * 5) * (1 - p),
+        x: x * (1 - ease(p)) + 5 * swing,
+        lift: lift + (to - lift) * ease(p),
+        // Leans to where it flies.
+        turn: clamp(-x * 0.08, -28, 28) * arc(p) + 9 * swing,
+        boardTurn: -5 * swing,
+        mood: "excited",
+        lookX: clamp(-x / 60, -1, 1) * (1 - p),
+        lookY: Math.sign(lift - to),
+      });
+    });
+  }
+
+  /** Hovers over its place for a moment, and lets itself down. */
+  *#setDown(): Move {
+    yield* over(0.6, (p, time) => {
+      this.#burn(time, 0.45 + 0.15 * Math.sin(time * 16));
+      this.#stay({
+        x: Math.sin(time * 7) * (1 - p),
+        lift: HOLD + 1.4 * Math.sin(time * 10),
+        turn: 4 * Math.sin(time * 7) * (1 - p),
         mood: "wide",
         lookY: 1,
       });
     });
+    const { lift } = this.#pose;
+    yield* over(0.2, (p, time) => {
+      this.#burn(time, 0.3 * (1 - p));
+      this.#stay({ lift: lift * (1 - p * p), mood: "wide", lookY: 1 });
+    });
     this.#burn(0, 0);
+    sounds.clack(0.3, false);
     yield* this.#crouch();
+    sounds.home();
   }
 
   /** Loses its hold, and drops. */
   *#fall(): Move {
     // Looks down, and sees it coming.
+    sounds.squeak();
     yield* over(0.7, (p, time) =>
       this.#stay({
         lean: 14 * Math.sin(time * 16) * p,
@@ -763,6 +865,9 @@ export class Mascot extends HTMLElement {
     let wait = 0.4;
     let tugs = false;
     let strength = 1;
+    /** Seconds until it can be heard again, and what it felt then. */
+    let quiet = 0.4;
+    let felt: Mood = "wide";
     /** How long it was held away from its place, and how long it takes that. */
     let kept = 0;
     const patience = random(...PATIENCE);
@@ -784,6 +889,7 @@ export class Mascot extends HTMLElement {
       if (clings && far > GRIP) {
         clings = false;
         startled = 0.35;
+        sounds.pop();
       }
       if (!clings) loose += (1 - loose) * share(seconds, 14);
       // Shaken from side to side, it gets dizzy.
@@ -804,6 +910,7 @@ export class Mascot extends HTMLElement {
           );
           aim = { x: reach * Math.cos(way), y: reach * Math.sin(way) };
           wait = random(0.16, 0.3);
+          sounds.strain(kept / patience);
           strength -= 0.12;
         } else {
           aim = { x: 0, y: 0 };
@@ -822,6 +929,16 @@ export class Mascot extends HTMLElement {
       else if (clings) mood = "excited";
       else if (fast > 500) mood = "scared";
       else if (tired) mood = "chill";
+      quiet -= seconds;
+      if (clings && far > 20 && quiet < 0) {
+        sounds.strain(0.4 * (far / GRIP));
+        quiet = 0.26;
+      } else if (mood !== felt && quiet < 0) {
+        // Angry is how it always is here, so that says nothing.
+        if (mood !== "angry") VOICES[mood]?.(0);
+        felt = mood;
+        quiet = 0.5;
+      }
       headX *= 1 - close;
       headLift *= 1 - close;
       const gives = GIVE + (1 - GIVE) * loose;
@@ -860,6 +977,8 @@ export class Mascot extends HTMLElement {
     const toX = clamp(x * 0.75, -room.left, room.right);
     const toLift = clamp(lift * 0.75 + 20, 5 - room.down, room.up);
     const end = turn - 360 * (Math.sign(x) || 1);
+    sounds.pop();
+    sounds.whoosh(0.45);
     yield* over(0.45, (p) =>
       this.#stay({
         x: x + (toX - x) * settle(p),
@@ -879,6 +998,7 @@ export class Mascot extends HTMLElement {
       const aside = speedX + random(-90, 90);
       return yield* this.#drop(x, lift, aside, speedY, turn);
     }
+    sounds.boing();
     yield* over(0.5, (p) => {
       const left = (1 - p) ** 2 * Math.cos(p * 3 * Math.PI);
       this.#stay({
@@ -904,6 +1024,7 @@ export class Mascot extends HTMLElement {
       return seconds > 0 ? (end - turn) / seconds : 0;
     };
     let turns = spin();
+    sounds.whistle(airtime(speedY, Math.max(0, lift - floor)));
     let squash = 0;
     while (lift > floor) {
       const seconds = yield;
@@ -914,12 +1035,14 @@ export class Mascot extends HTMLElement {
       squash *= Math.exp(-seconds * 12);
       if (x < -room.left || x > room.right) {
         x = clamp(x, -room.left, room.right);
+        sounds.clack(Math.abs(speedX) / 1500, false);
         squash = -0.15;
         speedX *= -0.6;
         turns = spin();
       }
       if (lift > room.up && speedY > 0) {
         lift = room.up;
+        sounds.clack(speedY / 1500, true);
         squash = 0.2;
         speedY *= -0.4;
         turns = spin();
@@ -941,6 +1064,8 @@ export class Mascot extends HTMLElement {
     const room = this.#room();
     const floor = -room.down;
     const breaks = speed > BREAK;
+    sounds.hush();
+    sounds.thud(Math.min(1, speed / 1800));
     const way = pick([-1, 1]);
 
     // No two landings are the same: how high each goes, how far, which way, and how it turns.
@@ -948,8 +1073,11 @@ export class Mascot extends HTMLElement {
       x,
       0,
       speedX * 0.6 + (breaks ? random(-90, 90) : 0),
+      (speed) => sounds.clack(speed / 1500, false),
     );
-    const head = breaks ? new Piece(x, SEAT, 0) : undefined;
+    const head = breaks
+      ? new Piece(x, SEAT, 0, (speed) => sounds.clack(speed / 1000, true))
+      : undefined;
     if (head) {
       const up = speed * random(0.28, 0.5);
       // Mostly near, where they can hit each other again.
@@ -971,6 +1099,11 @@ export class Mascot extends HTMLElement {
     let seated = false;
     let hit = -1;
 
+    /** The nearest angle it can lie at. The board has two sides, the head has four. */
+    const level = (piece: Piece) => {
+      const side = piece === board ? 180 : 90;
+      return side * Math.round(piece.turn / side);
+    };
     /** They hit each other from above, or push each other aside. */
     const collide = (head: Piece, seconds: number) => {
       const dx = head.x - board.x;
@@ -992,29 +1125,24 @@ export class Mascot extends HTMLElement {
       if (fast <= 0) return;
       if (headOver && fast < 170 && time > 0.2) {
         seated = true;
-        head.turn = 90 * Math.round(head.turn / 90);
+        sounds.clack(fast / 1000, true);
+        head.turn = level(head);
         return;
       }
-      if (time > 0.05) hit = time;
+      if (time > 0.05) {
+        hit = time;
+        sounds.clack(fast / 1000, true);
+      }
       over.y -= gap;
       over.speedX += (headOver ? out : -out) * random(10, 110);
-      const up = Math.max(under.speedY + fast * 0.35, headOver ? 0 : 150);
-      const to =
+      over.launch(
+        Math.max(under.speedY + fast * 0.35, headOver ? 0 : 150),
         headOver && fast > 500
           ? tumble(over.turn, pick([-1, 0, 1]))
-          : 90 * Math.round(over.turn / 90);
-      over.launch(
-        up,
-        headOver ? to : 180 * Math.round(over.turn / 180),
+          : level(over),
         out * 8,
       );
-      if (!under.lies) {
-        const flat = headOver ? 180 : 90;
-        under.launch(
-          under.speedY - fast * 0.4,
-          flat * Math.round(under.turn / flat),
-        );
-      }
+      if (!under.lies) under.launch(under.speedY - fast * 0.4, level(under));
     };
     const step = (seconds: number) => {
       time += seconds;
@@ -1040,19 +1168,26 @@ export class Mascot extends HTMLElement {
       };
     };
 
-    while (!rests(board) || (head && !seated && !rests(head))) {
+    /** Seconds until the dust is gone, which can take longer than a soft landing. */
+    const settles = 0.5;
+    while (
+      time < settles ||
+      !rests(board) ||
+      (head && !seated && !rests(head))
+    ) {
       const seconds = yield;
       // In small steps, so a slow frame does not change where it goes.
       const steps = Math.ceil(seconds * 240);
       for (let i = 0; i < steps; i++) step(seconds / steps);
-      const p = Math.min(1, time * 2);
+      const p = Math.min(1, time / settles);
       // It spreads, but not out of the window.
       const wide = clamp(x, 45 - room.left, room.right - 45);
-      dust.setAttribute(
+      set(
+        dust,
         "transform",
         `translate(${14 + wide} ${28 - floor}) scale(${1 + 2.2 * settle(p)} ${1 + 1.4 * settle(p)})`,
       );
-      dust.setAttribute("opacity", `${0.5 * (1 - p)}`);
+      set(dust, "opacity", `${0.5 * (1 - p)}`);
       const pose = head
         ? {
             boardTurn: board.turn,
@@ -1101,6 +1236,7 @@ export class Mascot extends HTMLElement {
     const ground = seated ? SEAT : 0;
     // The way it lies, as the shortest turn from its feet.
     const lay = head.turn - 360 * Math.round(head.turn / 360);
+    sounds.wuuu();
     yield* over(random(0.8, 1.4), (p, time) =>
       show(0, lay + 8 * Math.sin(time * 6) * (1 - p), { mood: "dizzy" }),
     );
@@ -1126,6 +1262,7 @@ export class Mascot extends HTMLElement {
     // Hops back on, or to the middle of it.
     const from = head.x;
     const high = seated ? 6 : 22;
+    sounds.hop();
     yield* over(seated ? 0.25 : 0.4, (p) => {
       head.x = from + (board.x - from) * p;
       show(ground + (SEAT - ground) * p + high * arc(p), 0, {
@@ -1142,36 +1279,9 @@ export class Mascot extends HTMLElement {
     );
   }
 
-  /** Takes the rocket to its place, from anywhere. */
-  *#flyHome(x: number, lift: number): Move {
-    yield* over(0.5, (p, time) => {
-      this.#burn(time, 0.6 * p);
-      this.#stay({
-        x: x + 0.4 * Math.sin(time * 60) * p,
-        lift,
-        squash: 0.1 * p,
-        mood: "excited",
-        lookY: -1,
-      });
-    });
-    const way = Math.hypot(x, lift);
-    yield* over(0.6 + Math.sqrt(way) * 0.03, (p, time) => {
-      this.#burn(time, 1 - 0.6 * p ** 4);
-      this.#stay({
-        x: x * (1 - ease(p)),
-        lift: lift * (1 - ease(p)),
-        // Leans to where it flies.
-        turn: clamp(-x * 0.06, -25, 25) * arc(p),
-        mood: "excited",
-        lookY: -1,
-      });
-    });
-    this.#burn(0, 0);
-    yield* this.#crouch();
-  }
-
   *#hop(): Move {
     yield* this.#crouch();
+    sounds.hop();
     yield* over(0.55, (p) =>
       this.#stay({
         lift: 12 * arc(p),
@@ -1186,6 +1296,8 @@ export class Mascot extends HTMLElement {
   /** The head goes one way round, and the board the other. */
   *#flip(): Move {
     yield* this.#crouch();
+    sounds.hop();
+    sounds.whoosh(0.8, 500, 1400);
     yield* over(0.8, (p) =>
       this.#stay({
         headLift: 16 * arc(p),
@@ -1207,9 +1319,11 @@ export class Mascot extends HTMLElement {
         this.#stay({ lift: from + (to - from) * ease(p), mood }),
       );
     const { space } = this.#parts;
-    space.setAttribute("clip-path", "url(#yp-mascot-space)");
+    set(space, "clip-path", "url(#yp-mascot-space)");
+    sounds.sink();
     yield* go(0, deep, 0.45, "own");
     yield* over(0.5);
+    sounds.bip();
     yield* go(deep, peek, 0.3, "ahead");
     for (const lookX of [-1, 1])
       yield* over(0.6, () => this.#stay({ lift: peek, mood: "ahead", lookX }));
@@ -1224,22 +1338,18 @@ export class Mascot extends HTMLElement {
     let up = sky;
     const fly = (time: number, light = 0) => {
       const y = 28 - up + Math.sin(time * 4) * 0.5;
-      ufo.setAttribute(
+      set(
+        ufo,
         "transform",
         `translate(14 ${y}) rotate(${Math.sin(time * 3) * 3})`,
       );
-      beam.setAttribute("transform", `translate(14 ${y}) scale(1 ${28 - y})`);
-      beam.setAttribute("opacity", `${0.2 * light}`);
+      set(beam, "transform", `translate(14 ${y}) scale(1 ${28 - y})`);
+      set(beam, "opacity", `${0.2 * light}`);
     };
-    const comes = (then: () => void) =>
-      over(0.9, (p, time) => {
-        up = sky + (HOVER - sky) * settle(p);
-        fly(time);
-        then();
-      });
-    const goes = (then: () => void) =>
-      over(0.6, (p, time) => {
-        up = HOVER + (sky - HOVER) * p ** 3;
+    /** Comes down from the sky, or goes back the same way. */
+    const flies = (seconds: number, comes: boolean, then: () => void) =>
+      over(seconds, (p, time) => {
+        up = sky + (HOVER - sky) * settle(comes ? p : 1 - p);
         fly(time);
         then();
       });
@@ -1260,15 +1370,17 @@ export class Mascot extends HTMLElement {
     const watch = () => this.#stay({ mood: "wide", lookY: -1 });
     const ride = () => this.#stay({ ...between(1), mood: "wide" });
 
-    ufo.setAttribute("visibility", "visible");
-    yield* comes(watch);
+    set(ufo, "visibility", "visible");
+    sounds.hum(2.6);
+    yield* flies(0.9, true, watch);
     yield* beamed(0, 1, "wide");
-    yield* goes(ride);
+    yield* flies(0.6, false, ride);
     yield* over(0.8);
-    yield* comes(ride);
+    sounds.hum(2.6);
+    yield* flies(0.9, true, ride);
     yield* beamed(1, 0, "dizzy");
-    yield* goes(watch);
-    ufo.setAttribute("visibility", "hidden");
+    yield* flies(0.6, false, watch);
+    set(ufo, "visibility", "hidden");
   }
 }
 

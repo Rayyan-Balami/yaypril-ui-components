@@ -1,0 +1,38 @@
+---
+/** Turns the sounds of the mascot off and on, and remembers it. */
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+type Props = ComponentProps<typeof Button>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<Button
+	data-sound-toggle
+	aria-label="Mascot sounds"
+	aria-pressed="true"
+	class:list={["group", className]}
+	{...rest}
+>
+	<Icon name="volume" class="hidden group-aria-pressed:block" />
+	<Icon name="volume-off" class="group-aria-pressed:hidden" />
+	<slot />
+</Button>
+
+<script>
+import { isOn, turn } from "./sounds";
+
+const buttons = document.querySelectorAll("[data-sound-toggle]");
+const show = () => {
+	for (const button of buttons)
+		button.setAttribute("aria-pressed", `${isOn()}`);
+};
+for (const button of buttons)
+	button.addEventListener("click", () => {
+		turn(!isOn());
+		show();
+	});
+show();
+</script>

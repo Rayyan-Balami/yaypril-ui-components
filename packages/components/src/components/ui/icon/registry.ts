@@ -25,6 +25,8 @@ import claude from "remixicon/icons/Logos/claude-line.svg?raw";
 import chatgpt from "remixicon/icons/Logos/openai-line.svg?raw";
 import fitScreen from "remixicon/icons/Media/fullscreen-line.svg?raw";
 import bell from "remixicon/icons/Media/notification-3-line.svg?raw";
+import volumeOff from "remixicon/icons/Media/volume-mute-line.svg?raw";
+import volume from "remixicon/icons/Media/volume-up-line.svg?raw";
 import box from "remixicon/icons/Others/box-3-line.svg?raw";
 import plus from "remixicon/icons/System/add-line.svg?raw";
 import warning from "remixicon/icons/System/alert-line.svg?raw";
@@ -94,6 +96,8 @@ export const icons = {
   solid: Solid,
   spinner: circleNotch,
   sun,
+  volume,
+  "volume-off": volumeOff,
   svelte: Svelte,
   terminal,
   user,

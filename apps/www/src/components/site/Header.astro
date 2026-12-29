@@ -12,6 +12,7 @@ import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
 import Sidebar from "./Sidebar.astro";
+import SoundToggle from "./SoundToggle.astro";
 
 const path = Astro.url.pathname;
 const links = [
@@ -48,6 +49,9 @@ const links = [
 							{link.label}
 						</NavLink>
 					))}
+					<SoundToggle variant="ghost" size="sm" class="-ms-1 mt-2 self-start">
+						Mascot sounds
+					</SoundToggle>
 				</nav>
 				<Sidebar />
 			</DialogContent>
@@ -73,6 +77,11 @@ const links = [
 				<Button href={REPO} variant="ghost" size="icon-sm" aria-label="GitHub">
 					<Icon name="github" />
 				</Button>
+				<SoundToggle
+					variant="ghost"
+					size="icon-sm"
+					class="hidden lg:inline-flex"
+				/>
 				<ThemeToggle variant="ghost" size="icon-sm" />
 			</div>
 		</div>

@@ -23,7 +23,7 @@
 
 /* The patches of small squares behind the home page, as on the link preview pictures. */
 @utility dots {
-  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
   mask: url("/dots.svg");
 }
 

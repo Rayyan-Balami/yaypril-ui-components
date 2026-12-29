@@ -69,12 +69,14 @@ const { class: className, ...rest } = Astro.props;
 			<g data-part="space">
 				{/* It can be caught wherever it is. */}
 				<g data-part="body" class="pointer-events-auto">
-					<path
+					<g
 						data-part="flame"
-						d="M8 0Q14 26 20 0Z"
-						fill="var(--brand)"
+						transform="translate(0 26.5)"
 						visibility="hidden"
-					/>
+					>
+						<path data-part="fire" fill="var(--brand)" />
+						<path data-part="core" fill="var(--brand-foreground)" />
+					</g>
 					<g data-part="head">
 						<rect
 							x="1"
