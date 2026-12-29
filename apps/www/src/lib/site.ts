@@ -1,5 +1,6 @@
 /**
- * Everything that names the project. The logo is assets/logo.svg.
+ * Everything that names the project. The logo is assets/logo.svg. It is
+ * alive in components/site/Mascot.astro, and in the tab as public/favicon.svg.
  * After a change here or there, `pnpm og` redraws the link preview pictures.
  */
 export const NAME = "yaypril/ui";

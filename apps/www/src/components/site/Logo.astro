@@ -1,11 +1,11 @@
 ---
-import Mark from "../../assets/logo.svg";
 import { NAME } from "../../lib/site";
+import Mascot from "./Mascot.astro";
 ---
 
-<span
-	class="flex items-center gap-2 font-semibold tracking-tight text-foreground"
->
-	<Mark class="size-6" />
-	{NAME}
-</span>
+<div class="flex items-center gap-2">
+	<Mascot class="size-6" />
+	<a href="/" class="font-semibold tracking-tight text-foreground no-underline">
+		{NAME}
+	</a>
+</div>

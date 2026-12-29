@@ -44,6 +44,8 @@ const SAMPLES = {
   "/docs/installation/": "card",
   "/docs/shadcn-ui/": "select",
 };
+/** As many lines of code as fit in the window. */
+const LINES = 14;
 /** The code shown for a guide: our Image component in its framework, or what the command prints. */
 const GUIDES = {
   "/docs/angular/": "./og/angular/image.ts",
@@ -253,7 +255,7 @@ const row = `<div class="logos">${Object.values(logos).join("")}</div>`;
 const rings = `<svg class="rings" viewBox="0 0 52 12"><circle cx="6" cy="6" r="5"/><circle cx="26" cy="6" r="5"/><circle cx="46" cy="6" r="5"/></svg>`;
 
 /** Runs in the page: the first lines of its first example, without what comes before the markup. */
-function example() {
+function example(count) {
   const lines = [
     ...document
       .querySelector("pre[data-language=astro]")
@@ -263,7 +265,7 @@ function example() {
   const imports = text.lastIndexOf("---");
   return lines
     .slice(text.findIndex((line, i) => line && i > imports))
-    .slice(0, 14)
+    .slice(0, count)
     .map((line) => line.outerHTML)
     .join("\n");
 }
@@ -274,7 +276,7 @@ async function guide(file) {
     .replace(/^---\n.*?\n---\n/s, "")
     .replace(/^(\s*import .*|\{\/\*.*)\n+/gm, "")
     .trim();
-  return codeToHtml(code.split("\n").slice(0, 14).join("\n"), {
+  return codeToHtml(code.split("\n").slice(0, LINES).join("\n"), {
     lang: extname(file).slice(1) || "bash",
     themes: { light: "github-light", dark: "github-dark" },
     structure: "inline",
@@ -296,7 +298,7 @@ async function draw(path) {
     : `/docs/components/${SAMPLES[path] ?? SAMPLES["/"]}/`;
   const file = GUIDES[path];
   if (!file && shown !== path) await page.goto(ORIGIN + shown);
-  const code = file ? await guide(file) : await page.evaluate(example);
+  const code = file ? await guide(file) : await page.evaluate(example, LINES);
   await page.close();
   const result = logo ?? (await photograph(shown));
   const canvas = await browser.newPage({

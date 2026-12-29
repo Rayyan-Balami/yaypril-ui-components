@@ -2,7 +2,7 @@
 import { parse } from "@babel/parser";
 
 /** One documented prop. */
-export type Prop = {
+type Prop = {
   name: string;
   type: string;
   required: boolean;

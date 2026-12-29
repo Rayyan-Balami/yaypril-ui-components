@@ -1,0 +1,105 @@
+---
+/**
+ * The logo, alive, for where the logo goes. It looks at the pointer or around, blinks, changes its
+ * mood, and does a trick when clicked, or by itself now and then. It can also be picked up, which it
+ * does not like, and thrown. The icon of the tab does the same.
+ * Without scripting it is logo.svg. For someone who wants less motion it only smiles.
+ *
+ * From a script: `document.querySelector("yp-mascot")?.play("ufo")`.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<yp-mascot class="contents">
+	<button
+		type="button"
+		aria-label="Mascot, does a trick"
+		class:list={[
+			"relative block cursor-grab touch-none select-none rounded-sm outline-offset-4 after:absolute after:-inset-2 active:cursor-grabbing",
+			className,
+		]}
+		{...rest}
+	>
+		{/* Relative, or Safari does not notice the pointer on it away from its place. */}
+		<svg
+			aria-hidden="true"
+			class="pointer-events-none relative block size-full overflow-visible"
+			viewBox="0 0 28 28"
+			fill="currentColor"
+		>
+			<!-- Everything above the ground. -->
+			<clipPath id="yp-mascot-space">
+				<rect x="-14" y="-100" width="56" height="128" />
+			</clipPath>
+			<mask id="yp-mascot-face">
+				<rect width="28" height="28" fill="#fff" />
+				<path
+					data-part="eyes"
+					d="M8.2 7.6l2 4.3M17.8 7.6l2 4.3"
+					fill="none"
+					stroke="#000"
+					stroke-width="2.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</mask>
+			<mask id="yp-mascot-hull">
+				<rect x="-20" y="-20" width="40" height="40" fill="#fff" />
+				<circle cx="-10" cy="-2.7" r="1.3" fill="#000" />
+				<circle cy="-2.2" r="1.3" fill="#000" />
+				<circle cx="10" cy="-2.7" r="1.3" fill="#000" />
+			</mask>
+			<path data-part="beam" d="M-7 0H7L13 1H-13Z" opacity="0" />
+			<g data-part="ufo" visibility="hidden">
+				<path d="M-10-3C-10-20 10-20 10-3Z" opacity="0.3" />
+				<ellipse cy="-3" rx="18" ry="3.2" mask="url(#yp-mascot-hull)" />
+			</g>
+			<path
+				data-part="dust"
+				d="M-15-2h.01M-9-4h.01M9-4h.01M15-2h.01"
+				stroke="currentColor"
+				stroke-width="4"
+				stroke-linecap="round"
+				opacity="0"
+			/>
+			<g data-part="space">
+				{/* It can be caught wherever it is. */}
+				<g data-part="body" class="pointer-events-auto">
+					<path
+						data-part="flame"
+						d="M8 0Q14 26 20 0Z"
+						fill="var(--brand)"
+						visibility="hidden"
+					/>
+					<g data-part="head">
+						<rect
+							x="1"
+							y="1"
+							width="26"
+							height="17.5"
+							rx="3"
+							mask="url(#yp-mascot-face)"
+						/>
+					</g>
+					<rect
+						data-part="board"
+						x="2"
+						y="22"
+						width="24"
+						height="5"
+						rx="2.5"
+						opacity="0.5"
+					/>
+				</g>
+			</g>
+		</svg>
+	</button>
+</yp-mascot>
+
+<script>
+import "./mascot";
+</script>
