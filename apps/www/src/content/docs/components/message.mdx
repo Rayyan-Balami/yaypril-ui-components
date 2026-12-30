@@ -1,7 +1,7 @@
 ---
 title: Message
-description: A chat message with an avatar, a name, a bubble, and a time or actions under it.
-search: Message (Chat)
+description: A chat message with a bubble, an avatar, a name, reactions, and actions that show on hover or when it is held.
+search: Message (Chat Bubble)
 ---
 
 <Demo name="message/Default" />
@@ -14,41 +14,52 @@ search: Message (Chat)
 
 ```ts
 import Message from "@/components/ui/message/Message.astro";
-import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageFooter from "@/components/ui/message/MessageFooter.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
 ```
 
 ```astro
 <Message>
   <MessageContent>
     <MessageHeader>Maya</MessageHeader>
-    <Bubble variant="muted">
-      <BubbleContent>The hut has two beds left.</BubbleContent>
-    </Bubble>
-    <MessageFooter>09:40</MessageFooter>
+    <MessageBubble>The hut has two beds left.</MessageBubble>
+  </MessageContent>
+</Message>
+<Message align="end">
+  <MessageContent>
+    <MessageBubble>Yes, both!</MessageBubble>
+    <MessageFooter>Read 09:41</MessageFooter>
   </MessageContent>
 </Message>
 ```
 
-Install [Bubble](/docs/components/bubble/) for the box around the text.
+A message has one bubble. With nothing else in it, it needs no `MessageContent`.
 
 ## Anatomy
 
 ```txt
-MessageGroup            messages sent in a row
-└─ Message              the side
-   ├─ MessageAvatar     level with the last bubble
+MessageGroup                      messages sent in a row
+└─ Message                        the side
+   ├─ MessageAvatar               level with the bubble
    └─ MessageContent
-      ├─ MessageHeader  the sender
-      ├─ Bubble         or a picture, a card, plain text
-      └─ MessageFooter  the time, or actions
+      ├─ MessageHeader            the sender
+      ├─ MessageBubble            the words, in a box
+      │  ├─ MessageReactions
+      │  │  └─ MessageReaction        an emoji and its count, to press
+      │  └─ MessageActions            your buttons, links and menus
+      │     └─ MessageReactionPicker  a button to add a reaction
+      └─ MessageFooter            the time, or buttons that always show
 ```
 
 ## Examples
+
+### Variants
+
+By default the messages of the reader are filled, and those of other people are muted.
+
+<Demo name="message/Variants" />
 
 ### Several in a row
 
@@ -58,13 +69,53 @@ Show the avatar on the last one. An empty `MessageAvatar` keeps the others in li
 
 ### Reactions
 
-Put `BubbleReactions` in the bubble. The avatar stays level with the bubble, not with what hangs under it.
+Put a `MessageReactionPicker` in `MessageActions` to let the reader react. It opens a row of emoji, and its `+` opens [every emoji](/docs/components/emoji-picker) to search, with skin tones. The reader can give several, and press one that is there to join it, or to take theirs back.
+
+`emojis` changes the row, and `more={false}` leaves out the `+`. `picker` takes the props of the [Emoji picker](/docs/components/emoji-picker), such as its language.
 
 <Demo name="message/Reactions" />
 
+To save a reaction, listen for `react`:
+
+```ts
+message.addEventListener("react", (event) => {
+  const { emoji, pressed } = event.detail.value;
+});
+```
+
+### Actions
+
+A bubble has no buttons until you give it some. Put any you like in `MessageActions`: a reaction picker, a button, a link, a [Menu](/docs/components/menu). On a wide screen they show when a mouse points at the bubble, or the keyboard reaches them.
+
+<Demo name="message/Actions" />
+
+On a phone, a tablet, or any screen below the `md` breakpoint, the reader holds the bubble instead. That shows the same buttons as a menu, each with its icon and its `aria-label`, or its text. When there is only one, holding presses it at once: with just a reaction picker the emoji open. What opens is placed at the bubble, under it, or above it when there is no room.
+
+<Demo name="message/MobileActions" />
+
+The text of such a bubble cannot be selected on a touch screen, so add a [Copy button](/docs/components/copy-button) where people will want it.
+
+### One reaction each
+
+With `multiple={false}` on `MessageReactions`, a new reaction replaces your last one.
+
+<Demo name="message/OneReaction" />
+
+### Reactions to read
+
+With `disabled` a `MessageReaction` is only shown. `side` picks the edge they hang over.
+
+<Demo name="message/StaticReactions" />
+
+### Links and buttons
+
+With `href` the bubble is a link. With `as="button"` it is a button, such as a suggested reply. Neither can have reactions or actions, as a button cannot be inside another. For a link with reactions, put an `<a>` in the bubble, as [files](#pictures-and-files) do.
+
+<Demo name="message/Pressable" />
+
 ### Pictures and files
 
-A picture goes beside the bubble in `MessageContent`. A file is a bubble with a link.
+A bubble holds anything, and reactions and actions work the same on it. A picture goes in a `ghost` bubble. A file is a link in the bubble, and `after:absolute after:inset-0` makes the whole bubble press it.
 
 <Demo name="message/Attachment" />
 
@@ -76,15 +127,15 @@ A `Spinner` with an `aria-label` says who is typing. A message that failed says 
 
 ### Sending
 
-A `template` holds an empty message, and the script fills in a copy. `role="log"` has screen readers read it out.
+A `template` holds an empty message, and the script fills in a copy. A page with no other message needs `import "@/components/ui/message/message"` in that script, as scripts in a `template` do not run. `role="log"` has screen readers read it out.
 
 <Demo name="message/Send" />
 
-### Actions
+### Assistant
 
-A `ghost` bubble has no box, which suits a long answer from an assistant.
+A `ghost` bubble has no box, which suits a long answer from an assistant. Buttons in `MessageFooter` always show.
 
-<Demo name="message/Actions" />
+<Demo name="message/Assistant" />
 
 ## API reference
 
@@ -92,15 +143,34 @@ A `ghost` bubble has no box, which suits a long answer from an assistant.
 
 ## Styling
 
+A bubble is as wide as its text, up to 80% of the row. Pass `class` to `MessageBubble` to change that.
+
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-align", "Message", "Always: start or end. The bubble, header and footer follow it."],
+  ["data-variant", "MessageBubble", "Always: its variant."],
+  ["data-side", "MessageReactions", "Always: top or bottom."],
+  ["aria-pressed", "MessageReaction", "Always: true when the reader gave it."],
 ]} />
 
 ## Keyboard and accessibility
 
 Put the messages in an element with `role="log"` and an `aria-label`. Screen readers then read each new message as it arrives.
 
-Name the sender in the header. Next to that name an avatar is decoration, so put `aria-hidden="true"` on `MessageAvatar`.
+Color and side do not say who is speaking to someone who cannot see them, so name the sender in the header. Next to that name an avatar is decoration, so put `aria-hidden="true"` on `MessageAvatar`.
+
+A reaction is read as its emoji and its count. Links, buttons, reactions and actions are reached with Tab.
+
+## Events
+
+Listen on the `yp-message` element. Call `preventDefault()` to refuse the reaction.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["react", "value.emoji, value.pressed", "A reaction is about to be given, or taken back. One that replaces another fires it once, for the new one."],
+]} />
+
+The element's `api.react(emoji)` does the same as a press. Without a `MessageReactionPicker` both can only change a reaction that is there.
+
+When someone else reacts, call `api.setReaction(emoji, count)` with how many people gave it now. It fires no event, and 0 takes the reaction away.
 
 ## Dependencies
 

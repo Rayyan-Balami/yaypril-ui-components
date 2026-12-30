@@ -14,7 +14,10 @@ export function serve(route) {
     return route.fulfill({ contentType: "text/javascript", body: "" });
   const file = join(SITE, decodeURIComponent(pathname));
   if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
+  const stats = statSync(file);
   return route.fulfill({
-    path: statSync(file).isDirectory() ? join(file, "index.html") : file,
+    path: stats.isDirectory() ? join(file, "index.html") : file,
+    // As a host does: the emoji picker asks for it to know when its data changed.
+    headers: { etag: `"${stats.size}-${stats.mtimeMs}"` },
   });
 }

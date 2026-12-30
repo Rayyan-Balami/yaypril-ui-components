@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { sidebarInsetClass } from "./variants";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* The page beside the sidebar. */}
+<yp-sidebar-inset
+	data-slot="sidebar-inset"
+	class={cn(sidebarInsetClass, className)}
+	{...rest}
+>
+	<slot />
+</yp-sidebar-inset>

@@ -1,0 +1,85 @@
+---
+title: Collapsible
+description: A button that shows and hides a panel.
+search: Collapsible (Show More, Disclosure)
+---
+
+<Demo name="collapsible/Default" />
+
+## Installation
+
+<Install item="collapsible" />
+
+## Usage in Astro
+
+```ts
+import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
+import CollapsiblePanel from "@/components/ui/collapsible/CollapsiblePanel.astro";
+import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.astro";
+```
+
+```astro
+<Collapsible>
+  <CollapsibleTrigger>Details</CollapsibleTrigger>
+  <CollapsiblePanel>Two linen shirts.</CollapsiblePanel>
+</Collapsible>
+```
+
+For several that belong together, use [Accordion](/docs/components/accordion).
+
+## Anatomy
+
+```txt
+Collapsible            holds the open state
+├─ CollapsibleTrigger  the button
+└─ CollapsiblePanel    what it shows
+```
+
+With `asChild`, `CollapsibleTrigger` uses the button you put inside it.
+
+## Examples
+
+### Find in page
+
+With `hiddenUntilFound` the browser's search finds the text of a closed panel, and opens it.
+
+<Demo name="collapsible/FindInPage" />
+
+## API reference
+
+<PropsTable component="collapsible" />
+
+## Styling
+
+Pass `class` to any part. To start open without a jump, give `defaultOpen` to `Collapsible` and to `CollapsiblePanel`.
+
+Put the space above the text inside the panel, such as `mt-2` on what it holds. A `gap` on `Collapsible` is not part of the movement, so it goes all at once when the panel has closed.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "Collapsible, trigger, panel", "While the panel is open."],
+  ["data-closed", "Collapsible, trigger, panel", "While the panel is closed."],
+  ["data-disabled", "Collapsible, trigger, panel", "While it is disabled."],
+]} />
+
+## Keyboard and accessibility
+
+The trigger says whether the panel is open with `aria-expanded`. With reduced motion the panel opens at once.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "On the trigger, opens or closes the panel."],
+]} />
+
+## Events
+
+Listen on the `ui-collapsible` element.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason", "The panel is about to open or close. preventDefault() refuses it."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+]} />
+
+The element's `api` has `open`, `close`, `toggle`, `setOpen` and `isOpen`.
+
+## Dependencies
+
+<Dependencies item="collapsible" />

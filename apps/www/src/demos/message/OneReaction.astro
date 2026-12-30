@@ -1,0 +1,21 @@
+---
+import Message from "@/components/ui/message/Message.astro";
+import MessageActions from "@/components/ui/message/MessageActions.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageReaction from "@/components/ui/message/MessageReaction.astro";
+import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
+import MessageReactions from "@/components/ui/message/MessageReactions.astro";
+---
+
+<Message class="max-w-sm">
+	<MessageBubble>
+		The release is out. Thank you, everyone!
+		<MessageReactions multiple={false} align="start">
+			<MessageReaction emoji="🎉" count={6} />
+			<MessageReaction emoji="🙏" count={2} />
+		</MessageReactions>
+		<MessageActions>
+			<MessageReactionPicker emojis={["🎉", "🙏", "🚀", "🫖"]} />
+		</MessageActions>
+	</MessageBubble>
+</Message>

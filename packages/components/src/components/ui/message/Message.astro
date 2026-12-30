@@ -1,10 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import type { MessageAlign } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** The side it sits on: "start" for other people, "end" for the reader. Defaults to "start". */
-	align?: "start" | "end";
+	align?: MessageAlign;
 };
 
 const { align = "start", class: className, ...rest } = Astro.props;

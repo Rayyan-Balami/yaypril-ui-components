@@ -1,0 +1,59 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import PasswordInput from "@/components/ui/password-input/PasswordInput.astro";
+import PasswordInputToggle from "@/components/ui/password-input/PasswordInputToggle.astro";
+
+const rules = [
+	["At least 8 characters", ".{8}"],
+	["A number", "\\d"],
+	["A capital letter", "[A-Z]"],
+] as const;
+---
+
+<div data-demo="password-requirements" class="w-full max-w-sm">
+	<Field>
+		<FieldLabel>New password</FieldLabel>
+		<PasswordInput name="new-password" autocomplete="new-password">
+			<PasswordInputToggle />
+		</PasswordInput>
+	</Field>
+	<ul
+		class="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground"
+		aria-label="What it needs"
+	>
+		{rules.map(([label, pattern]) => (
+			<li
+				class="group flex items-center gap-2 data-met:text-foreground"
+				data-pattern={pattern}
+			>
+				<Icon name="dot" class="mx-1 size-2 group-data-met:hidden" />
+				<Icon name="check" class="hidden group-data-met:block" />
+				{label}
+				<span class="sr-only" data-state>
+					Not yet
+				</span>
+			</li>
+		))}
+	</ul>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll(
+	'[data-demo="password-requirements"]',
+)) {
+	demo
+		.querySelector("ui-password-input")
+		?.addEventListener("valuechange", (event) => {
+			for (const rule of demo.querySelectorAll<HTMLElement>("[data-pattern]")) {
+				const met = new RegExp(rule.dataset.pattern ?? "").test(
+					event.detail.value,
+				);
+				rule.toggleAttribute("data-met", met);
+				const state = rule.querySelector("[data-state]");
+				if (state) state.textContent = met ? "Done" : "Not yet";
+			}
+		});
+}
+</script>

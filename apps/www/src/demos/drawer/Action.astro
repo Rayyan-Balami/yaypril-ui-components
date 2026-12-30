@@ -41,18 +41,11 @@ import Textarea from "@/components/ui/textarea/Textarea.astro";
 <script>
 for (const demo of document.querySelectorAll('[data-demo="drawer-action"]')) {
 	const close = demo.querySelector("ui-drawer-close[action]");
-	const button = close?.querySelector("button");
 	close?.addEventListener("action", (event) => {
-		if (!button) return;
-		button.textContent = "Saving";
 		// Stands in for your own request.
-		const saving = new Promise((resolve) => setTimeout(resolve, 1200));
 		(
 			event as CustomEvent<{ waitUntil(work: Promise<unknown>): void }>
-		).detail.waitUntil(saving);
-		saving.finally(() => {
-			button.textContent = "Save";
-		});
+		).detail.waitUntil(new Promise((resolve) => setTimeout(resolve, 1200)));
 	});
 }
 </script>

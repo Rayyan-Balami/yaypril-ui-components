@@ -1,10 +1,10 @@
 ---
 import Button from "@/components/ui/button/Button.astro";
-import Dialog from "@/components/ui/dialog/Dialog.astro";
-import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
-import DialogContent from "@/components/ui/dialog/DialogContent.astro";
-import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
-import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
 import { REPO } from "../../lib/site";
@@ -44,31 +44,40 @@ const links: {
 
 <header class="header-bar sticky top-0 z-30" data-pagefind-ignore>
 	<div class="page-width flex h-17.5 items-center gap-3">
-		<Dialog>
-			<DialogTrigger
+		<Drawer side="left" preventEdgeSwipe>
+			<DrawerTrigger
 				variant="ghost"
 				size="icon-sm"
 				class="lg:hidden"
 				aria-label="Open menu"
 			>
 				<Icon name="panel-left" />
-			</DialogTrigger>
-			<DialogBackdrop />
-			<DialogContent class="max-h-[80dvh] w-full max-w-xs overflow-y-auto">
-				<DialogTitle class="sr-only">Menu</DialogTitle>
-				<nav aria-label="Main" class="mb-4 flex flex-col border-b pb-4">
-					{links.map((link) => (
-						<NavLink href={link.href} current={link.active}>
-							{link.label}
-						</NavLink>
-					))}
-					<SoundToggle variant="ghost" size="sm" class="-ms-1 mt-2 self-start">
-						Mascot sounds
-					</SoundToggle>
-				</nav>
-				<Sidebar />
-			</DialogContent>
-		</Dialog>
+			</DrawerTrigger>
+			<DrawerBackdrop />
+			{/* With the focus on its first link, it would scroll back up to that once it is open. */}
+			<DrawerContent variant="floating" initialFocus="content" class="p-2">
+				<DrawerTitle class="sr-only">Menu</DrawerTitle>
+				<div
+					class="scroll-fade-y scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
+				>
+					<nav aria-label="Main" class="mb-4 flex flex-col border-b pb-4">
+						{links.map((link) => (
+							<NavLink href={link.href} current={link.active}>
+								{link.label}
+							</NavLink>
+						))}
+						<SoundToggle
+							variant="ghost"
+							size="sm"
+							class="-ms-1 mt-2 self-start"
+						>
+							Mascot sounds
+						</SoundToggle>
+					</nav>
+					<Sidebar />
+				</div>
+			</DrawerContent>
+		</Drawer>
 		<Logo />
 		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 sm:flex">
 			{links.map((link) => (

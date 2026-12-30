@@ -1,0 +1,105 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import { cn } from "@/lib/ui/utils";
+import {
+	type SidebarVariant,
+	sidebarContainerClass,
+	sidebarDrawerVariants,
+	sidebarInnerClass,
+	sidebarPanelClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The side of the page it is on. Put a right one after the page. Right to left, both are mirrored. Defaults to "left". */
+	side?: "left" | "right";
+	/** "sidebar" (default) sits against the edge, "floating" is a card with a gap around it, on a small screen too, and "inset" makes a card of the page. */
+	variant?: SidebarVariant;
+	/** Closed, it is gone with "offcanvas" (default), or leaves its icons with "icon". "none" never closes. */
+	collapsible?: "offcanvas" | "icon" | "none";
+	/** On a small screen it comes over the page as a "drawer" (default), or is part of it and pushes it aside with "push". */
+	mobile?: "drawer" | "push";
+	/** What a screen reader calls it. Defaults to "Sidebar". */
+	"aria-label"?: string;
+};
+
+const {
+	side = "left",
+	variant = "sidebar",
+	collapsible = "offcanvas",
+	mobile = "drawer",
+	"aria-label": ariaLabel = "Sidebar",
+	class: className,
+	...rest
+} = Astro.props;
+const named = { role: "group", "aria-label": ariaLabel } as const;
+---
+
+{collapsible === "none" ? (
+	<div
+		data-slot="sidebar"
+		data-variant={variant}
+		data-side={side}
+		{...named}
+		class={cn(
+			"sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col self-start bg-sidebar text-sidebar-foreground",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</div>
+) : (
+	<yp-sidebar-panel
+		data-slot="sidebar"
+		data-variant={variant}
+		data-side={side}
+		data-mobile={mobile}
+		collapsible={collapsible}
+		mobile={mobile}
+		class={sidebarPanelClass}
+	>
+		{/* Closed from the start, or when it was left closed, it is drawn closed before the component's script runs. */}
+		<script is:inline>
+			{ const panel = document.currentScript.parentElement; const root =
+			panel.closest("yp-sidebar"); const cookie = root?.getAttribute("cookie");
+			for (const value of cookie ? ["true", "false"] : []) if
+			(document.cookie.split("; ").includes(`${cookie}=${value}`))
+			root.setAttribute("default-open", value); const open =
+			root?.getAttribute("open") ?? root?.getAttribute("default-open"); if (open
+			=== "false") { panel.dataset.state = "collapsed";
+			panel.dataset.collapsible = panel.getAttribute("collapsible"); } }
+		</script>
+		<yp-sidebar-container
+			data-slot="sidebar-container"
+			tabindex="-1"
+			{...named}
+			class={cn(sidebarContainerClass, className)}
+			{...rest}
+		>
+			<yp-sidebar-inner
+				data-slot="sidebar-inner"
+				data-sidebar="sidebar"
+				class={sidebarInnerClass}
+			>
+				<slot />
+			</yp-sidebar-inner>
+		</yp-sidebar-container>
+		{mobile === "drawer" && (
+			<Drawer side={side === "left" ? "start" : "end"}>
+				<DrawerBackdrop />
+				{/* The script brings the surface here on a small screen. */}
+				<DrawerContent
+					keepMounted
+					variant={variant === "floating" ? "floating" : "default"}
+					class={sidebarDrawerVariants({ variant })}
+				>
+					<DrawerTitle class="sr-only">{ariaLabel}</DrawerTitle>
+				</DrawerContent>
+			</Drawer>
+		)}
+	</yp-sidebar-panel>
+)}

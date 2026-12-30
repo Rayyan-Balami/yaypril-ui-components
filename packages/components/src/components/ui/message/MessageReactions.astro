@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import type { MessageAlign } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The edge of the bubble they hang over. Defaults to "bottom". */
+	side?: "top" | "bottom";
+	/** The corner they sit at. Defaults to "end". */
+	align?: MessageAlign;
+	/** Let the reader give several reactions. Defaults to true. With false a new one replaces the last. */
+	multiple?: boolean;
+};
+
+const {
+	side = "bottom",
+	align = "end",
+	multiple = true,
+	class: className,
+	...rest
+} = Astro.props;
+// Rendered once, here: a second time would leave out the scripts of what is in it.
+const content = await Astro.slots.render("default");
+// Empty, it waits for the first reaction.
+const isEmpty = !content?.trim();
+---
+
+<yp-message-reactions
+	data-slot="message-reactions"
+	data-side={side}
+	data-align={align}
+	multiple={String(multiple)}
+	hidden={isEmpty || undefined}
+	class={cn(
+		"absolute flex h-6 items-center rounded-full border bg-card px-px text-xs whitespace-nowrap text-card-foreground tabular-nums",
+		"data-[side=bottom]:-bottom-4 data-[side=top]:-top-4 data-[align=end]:end-2 data-[align=start]:start-2",
+		className,
+	)}
+	{...rest}
+>
+	<Fragment set:html={content} />
+</yp-message-reactions>

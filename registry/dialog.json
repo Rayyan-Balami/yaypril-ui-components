@@ -38,7 +38,7 @@
     },
     {
       "path": "components/ui/dialog/DialogHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<yp-dialog-header\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\"flex flex-col gap-1.5 text-start\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-dialog-header>\n\n<script>\nimport \"./dialog\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<yp-dialog-header\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\n\t\t\"flex flex-col gap-1.5 text-start *:data-[slot=dialog-description]:m-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-dialog-header>\n\n<script>\nimport \"./dialog\";\n</script>\n"
     },
     {
       "path": "components/ui/dialog/DialogShortcut.astro",

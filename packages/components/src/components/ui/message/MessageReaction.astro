@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** The emoji. */
+	emoji: string;
+	/** How many people gave it, with the reader. A script can change the attribute. Defaults to 1. */
+	count?: number;
+	/** Only shows it: the reader cannot press it. */
+	disabled?: boolean;
+	/** The reader is one of them. */
+	pressed?: boolean;
+};
+
+const {
+	emoji,
+	count = 1,
+	pressed = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+{/* Pressing it adds the reader to the count, and pressing it again takes them out. */}
+<yp-message-reaction
+	emoji={emoji}
+	count={count}
+	pressed={pressed || undefined}
+	class="contents"
+>
+	<button
+		type="button"
+		data-slot="message-reaction"
+		aria-pressed={String(pressed) as "true" | "false"}
+		class={cn(
+			"flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-muted focus-visible:bg-muted aria-pressed:bg-brand/20",
+			className,
+		)}
+		{...rest}
+	>
+		<span data-part="emoji">{emoji}</span>
+		<span data-part="count">{count}</span>
+	</button>
+</yp-message-reaction>

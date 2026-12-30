@@ -1,0 +1,44 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
+import OtpInputGroup from "@/components/ui/otp-input/OtpInputGroup.astro";
+import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
+---
+
+<div data-demo="otp-complete">
+	<Field class="w-fit">
+		<FieldLabel>Verification code</FieldLabel>
+		<OtpInput name="check">
+			<OtpInputGroup>
+				<OtpInputSlot />
+				<OtpInputSlot />
+				<OtpInputSlot />
+				<OtpInputSlot />
+				<OtpInputSlot />
+				<OtpInputSlot />
+			</OtpInputGroup>
+		</OtpInput>
+		<FieldError>That code is wrong. Try 123456.</FieldError>
+		<FieldDescription>The code is 123456.</FieldDescription>
+	</Field>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="otp-complete"]')) {
+	const field = demo.querySelector("ui-field");
+	const code = demo.querySelector("ui-otp-input");
+	const text = demo.querySelector("ui-field-description");
+	code?.addEventListener("valuechange", () => {
+		if (field) field.invalid = false;
+	});
+	// Every slot is full: ask your server here.
+	code?.addEventListener("valuecommit", (event) => {
+		const right = event.detail.value === "123456";
+		if (field) field.invalid = !right;
+		if (text && right) text.textContent = "That is the one. You are in.";
+	});
+}
+</script>

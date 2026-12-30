@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
@@ -8,7 +9,7 @@ type Props = HTMLAttributes<"div"> & {
 	/** Whether the drawer is open. Set it to control the drawer. */
 	open?: boolean;
 	/** The edge it comes from. "start" and "end" follow the writing direction. Defaults to "bottom". */
-	side?: "top" | "right" | "bottom" | "left" | "start" | "end";
+	side?: PopupSide;
 	/** Where it can rest: 0.5 is half the screen, 320 or "20rem" a length, "content" its own size. */
 	snapPoints?: (number | string)[];
 	/** The snap point it opens at. Defaults to the first. */

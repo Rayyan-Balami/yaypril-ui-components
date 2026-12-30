@@ -1,0 +1,75 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The number when the page loads. */
+	defaultValue?: number;
+	/** Current number for a controlled field. */
+	value?: number;
+	/** The lowest number. A lower one is raised to it. */
+	min?: number;
+	/** The highest number. A higher one is lowered to it. */
+	max?: number;
+	/** How far one step goes. Defaults to 1, or 1% for a percentage. */
+	step?: number;
+	/** How far Page Up, Page Down and Shift go. Defaults to ten steps. */
+	largeStep?: number;
+	/** How far Alt with an arrow key goes. Defaults to a tenth of a step. */
+	smallStep?: number;
+	/** How the number is written, such as { style: "currency", currency: "USD" }. */
+	format?: Intl.NumberFormatOptions;
+	/** The language it is written in, such as "de-DE". Defaults to the page's. */
+	locale?: string;
+	/** Step with the mouse wheel while the input is focused. */
+	wheel?: boolean;
+	/** The name it is sent under. The form gets the plain number, not the formatted one. */
+	name?: string;
+	/** Id of the form it belongs to, when it is outside of it. */
+	form?: string;
+	/** A form is not sent while it is empty. */
+	required?: boolean;
+	/** Cannot be focused or changed, and is not sent with the form. */
+	disabled?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	largeStep,
+	smallStep,
+	format,
+	wheel = false,
+	required = false,
+	disabled = false,
+	readOnly = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-number-input
+	data-slot="number-input"
+	default-value={defaultValue}
+	large-step={largeStep}
+	small-step={smallStep}
+	wheel={wheel || undefined}
+	required={required || undefined}
+	disabled={disabled || undefined}
+	read-only={readOnly || undefined}
+	class={cn("w-full min-w-0", className)}
+	{...rest}
+>
+	<slot />
+	{format && (
+		<yp-number-input-format hidden data-format={JSON.stringify(format)} />
+	)}
+</ui-number-input>
+
+<script>
+import "@ui-sdk/web/number-input";
+import "./number-input";
+</script>

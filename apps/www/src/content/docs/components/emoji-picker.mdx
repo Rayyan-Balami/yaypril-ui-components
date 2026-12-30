@@ -1,0 +1,87 @@
+---
+title: Emoji picker
+description: Every emoji, by group, to search and pick from.
+search: Emoji Picker (Reactions)
+---
+
+<Demo name="emoji-picker/Default" />
+
+## Installation
+
+<Install item="emoji-picker" />
+
+## Usage in Astro
+
+```ts
+import EmojiPicker from "@/components/ui/emoji-picker/EmojiPicker.astro";
+```
+
+```astro
+<EmojiPicker />
+```
+
+```ts
+document
+  .querySelector("yp-emoji-picker")
+  ?.addEventListener("emoji-click", (event) => {
+    console.log(event.detail.unicode);
+  });
+```
+
+It is [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element), a web component that works in every framework, in the look of the kit. It remembers your skin tone and shows the emoji you use most. The emoji and their names come from your own site, not from another server. All of it is loaded the first time a picker is seen, so a closed one costs nothing.
+
+## Examples
+
+### In a popover
+
+<Demo name="emoji-picker/InPopover" />
+
+To react to a chat message, use the picker of [Message](/docs/components/message).
+
+## API reference
+
+<PropsTable component="emoji-picker" />
+
+## Other languages
+
+`emoji-picker-element-data` has the names of the emoji in more languages, and `emoji-picker-element` the words of the picker. Pass both, and the language:
+
+```astro
+---
+import words from "emoji-picker-element/i18n/fr";
+import names from "emoji-picker-element-data/fr/emojibase/data.json?url";
+---
+
+<EmojiPicker locale="fr" dataSource={names} i18n={words} />
+```
+
+## Styling
+
+Pass `class` to change its size. Its colors are those of a popover in the theme. The inside is in a shadow root, which your classes do not reach: use the [variables of emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element#css-variables), as in `class="[&>emoji-picker]:[--num-columns:7]"`. The emoji are drawn by the system, so they look different on each.
+
+## Keyboard and accessibility
+
+Every emoji and skin tone has a name, which screen readers say and the search looks through.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Down and Up arrow", "In the search field, move through the emoji found."],
+  ["Enter", "In the search field, picks the highlighted emoji. With none highlighted, highlights the first."],
+  ["Left and Right arrow", "On a group or a skin tone, move to the next or previous one."],
+  ["Enter or Space", "On an emoji or a skin tone, picks it."],
+  ["Escape", "Closes the skin tones."],
+]} />
+
+## Events
+
+Listen on the `yp-emoji-picker` element.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["emoji-click", "unicode, skinTone, emoji", "An emoji was picked. unicode is the emoji itself, in the chosen skin tone."],
+  ["skin-tone-change", "skinTone", "Another skin tone was chosen, from 0 (none) to 5 (dark)."],
+]} />
+
+The element's `api.focus()` moves the focus to the search field.
+
+## Dependencies
+
+<Dependencies item="emoji-picker" />

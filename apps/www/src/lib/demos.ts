@@ -8,6 +8,11 @@ const sources = import.meta.glob<string>("../demos/*/*.astro", {
   import: "default",
 });
 
+/** The ones named "Mobile…", shown in a frame as narrow as a phone, each as a page of its own. */
+export const PHONE_DEMOS = Object.keys(sources)
+  .map((path) => path.slice("../demos/".length, -".astro".length))
+  .filter((name) => name.includes("/Mobile"));
+
 /** The source an example is written in. Fails the build for a name that does not exist. */
 export function demoSource(name: string) {
   const source = sources[`../demos/${name}.astro`];

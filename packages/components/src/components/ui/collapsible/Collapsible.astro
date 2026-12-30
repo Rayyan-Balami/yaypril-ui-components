@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads. */
+	defaultOpen?: boolean;
+	/** Whether the panel is open. Set it to control the collapsible. */
+	open?: boolean;
+	/** Stop the trigger from opening or closing the panel. */
+	disabled?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultOpen = false,
+	open,
+	disabled = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-collapsible
+	data-slot="collapsible"
+	default-open={defaultOpen || undefined}
+	open={open === false ? "false" : open}
+	disabled={disabled || undefined}
+	data-open={(open ?? defaultOpen) ? "" : undefined}
+	class={className}
+	{...rest}
+>
+	<slot />
+</ui-collapsible>
+
+<script>
+import "@ui-sdk/web/collapsible";
+</script>

@@ -1,0 +1,20 @@
+---
+import "../../../../styles/site.css";
+import Head from "../../../../components/site/Head.astro";
+import { demo, PHONE_DEMOS } from "../../../../lib/demos";
+
+/** An example alone, for the phone in a docs page: its screen is the frame. */
+export const getStaticPaths = () =>
+	PHONE_DEMOS.map((name) => ({ params: { name } }));
+
+const { name } = Astro.params;
+const { Example } = await demo(name);
+---
+
+<!doctype html>
+<html lang="en">
+	<Head title={name} description="An example of yaypril/ui." noindex />
+	<body class="font-sans antialiased">
+		<Example />
+	</body>
+</html>

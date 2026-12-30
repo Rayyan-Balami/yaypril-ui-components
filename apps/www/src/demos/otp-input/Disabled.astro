@@ -1,0 +1,23 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
+import OtpInputGroup from "@/components/ui/otp-input/OtpInputGroup.astro";
+import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
+---
+
+<Field class="w-fit">
+	<FieldLabel>Verification code</FieldLabel>
+	<OtpInput disabled defaultValue="482913">
+		<OtpInputGroup>
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+		</OtpInputGroup>
+	</OtpInput>
+	<FieldDescription>Already checked.</FieldDescription>
+</Field>

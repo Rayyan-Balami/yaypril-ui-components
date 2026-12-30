@@ -10,7 +10,10 @@ const { class: className, ...rest } = Astro.props;
 {/* Holds DrawerTitle and DrawerDescription. */}
 <yp-drawer-header
 	data-slot="drawer-header"
-	class={cn("flex flex-col gap-1.5 text-start", className)}
+	class={cn(
+		"flex flex-col gap-1.5 text-start *:data-[slot=drawer-description]:m-0",
+		className,
+	)}
 	{...rest}
 >
 	<slot />

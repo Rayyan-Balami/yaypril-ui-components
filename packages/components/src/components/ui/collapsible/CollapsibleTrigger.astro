@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "secondary". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Uses the button you put inside, and adds none. */
+	asChild?: boolean;
+};
+
+const {
+	variant = "secondary",
+	size,
+	asChild = false,
+	type = "button",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-collapsible-trigger for={htmlFor} class="contents">
+	{asChild ? (
+		<slot />
+	) : (
+		<button
+			type={type}
+			data-variant={variant}
+			data-size={size}
+			class={cn(buttonVariants({ variant, size }), className)}
+			{...rest}
+		>
+			<slot />
+		</button>
+	)}
+</ui-collapsible-trigger>

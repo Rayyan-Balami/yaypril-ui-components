@@ -1,0 +1,27 @@
+---
+import type { ComponentProps } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
+
+type Props = ComponentProps<typeof PanelButton>;
+
+const {
+	side = "left",
+	variant = "ghost",
+	size = "icon-xs",
+	"aria-label": ariaLabel = "Toggle sidebar",
+	...rest
+} = Astro.props;
+---
+
+<yp-sidebar-trigger class="contents">
+	<PanelButton
+		{...rest}
+		data-sidebar="trigger"
+		variant={variant}
+		size={size}
+		aria-label={ariaLabel}
+	>
+		<slot><Icon name={`panel-${side}`} /></slot>
+	</PanelButton>
+</yp-sidebar-trigger>

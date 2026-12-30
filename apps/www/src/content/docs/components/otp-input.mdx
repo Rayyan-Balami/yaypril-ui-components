@@ -1,0 +1,122 @@
+---
+title: OTP input
+description: A field for one-time codes, with a slot for each character and support for pasting and autofill.
+search: OTP Input for Verification Codes
+---
+
+<Demo name="otp-input/Default" />
+
+## Installation
+
+<Install item="otp-input" />
+
+## Usage in Astro
+
+```ts
+import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
+import OtpInputGroup from "@/components/ui/otp-input/OtpInputGroup.astro";
+import OtpInputSeparator from "@/components/ui/otp-input/OtpInputSeparator.astro";
+import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
+```
+
+```astro
+<OtpInput name="code" aria-label="Verification code">
+  <OtpInputGroup>
+    <OtpInputSlot />
+    <OtpInputSlot />
+    <OtpInputSlot />
+  </OtpInputGroup>
+  <OtpInputSeparator />
+  <OtpInputGroup>
+    <OtpInputSlot />
+    <OtpInputSlot />
+    <OtpInputSlot />
+  </OtpInputGroup>
+</OtpInput>
+```
+
+## Anatomy
+
+Name it with a `FieldLabel` or `aria-label`. Use as many slots as `maxLength`, which is 6 by default.
+
+```txt
+OtpInput                 holds the code, and one native input for all of it
+├─ OtpInputGroup         slots that touch each other
+│  └─ OtpInputSlot       shows one character
+└─ OtpInputSeparator     optional, a mark between groups
+```
+
+## Examples
+
+### PIN
+
+Give the group a gap and round every slot to set them apart.
+
+<Demo name="otp-input/Pin" />
+
+### Letters and numbers
+
+`pattern` is `digits`, `letters`, `alphanumeric`, or a regular expression that one character must match. Anything else is left out, so a pasted dash does no harm.
+
+<Demo name="otp-input/Alphanumeric" />
+
+### When it is full
+
+`valuecommit` fires when every slot is filled. Check the code there, and set `invalid` on the field if it is wrong.
+
+<Demo name="otp-input/Complete" />
+
+### Sizes
+
+The sizes match the other form fields.
+
+<Demo name="otp-input/Sizes" />
+
+### Disabled
+
+A disabled code cannot be focused and is not sent with the form.
+
+<Demo name="otp-input/Disabled" />
+
+## API reference
+
+<PropsTable component="otp-input" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-complete", "input, group", "While every slot is filled."],
+  ["data-filled", "input, group, slot", "While it holds a character."],
+  ["data-focused", "input, group", "While the input is focused."],
+  ["data-active", "slot", "On the slot that typing goes to."],
+  ["data-fake-caret", "slot", "On the active slot while it is empty. It draws the caret."],
+  ["data-disabled", "every part", "While it is disabled."],
+]} />
+
+## Keyboard and accessibility
+
+Screen readers find one input with the whole code, and skip the slots. Phones offer the code from a message.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Left and Right", "Move between the slots."],
+  ["Home and End", "Go to the first or last character."],
+  ["Backspace", "Deletes a character."],
+  ["The paste shortcut", "Fills the slots from a copied code."],
+]} />
+
+## Events
+
+Listen on the `ui-otp-input` element. Call `preventDefault()` on `valuechange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The code is about to change."],
+  ["valuecommit", "value, reason", "A change filled every slot."],
+]} />
+
+The element's `api` has `getValue`, `setValue`, `clear` and `focus`.
+
+## Dependencies
+
+<Dependencies item="otp-input" />

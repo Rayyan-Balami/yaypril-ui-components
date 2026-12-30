@@ -1,0 +1,24 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import NumberInput from "@/components/ui/number-input/NumberInput.astro";
+import NumberInputControl from "@/components/ui/number-input/NumberInputControl.astro";
+import NumberInputGroup from "@/components/ui/number-input/NumberInputGroup.astro";
+---
+
+<Field class="w-36">
+	<FieldLabel>Year</FieldLabel>
+	<NumberInput
+		name="year"
+		defaultValue={2026}
+		min={1900}
+		max={2100}
+		format={{ useGrouping: false }}
+	>
+		<NumberInputGroup>
+			<NumberInputControl />
+		</NumberInputGroup>
+	</NumberInput>
+	<FieldDescription>Try the arrow keys.</FieldDescription>
+</Field>

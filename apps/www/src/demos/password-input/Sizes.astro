@@ -1,0 +1,17 @@
+---
+import PasswordInput from "@/components/ui/password-input/PasswordInput.astro";
+import PasswordInputToggle from "@/components/ui/password-input/PasswordInputToggle.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<PasswordInput
+			size={size}
+			aria-label={`Password, ${size}`}
+			placeholder={size}
+			autocomplete="off"
+		>
+			<PasswordInputToggle />
+		</PasswordInput>
+	))}
+</div>

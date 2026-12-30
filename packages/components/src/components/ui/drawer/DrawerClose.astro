@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import ButtonContent from "@/components/ui/button/ButtonContent.astro";
 import type {
 	ButtonSize,
 	ButtonVariant,
@@ -45,6 +46,12 @@ const {
 		class={cn(buttonVariants({ variant, size }), className)}
 		{...rest}
 	>
-		<slot />
+		{action ? (
+			<ButtonContent>
+				<slot />
+			</ButtonContent>
+		) : (
+			<slot />
+		)}
 	</button>
 </ui-drawer-close>

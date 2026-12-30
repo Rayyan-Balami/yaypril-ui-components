@@ -1,0 +1,48 @@
+---
+import EmojiPicker from "@/components/ui/emoji-picker/EmojiPicker.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+<div data-demo="emoji-picker-popover" class="w-full max-w-xs">
+	<InputGroup>
+		<InputGroupInput aria-label="Message" placeholder="Say something" />
+		<InputGroupAddon align="inline-end">
+			<Popover>
+				<PopoverTrigger
+					variant="ghost"
+					size="icon-xs"
+					aria-label="Add an emoji"
+				>
+					<Icon name="emoji" />
+				</PopoverTrigger>
+				<PopoverContent
+					aria-label="Emoji"
+					align="end"
+					class="w-auto overflow-hidden rounded-md p-0"
+				>
+					<EmojiPicker />
+				</PopoverContent>
+			</Popover>
+		</InputGroupAddon>
+	</InputGroup>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll(
+	'[data-demo="emoji-picker-popover"]',
+)) {
+	const input = demo.querySelector("input");
+	const picker = demo.querySelector("yp-emoji-picker");
+	picker?.addEventListener("emoji-click", (event) => {
+		const { unicode } = (event as CustomEvent<{ unicode: string }>).detail;
+		if (input) input.value += unicode;
+		demo.querySelector("ui-popover")?.api.close();
+	});
+}
+</script>

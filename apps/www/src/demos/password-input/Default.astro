@@ -1,0 +1,13 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import PasswordInput from "@/components/ui/password-input/PasswordInput.astro";
+import PasswordInputToggle from "@/components/ui/password-input/PasswordInputToggle.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Password</FieldLabel>
+	<PasswordInput name="password">
+		<PasswordInputToggle />
+	</PasswordInput>
+</Field>

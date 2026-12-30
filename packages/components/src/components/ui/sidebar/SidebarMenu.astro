@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"ul">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<yp-sidebar-menu class="contents">
+	<ul
+		data-slot="sidebar-menu"
+		data-sidebar="menu"
+		class={cn("flex w-full min-w-0 list-none flex-col gap-1", className)}
+		{...rest}
+	>
+		<slot />
+	</ul>
+</yp-sidebar-menu>

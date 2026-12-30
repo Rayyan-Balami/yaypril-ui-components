@@ -8,6 +8,7 @@
     "icon",
     "input-group",
     "popup",
+    "spinner",
     "theme",
     "utils"
   ],
@@ -50,7 +51,7 @@
     },
     {
       "path": "components/ui/combobox/ComboboxCreate.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Minimum query length before the create row shows. */\n\tminLength?: number;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\tminLength,\n\tasChild = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-create\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass=\"contents\"\n\tmin-length={minLength}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<button\n\t\t\ttype={type}\n\t\t\tclass={cn(\n\t\t\t\t\"flex w-full cursor-pointer items-center rounded-sm px-2.5 py-1.5 text-sm\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...rest}\n\t\t>\n\t\t\t<slot />\n\t\t</button>\n\t)}\n</ui-combobox-create>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemVariants } from \"@/lib/ui/popup\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Minimum query length before the create row shows. */\n\tminLength?: number;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tfor: htmlFor,\n\tminLength,\n\tasChild = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-create\n\tdata-slot={asChild ? undefined : \"combobox-create\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={listItemVariants({ class: className })}\n\tmin-length={minLength}\n\t{...rest}\n>\n\t<slot />\n</ui-combobox-create>\n"
     },
     {
       "path": "components/ui/combobox/ComboboxEmpty.astro",
@@ -70,7 +71,7 @@
     },
     {
       "path": "components/ui/combobox/ComboboxItem.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemVariants } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\nimport ComboboxItemIndicator from \"./ComboboxItemIndicator.astro\";\nimport ComboboxItemText from \"./ComboboxItemText.astro\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Sent with the form. Must be unique in the combobox. */\n\tvalue: string;\n\t/** The option cannot be highlighted or chosen. */\n\tdisabled?: boolean;\n\t/** Text to match when the content is not plain text. It is not the accessible name: use aria-label for that. */\n\tlabel?: string;\n\t/** More words that filtering matches, separated by commas. */\n\tkeywords?: string;\n\t/** Position among all visible items, for a virtualized list that renders only some. */\n\tindex?: number;\n\t/** Binds the item to its first child. */\n\tasChild?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tdisabled = false,\n\tasChild = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-item\n\tdata-slot={asChild ? undefined : \"combobox-item\"}\n\tdisabled={disabled || undefined}\n\tas-child={asChild || undefined}\n\tclass={cn(listItemVariants({ class: \"justify-between gap-3\" }), className)}\n\t{...rest}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<>\n\t\t\t<ComboboxItemText>\n\t\t\t\t<slot />\n\t\t\t</ComboboxItemText>\n\t\t\t<ComboboxItemIndicator />\n\t\t</>\n\t)}\n</ui-combobox-item>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemVariants } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\nimport ComboboxItemIndicator from \"./ComboboxItemIndicator.astro\";\nimport ComboboxItemText from \"./ComboboxItemText.astro\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Sent with the form. Must be unique in the combobox. */\n\tvalue: string;\n\t/** The option cannot be highlighted or chosen. */\n\tdisabled?: boolean;\n\t/** Text to match when the content is not plain text. It is not the accessible name: use aria-label for that. */\n\tlabel?: string;\n\t/** More words that filtering matches, separated by commas. */\n\tkeywords?: string;\n\t/** Position among all visible items, for a virtualized list that renders only some. */\n\tindex?: number;\n\t/** Binds the item to its first child. */\n\tasChild?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tdisabled = false,\n\tasChild = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-item\n\tdata-slot={asChild ? undefined : \"combobox-item\"}\n\tdisabled={disabled || undefined}\n\tas-child={asChild || undefined}\n\tclass={listItemVariants({ class: cn(\"justify-between gap-3\", className) })}\n\t{...rest}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<>\n\t\t\t<ComboboxItemText>\n\t\t\t\t<slot />\n\t\t\t</ComboboxItemText>\n\t\t\t<ComboboxItemIndicator />\n\t\t</>\n\t)}\n</ui-combobox-item>\n"
     },
     {
       "path": "components/ui/combobox/ComboboxItemIcon.astro",
@@ -94,7 +95,7 @@
     },
     {
       "path": "components/ui/combobox/ComboboxSelectAll.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-select-all\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"flex cursor-pointer items-center rounded-sm px-2.5 py-1.5 text-sm\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-combobox-select-all>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemVariants } from \"@/lib/ui/popup\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-select-all\n\tdata-slot={asChild ? undefined : \"combobox-select-all\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={listItemVariants({ class: className })}\n\t{...rest}\n>\n\t<slot />\n</ui-combobox-select-all>\n"
     },
     {
       "path": "components/ui/combobox/ComboboxSeparator.astro",
@@ -102,7 +103,7 @@
     },
     {
       "path": "components/ui/combobox/ComboboxStatus.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-status\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"px-2.5 py-1.5 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-combobox-status>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Spinner from \"@/components/ui/spinner/Spinner.astro\";\nimport { listStatusVariants } from \"@/lib/ui/popup\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-combobox-status\n\tdata-slot={asChild ? undefined : \"combobox-status\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={listStatusVariants({\n\t\talone: !Astro.slots.has(\"default\"),\n\t\tclass: className,\n\t})}\n\t{...rest}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<>\n\t\t\t<Spinner class=\"not-in-data-loading:hidden\" />\n\t\t\t<span class=\"in-data-loading:hidden\">\n\t\t\t\t<slot />\n\t\t\t</span>\n\t\t</>\n\t)}\n</ui-combobox-status>\n"
     },
     {
       "path": "components/ui/combobox/ComboboxTrigger.astro",

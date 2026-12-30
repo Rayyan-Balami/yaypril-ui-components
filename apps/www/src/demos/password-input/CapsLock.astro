@@ -1,0 +1,23 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import PasswordInput from "@/components/ui/password-input/PasswordInput.astro";
+import PasswordInputToggle from "@/components/ui/password-input/PasswordInputToggle.astro";
+---
+
+<Field class="group/caps w-full max-w-sm">
+	<FieldLabel>Password</FieldLabel>
+	<PasswordInput name="caps-password">
+		<PasswordInputToggle />
+	</PasswordInput>
+	<FieldDescription class="group-has-data-capslock/caps:hidden">
+		Focus the field and press Caps Lock.
+	</FieldDescription>
+	<p
+		class="hidden text-sm text-destructive group-has-data-capslock/caps:block"
+		role="status"
+	>
+		Caps Lock is on.
+	</p>
+</Field>

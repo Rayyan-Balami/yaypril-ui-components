@@ -2,15 +2,26 @@ import { buttonVariants } from "@/components/ui/button/variants";
 import type { FieldSize } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
 
+/** The box around a control and what sits beside it. */
+export const inputGroupBoxClass = cn(
+  "relative flex w-full min-w-0 items-center rounded-md border border-input bg-card text-foreground outline-none",
+  "transition-colors duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+  "not-has-[input:disabled,textarea:disabled]:not-has-focus-visible:not-has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:hover:border-border-hover",
+  "has-[input:focus-visible,textarea:focus-visible]:border-border-strong",
+  "has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:border-destructive",
+  "has-[input:disabled,textarea:disabled]:cursor-default has-[input:disabled,textarea:disabled]:opacity-40",
+);
+
 /** Borderless `<input>` inside `InputGroup`. */
 export const inputGroupControlClass =
-  "min-w-0 flex-1 rounded-none border-0 bg-transparent text-foreground shadow-none outline-none " +
-  "focus-visible:ring-0 placeholder:text-muted-foreground disabled:cursor-default";
+  "min-w-0 flex-1 rounded-none border-0 bg-transparent text-foreground outline-none " +
+  "placeholder:text-muted-foreground disabled:cursor-default";
 
 /** Ghost icon button in an inline-end `InputGroupAddon`, matching `InputGroupButton`. */
 export const inputGroupIconButtonClass = cn(
   buttonVariants({ variant: "ghost", size: "icon-xs" }),
-  "rounded-sm",
+  // The smallest field has less room inside than the button is tall.
+  "rounded-sm in-data-[size=xs]:size-6",
 );
 
 /** Where an addon sits relative to the control. */

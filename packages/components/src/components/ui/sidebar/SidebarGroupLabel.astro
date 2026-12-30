@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { sidebarGroupLabelClass } from "./variants";
+
+type Props = (HTMLAttributes<"div"> | HTMLAttributes<"a">) & {
+	/** Renders it as a link to this URL. */
+	href?: string;
+};
+
+const { href, class: className, ...rest } = Astro.props;
+const classes = cn(sidebarGroupLabelClass, className);
+---
+
+<yp-sidebar-group-label
+	data-slot="sidebar-group-label"
+	data-sidebar="group-label"
+	class={href ? "contents" : classes}
+	{...!href && (rest as HTMLAttributes<"div">)}
+>
+	{href ? (
+		<a
+			href={href}
+			class={cn(classes, "no-underline")}
+			{...(rest as HTMLAttributes<"a">)}
+		>
+			<slot />
+		</a>
+	) : (
+		<slot />
+	)}
+</yp-sidebar-group-label>

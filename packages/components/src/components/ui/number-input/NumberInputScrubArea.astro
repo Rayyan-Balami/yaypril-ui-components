@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Which way to drag. Right and up increase. Defaults to "horizontal". */
+	orientation?: "horizontal" | "vertical";
+	/** How far the pointer moves for one step, in pixels. */
+	pixelsPerStep?: number;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { pixelsPerStep, class: className, asChild, ...rest } = Astro.props;
+---
+
+{/* Changes the number while it is dragged. Put a label or a letter in it. */}
+<ui-number-input-scrub-area
+	data-slot={asChild ? undefined : "number-input-scrub-area"}
+	pixels-per-step={pixelsPerStep}
+	as-child={asChild || undefined}
+	class={cn("touch-none select-none", className)}
+	{...rest}
+>
+	<slot />
+</ui-number-input-scrub-area>

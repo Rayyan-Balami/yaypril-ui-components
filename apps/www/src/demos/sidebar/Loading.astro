@@ -1,0 +1,36 @@
+---
+import Sidebar from "@/components/ui/sidebar/Sidebar.astro";
+import SidebarContent from "@/components/ui/sidebar/SidebarContent.astro";
+import SidebarGroup from "@/components/ui/sidebar/SidebarGroup.astro";
+import SidebarHeader from "@/components/ui/sidebar/SidebarHeader.astro";
+import SidebarInput from "@/components/ui/sidebar/SidebarInput.astro";
+import SidebarInset from "@/components/ui/sidebar/SidebarInset.astro";
+import SidebarMenu from "@/components/ui/sidebar/SidebarMenu.astro";
+import SidebarMenuItem from "@/components/ui/sidebar/SidebarMenuItem.astro";
+import SidebarMenuSkeleton from "@/components/ui/sidebar/SidebarMenuSkeleton.astro";
+import SidebarProvider from "@/components/ui/sidebar/SidebarProvider.astro";
+import SidebarSeparator from "@/components/ui/sidebar/SidebarSeparator.astro";
+---
+
+<SidebarProvider
+	class="h-72 min-h-0 overflow-clip rounded-lg border [--sidebar-width:14rem]"
+>
+	<Sidebar collapsible="none" aria-busy="true">
+		<SidebarHeader>
+			<SidebarInput placeholder="Search" aria-label="Search" />
+		</SidebarHeader>
+		<SidebarSeparator />
+		<SidebarContent>
+			<SidebarGroup>
+				<SidebarMenu>
+					{["70%", "55%", "85%", "60%"].map((width) => (
+						<SidebarMenuItem>
+							<SidebarMenuSkeleton showIcon width={width} />
+						</SidebarMenuItem>
+					))}
+				</SidebarMenu>
+			</SidebarGroup>
+		</SidebarContent>
+	</Sidebar>
+	<SidebarInset />
+</SidebarProvider>

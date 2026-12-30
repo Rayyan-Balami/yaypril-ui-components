@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/ui/utils";
+import { listItemVariants } from "@/lib/ui/popup";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -18,12 +18,10 @@ const {
 ---
 
 <ui-combobox-select-all
+	data-slot={asChild ? undefined : "combobox-select-all"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"flex cursor-pointer items-center rounded-sm px-2.5 py-1.5 text-sm",
-		className,
-	)}
+	class={listItemVariants({ class: className })}
 	{...rest}
 >
 	<slot />

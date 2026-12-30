@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Icon from "@/components/ui/icon/Icon.astro";
+import ButtonContent from "./ButtonContent.astro";
 import {
 	type ButtonSize,
 	type ButtonVariant,
@@ -38,7 +38,7 @@ const {
 const classes = buttonVariants({
 	variant,
 	size,
-	class: className ?? undefined,
+	class: className,
 });
 const { type, id, ...buttonRest } = rest as HTMLAttributes<"button">;
 const {
@@ -69,12 +69,9 @@ const {
 			class={classes}
 			{...anchorRest}
 		>
-			<span class="inline-flex items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
+			<ButtonContent>
 				<slot />
-			</span>
-			<span class="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
-				<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
-			</span>
+			</ButtonContent>
 		</a>
 	) : (
 		<button
@@ -89,12 +86,9 @@ const {
 			data-disabled={disabled || undefined}
 			{...buttonRest}
 		>
-			<span class="inline-flex items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
+			<ButtonContent>
 				<slot />
-			</span>
-			<span class="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
-				<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
-			</span>
+			</ButtonContent>
 		</button>
 	)}
 </ui-button>

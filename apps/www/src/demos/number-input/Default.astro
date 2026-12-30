@@ -1,0 +1,20 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import NumberInput from "@/components/ui/number-input/NumberInput.astro";
+import NumberInputControl from "@/components/ui/number-input/NumberInputControl.astro";
+import NumberInputDecrement from "@/components/ui/number-input/NumberInputDecrement.astro";
+import NumberInputGroup from "@/components/ui/number-input/NumberInputGroup.astro";
+import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrement.astro";
+---
+
+<Field class="w-36">
+	<FieldLabel>Guests</FieldLabel>
+	<NumberInput name="guests" defaultValue={2} min={1} max={8}>
+		<NumberInputGroup>
+			<NumberInputDecrement />
+			<NumberInputControl />
+			<NumberInputIncrement />
+		</NumberInputGroup>
+	</NumberInput>
+</Field>

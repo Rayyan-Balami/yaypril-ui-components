@@ -22,22 +22,37 @@ const here = Astro.url.pathname.replace(/(.)\/$/, "$1");
 </nav>
 
 <script is:inline>
-// Each page is a new document, so the list's place is carried over. It runs before first paint.
+// Each page is a new document, so the list's place is carried over, beside the page and in the
+// menu of a small screen. It is put back when the list gets a size, which is before it is painted.
 {
-	const list = document.currentScript.closest("aside");
-	if (list) {
-		list.scrollTop = Number(sessionStorage.getItem("sidebar-scroll"));
-		// Arriving from search or a link, the current page may be out of view.
-		const current = list.querySelector("[aria-current=page]");
-		if (current) {
-			const view = list.getBoundingClientRect();
-			const at = current.getBoundingClientRect();
-			if (at.top < view.top || at.bottom > view.bottom)
-				list.scrollTop += at.top - view.top - view.height / 2;
+	const nav = document.currentScript.previousElementSibling;
+	const list = nav.parentElement;
+	const key = nav.closest("ui-drawer") ? "menu-scroll" : "sidebar-scroll";
+	let place = sessionStorage.getItem(key);
+	let isShown = false;
+	const keep = () => {
+		if (list.clientHeight) place = list.scrollTop;
+	};
+	new ResizeObserver(() => {
+		const wasShown = isShown;
+		isShown = list.clientHeight > 0;
+		if (wasShown || !isShown) return;
+		if (place !== null) {
+			list.scrollTop = place;
+			return;
 		}
-		addEventListener("pagehide", () =>
-			sessionStorage.setItem("sidebar-scroll", list.scrollTop),
-		);
-	}
+		// Seen for the first time, it starts at the current page. After that only the reader moves it.
+		const current = nav.querySelector("[aria-current=page]");
+		if (!current) return;
+		const view = list.getBoundingClientRect();
+		const at = current.getBoundingClientRect();
+		if (at.bottom > view.bottom)
+			list.scrollTop = at.top - view.top - view.height / 2;
+	}).observe(list);
+	list.addEventListener("scroll", keep, { passive: true });
+	addEventListener("pagehide", () => {
+		keep();
+		if (place !== null) sessionStorage.setItem(key, place);
+	});
 }
 </script>

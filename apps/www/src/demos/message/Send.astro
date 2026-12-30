@@ -1,9 +1,8 @@
 ---
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
 import Button from "@/components/ui/button/Button.astro";
 import Input from "@/components/ui/input/Input.astro";
 import Message from "@/components/ui/message/Message.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 ---
@@ -12,23 +11,19 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 	<div
 		role="log"
 		aria-label="Messages"
-		class="flex h-48 flex-col gap-3 overflow-y-auto scrollbar-thin"
+		class="flex h-48 flex-col gap-3 overflow-y-auto scroll-fade-y scrollbar-thin"
 	>
 		<Message>
 			<MessageContent>
 				<MessageHeader>Maya</MessageHeader>
-				<Bubble variant="muted">
-					<BubbleContent>What shall we cook tonight?</BubbleContent>
-				</Bubble>
+				<MessageBubble>What shall we cook tonight?</MessageBubble>
 			</MessageContent>
 		</Message>
 	</div>
 	<template>
 		<Message align="end">
 			<MessageContent>
-				<Bubble>
-					<BubbleContent />
-				</Bubble>
+				<MessageBubble />
 			</MessageContent>
 		</Message>
 	</template>
@@ -46,15 +41,14 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 <script>
 for (const demo of document.querySelectorAll('[data-demo="message-send"]')) {
 	const log = demo.querySelector('[role="log"]');
-	const template = demo.querySelector("template");
+	const template = demo.querySelector<HTMLTemplateElement>(":scope > template");
 	const form = demo.querySelector("form");
 	form?.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const text = String(new FormData(form).get("message")).trim();
 		if (!(log && template && text)) return;
 		const message = template.content.cloneNode(true) as DocumentFragment;
-		const content = message.querySelector('[data-slot="bubble-content"]');
-		if (content) content.textContent = text;
+		message.querySelector('[data-slot="message-bubble"]')?.prepend(text);
 		log.append(message);
 		log.scrollTop = log.scrollHeight;
 		form.reset();

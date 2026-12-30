@@ -1,11 +1,29 @@
 import { cn } from "@/lib/ui/utils";
 
-/** The panel, rounded on the side that faces the page. The SDK moves it, and web.css draws it. */
-export const drawerContentClass = cn(
-  "wrap-break-word data-[side=bottom]:rounded-t-lg data-[side=left]:rounded-r-lg data-[side=right]:rounded-l-lg data-[side=top]:rounded-b-lg",
-  // It steps back while a drawer opened from inside it is up.
-  "scale-[calc(1-var(--drawer-stack,0)*0.04)]",
-);
+/** "default" sits against the edge of the screen, and "floating" keeps a gap around it. */
+export type DrawerVariant = "default" | "floating";
+
+const variants: Record<DrawerVariant, string> = {
+  // Rounded on the side that faces the page.
+  default:
+    "data-[side=bottom]:rounded-t-lg data-[side=left]:rounded-r-lg data-[side=right]:rounded-l-lg data-[side=top]:rounded-b-lg",
+  // The panel still reaches the edge, as the SDK measures it, and draws its surface inside the gap.
+  floating: cn(
+    "isolate border-0 bg-transparent p-8 shadow-none after:hidden",
+    "before:absolute before:inset-2 before:-z-10 before:rounded-lg before:border before:border-border before:bg-background before:shadow-popup",
+  ),
+};
+
+/** The panel. The SDK moves it, and web.css draws it. */
+export function drawerContentVariants(opts: { variant?: DrawerVariant } = {}) {
+  const { variant = "default" } = opts;
+  return cn(
+    "wrap-break-word",
+    // It steps back while a drawer opened from inside it is up.
+    "scale-[calc(1-var(--drawer-stack,0)*0.04)]",
+    variants[variant],
+  );
+}
 
 /** The dim layer under `DrawerContent`. The SDK fades it as the drawer moves. */
 export const drawerBackdropClass = "bg-black/50 backdrop-blur-xs";

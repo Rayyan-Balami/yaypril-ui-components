@@ -1,0 +1,211 @@
+---
+title: Sidebar
+description: A sidebar for an app. It collapses to icons, floats or sits behind the page, and on a phone it is a drawer or pushes the page aside.
+search: Sidebar (App Sidebar, Push Drawer)
+---
+
+<Demo name="sidebar/Default" />
+
+## Installation
+
+<Install item="sidebar" />
+
+## Usage in Astro
+
+```ts
+import Sidebar from "@/components/ui/sidebar/Sidebar.astro";
+import SidebarContent from "@/components/ui/sidebar/SidebarContent.astro";
+import SidebarFooter from "@/components/ui/sidebar/SidebarFooter.astro";
+import SidebarGroup from "@/components/ui/sidebar/SidebarGroup.astro";
+import SidebarGroupLabel from "@/components/ui/sidebar/SidebarGroupLabel.astro";
+import SidebarHeader from "@/components/ui/sidebar/SidebarHeader.astro";
+import SidebarInset from "@/components/ui/sidebar/SidebarInset.astro";
+import SidebarMenu from "@/components/ui/sidebar/SidebarMenu.astro";
+import SidebarMenuButton from "@/components/ui/sidebar/SidebarMenuButton.astro";
+import SidebarMenuItem from "@/components/ui/sidebar/SidebarMenuItem.astro";
+import SidebarProvider from "@/components/ui/sidebar/SidebarProvider.astro";
+import SidebarTrigger from "@/components/ui/sidebar/SidebarTrigger.astro";
+```
+
+```astro
+<SidebarProvider>
+  <Sidebar>
+    <SidebarHeader />
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="/" isActive>Home</SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter />
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+    <main><slot /></main>
+  </SidebarInset>
+</SidebarProvider>
+```
+
+Put it in the layout of your app, around everything. The parts, props and classes are those of [shadcn/ui](https://ui.shadcn.com/docs/components/sidebar), so its examples carry over, with two differences. Where one has `asChild` for a link, pass `href`. The size `"md"` of `SidebarMenuSubButton` is `"default"` here, as in every other component.
+
+## Anatomy
+
+```txt
+SidebarProvider                    around the whole page, holds the open state
+├─ Sidebar
+│  ├─ SidebarHeader                stays at the top
+│  ├─ SidebarInput                 a search field
+│  ├─ SidebarSeparator
+│  ├─ SidebarContent               scrolls
+│  │  └─ SidebarGroup
+│  │     ├─ SidebarGroupLabel
+│  │     ├─ SidebarGroupAction     a button beside the label
+│  │     └─ SidebarGroupContent
+│  │        └─ SidebarMenu
+│  │           └─ SidebarMenuItem
+│  │              ├─ SidebarMenuButton     a link or a button
+│  │              ├─ SidebarMenuAction     a button at the end of the row
+│  │              ├─ SidebarMenuBadge      a count at the end of the row
+│  │              ├─ SidebarMenuSkeleton   a row that is loading
+│  │              └─ SidebarMenuSub
+│  │                 └─ SidebarMenuSubItem
+│  │                    └─ SidebarMenuSubButton
+│  ├─ SidebarFooter                stays at the bottom
+│  └─ SidebarRail                  its edge, to press with a mouse
+└─ SidebarInset                    the page beside it
+   └─ SidebarTrigger               opens and closes it
+```
+
+## Examples
+
+A `SidebarProvider` has one `Sidebar` that opens and closes. Give a second one `collapsible="none"`.
+
+### Collapsible
+
+`collapsible` is what is left of a closed sidebar. With `"offcanvas"`, the default, nothing is.
+
+<Demo name="sidebar/Offcanvas" />
+
+With `"icon"` its icons stay. `tooltip` on `SidebarMenuButton` names them.
+
+<Demo name="sidebar/Icons" />
+
+With `"none"` it never closes, on a phone neither.
+
+<Demo name="sidebar/Fixed" />
+
+### Floating
+
+`variant="floating"` makes a card of it with a gap around it, on every screen size. It is the same name [Drawer](/docs/components/drawer) uses.
+
+<Demo name="sidebar/Floating" />
+
+### Inset
+
+This one needs `SidebarInset` around the page.
+
+<Demo name="sidebar/Inset" />
+
+### On the right
+
+Put `Sidebar` after the page and give it `side="right"`.
+
+<Demo name="sidebar/Right" />
+
+### On a phone
+
+Below the `md` breakpoint it starts closed. By default it comes over the page as a [Drawer](/docs/components/drawer), which can be swiped away.
+
+<Demo name="sidebar/MobileDrawer" />
+
+With `variant="floating"` the drawer floats too.
+
+<Demo name="sidebar/MobileFloating" />
+
+With `mobile="push"` it is part of the page instead, and pushes the rest aside. A press on what is left of the page, a swipe or Escape brings it back.
+
+<Demo name="sidebar/MobilePush" />
+
+### Actions and badges
+
+For a menu at the end of a row, give a `MenuTrigger` the classes of `sidebarMenuActionVariants` and `data-sidebar="menu-action"`. `showOnHover` hides it until the row is pointed at.
+
+<Demo name="sidebar/Actions" />
+
+A menu inside a row opens and closes with [Collapsible](/docs/components/collapsible), as in the first example: give the `CollapsibleTrigger` the classes of `sidebarMenuButtonVariants`, and put a [Tooltip](/docs/components/tooltip) around it to name its icon. The menus there for the team and the signed-in user are a [Menu](/docs/components/menu), with a `MenuTrigger` with the same classes.
+
+### Loading
+
+<Demo name="sidebar/Loading" />
+
+## API reference
+
+<PropsTable component="sidebar" />
+
+## Remember it
+
+Give `SidebarProvider` a `cookie`, and it saves there whether it is open, and opens the same way next time. A page made on the server can read it too, so its HTML is right already:
+
+```astro
+<SidebarProvider
+  cookie="sidebar_state"
+  defaultOpen={Astro.cookies.get("sidebar_state")?.value !== "false"}
+>
+```
+
+## From a script
+
+The `api` of the `yp-sidebar` element is what `useSidebar` is in React: `state`, `isOpen`, `setOpen`, `isOpenMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+
+```ts
+document.querySelector("yp-sidebar")?.api.toggleSidebar();
+```
+
+## Styling
+
+Pass `class` to any part. Set the widths on `SidebarProvider`, as in `class="[--sidebar-width:20rem]"`. The colors are the `--sidebar` tokens of the theme.
+
+<Table head={["Variable", "What it holds"]} rows={[
+  ["--sidebar-width", "Its width when open. Defaults to 16rem."],
+  ["--sidebar-width-icon", "Its width with only the icons. Defaults to 3rem."],
+  ["--sidebar-width-mobile", "Its width on a phone. Defaults to 18rem, or 85% of the screen when that is less."],
+  ["--duration-sidebar", "How long it takes to open, in the theme."],
+]} />
+
+To hide something while only the icons are left, use `group-data-[collapsible=icon]:hidden`.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-state", "Sidebar", "Always: expanded or collapsed."],
+  ["data-collapsible", "Sidebar", "While it is collapsed: offcanvas or icon."],
+  ["data-variant", "Sidebar", "Always: sidebar, floating or inset."],
+  ["data-side", "Sidebar", "Always: left or right."],
+  ["data-open-mobile", "SidebarProvider", "While it is open on a phone."],
+  ["data-pushed", "SidebarProvider", "While the page is pushed aside."],
+]} />
+
+## Keyboard and accessibility
+
+The trigger says whether the sidebar is open with `aria-expanded`. Put a `<nav>` around the links, and the page in a `<main>`. Closed, nothing in the sidebar can be reached, except the icons that `collapsible="icon"` leaves. The rail is for the mouse only, so give every sidebar a trigger too. On a phone the focus moves into the sidebar, and back to the trigger when it closes.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Command B or Control B", "Opens or closes it. Change the keys with shortcut, or turn them off with false."],
+  ["Enter or Space", "On the trigger, opens or closes it."],
+  ["Escape", "On a phone, closes it."],
+]} />
+
+## Events
+
+Listen on the `yp-sidebar` element. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason", "It is about to open or close on a wide screen."],
+  ["openmobilechange", "value, reason", "It is about to open or close on a phone."],
+]} />
+
+## Dependencies
+
+<Dependencies item="sidebar" />

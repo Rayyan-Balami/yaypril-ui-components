@@ -1,0 +1,200 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
+import CollapsiblePanel from "@/components/ui/collapsible/CollapsiblePanel.astro";
+import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuGroup from "@/components/ui/menu/MenuGroup.astro";
+import MenuGroupLabel from "@/components/ui/menu/MenuGroupLabel.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuSeparator from "@/components/ui/menu/MenuSeparator.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+import Sidebar from "@/components/ui/sidebar/Sidebar.astro";
+import SidebarContent from "@/components/ui/sidebar/SidebarContent.astro";
+import SidebarFooter from "@/components/ui/sidebar/SidebarFooter.astro";
+import SidebarGroup from "@/components/ui/sidebar/SidebarGroup.astro";
+import SidebarGroupLabel from "@/components/ui/sidebar/SidebarGroupLabel.astro";
+import SidebarHeader from "@/components/ui/sidebar/SidebarHeader.astro";
+import SidebarInset from "@/components/ui/sidebar/SidebarInset.astro";
+import SidebarMenu from "@/components/ui/sidebar/SidebarMenu.astro";
+import SidebarMenuBadge from "@/components/ui/sidebar/SidebarMenuBadge.astro";
+import SidebarMenuButton from "@/components/ui/sidebar/SidebarMenuButton.astro";
+import SidebarMenuItem from "@/components/ui/sidebar/SidebarMenuItem.astro";
+import SidebarMenuSub from "@/components/ui/sidebar/SidebarMenuSub.astro";
+import SidebarMenuSubButton from "@/components/ui/sidebar/SidebarMenuSubButton.astro";
+import SidebarMenuSubItem from "@/components/ui/sidebar/SidebarMenuSubItem.astro";
+import SidebarProvider from "@/components/ui/sidebar/SidebarProvider.astro";
+import SidebarRail from "@/components/ui/sidebar/SidebarRail.astro";
+import SidebarTrigger from "@/components/ui/sidebar/SidebarTrigger.astro";
+import { sidebarMenuButtonVariants } from "@/components/ui/sidebar/variants";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+import { cn } from "@/lib/ui/utils";
+---
+
+<SidebarProvider
+	class="h-112 min-h-0 overflow-clip rounded-lg border [--sidebar-width:14rem]"
+>
+	<Sidebar collapsible="icon">
+		<SidebarHeader>
+			<SidebarMenu>
+				<SidebarMenuItem>
+					<Menu>
+						<MenuTrigger
+							variant="ghost"
+							class={cn(
+								sidebarMenuButtonVariants({ size: "lg" }),
+								"data-open:bg-sidebar-accent",
+							)}
+						>
+							<span
+								class="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"
+							>
+								<Icon name="box" />
+							</span>
+							<span class="grid flex-1 text-start leading-tight">
+								<span class="truncate font-medium">Yak &amp; Co</span>
+								<span class="truncate text-xs text-muted-foreground">
+									Expeditions
+								</span>
+							</span>
+							<Icon name="chevrons-up-down" class="ms-auto" />
+						</MenuTrigger>
+						<MenuContent class="min-w-48">
+							<MenuItem value="yak">Yak &amp; Co</MenuItem>
+							<MenuItem value="tea">Tea House</MenuItem>
+						</MenuContent>
+					</Menu>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		</SidebarHeader>
+		<SidebarContent>
+			<SidebarGroup>
+				<SidebarGroupLabel>Trips</SidebarGroupLabel>
+				<SidebarMenu>
+					<SidebarMenuItem>
+						<Collapsible defaultOpen class="group/collapsible">
+							<Tooltip type="description" delay={0}>
+								<TooltipTrigger>
+									<CollapsibleTrigger
+										variant="ghost"
+										class={sidebarMenuButtonVariants()}
+									>
+										<Icon name="terminal" />
+										<span>Routes</span>
+										<Icon
+											name="chevron-right"
+											class="ms-auto transition-transform group-data-open/collapsible:rotate-90 motion-reduce:transition-none"
+										/>
+									</CollapsibleTrigger>
+								</TooltipTrigger>
+								<TooltipContent
+									side="right"
+									class="not-in-data-[collapsible=icon]:hidden"
+								>
+									Routes
+								</TooltipContent>
+							</Tooltip>
+							<CollapsiblePanel defaultOpen>
+								<SidebarMenuSub>
+									{["Mustang", "Annapurna", "Langtang"].map((route, i) => (
+										<SidebarMenuSubItem>
+											<SidebarMenuSubButton isActive={i === 0}>
+												<span>{route}</span>
+											</SidebarMenuSubButton>
+										</SidebarMenuSubItem>
+									))}
+								</SidebarMenuSub>
+							</CollapsiblePanel>
+						</Collapsible>
+					</SidebarMenuItem>
+					<SidebarMenuItem>
+						<SidebarMenuButton tooltip="Inbox">
+							<Icon name="bell" />
+							<span>Inbox</span>
+						</SidebarMenuButton>
+						<SidebarMenuBadge>12</SidebarMenuBadge>
+					</SidebarMenuItem>
+					<SidebarMenuItem>
+						<SidebarMenuButton tooltip="Calendar">
+							<Icon name="calendar" />
+							<span>Calendar</span>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</SidebarGroup>
+		</SidebarContent>
+		<SidebarFooter>
+			<SidebarMenu>
+				<SidebarMenuItem>
+					<Menu>
+						<MenuTrigger
+							variant="ghost"
+							class={cn(
+								sidebarMenuButtonVariants({ size: "lg" }),
+								"data-open:bg-sidebar-accent",
+							)}
+						>
+							<Avatar>
+								<AvatarImage src="/avatar/four.png" alt="" />
+								<AvatarFallback>M</AvatarFallback>
+							</Avatar>
+							<span class="grid flex-1 text-start leading-tight">
+								<span class="truncate text-sm font-medium">Maya Gurung</span>
+								<span class="truncate text-xs text-muted-foreground">
+									maya@example.com
+								</span>
+							</span>
+							<Icon name="chevrons-up-down" class="ms-auto" />
+						</MenuTrigger>
+						<MenuContent side="top" class="min-w-56">
+							<MenuGroup>
+								<MenuGroupLabel class="flex items-center gap-2 text-foreground">
+									<Avatar>
+										<AvatarImage src="/avatar/four.png" alt="" />
+										<AvatarFallback>M</AvatarFallback>
+									</Avatar>
+									<span class="grid flex-1 text-start leading-tight">
+										<span class="truncate text-sm font-medium"
+											>Maya Gurung</span
+										>
+										<span class="truncate text-xs text-muted-foreground">
+											maya@example.com
+										</span>
+									</span>
+								</MenuGroupLabel>
+							</MenuGroup>
+							<MenuSeparator />
+							<MenuItem value="account"><Icon name="user" />Account</MenuItem>
+							<MenuItem value="notifications">
+								<Icon name="bell" />Notifications
+							</MenuItem>
+							<MenuItem value="security"
+								><Icon name="shield" />Security</MenuItem
+							>
+							<MenuSeparator />
+							<MenuItem value="log-out"
+								><Icon name="arrow-right" />Log out</MenuItem
+							>
+						</MenuContent>
+					</Menu>
+				</SidebarMenuItem>
+			</SidebarMenu>
+		</SidebarFooter>
+		<SidebarRail />
+	</Sidebar>
+	<SidebarInset class="gap-2 p-3">
+		<div class="flex items-center gap-2">
+			<SidebarTrigger />
+			<p class="text-sm font-medium">Mustang</p>
+		</div>
+		<p class="px-2 text-sm text-muted-foreground">
+			Press the button, the edge of the sidebar, or Command B.
+		</p>
+	</SidebarInset>
+</SidebarProvider>

@@ -10,7 +10,7 @@ import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
-import { demo } from "../../lib/demos";
+import { demo, PHONE_DEMOS } from "../../lib/demos";
 
 type Props = {
 	/** Which file in src/demos to show, such as "button/Variants". */
@@ -31,7 +31,16 @@ const { Example, source } = await demo(name);
 			class="flex min-h-56 flex-wrap content-center items-center justify-center gap-3 rounded-lg border bg-card p-8"
 			data-pagefind-ignore
 		>
-			<Example />
+			{PHONE_DEMOS.includes(name) ? (
+				<iframe
+					src={`/docs/files/frame/${name}/`}
+					title={`${name.replace("/", ", ").replace(/([a-z])([A-Z])/g, "$1 $2")}, on a phone`}
+					loading="lazy"
+					class="h-128 w-80 max-w-full rounded-lg border"
+				></iframe>
+			) : (
+				<Example />
+			)}
 		</div>
 	</TabsPanel>
 	<TabsPanel value="code">

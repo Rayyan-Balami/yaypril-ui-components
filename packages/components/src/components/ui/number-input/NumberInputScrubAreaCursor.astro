@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+{/* Stands in for the pointer during a drag, which can go on past the edge of the screen. */}
+<ui-number-input-scrub-area-cursor
+	data-slot={asChild ? undefined : "number-input-scrub-area-cursor"}
+	hidden
+	as-child={asChild || undefined}
+	class={cn("z-50 [&>svg]:size-5", className)}
+	{...rest}
+>
+	<slot>
+		<Icon name="arrows-horizontal" />
+	</slot>
+</ui-number-input-scrub-area-cursor>

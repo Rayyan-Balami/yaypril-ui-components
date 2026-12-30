@@ -3,17 +3,17 @@ import Avatar from "@/components/ui/avatar/Avatar.astro";
 import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
 import AvatarGroup from "@/components/ui/avatar/AvatarGroup.astro";
 import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
-import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import InputGroup from "@/components/ui/input-group/InputGroup.astro";
 import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
 import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
 import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
 import Message from "@/components/ui/message/Message.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+import MessageReaction from "@/components/ui/message/MessageReaction.astro";
+import MessageReactions from "@/components/ui/message/MessageReactions.astro";
 import ExampleCard from "./ExampleCard.astro";
 
 const people = [
@@ -47,23 +47,26 @@ const messages = [
 				<Message>
 					<MessageContent>
 						<MessageHeader>{name}</MessageHeader>
-						<Bubble variant="muted">
-							<BubbleContent>{text}</BubbleContent>
-						</Bubble>
+						<MessageBubble>{text}</MessageBubble>
 					</MessageContent>
 				</Message>
 			))}
 			<Message align="end">
 				<MessageContent>
-					<Bubble>
-						<BubbleContent>Fine. Someone wake Jun.</BubbleContent>
-						<BubbleReactions aria-label="2 sleeping faces">
-							😴 2
-						</BubbleReactions>
-					</Bubble>
+					<MessageBubble
+						>Fine. Someone wake Jun.
+						<MessageReactions
+							><MessageReaction emoji="😴" count={2} /></MessageReactions
+						></MessageBubble
+					>
 				</MessageContent>
 			</Message>
 		</div>
+		<template>
+			<Message align="end">
+				<MessageContent><MessageBubble /></MessageContent>
+			</Message>
+		</template>
 		<form>
 			<InputGroup>
 				<InputGroupInput
@@ -85,17 +88,14 @@ const messages = [
 <script>
 for (const chat of document.querySelectorAll('[data-example="chat"]')) {
 	const log = chat.querySelector('[role="log"]');
+	const template = chat.querySelector<HTMLTemplateElement>(":scope > template");
 	const form = chat.querySelector("form");
 	form?.addEventListener("submit", (event) => {
 		event.preventDefault();
 		const text = String(new FormData(form).get("message")).trim();
-		const message = log?.lastElementChild?.cloneNode(true) as
-			| Element
-			| undefined;
-		const content = message?.querySelector('[data-slot="bubble-content"]');
-		if (!(log && message && content && text)) return;
-		content.textContent = text;
-		message.querySelector('[data-slot="bubble-reactions"]')?.remove();
+		if (!(log && template && text)) return;
+		const message = template.content.cloneNode(true) as DocumentFragment;
+		message.querySelector('[data-slot="message-bubble"]')?.prepend(text);
 		log.append(message);
 		log.scrollTop = log.scrollHeight;
 		form.reset();

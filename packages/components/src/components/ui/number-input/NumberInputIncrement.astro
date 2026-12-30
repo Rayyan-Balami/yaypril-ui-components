@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { numberInputButtonClass } from "./variants";
+
+type Props = Omit<HTMLAttributes<"button">, "type"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	"aria-label": ariaLabel = "Increase",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+{/* Steps up, and keeps going while held. */}
+<ui-number-input-increment for={htmlFor} class="contents">
+	<button
+		type="button"
+		aria-label={ariaLabel}
+		class={cn(numberInputButtonClass, "border-s", className)}
+		{...rest}
+	>
+		<slot>
+			<Icon name="plus" />
+		</slot>
+	</button>
+</ui-number-input-increment>

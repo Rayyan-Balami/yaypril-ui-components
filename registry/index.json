@@ -94,19 +94,6 @@
       }
     },
     {
-      "name": "bubble",
-      "title": "Bubble",
-      "description": "A chat bubble with colors, sides, reactions, and links or buttons to press.",
-      "registryDependencies": [
-        "theme",
-        "utils"
-      ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
-    },
-    {
       "name": "button",
       "title": "Button",
       "description": "Buttons in every size and variant, with icons and a loading state.",
@@ -174,6 +161,19 @@
       }
     },
     {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "description": "A button that shows and hides a panel.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "combobox",
       "title": "Combobox",
       "description": "A searchable dropdown to pick one value or several, with autocomplete and chips.",
@@ -183,6 +183,7 @@
         "icon",
         "input-group",
         "popup",
+        "spinner",
         "theme",
         "utils"
       ],
@@ -201,6 +202,7 @@
         "input-group",
         "kbd",
         "popup",
+        "spinner",
         "theme",
         "utils"
       ],
@@ -263,12 +265,29 @@
       "description": "A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.",
       "registryDependencies": [
         "button",
+        "popup",
         "theme",
         "utils"
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "emoji-picker",
+      "title": "Emoji picker",
+      "description": "Every emoji, by group, to search and pick from.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26",
+        "emoji-picker-element": "^1.30.2",
+        "emoji-picker-element-data": "^1.9.0"
       }
     },
     {
@@ -427,13 +446,49 @@
     {
       "name": "message",
       "title": "Message",
-      "description": "A chat message with an avatar, a name, a bubble, and a time or actions under it.",
+      "description": "A chat message with a bubble, an avatar, a name, reactions, and actions that show on hover or when it is held.",
       "registryDependencies": [
+        "button",
+        "emoji-picker",
+        "icon",
+        "menu",
+        "popover",
+        "theme",
+        "use-breakpoint",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "number-input",
+      "title": "Number input",
+      "description": "A field for numbers with step buttons, limits, and formats for prices, percentages and units.",
+      "registryDependencies": [
+        "field",
+        "icon",
+        "input-group",
         "theme",
         "utils"
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "otp-input",
+      "title": "OTP input",
+      "description": "A field for one-time codes, with a slot for each character and support for pasting and autofill.",
+      "registryDependencies": [
+        "field",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -447,6 +502,21 @@
         "theme"
       ],
       "dependencies": {}
+    },
+    {
+      "name": "password-input",
+      "title": "Password input",
+      "description": "A password field with a button that shows and hides what was typed.",
+      "registryDependencies": [
+        "field",
+        "icon",
+        "input-group",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "popover",
@@ -507,6 +577,7 @@
         "icon",
         "input-group",
         "popup",
+        "spinner",
         "theme",
         "utils"
       ],
@@ -522,6 +593,27 @@
         "theme"
       ],
       "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "A sidebar for an app. It collapses to icons, floats or sits behind the page, and on a phone it is a drawer or pushes the page aside.",
+      "registryDependencies": [
+        "drawer",
+        "icon",
+        "input",
+        "panel-button",
+        "separator",
+        "skeleton",
+        "theme",
+        "tooltip",
+        "use-breakpoint",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },

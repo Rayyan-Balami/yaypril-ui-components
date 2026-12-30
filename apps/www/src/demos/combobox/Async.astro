@@ -15,7 +15,7 @@ import FieldLabel from "@/components/ui/field/FieldLabel.astro";
 	<Combobox filter={false} data-demo="combobox-async">
 		<ComboboxInput placeholder="Search movies" />
 		<ComboboxContent>
-			<ComboboxStatus />
+			<ComboboxStatus><span data-demo-count></span></ComboboxStatus>
 			<ComboboxEmpty>No movie found.</ComboboxEmpty>
 			<ComboboxList />
 		</ComboboxContent>
@@ -33,21 +33,20 @@ type AsyncBox = HTMLElement & { items: { value: string; label: string }[] };
 for (const box of document.querySelectorAll<AsyncBox>(
 	'[data-demo="combobox-async"]',
 )) {
-	const status = box.querySelector("ui-combobox-status");
+	const count = box.querySelector("[data-demo-count]");
 	let timer = 0;
 	// Stands in for a request to your server.
 	const search = (query: string) => {
 		window.clearTimeout(timer);
 		box.setAttribute("status", "loading");
-		if (status) status.textContent = "Searching...";
 		timer = window.setTimeout(() => {
 			const found = movies.filter((title) =>
 				title.toLowerCase().includes(query.trim().toLowerCase()),
 			);
 			box.items = found.map((title) => ({ value: title, label: title }));
 			box.setAttribute("status", "idle");
-			if (status)
-				status.textContent = `${found.length} ${found.length === 1 ? "movie" : "movies"}`;
+			if (count)
+				count.textContent = `${found.length} ${found.length === 1 ? "movie" : "movies"}`;
 		}, 500);
 	};
 	box.addEventListener("querychange", (event) => {

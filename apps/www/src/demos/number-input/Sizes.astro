@@ -1,0 +1,19 @@
+---
+import NumberInput from "@/components/ui/number-input/NumberInput.astro";
+import NumberInputControl from "@/components/ui/number-input/NumberInputControl.astro";
+import NumberInputDecrement from "@/components/ui/number-input/NumberInputDecrement.astro";
+import NumberInputGroup from "@/components/ui/number-input/NumberInputGroup.astro";
+import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrement.astro";
+---
+
+<div class="flex w-36 flex-col gap-3">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<NumberInput defaultValue={1}>
+			<NumberInputGroup size={size}>
+				<NumberInputDecrement />
+				<NumberInputControl aria-label={`Quantity, ${size}`} />
+				<NumberInputIncrement />
+			</NumberInputGroup>
+		</NumberInput>
+	))}
+</div>

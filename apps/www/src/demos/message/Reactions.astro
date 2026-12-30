@@ -1,44 +1,37 @@
 ---
-import Avatar from "@/components/ui/avatar/Avatar.astro";
-import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
-import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
-import BubbleReactions from "@/components/ui/bubble/BubbleReactions.astro";
 import Message from "@/components/ui/message/Message.astro";
-import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
-import MessageContent from "@/components/ui/message/MessageContent.astro";
-import MessageFooter from "@/components/ui/message/MessageFooter.astro";
-import MessageHeader from "@/components/ui/message/MessageHeader.astro";
+import MessageActions from "@/components/ui/message/MessageActions.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageGroup from "@/components/ui/message/MessageGroup.astro";
+import MessageReaction from "@/components/ui/message/MessageReaction.astro";
+import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
+import MessageReactions from "@/components/ui/message/MessageReactions.astro";
 ---
 
-<div class="flex w-full max-w-sm flex-col gap-4">
+<MessageGroup class="max-w-sm gap-6">
 	<Message>
-		<MessageAvatar aria-hidden="true">
-			<Avatar>
-				<AvatarImage src="/avatar/four.png" alt="" />
-				<AvatarFallback>M</AvatarFallback>
-			</Avatar>
-		</MessageAvatar>
-		<MessageContent>
-			<MessageHeader>Maya</MessageHeader>
-			<Bubble variant="muted">
-				<BubbleContent>We made it to the top!</BubbleContent>
-				<BubbleReactions aria-label="4 party poppers and 2 hearts">
-					🎉 4 ❤️ 2
-				</BubbleReactions>
-			</Bubble>
-		</MessageContent>
+		<MessageBubble>
+			Lunch is on me today.
+			<MessageReactions>
+				<MessageReaction emoji="❤️" count={3} pressed />
+				<MessageReaction emoji="😂" />
+			</MessageReactions>
+			<MessageActions><MessageReactionPicker /></MessageActions>
+		</MessageBubble>
+	</Message>
+	<Message>
+		<MessageBubble>
+			I may have booked the wrong week.
+			<MessageActions><MessageReactionPicker /></MessageActions>
+		</MessageBubble>
 	</Message>
 	<Message align="end">
-		<MessageContent>
-			<Bubble>
-				<BubbleContent>Save me some of the view.</BubbleContent>
-				<BubbleReactions align="start" aria-label="1 thumbs up">
-					👍 1
-				</BubbleReactions>
-			</Bubble>
-			<MessageFooter>Read 12:08</MessageFooter>
-		</MessageContent>
+		<MessageBubble>
+			Shall we walk there?
+			<MessageReactions align="start" />
+			<MessageActions>
+				<MessageReactionPicker emojis={["👍", "👎", "🥾", "🚕"]} />
+			</MessageActions>
+		</MessageBubble>
 	</Message>
-</div>
+</MessageGroup>

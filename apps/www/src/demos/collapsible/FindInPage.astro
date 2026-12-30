@@ -1,0 +1,17 @@
+---
+import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
+import CollapsiblePanel from "@/components/ui/collapsible/CollapsiblePanel.astro";
+import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.astro";
+---
+
+<Collapsible class="flex w-full max-w-xs flex-col">
+	<CollapsibleTrigger variant="ghost" class="self-start">
+		Show the small print
+	</CollapsibleTrigger>
+	<CollapsiblePanel hiddenUntilFound>
+		<p class="mt-2 px-4 text-sm text-muted-foreground">
+			Yaks may arrive a day late. Search this page for "yaks" and the panel
+			opens.
+		</p>
+	</CollapsiblePanel>
+</Collapsible>

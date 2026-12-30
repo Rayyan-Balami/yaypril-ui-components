@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { sidebarMenuActionVariants } from "./variants";
+
+type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
+	/** Renders it as a link to this URL. */
+	href?: string;
+	/** Hide it until the row is pointed at or reached with the keyboard. A touch screen always shows it. */
+	showOnHover?: boolean;
+};
+
+const { href, showOnHover = false, class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<yp-sidebar-menu-action class="contents">
+	<Tag
+		data-slot="sidebar-menu-action"
+		data-sidebar="menu-action"
+		href={href}
+		{...Tag === "button" && { type: "button" }}
+		class={cn(sidebarMenuActionVariants({ showOnHover }), className)}
+		{...rest as HTMLAttributes<"div">}
+	>
+		<slot />
+	</Tag>
+</yp-sidebar-menu-action>

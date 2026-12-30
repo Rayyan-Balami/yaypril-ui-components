@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "components/ui/toast/Toast.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-toast\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"overflow-hidden rounded-md\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-toast>\n\n<script>\nimport \"@ui-sdk/web/toast\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-toast\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"overflow-hidden rounded-lg\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-toast>\n\n<script>\nimport \"@ui-sdk/web/toast\";\n</script>\n"
     },
     {
       "path": "components/ui/toast/ToastAction.astro",

@@ -45,6 +45,20 @@ const picture = new URL(image ?? imageHref("home"), Astro.site).href;
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 	<link rel="icon" sizes="48x48" href="/favicon.ico">
+	{/* Safari ignores the dark colour inside an SVG icon, and puts a white box behind one it finds
+	    too dark for the tab. It gets the still logo in the colour that shows. */}
+	<script is:inline>
+	if (navigator.vendor.startsWith("Apple")) {
+		const [icon, fallback] = document.querySelectorAll("link[rel=icon]");
+		fallback.remove();
+		const dark = matchMedia("(prefers-color-scheme: dark)");
+		const show = () => {
+			icon.href = `/icon-${dark.matches ? "dark" : "light"}.svg`;
+		};
+		dark.addEventListener("change", show);
+		show();
+	}
+	</script>
 	{/* Asked for with the page, so text is not redrawn when the fonts arrive. */}
 	{[sans, mono].map((font) => (
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin>

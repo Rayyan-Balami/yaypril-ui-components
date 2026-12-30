@@ -1,0 +1,80 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+import { cn } from "@/lib/ui/utils";
+import {
+	type SidebarMenuButtonSize,
+	sidebarMenuButtonVariants,
+} from "./variants";
+
+type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
+	/** Renders the row as a link to this URL. */
+	href?: string;
+	/** Marks the row of the page being shown. */
+	isActive?: boolean;
+	/** Text shown beside the icon while the sidebar is collapsed to its icons, or the props of its TooltipContent with the text as `children`. */
+	tooltip?:
+		| string
+		| (ComponentProps<typeof TooltipContent> & { children: string });
+	/** "outline" draws a line around it. Defaults to "default". */
+	variant?: "default" | "outline";
+	/** Height and text size. Defaults to "default". */
+	size?: SidebarMenuButtonSize;
+};
+
+const {
+	href,
+	isActive = false,
+	tooltip,
+	variant = "default",
+	size = "default",
+	class: className,
+	...rest
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const {
+	children: hint,
+	class: hintClass,
+	...hintProps
+} = typeof tooltip === "string"
+	? { children: tooltip }
+	: (tooltip ?? { children: "" });
+const attributes = {
+	"data-slot": "sidebar-menu-button",
+	"data-sidebar": "menu-button",
+	"data-variant": variant,
+	"data-active": isActive || undefined,
+	href,
+	// Without a type it would send the form around it.
+	type: href ? undefined : "button",
+	"aria-current": isActive ? "page" : undefined,
+	class: cn(sidebarMenuButtonVariants({ variant, size }), className),
+	...rest,
+} as HTMLAttributes<"a"> & HTMLAttributes<"button">;
+---
+
+{/* The size is here for what sits beside the button. */}
+<yp-sidebar-menu-button data-size={size} class="contents">
+	{hint ? (
+		<Tooltip type="description" delay={0}>
+			<TooltipTrigger>
+				<Tag {...attributes}>
+					<slot />
+				</Tag>
+			</TooltipTrigger>
+			<TooltipContent
+				side="right"
+				class={cn("not-in-data-[collapsible=icon]:hidden", hintClass)}
+				{...hintProps}
+			>
+				{hint}
+			</TooltipContent>
+		</Tooltip>
+	) : (
+		<Tag {...attributes}>
+			<slot />
+		</Tag>
+	)}
+</yp-sidebar-menu-button>

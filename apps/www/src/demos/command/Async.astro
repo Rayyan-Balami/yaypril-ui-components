@@ -9,7 +9,7 @@ import CommandStatus from "@/components/ui/command/CommandStatus.astro";
 
 <Command filter={false} class="max-w-sm" data-demo="command-async">
 	<CommandInput aria-label="Search issues" placeholder="Search issues" />
-	<CommandStatus />
+	<CommandStatus><span data-demo-count></span></CommandStatus>
 	<CommandEmpty>No issue found.</CommandEmpty>
 	<CommandList />
 	<template>
@@ -27,21 +27,20 @@ type AsyncCommand = HTMLElement & {
 for (const command of document.querySelectorAll<AsyncCommand>(
 	'[data-demo="command-async"]',
 )) {
-	const status = command.querySelector("ui-command-status");
+	const count = command.querySelector("[data-demo-count]");
 	let timer = 0;
 	// Stands in for a request to your server.
 	const search = (query: string) => {
 		window.clearTimeout(timer);
 		command.setAttribute("status", "loading");
-		if (status) status.textContent = "Searching...";
 		timer = window.setTimeout(() => {
 			const found = issues.filter((title) =>
 				title.toLowerCase().includes(query.trim().toLowerCase()),
 			);
 			command.items = found.map((title) => ({ value: title, label: title }));
 			command.setAttribute("status", "idle");
-			if (status)
-				status.textContent = `${found.length} ${found.length === 1 ? "issue" : "issues"}`;
+			if (count)
+				count.textContent = `${found.length} ${found.length === 1 ? "issue" : "issues"}`;
 		}, 500);
 	};
 	command.addEventListener("querychange", (event) =>

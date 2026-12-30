@@ -81,6 +81,17 @@ async function openPage(path) {
   return opened;
 }
 
+/** Waits until an element has faded in or out. */
+async function waitForOpacity(locator, value) {
+  const el = await locator.elementHandle();
+  await locator
+    .page()
+    .waitForFunction(
+      ([el, v]) => getComputedStyle(el).opacity === v,
+      [el, value],
+    );
+}
+
 /** What matched a search is bold in the text's own colour, not the browser's yellow. */
 async function assertBold(mark) {
   await mark.first().waitFor();
@@ -544,7 +555,7 @@ test("drawer: moves between snap points, steps back for another, and swipes away
   await handle.press("Home");
   await at("0.3");
   // Dragged down past its smallest snap point, it closes.
-  await page.waitForTimeout(400);
+  await handle.click({ trial: true });
   const { x, y, width, height } = await handle.boundingBox();
   await page.mouse.move(x + width / 2, y + height / 2);
   await page.mouse.down();
@@ -576,10 +587,648 @@ test("examples: a drawer stays open until its action is done", async () => {
   await demos.getByRole("button", { name: "Add a note" }).click();
   const drawer = page.getByRole("dialog");
   await drawer.getByRole("button", { name: "Save" }).click();
-  await drawer.getByRole("button", { name: "Saving" }).waitFor();
+  // A spinner takes the place of the text.
+  await drawer.locator("button[data-pending] svg.animate-spin").waitFor();
   await page.keyboard.press("Escape");
   assert.equal(await drawer.count(), 1);
   await drawer.waitFor({ state: "hidden" });
+  await done();
+});
+
+test("site: on a small screen the menu is a drawer", async () => {
+  const { page, done } = await openPage("/docs/components/switch/");
+  await page.setViewportSize({ width: 390, height: 780 });
+  const trigger = page.getByRole("button", { name: "Open menu" });
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  const list = menu.locator("div:has(> nav)");
+  await trigger.click();
+  // The first time it opens at the page being shown.
+  await list.waitFor();
+  assert.ok(
+    await list.evaluate((el) => {
+      const at = el
+        .querySelector('nav[aria-label="Documentation"] [aria-current]')
+        .getBoundingClientRect();
+      const view = el.getBoundingClientRect();
+      return at.top >= view.top && at.bottom <= view.bottom;
+    }),
+  );
+  const bottom = await list.evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+    return el.scrollTop;
+  });
+  assert.ok(bottom > 0);
+  await menu.getByRole("link", { name: "Toast" }).click();
+  await page.waitForURL("**/docs/components/toast");
+  // Then it stays where the reader left it: on the next page, opened again, and on one whose link is far away.
+  for (const next of ["", "", "/docs/components/accordion/"]) {
+    if (next) await page.goto(ORIGIN + next);
+    await trigger.click();
+    await page.locator('[role="dialog"]:focus').waitFor();
+    assert.equal(await list.evaluate((el) => el.scrollTop), bottom);
+    await page.keyboard.press("Escape");
+    await menu.waitFor({ state: "hidden" });
+  }
+  await done();
+});
+
+test("sidebar: collapses from its button, its edge and the keyboard, and remembers it", async () => {
+  const { page, demos, done } = await open("sidebar");
+  const layouts = demos.locator("yp-sidebar");
+  const widthOf = async (root) =>
+    (await root.locator("yp-sidebar-inset").boundingBox()).width;
+  const isClosed = (root) =>
+    root
+      .locator('yp-sidebar-panel[data-state="collapsed"]')
+      .waitFor({ state: "attached" });
+  const isOpen = (root) =>
+    root.locator('yp-sidebar-panel[data-state="expanded"]').waitFor();
+
+  // It does not take the focus from the page when it loads.
+  assert.ok(
+    await page.evaluate(() => document.activeElement === document.body),
+  );
+
+  // The first layout answers the keyboard, and shrinks to its icons.
+  const icons = layouts.first();
+  const trigger = icons.locator("yp-sidebar-trigger button");
+  const inbox = icons.getByRole("button", { name: "Inbox" });
+  const before = await widthOf(icons);
+  await inbox.hover();
+  await page.waitForTimeout(300);
+  assert.equal(await page.getByRole("tooltip").count(), 0);
+  await page.keyboard.press("ControlOrMeta+b");
+  await isClosed(icons);
+  assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+  assert.ok((await widthOf(icons)) > before + 100);
+  await trigger.hover();
+  await inbox.hover();
+  await page.getByRole("tooltip", { name: "Inbox" }).waitFor();
+  await icons.locator("yp-sidebar-rail button").click();
+  await isOpen(icons);
+  // The tests ask for reduced motion.
+  assert.equal(
+    await icons
+      .locator("yp-sidebar-container")
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s",
+  );
+
+  // The second one leaves altogether, and only it does.
+  const offcanvas = layouts.nth(1);
+  await offcanvas.locator("yp-sidebar-trigger button").click();
+  await isClosed(offcanvas);
+  await isOpen(icons);
+  assert.equal(
+    await offcanvas.getByRole("button", { name: "Inbox" }).isVisible(),
+    false,
+  );
+
+  // The button of a row goes with a press outside.
+  const dots = demos.getByRole("button", { name: "More about Tea house" });
+  await dots.hover();
+  await dots.click();
+  await page.mouse.click(5, 5);
+  await page.waitForFunction(
+    (el) => getComputedStyle(el).opacity === "0",
+    await dots.elementHandle(),
+  );
+
+  // Its state goes in a cookie when it is given one, and a listener can refuse the change.
+  await icons.evaluate((el) => {
+    el.setAttribute("cookie", "sidebar_state");
+    el.api.setOpen(false);
+  });
+  assert.match(
+    await page.evaluate(() => document.cookie),
+    /sidebar_state=false/,
+  );
+  await icons.evaluate((el) => {
+    el.addEventListener("openchange", (event) => event.preventDefault());
+    el.api.setOpen(true);
+  });
+  assert.equal(await icons.evaluate((el) => el.api.isOpen()), false);
+
+  // The row that opens a menu inside it says so itself.
+  await offcanvas.evaluate((el) => {
+    el.open = true;
+    el.open = false;
+  });
+  await isClosed(offcanvas);
+  const routes = icons.locator("ui-collapsible-trigger button");
+  assert.equal(await routes.getAttribute("aria-expanded"), "true");
+
+  // One that starts closed is drawn closed before any script file has run.
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto(`${ORIGIN}/docs/components/sidebar/`);
+  const panel = page
+    .locator('yp-sidebar[default-open="false"] yp-sidebar-panel')
+    .first();
+  assert.equal(await panel.getAttribute("data-collapsible"), "icon");
+  assert.ok((await panel.boundingBox()).width < 60);
+  // So is one that was left closed, when the page has the cookie.
+  const html = readFileSync(
+    join(SITE, "docs/components/sidebar/index.html"),
+    "utf8",
+  );
+  await page.route("**/docs/components/sidebar/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: html.replace("<yp-sidebar ", '<yp-sidebar cookie="sidebar_state" '),
+    }),
+  );
+  await page.reload();
+  const left = page.locator("yp-sidebar[cookie] yp-sidebar-panel");
+  assert.equal(await left.getAttribute("data-state"), "collapsed");
+  await done();
+});
+
+test("sidebar: on a small screen it comes over the page, or pushes it aside", async () => {
+  const { page, done } = await open("sidebar", {
+    viewport: { width: 390, height: 780 },
+  });
+  const trigger = page.locator("yp-sidebar-trigger button");
+  const inbox = page.getByRole("button", { name: "Inbox" });
+  const inset = page.locator("yp-sidebar-inset");
+  const show = (name) =>
+    page.goto(`${ORIGIN}/docs/files/frame/sidebar/${name}/`, {
+      waitUntil: "networkidle",
+    });
+
+  await show("MobileDrawer");
+  assert.equal(await inbox.isVisible(), false);
+  await trigger.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Inbox" }).click();
+  assert.equal((await inset.boundingBox()).x, 0);
+  await page.keyboard.press("Escape");
+  await inbox.waitFor({ state: "hidden" });
+  await page.locator("yp-sidebar-trigger button:focus").waitFor();
+  // Taken out of the page and put back, it still opens. A refused change leaves it open.
+  await page.locator("yp-sidebar").evaluate(async (el) => {
+    const home = el.parentElement;
+    el.remove();
+    await new Promise((done) => setTimeout(done, 100));
+    home.prepend(el);
+  });
+  await trigger.click();
+  await inbox.waitFor();
+  await page.locator("yp-sidebar").evaluate((el) => {
+    el.addEventListener("openmobilechange", (e) => e.preventDefault(), {
+      once: true,
+    });
+  });
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  assert.equal(await inbox.isVisible(), true);
+  await page.keyboard.press("Escape");
+  await inbox.waitFor({ state: "hidden" });
+  // With room again the same sidebar is part of the page.
+  await page.setViewportSize({ width: 1000, height: 780 });
+  await inbox.waitFor();
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  assert.ok((await inset.boundingBox()).x > 200);
+
+  // One that floats is a card there too.
+  await page.setViewportSize({ width: 390, height: 780 });
+  await show("MobileFloating");
+  await trigger.click();
+  await inbox.waitFor();
+  assert.equal((await page.locator("yp-sidebar-inner").boundingBox()).x, 8);
+
+  await show("MobilePush");
+  assert.equal(await inbox.isVisible(), false);
+  assert.ok(
+    await page.evaluate(() => document.activeElement === document.body),
+  );
+  await trigger.click();
+  await inbox.waitFor();
+  assert.ok((await inset.boundingBox()).x > 200);
+  assert.equal(await page.locator("yp-sidebar-inset[inert]").count(), 1);
+  await page.locator("yp-sidebar-container:focus").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("yp-sidebar-trigger button:focus").waitFor();
+  assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+  await trigger.click();
+  await page.locator("yp-sidebar-inset[inert]").waitFor();
+  // On the strip of the page that is left.
+  await page.mouse.click(375, 300);
+  await page.locator("yp-sidebar-inset:not([inert])").waitFor();
+  await done();
+});
+
+test("lists: a row is as tall on a phone as on a computer", async () => {
+  const heights = async (name, options) => {
+    const { page, demos, done } = await open(name, options);
+    const triggers = demos.locator("[aria-haspopup]:visible");
+    const rows = page
+      .locator('[role="menuitem"], [role="option"]')
+      .filter({ visible: true });
+    const all = [];
+    // The menu of the page itself, whose rows are links, and the first example.
+    for (const trigger of [triggers.first(), triggers.nth(1)]) {
+      await trigger.click();
+      all.push(await rows.first().evaluate((el) => el.offsetHeight));
+      await page.keyboard.press("Escape");
+      await rows.first().waitFor({ state: "hidden" });
+    }
+    await done();
+    return all;
+  };
+  const phone = { hasTouch: true, isMobile: true };
+  for (const name of ["menu", "select", "combobox"])
+    assert.deepEqual(await heights(name, phone), await heights(name));
+});
+
+test("collapsible: opens, closes, and says which", async () => {
+  const { demos, done } = await open("collapsible");
+  const all = demos.locator("ui-collapsible");
+  const trigger = all.first().getByRole("button");
+  const tea = all.first().getByText("Tea, and more tea");
+  assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+  await trigger.press("Enter");
+  await tea.waitFor({ state: "hidden" });
+  assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+  await trigger.click();
+  await tea.waitFor();
+  // All of its height is in the panel, so nothing is left to jump at the end.
+  const heightOf = (locator) => locator.evaluate((el) => el.offsetHeight);
+  assert.equal(
+    await heightOf(all.first()),
+    (await heightOf(trigger)) +
+      (await heightOf(all.first().locator("ui-collapsible-panel"))),
+  );
+  const small = all.nth(1).locator("ui-collapsible-panel");
+  assert.equal(await small.getAttribute("hidden"), "until-found");
+  await done();
+});
+
+test("emoji picker: is searched and picked from, in a skin tone, from this site", async () => {
+  const outside = [];
+  const { page, demos, done } = await open("emoji-picker");
+  page.on("request", (request) => {
+    if (!request.url().startsWith(ORIGIN)) outside.push(request.url());
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  const picker = demos.locator("yp-emoji-picker").first();
+  const search = picker.getByRole("combobox", { name: "Search" });
+  const said = demos.locator("[data-demo=emoji-picker] p");
+  await picker.getByRole("menuitem", { name: "grinning face" }).first().click();
+  await said.filter({ hasText: "😀" }).waitFor();
+  // The same button opens the skin tones and closes them.
+  const tones = picker.getByRole("button", { name: /skin tone/ });
+  const tone = picker.getByRole("option", { name: "Medium", exact: true });
+  // Its list fades like every other one in the kit.
+  assert.match(
+    await picker
+      .locator(".tabpanel")
+      .evaluate((el) => getComputedStyle(el).animationName),
+    /^scroll-fade-start/,
+  );
+  await tones.click();
+  await tone.waitFor();
+  await tones.click();
+  await tone.waitFor({ state: "hidden" });
+  await tones.click();
+  await picker.getByRole("option", { name: "Medium", exact: true }).click();
+  await search.fill("waving hand");
+  await picker.getByRole("option", { name: "👋🏽" }).waitFor();
+  await search.press("ArrowDown");
+  await search.press("Enter");
+  await said.filter({ hasText: "👋🏽" }).waitFor();
+  // The one in the closed popover has loaded nothing.
+  assert.equal(await demos.locator("emoji-picker").count(), 1);
+  assert.deepEqual(outside, []);
+  await done();
+});
+
+test("message: a reaction is added, replaced, taken back and refused", async () => {
+  const { page, demos, done } = await open("message");
+  const demo = demos.filter({ hasText: "Lunch is on me today." });
+  const point = (message) =>
+    message.locator('[data-slot="message-bubble"]').hover();
+  const pick = async (message, emoji) => {
+    await point(message);
+    await message.getByRole("button", { name: "Add a reaction" }).click();
+    await message
+      .getByRole("dialog")
+      .getByRole("button", { name: emoji })
+      .click();
+  };
+  const given = (message) =>
+    message
+      .locator('[data-slot="message-reaction"]:visible')
+      .evaluateAll((all) =>
+        all.map((el) => [
+          el.textContent.replace(/\s+/g, ""),
+          el.getAttribute("aria-pressed"),
+        ]),
+      );
+  const lunch = demo.locator("yp-message").first();
+  assert.deepEqual(await given(lunch), [
+    ["❤️3", "true"],
+    ["😂1", "false"],
+  ]);
+  // One person can give several.
+  await pick(lunch, "😮");
+  assert.deepEqual(await given(lunch), [
+    ["❤️3", "true"],
+    ["😂1", "false"],
+    ["😮1", "true"],
+  ]);
+  // The button goes with a press outside, and does not stay for the focus it holds.
+  const adder = lunch.locator("yp-message-actions");
+  await point(lunch);
+  await lunch.getByRole("button", { name: "Add a reaction" }).click();
+  await page.mouse.click(5, 5);
+  await lunch.getByRole("dialog").waitFor({ state: "hidden" });
+  await waitForOpacity(adder, "0");
+  const own = lunch.locator('[data-slot="message-reaction"]').last();
+  await own.press("Enter");
+  assert.equal((await given(lunch)).length, 2);
+  await lunch.locator("yp-message-reaction-picker button:focus").waitFor();
+
+  // Any other emoji is behind the last button of the row.
+  await point(lunch);
+  await lunch.getByRole("button", { name: "Add a reaction" }).click();
+  await lunch.getByRole("button", { name: "More emoji" }).click();
+  await lunch.locator("yp-emoji-picker input:focus").waitFor();
+  await page.keyboard.type("pizza");
+  await lunch.getByRole("option", { name: "pizza" }).click();
+  await lunch.locator('yp-message-reaction[emoji="🍕"]').waitFor();
+  assert.deepEqual((await given(lunch)).at(-1), ["🍕1", "true"]);
+
+  const week = demo.locator("yp-message").nth(1);
+  assert.equal(await week.locator("yp-message-reactions").isVisible(), false);
+  await pick(week, "👍");
+  assert.deepEqual(await given(week), [["👍1", "true"]]);
+  await pick(week, "👍");
+  assert.equal(await week.locator("yp-message-reactions").isVisible(), false);
+  await week.evaluate((el) =>
+    el.addEventListener("react", (event) => event.preventDefault()),
+  );
+  await pick(week, "😂");
+  assert.deepEqual(await given(week), []);
+
+  // A bubble has no buttons of its own.
+  const bare = page.locator("yp-message", { hasText: "Tinted" });
+  assert.equal(await bare.getByRole("button").count(), 0);
+  const plain = demos.locator("yp-message", { hasText: "The yak ate" });
+  await pick(plain, "👍");
+  await pick(plain, "😂");
+  assert.equal((await given(plain)).length, 2);
+  // They stay through a move, are copied with it, and follow a script.
+  assert.deepEqual(
+    await plain.evaluate(async (el) => {
+      const settle = () => new Promise((done) => setTimeout(done, 100));
+      const counts = (message) =>
+        [...message.querySelectorAll("yp-message-reaction")]
+          .map((one) => one.textContent.replace(/\s+/g, ""))
+          .join(" ");
+      const home = el.parentElement;
+      const next = el.nextSibling;
+      el.remove();
+      await settle();
+      home.insertBefore(el, next);
+      await settle();
+      const copy = el.cloneNode(true);
+      home.append(copy);
+      await settle();
+      const moved = [counts(el), counts(copy)];
+      copy.remove();
+      el.api.react("🎉");
+      el.api.react("🚀");
+      el.querySelector('[emoji="🎉"]').setAttribute("count", "9");
+      await settle();
+      return [...moved, counts(el)];
+    }),
+    ["👍1 😂1", "👍1 😂1", "👍1 😂1 🎉9 🚀1"],
+  );
+  const chosen = page.locator("yp-message", {
+    hasText: "Shall we walk there?",
+  });
+  assert.equal(await chosen.locator("yp-message-reaction-picker").count(), 1);
+  // Someone else's comes from the page, with no event.
+  await chosen.evaluate((el) => {
+    el.addEventListener("react", () => el.api.setReaction("🥾", 99));
+    el.api.setReaction("🥾", 2);
+  });
+  assert.deepEqual(await given(chosen), [["🥾2", "false"]]);
+  await chosen.evaluate((el) => el.api.setReaction("🥾", 0));
+  assert.deepEqual(await given(chosen), []);
+  assert.equal(await chosen.locator("yp-message-reactions").isVisible(), false);
+
+  // With one each, the new one replaces the last.
+  const release = page.locator("yp-message", {
+    hasText: "The release is out",
+  });
+  await pick(release, "🚀");
+  await pick(release, "🙏");
+  assert.deepEqual(await given(release), [
+    ["🎉6", "false"],
+    ["🙏3", "true"],
+  ]);
+  await done();
+});
+
+test("message: on a touch screen, holding it opens its menu or the emoji", async () => {
+  const { page, demos, done } = await open("message", {
+    viewport: { width: 390, height: 780 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const touch = await page.context().newCDPSession(page);
+  const press = async (message, time) => {
+    const box = message.locator('[data-slot="message-bubble"]');
+    // In view, and done scrolling.
+    await box.tap({ trial: true });
+    const { x, y, width, height } = await box.boundingBox();
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: x + width / 2, y: y + height / 2 }],
+    });
+    await page.waitForTimeout(time);
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  };
+  // Only a picker, so it opens the emoji, which stay when the finger leaves.
+  const week = page.locator("yp-message", { hasText: "the wrong week" });
+  await press(week, 100);
+  await page.waitForTimeout(600);
+  assert.equal(await week.getByRole("dialog").count(), 0);
+  await press(week, 700);
+  await week.getByRole("button", { name: "👍" }).tap();
+  await week.locator('yp-message-reaction[emoji="👍"]').waitFor();
+
+  // Several buttons are a menu, and an item presses its button.
+  const yak = demos.locator("yp-message", { hasText: "The yak ate" });
+  const items = yak.getByRole("menuitem");
+  await press(yak, 700);
+  await items.first().waitFor();
+  assert.deepEqual(
+    (await items.allTextContents()).map((text) => text.trim()),
+    ["Add a reaction", "Reply", "Copy"],
+  );
+  await items.first().tap();
+  await yak.getByRole("button", { name: "❤️" }).tap();
+  await yak.locator('yp-message-reaction[emoji="❤️"]').waitFor();
+  assert.equal(await yak.locator("ui-menu").count(), 0);
+  // A menu of the page's own is opened at once.
+  const own = demos.locator("yp-message", { hasText: "Then we follow" });
+  await press(own, 700);
+  const edit = own.getByRole("menuitem", { name: "Edit" });
+  await edit.waitFor();
+  // It is at the bubble, and not at the button it belongs to.
+  const under = await own.locator('[data-slot="message-bubble"]').boundingBox();
+  const menu = await own.getByRole("menu").boundingBox();
+  assert.ok(
+    menu.y >= under.y + under.height || menu.y + menu.height <= under.y,
+  );
+  await edit.tap();
+
+  // A file is a link, and is held like any other.
+  const file = page.locator("yp-message", { hasText: "map.svg" });
+  await press(file, 700);
+  await file.getByRole("button", { name: "👍" }).tap();
+  await file.locator('yp-message-reaction[emoji="👍"]').waitFor();
+
+  // A lone button is pressed once the finger is up, when the browser lets it copy.
+  const hideOthers = (hidden) =>
+    yak.evaluate((el, hidden) => {
+      for (const button of el.querySelectorAll("yp-message-actions button"))
+        if (button.ariaLabel !== "Reply") button.hidden = hidden;
+        else
+          button.onclick = () => {
+            el.dataset.active = navigator.userActivation.isActive;
+          };
+    }, hidden);
+  await hideOthers(true);
+  await press(yak, 700);
+  await page.locator('yp-message[data-active="true"]').waitFor();
+  await hideOthers(false);
+
+  // A tablet has the width, but nothing to point with.
+  await page.setViewportSize({ width: 1024, height: 780 });
+  await press(yak, 700);
+  await items.first().waitFor();
+  const bar = yak.locator("yp-message-actions");
+  assert.equal(await bar.evaluate((el) => getComputedStyle(el).opacity), "0");
+
+  // The width of the screen decides, so a mouse holds it too on a small one, and only there.
+  const mouse = await open("message");
+  const holdWith = async (message) => {
+    await message.locator('[data-slot="message-bubble"]').hover();
+    await mouse.page.mouse.down();
+    await mouse.page.waitForTimeout(700);
+    await mouse.page.mouse.up();
+  };
+  const wide = mouse.demos.locator("yp-message", {
+    hasText: "The yak ate",
+  });
+  await holdWith(wide);
+  await mouse.page.waitForTimeout(200);
+  assert.equal(await wide.getByRole("menuitem").count(), 0);
+  const frame = mouse.page.frameLocator('iframe[src*="MobileActions"]');
+  await mouse.page
+    .locator('iframe[src*="MobileActions"]')
+    .scrollIntoViewIfNeeded();
+  const small = frame.locator("yp-message", { hasText: "for a menu" });
+  await small.locator('[style*="--hold-delay"]').waitFor();
+  await holdWith(small);
+  await small.getByRole("menuitem").nth(2).waitFor();
+  await mouse.page.keyboard.press("Escape");
+  await small.getByRole("menu").waitFor({ state: "hidden" });
+  // Closing what it opened gives the focus back to the button, which only a key then shows.
+  const emoji = frame.locator("yp-message", { hasText: "just the emoji" });
+  await holdWith(emoji);
+  await emoji.getByRole("dialog").waitFor();
+  await frame.locator("body").click({ position: { x: 5, y: 5 } });
+  await emoji.locator("yp-message-actions button:focus").waitFor();
+  await mouse.page.waitForTimeout(400);
+  const hidden = emoji.locator("yp-message-actions");
+  assert.equal(
+    await hidden.evaluate((el) => getComputedStyle(el).opacity),
+    "0",
+  );
+  await mouse.page.keyboard.press("Shift");
+  await waitForOpacity(hidden, "1");
+  await mouse.done();
+  await done();
+});
+
+test("password input: shows and hides, and hides again when sent", async () => {
+  const { page, demos, done } = await open("password-input");
+  const field = demos.locator("ui-password-input").first();
+  const input = field.locator("input");
+  const toggle = field.getByRole("button", { name: "Show password" });
+  assert.equal(await input.getAttribute("type"), "password");
+  await input.fill("dal-bhat");
+  await toggle.click();
+  assert.equal(await input.getAttribute("type"), "text");
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  assert.equal(await toggle.locator("svg:visible").count(), 1);
+  await toggle.press("Enter");
+  assert.equal(await input.getAttribute("type"), "password");
+  const rules = page.locator('[data-demo="password-requirements"]');
+  await rules.locator("input").pressSequentially("Momo2026");
+  assert.equal(await rules.locator("li[data-met]").count(), 3);
+  await done();
+});
+
+test("number input: steps, stays in its limits and keeps its format", async () => {
+  const { demos, done } = await open("number-input");
+  const guests = demos.getByRole("textbox", { name: "Guests" });
+  await demos.getByRole("button", { name: "Increase" }).first().click();
+  assert.equal(await guests.inputValue(), "3");
+  await guests.fill("20");
+  await guests.press("Enter");
+  assert.equal(await guests.inputValue(), "8");
+  assert.ok(
+    await demos.getByRole("button", { name: "Increase" }).first().isDisabled(),
+  );
+  const price = demos.getByRole("textbox", { name: "Price" });
+  assert.equal(await price.inputValue(), "$19.50");
+  await price.press("ArrowUp");
+  assert.equal(await price.inputValue(), "$20.00");
+  const form = demos.locator('[data-demo="number-form"]');
+  await form.getByRole("button", { name: "Continue" }).click();
+  await form.getByText("Enter your age.").waitFor();
+  await form.getByRole("textbox").fill("30");
+  await form.getByRole("button", { name: "Continue" }).click();
+  await form.getByText("Sent 30.").waitFor();
+  await done();
+});
+
+test("otp input: takes a pasted code and says when it is full", async () => {
+  const { page, demos, done } = await open("otp-input");
+  const code = demos.locator("ui-otp-input").first();
+  await code.locator("input").focus();
+  await code.locator("input").evaluate((el) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", "123-456");
+    el.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  assert.deepEqual(await code.locator("ui-otp-input-slot").allTextContents(), [
+    ..."123456",
+  ]);
+  const check = page.locator('[data-demo="otp-complete"]');
+  await check.locator("input").pressSequentially("111111");
+  await check.getByText("That code is wrong.").waitFor();
+  const colorOf = (locator, name) =>
+    locator.evaluate((el, name) => getComputedStyle(el)[name], name);
+  assert.equal(
+    await colorOf(check.locator("ui-otp-input-slot").first(), "borderTopColor"),
+    await colorOf(check.getByText("That code is wrong."), "color"),
+  );
+  await check.locator("input").fill("123456");
+  await check.getByText("You are in.").waitFor();
   await done();
 });
 
@@ -611,7 +1260,11 @@ test("examples: a select in a form, with options from a server", async () => {
 
   const loading = page.locator('[data-demo="select-async"]');
   await loading.getByRole("combobox").click();
-  await page.locator("ui-select-status", { hasText: "Loading" }).waitFor();
+  const spinner = page.locator("ui-select-status").getByText("Loading");
+  await spinner.waitFor();
+  await page.getByRole("option", { name: "Grace Hopper" }).waitFor();
+  // Nothing is left of it above the first row.
+  assert.equal(await page.locator("ui-select-status").isVisible(), false);
   await page.getByRole("option", { name: "Grace Hopper" }).click();
   await loading.getByRole("combobox").getByText("Grace Hopper").waitFor();
   await done();
@@ -916,6 +1569,58 @@ test("combobox: the trigger follows the value, also after a move", async () => {
   await done();
 });
 
+test("combobox: the create row lights up like the others, and adds the text", async () => {
+  const { page, demos, done } = await open("combobox");
+  const demo = demos.locator('[data-demo="combobox-create"]');
+  await demo.getByRole("combobox").pressSequentially("des");
+  const create = page.getByRole("option", { name: 'Create "des"' });
+  await create.waitFor();
+  const fill = (row) =>
+    row.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await page.keyboard.press("ArrowDown");
+  const lit = await fill(page.getByRole("option", { name: "Design" }));
+  assert.notEqual(await fill(create), lit);
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await fill(create), lit);
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-demo="combobox-create"] ui-combobox')
+        .value === "des",
+  );
+  await done();
+});
+
+test("select and menu: the trigger shrinks while it is held, also as it opens", async () => {
+  for (const [name, label] of [
+    ["select", "Choose a role"],
+    ["menu", "Actions"],
+  ]) {
+    const { page, demos, done } = await open(name, {
+      reducedMotion: "no-preference",
+    });
+    const trigger = demos
+      .locator(`[data-slot="${name}-trigger"]`)
+      .filter({ hasText: label })
+      .first();
+    const el = await trigger.elementHandle();
+    const scaleIs = (scale) =>
+      page.waitForFunction(
+        ([node, value]) => getComputedStyle(node).scale === value,
+        [el, scale],
+      );
+    await trigger.hover();
+    for (const open of ["true", "false"]) {
+      await page.mouse.down();
+      await scaleIs("0.99");
+      assert.equal(await el.getAttribute("aria-expanded"), open);
+      await page.mouse.up();
+      await scaleIs("none");
+    }
+    await done();
+  }
+});
+
 test("switch: focus shows", async () => {
   const { page, demos, done } = await open("switch");
   const toggle = demos
@@ -991,6 +1696,9 @@ test("docs: the sidebar stays where it was across pages", async () => {
   assert.ok(before > 0);
   await list.getByRole("link", { name: "Toast" }).click();
   await page.waitForURL(/\/toast$/);
+  assert.equal(await list.evaluate((el) => el.scrollTop), before);
+  // Also on a page whose link is far away.
+  await page.goto(`${ORIGIN}/docs/components/accordion/`);
   assert.equal(await list.evaluate((el) => el.scrollTop), before);
   await done();
 });

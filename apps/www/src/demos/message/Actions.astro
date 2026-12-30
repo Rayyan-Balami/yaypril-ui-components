@@ -1,29 +1,45 @@
 ---
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
 import Button from "@/components/ui/button/Button.astro";
 import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 import Message from "@/components/ui/message/Message.astro";
-import MessageContent from "@/components/ui/message/MessageContent.astro";
-import MessageFooter from "@/components/ui/message/MessageFooter.astro";
+import MessageActions from "@/components/ui/message/MessageActions.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageGroup from "@/components/ui/message/MessageGroup.astro";
+import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
 ---
 
-<Message class="max-w-md">
-	<MessageContent>
-		<Bubble variant="ghost">
-			<BubbleContent>
-				Pack in layers: something warm, something dry over it, and a hat.
-				Mornings start below zero, and by noon you will carry most of it.
-			</BubbleContent>
-		</Bubble>
-		<MessageFooter class="px-0">
-			<CopyButton
-				value="Pack in layers: something warm, something dry over it, and a hat."
-			/>
-			<Button variant="ghost" size="icon-xs" aria-label="Answer again">
-				<Icon name="refresh" />
-			</Button>
-		</MessageFooter>
-	</MessageContent>
-</Message>
+<MessageGroup class="max-w-sm gap-6">
+	<Message>
+		<MessageBubble>
+			The yak ate the map.
+			<MessageActions>
+				<MessageReactionPicker />
+				<Button variant="ghost" size="icon" aria-label="Reply">
+					<Icon name="arrow-left" />
+				</Button>
+				<CopyButton size="icon" value="The yak ate the map." />
+			</MessageActions>
+		</MessageBubble>
+	</Message>
+	<Message align="end">
+		<MessageBubble>
+			Then we follow the yak.
+			<MessageActions>
+				<Menu>
+					<MenuTrigger variant="ghost" size="icon" aria-label="More actions">
+						<Icon name="dots-three" />
+					</MenuTrigger>
+					<MenuContent>
+						<MenuItem value="edit">Edit</MenuItem>
+						<MenuItem value="delete" variant="destructive">Delete</MenuItem>
+					</MenuContent>
+				</Menu>
+			</MessageActions>
+		</MessageBubble>
+	</Message>
+</MessageGroup>

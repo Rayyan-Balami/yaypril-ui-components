@@ -29,8 +29,9 @@ export const listSeparatorClass = "-mx-1.5 my-1.5 h-px shrink-0 bg-border";
 export type ListItemVariant = "default" | "destructive";
 
 // The highlight fill shows where the keyboard is, so the SDK's ring on top of it is turned off.
+// A row is as tall on a touch screen as anywhere else: the SDK makes it taller there.
 const listItemBase =
-  "cursor-pointer rounded-sm py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "min-h-8 cursor-pointer rounded-sm py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",
@@ -43,11 +44,11 @@ const listItemVariant: Record<ListItemVariant, string> = {
  * to be set on the link itself, or it keeps the plain link underline and corners.
  */
 export const listLinkClass =
-  "[&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-sm [&>a]:text-inherit [&>a]:no-underline [&>a]:[corner-shape:inherit]";
+  "[&>a]:min-h-8 [&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-sm [&>a]:text-inherit [&>a]:no-underline [&>a]:[corner-shape:inherit]";
 
 /** Shared row chrome for Select, Combobox, Menu and Command items. */
 export function listItemVariants(
-  opts: { variant?: ListItemVariant; class?: string } = {},
+  opts: { variant?: ListItemVariant; class?: string | null } = {},
 ) {
   const { variant = "default" } = opts;
   return cn(listItemBase, listItemVariant[variant], opts.class);
@@ -63,6 +64,21 @@ export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
 /** Shared label chrome for list groups. */
 export const listGroupLabelClass =
   "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground select-none";
+
+/**
+ * The line that says what a list is doing: a spinner while it loads, then its own text. With no
+ * text (`alone`) it is there only while loading, so it leaves no gap above the rows.
+ */
+export function listStatusVariants(opts: {
+  alone: boolean;
+  class?: string | null;
+}) {
+  return cn(
+    "flex min-h-8 items-center px-3.5 text-xs text-muted-foreground",
+    opts.alone && "justify-center pt-3 not-data-loading:hidden",
+    opts.class,
+  );
+}
 
 /** Every popup: white surface, soft shadow, and it grows out of its trigger as it fades. */
 export const popupClass = [

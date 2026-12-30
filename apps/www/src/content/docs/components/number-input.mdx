@@ -1,0 +1,126 @@
+---
+title: Number input
+description: A field for numbers with step buttons, limits, and formats for prices, percentages and units.
+search: Number Input with Plus and Minus Buttons
+---
+
+<Demo name="number-input/Default" />
+
+## Installation
+
+<Install item="number-input" />
+
+## Usage in Astro
+
+```ts
+import NumberInput from "@/components/ui/number-input/NumberInput.astro";
+import NumberInputControl from "@/components/ui/number-input/NumberInputControl.astro";
+import NumberInputDecrement from "@/components/ui/number-input/NumberInputDecrement.astro";
+import NumberInputGroup from "@/components/ui/number-input/NumberInputGroup.astro";
+import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrement.astro";
+```
+
+```astro
+<NumberInput name="guests" defaultValue={2} min={1} max={8}>
+  <NumberInputGroup>
+    <NumberInputDecrement />
+    <NumberInputControl aria-label="Guests" />
+    <NumberInputIncrement />
+  </NumberInputGroup>
+</NumberInput>
+```
+
+## Anatomy
+
+Name it with a `FieldLabel`, or `aria-label` on `NumberInputControl`. Leave the buttons out for a plain field, and put the scrub area inside or outside the group.
+
+```txt
+NumberInput                        holds the number and its limits
+├─ NumberInputScrubArea            optional, changes the number as you drag it
+│  └─ NumberInputScrubAreaCursor   the pointer during a drag
+└─ NumberInputGroup                the box
+   ├─ NumberInputDecrement         steps down
+   ├─ NumberInputControl           the native input
+   └─ NumberInputIncrement         steps up
+```
+
+## Examples
+
+### Formats
+
+`format` takes the options of `Intl.NumberFormat`. People can type in that format too, and the form still gets the plain number. A percentage is a fraction: 0.15 shows as 15%.
+
+<Demo name="number-input/Format" />
+
+### Without buttons
+
+The arrow keys still step it.
+
+<Demo name="number-input/Plain" />
+
+### Drag to change
+
+Drag a letter sideways, as in a design tool. Shift goes further and Alt goes finer.
+
+<Demo name="number-input/Scrub" />
+
+### Sizes
+
+`size` on the group sets the height of the field and its buttons.
+
+<Demo name="number-input/Sizes" />
+
+### In a form
+
+`required` stops an empty one. A number outside the limits is moved to the nearest one.
+
+<Demo name="number-input/Validation" />
+
+### Read only and disabled
+
+A read only number is sent with the form. A disabled one is not.
+
+<Demo name="number-input/States" />
+
+## API reference
+
+<PropsTable component="number-input" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-disabled", "every part", "While it is disabled. On a button, also at its limit."],
+  ["data-readonly", "every part", "While it is read only."],
+  ["data-required", "every part", "While it is required."],
+  ["data-scrubbing", "every part", "While a drag changes the number."],
+  ["data-orientation", "scrub area", "Always: horizontal or vertical."],
+]} />
+
+## Keyboard and accessibility
+
+Typed text becomes a number on Enter or when you leave the field. Holding a button keeps stepping.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Up and Down", "Move one step."],
+  ["Shift with Up or Down, Page Up and Page Down", "Move a large step."],
+  ["Alt with Up or Down", "Moves a small step."],
+  ["Home and End", "Go to the lowest or highest number."],
+  ["Enter", "Accepts what was typed."],
+]} />
+
+## Events
+
+Listen on the `ui-number-input` element. Call `preventDefault()` on `valuechange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The number is about to change. The value is null while empty."],
+  ["valuecommit", "value, reason", "A change is done: typing is accepted, or a key, button or drag is let go."],
+]} />
+
+The element's `api` has `getValue`, `setValue`, `increment`, `decrement` and `focus`.
+
+## Dependencies
+
+<Dependencies item="number-input" />

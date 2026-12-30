@@ -1,0 +1,31 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Message from "@/components/ui/message/Message.astro";
+import MessageActions from "@/components/ui/message/MessageActions.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageGroup from "@/components/ui/message/MessageGroup.astro";
+import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
+---
+
+<MessageGroup class="min-h-svh justify-center gap-6 p-4">
+	<Message>
+		<MessageBubble>
+			Hold me for a menu.
+			<MessageActions>
+				<MessageReactionPicker />
+				<Button variant="ghost" size="icon" aria-label="Reply">
+					<Icon name="arrow-left" />
+				</Button>
+				<CopyButton size="icon" value="Hold me for a menu." />
+			</MessageActions>
+		</MessageBubble>
+	</Message>
+	<Message align="end">
+		<MessageBubble>
+			Hold me for just the emoji.
+			<MessageActions><MessageReactionPicker /></MessageActions>
+		</MessageBubble>
+	</Message>
+</MessageGroup>

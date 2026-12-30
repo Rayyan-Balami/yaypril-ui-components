@@ -21,7 +21,7 @@ import SelectValue from "@/components/ui/select/SelectValue.astro";
 			<SelectValue />
 		</SelectTrigger>
 		<SelectContent>
-			<SelectStatus>Loading...</SelectStatus>
+			<SelectStatus />
 			<SelectList />
 		</SelectContent>
 		<template>
@@ -36,7 +36,6 @@ type AsyncSelect = HTMLElement & { items: { value: string; label: string }[] };
 for (const select of document.querySelectorAll<AsyncSelect>(
 	'[data-demo="select-async"]',
 )) {
-	const status = select.querySelector("ui-select-status");
 	const load = () => {
 		select.setAttribute("status", "loading");
 		// Stands in for a request to your server.
@@ -47,7 +46,6 @@ for (const select of document.querySelectorAll<AsyncSelect>(
 				{ value: "alan", label: "Alan Turing" },
 			];
 			select.setAttribute("status", "idle");
-			if (status) status.textContent = "";
 		}, 1000);
 	};
 	select.addEventListener("openchange", load, { once: true });

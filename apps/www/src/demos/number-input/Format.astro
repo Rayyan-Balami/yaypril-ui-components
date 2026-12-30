@@ -1,0 +1,45 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import NumberInput from "@/components/ui/number-input/NumberInput.astro";
+import NumberInputControl from "@/components/ui/number-input/NumberInputControl.astro";
+import NumberInputDecrement from "@/components/ui/number-input/NumberInputDecrement.astro";
+import NumberInputGroup from "@/components/ui/number-input/NumberInputGroup.astro";
+import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrement.astro";
+
+const fields = [
+	{
+		label: "Price",
+		defaultValue: 19.5,
+		step: 0.5,
+		format: { style: "currency", currency: "USD" },
+	},
+	{
+		label: "Discount",
+		defaultValue: 0.15,
+		step: 0.05,
+		format: { style: "percent" },
+	},
+	{
+		label: "Weight",
+		defaultValue: 2.5,
+		step: 0.1,
+		format: { style: "unit", unit: "kilogram" },
+	},
+] as const;
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	{fields.map(({ label, ...field }) => (
+		<Field>
+			<FieldLabel>{label}</FieldLabel>
+			<NumberInput min={0} {...field}>
+				<NumberInputGroup>
+					<NumberInputDecrement />
+					<NumberInputControl />
+					<NumberInputIncrement />
+				</NumberInputGroup>
+			</NumberInput>
+		</Field>
+	))}
+</div>

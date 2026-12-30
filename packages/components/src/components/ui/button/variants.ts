@@ -19,9 +19,9 @@ export type ButtonSize =
 
 const base =
   "relative inline-flex cursor-pointer select-none items-center justify-center gap-2 max-w-full rounded-md border border-transparent text-sm font-medium no-underline " +
-  "transition-[color,background-color,border-color,transform] duration-(--duration-ui) ease-[var(--ease-in)] " +
+  "transition-[color,background-color,border-color,scale] duration-(--duration-ui) ease-[var(--ease-in)] " +
   "outline-none focus-visible:border-border-strong " +
-  "not-disabled:not-data-disabled:active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 " +
+  "motion-safe:not-disabled:not-data-disabled:[&:is(:active,[data-press])]:scale-[0.99] motion-reduce:transition-none " +
   "disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 " +
   "has-[[data-icon=inline-start]]:ps-2.5 has-[[data-icon=inline-end]]:pe-2.5";
 
@@ -37,7 +37,7 @@ const variants: Record<ButtonVariant, string> = {
   outline:
     "border-input bg-card text-foreground not-disabled:not-data-disabled:hover:bg-muted data-open:bg-muted",
   card: "bg-card text-card-foreground not-disabled:not-data-disabled:hover:bg-muted data-open:bg-muted",
-  link: "bg-transparent text-primary underline-offset-4 not-disabled:not-data-disabled:hover:underline data-open:underline not-disabled:not-data-disabled:active:scale-100",
+  link: "bg-transparent text-primary underline-offset-4 not-disabled:not-data-disabled:hover:underline data-open:underline motion-safe:not-disabled:not-data-disabled:[&:is(:active,[data-press])]:scale-100",
   ghost:
     "bg-transparent not-disabled:not-data-disabled:hover:border-secondary not-disabled:not-data-disabled:hover:bg-secondary not-disabled:not-data-disabled:hover:text-secondary-foreground data-open:border-secondary data-open:bg-secondary data-open:text-secondary-foreground",
   "ghost-strong":
@@ -60,7 +60,11 @@ const sizes: Record<ButtonSize, string> = {
 
 /** Classes for a button, or for a link that looks like one. */
 export function buttonVariants(
-  opts: { variant?: ButtonVariant; size?: ButtonSize; class?: string } = {},
+  opts: {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    class?: string | null;
+  } = {},
 ) {
   const { variant = "default", size = "default" } = opts;
   return cn(base, variants[variant], sizes[size], opts.class);

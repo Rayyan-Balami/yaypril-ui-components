@@ -61,7 +61,7 @@ Drawer                    holds the open state and the snap point
       └─ DrawerClose      closes it
 ```
 
-For a question in the middle of the screen, use [Dialog](/docs/components/dialog). To make that a sheet only on phones, give it `presentation="auto"`.
+For a question in the middle of the screen, use [Dialog](/docs/components/dialog). To make that a sheet only on phones, give it `presentation="auto"`. For a panel that is part of the page, use [Sidebar](/docs/components/sidebar).
 
 ## Examples
 
@@ -70,6 +70,12 @@ For a question in the middle of the screen, use [Dialog](/docs/components/dialog
 `side` picks the edge. `start` and `end` follow the writing direction.
 
 <Demo name="drawer/Sides" />
+
+### Floating
+
+`variant="floating"` on `DrawerContent` keeps a gap between the panel and the edges of the screen. It works on every side.
+
+<Demo name="drawer/Floating" />
 
 ### Scrolling content
 
@@ -97,7 +103,7 @@ A drawer opened inside another stacks on top of it, and the one beneath steps ba
 
 ### Saving before it closes
 
-`action` on `DrawerClose` keeps the drawer open until the promise you give `waitUntil` is done. `keepMounted` keeps what was typed.
+`action` on `DrawerClose` keeps the drawer open until the promise you give `waitUntil` is done, with a spinner in the button. `keepMounted` keeps what was typed.
 
 <Demo name="drawer/Action" />
 
@@ -130,6 +136,7 @@ Pass `class` to any part. Leave the panel's `translate` and the backdrop's opaci
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "trigger, backdrop, viewport, content, outlet", "While the drawer is open."],
   ["data-closed", "trigger, backdrop, viewport, content, outlet", "While it is closed, including while it animates out."],
+  ["data-variant", "content", "Always: default or floating."],
   ["data-side", "viewport, content", "Always: top, right, bottom or left."],
   ["data-snap-point", "content, handle", "The snap point it rests on, as you wrote it."],
   ["data-expanded", "content, handle", "While it rests at its largest snap point."],

@@ -1,0 +1,87 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
+import EmojiPicker from "@/components/ui/emoji-picker/EmojiPicker.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverClose from "@/components/ui/popover/PopoverClose.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+import MessageReaction from "./MessageReaction.astro";
+import MessageReactions from "./MessageReactions.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	/** What the button is called. Defaults to "Add a reaction". */
+	"aria-label"?: string;
+	/** The emoji in the first row. */
+	emojis?: string[];
+	/** End the row with a button that opens every emoji. Defaults to true. */
+	more?: boolean;
+	/** What that button is called. Defaults to "More emoji". */
+	moreLabel?: string;
+	/** Props of the EmojiPicker it opens, such as its language. */
+	picker?: ComponentProps<typeof EmojiPicker>;
+};
+
+const {
+	"aria-label": ariaLabel = "Add a reaction",
+	emojis = ["👍", "❤️", "😂", "😮", "😢", "🙏"],
+	more = true,
+	moreLabel = "More emoji",
+	picker,
+	...rest
+} = Astro.props;
+---
+
+{/* A button that opens a row of emoji, for MessageActions. */}
+<yp-message-reaction-picker
+	data-slot="message-reaction-picker"
+	emojis={emojis.join(" ")}
+	{...rest}
+>
+	<Popover>
+		<PopoverTrigger variant="ghost" size="icon" aria-label={ariaLabel}>
+			<Icon name="emoji" />
+		</PopoverTrigger>
+		{/* Opening it in a chat is not a new message to read out. */}
+		<PopoverContent
+			aria-live="off"
+			aria-label={ariaLabel}
+			class="w-auto gap-0 overflow-hidden p-1 has-[[data-slot=message-reaction-row][hidden]]:p-0"
+		>
+			<template>
+				<yp-message-reaction-row
+					data-slot="message-reaction-row"
+					class="flex flex-wrap"
+				>
+					{/* The script makes one for each of the emoji. */}
+					<yp-message-reaction-option class="contents">
+						<PopoverClose size="icon-sm" />
+					</yp-message-reaction-option>
+					{more && (
+						<yp-message-reaction-more class="contents">
+							<Button variant="ghost" size="icon-sm" aria-label={moreLabel}>
+								<Icon name="plus" />
+							</Button>
+						</yp-message-reaction-more>
+					)}
+				</yp-message-reaction-row>
+				{more && (
+					<yp-message-reaction-all
+						data-slot="message-reaction-all"
+						hidden
+						class="block"
+					>
+						<EmojiPicker {...picker} />
+					</yp-message-reaction-all>
+				)}
+			</template>
+		</PopoverContent>
+	</Popover>
+	{/* A reaction nobody has given yet is made from this. */}
+	<template data-part="reaction">
+		<MessageReaction emoji="" count={0} />
+	</template>
+	{/* And the row it goes in, when the bubble has none. */}
+	<template data-part="reactions"><MessageReactions /></template>
+</yp-message-reaction-picker>

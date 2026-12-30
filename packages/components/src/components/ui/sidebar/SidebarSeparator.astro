@@ -1,0 +1,15 @@
+---
+import type { ComponentProps } from "astro/types";
+import Separator from "@/components/ui/separator/Separator.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = ComponentProps<typeof Separator>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<Separator
+	{...rest}
+	data-sidebar="separator"
+	class={cn("mx-2 w-auto shrink-0 bg-sidebar-border", className)}
+/>

@@ -12,6 +12,8 @@ import arrowRight from "remixicon/icons/Arrows/arrow-right-line.svg?raw";
 import caretRight from "remixicon/icons/Arrows/arrow-right-s-fill.svg?raw";
 import chevronRight from "remixicon/icons/Arrows/arrow-right-s-line.svg?raw";
 import caretUp from "remixicon/icons/Arrows/arrow-up-s-fill.svg?raw";
+import arrowsHorizontal from "remixicon/icons/Arrows/expand-horizontal-s-line.svg?raw";
+import chevronsUpDown from "remixicon/icons/Arrows/expand-up-down-line.svg?raw";
 import calendar from "remixicon/icons/Business/calendar-line.svg?raw";
 import dot from "remixicon/icons/Design/circle-fill.svg?raw";
 import panelLeft from "remixicon/icons/Design/layout-left-2-line.svg?raw";
@@ -33,6 +35,8 @@ import plus from "remixicon/icons/System/add-line.svg?raw";
 import warning from "remixicon/icons/System/alert-line.svg?raw";
 import check from "remixicon/icons/System/check-line.svg?raw";
 import close from "remixicon/icons/System/close-line.svg?raw";
+import eye from "remixicon/icons/System/eye-line.svg?raw";
+import eyeOff from "remixicon/icons/System/eye-off-line.svg?raw";
 import info from "remixicon/icons/System/information-line.svg?raw";
 import circleNotch from "remixicon/icons/System/loader-4-line.svg?raw";
 import lock from "remixicon/icons/System/lock-line.svg?raw";
@@ -44,6 +48,7 @@ import shield from "remixicon/icons/System/shield-line.svg?raw";
 import minus from "remixicon/icons/System/subtract-line.svg?raw";
 import zoomIn from "remixicon/icons/System/zoom-in-line.svg?raw";
 import zoomOut from "remixicon/icons/System/zoom-out-line.svg?raw";
+import emoji from "remixicon/icons/User & Faces/emotion-line.svg?raw";
 import user from "remixicon/icons/User & Faces/user-line.svg?raw";
 import moon from "remixicon/icons/Weather/moon-line.svg?raw";
 import sun from "remixicon/icons/Weather/sun-line.svg?raw";
@@ -60,6 +65,7 @@ export const icons = {
   angular: Angular,
   "arrow-left": arrowLeft,
   "arrow-right": arrowRight,
+  "arrows-horizontal": arrowsHorizontal,
   astro: Astro,
   bell,
   calendar,
@@ -71,10 +77,14 @@ export const icons = {
   copy,
   "chevron-left": chevronLeft,
   "chevron-right": chevronRight,
+  "chevrons-up-down": chevronsUpDown,
   chatgpt,
   claude,
   close,
   dot,
+  emoji,
+  eye,
+  "eye-off": eyeOff,
   file,
   "file-text": fileText,
   box,

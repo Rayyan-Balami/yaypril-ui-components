@@ -2,10 +2,9 @@
 import Avatar from "@/components/ui/avatar/Avatar.astro";
 import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
 import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
-import Bubble from "@/components/ui/bubble/Bubble.astro";
-import BubbleContent from "@/components/ui/bubble/BubbleContent.astro";
 import Message from "@/components/ui/message/Message.astro";
 import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
+import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
@@ -16,17 +15,13 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 		<MessageAvatar />
 		<MessageContent>
 			<MessageHeader>Maya</MessageHeader>
-			<Bubble variant="muted">
-				<BubbleContent>I am at the station.</BubbleContent>
-			</Bubble>
+			<MessageBubble>I am at the station.</MessageBubble>
 		</MessageContent>
 	</Message>
 	<Message>
 		<MessageAvatar />
 		<MessageContent>
-			<Bubble variant="muted">
-				<BubbleContent>There is a dog here.</BubbleContent>
-			</Bubble>
+			<MessageBubble>There is a dog here.</MessageBubble>
 		</MessageContent>
 	</Message>
 	<Message>
@@ -38,9 +33,7 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 			</Avatar>
 		</MessageAvatar>
 		<MessageContent>
-			<Bubble variant="muted">
-				<BubbleContent>We may be late.</BubbleContent>
-			</Bubble>
+			<MessageBubble>We may be late.</MessageBubble>
 		</MessageContent>
 	</Message>
 </MessageGroup>

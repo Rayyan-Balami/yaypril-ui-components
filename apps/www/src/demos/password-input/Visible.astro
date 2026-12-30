@@ -1,0 +1,23 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import PasswordInput from "@/components/ui/password-input/PasswordInput.astro";
+import PasswordInputToggle from "@/components/ui/password-input/PasswordInputToggle.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Wi-Fi password</FieldLabel>
+	<PasswordInput
+		name="wifi"
+		autocomplete="off"
+		defaultValue="lemon-kettle-42"
+		defaultVisible
+		readOnly
+	>
+		<PasswordInputToggle />
+	</PasswordInput>
+	<FieldDescription
+		>Guests read it from here, so it starts shown.</FieldDescription
+	>
+</Field>

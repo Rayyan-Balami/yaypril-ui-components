@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { I18n } from "emoji-picker-element/shared";
+import english from "emoji-picker-element-data/en/emojibase/data.json?url";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { emojiPickerClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The language of `dataSource`. Defaults to "en". */
+	locale?: string;
+	/** URL of the emoji and their names. Defaults to the English ones, served from your own site. */
+	dataSource?: string;
+	/** The words of the picker itself in that language, from `emoji-picker-element/i18n`. */
+	i18n?: I18n;
+	/** The emoji on the button that picks a skin tone. Defaults to a hand. */
+	skinToneEmoji?: string;
+};
+
+const {
+	locale,
+	dataSource = english,
+	i18n,
+	skinToneEmoji,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<yp-emoji-picker
+	data-slot="emoji-picker"
+	data-i18n={i18n && JSON.stringify(i18n)}
+	class={cn(
+		"block h-80 w-72 max-w-full overflow-hidden bg-popover text-popover-foreground",
+		className,
+	)}
+	{...rest}
+>
+	{/* The script puts it in the page when it is first seen, so one that stays closed loads nothing. */}
+	<template>
+		<emoji-picker
+			locale={locale}
+			data-source={dataSource}
+			skin-tone-emoji={skinToneEmoji}
+			class={emojiPickerClass}
+		></emoji-picker>
+		{/* Closes the skin tones. */}
+		<Icon name="chevron-right" />
+	</template>
+</yp-emoji-picker>
+
+<script>
+import "./emoji-picker";
+</script>

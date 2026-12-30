@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Skeleton from "@/components/ui/skeleton/Skeleton.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Show the place of an icon too. */
+	showIcon?: boolean;
+	/** How wide the text is, such as "60%". Defaults to "70%". */
+	width?: string;
+};
+
+const {
+	showIcon = false,
+	width = "70%",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+{/* A row that is still loading. */}
+<yp-sidebar-menu-skeleton
+	data-slot="sidebar-menu-skeleton"
+	data-sidebar="menu-skeleton"
+	class={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+	{...rest}
+>
+	{showIcon && <Skeleton class="size-4 shrink-0 bg-sidebar-accent" />}
+	<Skeleton class="h-4 flex-1 bg-sidebar-accent" style={{ maxWidth: width }} />
+</yp-sidebar-menu-skeleton>

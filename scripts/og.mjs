@@ -18,6 +18,8 @@ const PUBLIC = join(WWW, "public");
 const AREA = { width: 496, height: 390 };
 /** The width an example is laid out in. Tried in turn, until nothing has to scroll. */
 const WIDTHS = [320, 380, 480, 620];
+/** On a smaller screen this one is closed. */
+const WIDE = { sidebar: [780] };
 /** Then it is enlarged to fill the room, up to this much. */
 const LARGEST = 4;
 /** One that would be smaller than this is too tall, and runs off the bottom edge instead. */
@@ -124,6 +126,8 @@ async function keepWhole(stage) {
   const row = [...stage.querySelectorAll("*")].find(
     (el) => el.scrollWidth > el.clientWidth + 1,
   );
+  // One that scrolls down is meant to.
+  if (!row) return;
   row.style.maxWidth = "332px";
   // The fade that says there is more: nothing is left to scroll to.
   row.style.maskImage = "none";
@@ -146,7 +150,7 @@ async function photograph(path) {
   const action = OPENED[name];
   const alone = ALONE.has(name);
   // On a phone a dialog stacks its buttons.
-  const widths = alone ? [640] : WIDTHS;
+  const widths = alone ? [640] : (WIDE[name] ?? WIDTHS);
   for (const width of widths) {
     const page = await open(path, {
       deviceScaleFactor: 4,

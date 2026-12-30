@@ -1,0 +1,20 @@
+---
+import EmojiPicker from "@/components/ui/emoji-picker/EmojiPicker.astro";
+---
+
+<div data-demo="emoji-picker" class="flex flex-col items-center gap-3">
+	<EmojiPicker class="rounded-md border" />
+	<p class="text-sm text-muted-foreground" aria-live="polite">Pick one.</p>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="emoji-picker"]')) {
+	const text = demo.querySelector("p");
+	demo
+		.querySelector("yp-emoji-picker")
+		?.addEventListener("emoji-click", (event) => {
+			const { unicode } = (event as CustomEvent<{ unicode: string }>).detail;
+			if (text) text.textContent = `You picked ${unicode}`;
+		});
+}
+</script>

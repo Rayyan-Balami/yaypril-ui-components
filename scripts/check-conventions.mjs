@@ -131,7 +131,10 @@ for (const path of walk(UI)) {
   // ---------- DOM contract: variant and size are on the element. One that renders a Button hands them on
   if (path.endsWith(".astro") && !/<Button\b/.test(text))
     for (const m of text.matchAll(/^\t(variant|size)\?:/gm))
-      if (!text.includes(`data-${m[1]}={${m[1]}}`))
+      if (
+        !text.includes(`data-${m[1]}={${m[1]}}`) &&
+        !text.includes(`"data-${m[1]}": ${m[1]}`)
+      )
         report(
           path,
           m.index,

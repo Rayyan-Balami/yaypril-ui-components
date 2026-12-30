@@ -45,7 +45,7 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.94 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-border: oklch(0.9 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Extra tokens. A custom theme can leave them out. */
@@ -61,6 +61,7 @@
   --duration-ui: 150ms;
   --duration-in: 150ms;
   --duration-out: 150ms;
+  --duration-sidebar: 250ms;
   --duration-lightbox: 300ms;
   --duration-fade: 300ms;
 }
@@ -96,8 +97,8 @@
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.218 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.218 0 0);
   --sidebar-accent: oklch(0.255 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 7%);
@@ -217,9 +218,4 @@
 /* Plain circular corners on one element, without the squircle. */
 @utility corner-round {
   corner-shape: round;
-}
-
-/* An open modal dialog stops the page behind it from scrolling. */
-html:has(ui-dialog[data-open]) {
-  overflow: hidden;
 }

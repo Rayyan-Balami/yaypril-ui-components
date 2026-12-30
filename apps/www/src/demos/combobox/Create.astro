@@ -22,10 +22,7 @@ import Icon from "@/components/ui/icon/Icon.astro";
 					<ComboboxItem value="Bug">Bug</ComboboxItem>
 					<ComboboxItem value="Feature">Feature</ComboboxItem>
 					<ComboboxItem value="Design">Design</ComboboxItem>
-					<ComboboxCreate
-						minLength={2}
-						class="gap-2 data-highlighted:bg-accent"
-					>
+					<ComboboxCreate minLength={2}>
 						<Icon name="plus" />
 						<span>Create "<span data-demo-query></span>"</span>
 					</ComboboxCreate>

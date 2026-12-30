@@ -1,0 +1,16 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
+import OtpInputGroup from "@/components/ui/otp-input/OtpInputGroup.astro";
+import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
+---
+
+<Field class="w-fit">
+	<FieldLabel>PIN</FieldLabel>
+	<OtpInput name="pin" maxLength={4} autoComplete="off">
+		<OtpInputGroup class="gap-2">
+			{Array.from({ length: 4 }, () => <OtpInputSlot class="rounded-md" />)}
+		</OtpInputGroup>
+	</OtpInput>
+</Field>

@@ -30,7 +30,13 @@ const {
 	type={type}
 	variant={variant}
 	size={size}
-	class={cn("rounded-sm", className)}
+	class={cn(
+		"rounded-sm",
+		// The smallest field has less room inside than the button is tall.
+		size === "xs" && "in-[[data-slot=input-group][data-size=xs]]:h-6",
+		size === "icon-xs" && "in-[[data-slot=input-group][data-size=xs]]:size-6",
+		className,
+	)}
 >
 	<slot />
 </Button>

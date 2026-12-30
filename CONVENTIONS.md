@@ -12,7 +12,7 @@ The kit is still changing fast and each user owns their copy, so nothing is kept
 
 1. Use `@ui-sdk/web` for every component the kit ships that UI-SDK already has: Button, Dialog, Select, and the rest of that set. Import the matching `@ui-sdk/web/<name>` entry so the custom elements register in the browser.
 2. `@ui-sdk/core` is the peer package. It holds the behaviours those elements run, `layer.css`, and the primitives (`definePrimitive`, `createParts`) for a component UI-SDK does not ship yet.
-3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, QrCode, Barcode, Bubble, Message, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
+3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, QrCode, Barcode, Message, Sidebar, EmojiPicker, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
 4. Style the native control or the UI-SDK part. Put classes on the inner `button` or `input` when the part wraps one.
 5. Compose the exact parts in the UI-SDK docs. Field is `Field`, `FieldLabel`, the control, `FieldDescription` and `FieldError`. Related fields go in `FieldSet`, `FieldLegend`, and `FieldGroup`. Checkbox, Switch and Radio are the control only; wrap them in a label at the call site. Group labels are their own parts: `SelectGroupLabel`, `ComboboxGroupLabel`, `MenuGroupLabel`.
 6. Put each UI-SDK part at the call site: `DialogBackdrop` beside `DialogContent`, `SelectValue` inside `SelectTrigger`, `SelectList` inside `SelectContent`, `AccordionHeader` around `AccordionTrigger`, `TabsTab` and `TabsPanel`, `TooltipTrigger` and `TooltipContent`. `DatePickerContent` holds the calendar markup the date-picker docs write out. A trigger wraps a native `button` or link, including `TooltipTrigger`. `Toaster` keeps the region template baked in.
@@ -64,7 +64,7 @@ const { defaultOpen = false, class: className, ...rest } = Astro.props;
   - Group headings are their own parts: `MenuGroupLabel`, `SelectGroupLabel`, `ComboboxGroupLabel`. A form control is named by `FieldLabel`. `aria-label` is the name a screen reader uses when there is no visible text.
   - Booleans are positive and off by default where possible: `disabled`, `required`, `multiple`.
   - `size` uses `xs | sm | default | lg`, `variant` uses `default | secondary | ghost | outline | destructive | …` as each component supports.
-  - A name comes from UI-SDK first and shadcn second: `AccordionPanel` and `DialogBackdrop`, as in UI-SDK, and `Bubble`, `Card` and `variant="ghost"`, as in shadcn. Only what neither has gets a name of our own.
+  - A name comes from UI-SDK first and shadcn second: `AccordionPanel` and `DialogBackdrop`, as in UI-SDK, and `Message`, `Card` and `variant="ghost"`, as in shadcn. Only what neither has gets a name of our own.
   - Floating panels take `side`, `align` and `sideOffset` on the content part, matching UI-SDK.
 
 ## DOM contract
@@ -116,7 +116,7 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - Import `@ui-sdk/core/layer.css` before Tailwind, and `@ui-sdk/core/web.css` in `layer(components)` after it. Start from the SDK look and animations; add CSS only for what they do not cover. `theme.css` maps the `--ui-*` variables to the kit tokens.
 - Tailwind classes in the markup. A `<style>` block only when the CSS needs maths that would be unreadable as classes. Scope it with `:where([data-slot="<name>"])` so it adds no specificity.
 - Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). `QrCode` and `Barcode` are the exception: their `<svg>` draws a value, not an icon. A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets, or where it has none that fits, a component in `icon/svg` built on `Svg`) under a name of our own, and used by that name. Swapping the drawing behind a name never touches a component. Size and colour come from classes; `size-4` is the default.
-- Popups, dialogs and their backdrops take their surface from `web.css`. Corners follow the kit scale: `rounded-md` for panels, `rounded-sm` for rows, `rounded-lg` for a dialog. Rounded corners are squircles; add `corner-round` to opt one element out.
+- Popups, dialogs and their backdrops take their surface from `web.css`. A container is one step rounder than what it holds: `rounded-lg` for one that holds buttons and fields (Card, Dialog, Drawer, Popover, Toast), `rounded-md` for buttons, fields and lists of rows (Menu, Select), and `rounded-sm` for the rows. Rounded corners are squircles; add `corner-round` to opt one element out.
 - Motion uses the theme tokens (`--duration-in`, `--duration-out`, `--ease-in`, …) and honours `prefers-reduced-motion` in CSS.
 - `variants.ts` holds styling only:
   - `<name>Variants(options)`: builds classes from options.
@@ -136,5 +136,6 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 
 - Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
 - A page follows the order of `button.mdx`. A section with nothing to say is left out.
+- A demo named `Mobile<…>` is shown in a frame as narrow as a phone.
 - A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute.
 - The browser tests run against these pages, so a first demo that a test names keeps what the test reads.

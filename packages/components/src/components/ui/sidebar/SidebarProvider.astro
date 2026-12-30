@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads, on a wide screen. Defaults to true. On a small one it starts closed. */
+	defaultOpen?: boolean;
+	/** Whether it is open on a wide screen. Set it to control the sidebar. */
+	open?: boolean;
+	/** Remember whether it is open in a cookie of this name, for a week. */
+	cookie?: string;
+	/** Keys that open and close it, or false for none. Defaults to "mod+b". */
+	shortcut?: string | false;
+};
+
+const {
+	defaultOpen = true,
+	open,
+	shortcut = "mod+b",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+{/* Goes around the whole page: the sidebar and what is beside it. */}
+<yp-sidebar
+	data-slot="sidebar-wrapper"
+	default-open={open === undefined ? String(defaultOpen) : undefined}
+	open={open === undefined ? undefined : String(open)}
+	data-shortcut={shortcut || undefined}
+	class={cn(
+		"group/sidebar-wrapper relative flex min-h-svh w-full overflow-x-clip bg-background has-data-[variant=inset]:bg-sidebar",
+		"[--sidebar-width:16rem] [--sidebar-width-icon:3rem] [--sidebar-width-mobile:min(18rem,85vw)]",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</yp-sidebar>
+
+<script>
+import "./sidebar";
+</script>

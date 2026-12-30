@@ -11,7 +11,7 @@ const { class: className, ...rest } = Astro.props;
 <yp-message-avatar
 	data-slot="message-avatar"
 	class={cn(
-		"flex min-w-8 shrink-0 items-end justify-center self-end group-has-[[data-slot=bubble-reactions][data-side=bottom]]/message:mb-4 group-has-data-[slot=message-footer]/message:mb-5 group-has-[[data-slot=bubble-reactions][data-side=bottom]]/message:group-has-data-[slot=message-footer]/message:mb-9",
+		"flex min-w-8 shrink-0 items-end justify-center self-end group-has-[[data-slot=message-reactions][data-side=bottom]:not([hidden])]/message:mb-4 group-has-data-[slot=message-footer]/message:mb-5 group-has-[[data-slot=message-reactions][data-side=bottom]:not([hidden])]/message:group-has-data-[slot=message-footer]/message:mb-9",
 		className,
 	)}
 	{...rest}

@@ -1,0 +1,29 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
+import OtpInputGroup from "@/components/ui/otp-input/OtpInputGroup.astro";
+import OtpInputSeparator from "@/components/ui/otp-input/OtpInputSeparator.astro";
+import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
+---
+
+<Field class="w-fit">
+	<FieldLabel>Recovery code</FieldLabel>
+	<OtpInput name="recovery" maxLength={8} pattern="alphanumeric">
+		<OtpInputGroup>
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+		</OtpInputGroup>
+		<OtpInputSeparator />
+		<OtpInputGroup>
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+			<OtpInputSlot />
+		</OtpInputGroup>
+	</OtpInput>
+	<FieldDescription>Letters and numbers, like AB12-CD34.</FieldDescription>
+</Field>

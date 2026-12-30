@@ -1,0 +1,23 @@
+---
+import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
+import CollapsiblePanel from "@/components/ui/collapsible/CollapsiblePanel.astro";
+import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Collapsible defaultOpen class="flex w-full max-w-xs flex-col">
+	<CollapsibleTrigger variant="outline" class="group/trigger justify-between">
+		What is in the bag
+		<Icon
+			name="chevron-right"
+			class="transition-transform group-data-open/trigger:rotate-90 motion-reduce:transition-none"
+		/>
+	</CollapsibleTrigger>
+	<CollapsiblePanel defaultOpen>
+		<ul class="mt-2 rounded-md border px-4 py-3 text-sm text-muted-foreground">
+			<li>A scarf for the dust</li>
+			<li>A hat for the sun</li>
+			<li>Tea, and more tea</li>
+		</ul>
+	</CollapsiblePanel>
+</Collapsible>

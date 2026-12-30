@@ -1,0 +1,76 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { FieldSize } from "@/components/ui/field/variants";
+import { cn } from "@/lib/ui/utils";
+import { otpInputSizeClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** How many characters the code has, one slot each. Defaults to 6. */
+	maxLength?: number;
+	/** What it accepts: a name, or a regular expression one character must match. Defaults to "digits". */
+	pattern?: "digits" | "letters" | "alphanumeric" | (string & {});
+	/** The code when the page loads. */
+	defaultValue?: string;
+	/** Current code for a controlled field. */
+	value?: string;
+	/** The keyboard a touch screen shows. It follows the pattern by default. */
+	inputMode?: "decimal" | "none" | "numeric" | "tel" | "text";
+	/** Where the browser puts its own popups, like the paste menu on phones. */
+	textAlign?: "start" | "center" | "end";
+	/** What the browser offers to fill in. Defaults to "one-time-code". */
+	autoComplete?: string;
+	/** The name it is sent under. */
+	name?: string;
+	/** Id of the form it belongs to, when it is outside of it. */
+	form?: string;
+	/** A form is not sent while it is empty. */
+	required?: boolean;
+	/** Cannot be focused or changed, and is not sent with the form. */
+	disabled?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Size of each slot. Defaults to "default". */
+	size?: FieldSize;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	maxLength,
+	defaultValue,
+	inputMode,
+	textAlign,
+	autoComplete,
+	required = false,
+	disabled = false,
+	readOnly = false,
+	size = "default",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-otp-input
+	data-slot="otp-input"
+	data-size={size}
+	max-length={maxLength}
+	default-value={defaultValue}
+	input-mode={inputMode}
+	text-align={textAlign}
+	auto-complete={autoComplete}
+	required={required || undefined}
+	disabled={disabled || undefined}
+	read-only={readOnly || undefined}
+	class={cn(
+		"group/otp w-fit max-w-full has-[input:disabled]:opacity-40",
+		otpInputSizeClass[size],
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-otp-input>
+
+<script>
+import "@ui-sdk/web/otp-input";
+</script>

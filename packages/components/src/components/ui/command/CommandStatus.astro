@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/ui/utils";
+import Spinner from "@/components/ui/spinner/Spinner.astro";
+import { listStatusVariants } from "@/lib/ui/popup";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,11 +22,20 @@ const {
 	data-slot={asChild ? undefined : "command-status"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"block px-2.5 py-2 text-xs text-muted-foreground empty:hidden",
-		className,
-	)}
+	class={listStatusVariants({
+		alone: !Astro.slots.has("default"),
+		class: className,
+	})}
 	{...rest}
 >
-	<slot />
+	{asChild ? (
+		<slot />
+	) : (
+		<>
+			<Spinner class="not-in-data-loading:hidden" />
+			<span class="in-data-loading:hidden">
+				<slot />
+			</span>
+		</>
+	)}
 </ui-command-status>
