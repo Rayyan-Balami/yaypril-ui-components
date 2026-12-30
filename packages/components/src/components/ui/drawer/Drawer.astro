@@ -1,0 +1,89 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads. */
+	defaultOpen?: boolean;
+	/** Whether the drawer is open. Set it to control the drawer. */
+	open?: boolean;
+	/** The edge it comes from. "start" and "end" follow the writing direction. Defaults to "bottom". */
+	side?: "top" | "right" | "bottom" | "left" | "start" | "end";
+	/** Where it can rest: 0.5 is half the screen, 320 or "20rem" a length, "content" its own size. */
+	snapPoints?: (number | string)[];
+	/** The snap point it opens at. Defaults to the first. */
+	defaultSnapPoint?: number | string;
+	/** The snap point it rests on. Set it to control where the drawer rests. */
+	snapPoint?: number | string;
+	/** true (default) makes the page inert. "trap-focus" traps focus and leaves the page usable. */
+	modal?: boolean | "trap-focus";
+	/** At this snap point and below, the page behind stays usable and is not dimmed. */
+	modalAbove?: number | string;
+	/** Whether Escape, an outside press, a swipe and Back can close the drawer. Defaults to true. */
+	dismissible?: boolean;
+	/** Close when pressing outside. Defaults to true while the drawer is modal. */
+	closeOnOutsidePress?: boolean;
+	/** Whether dragging its scrolling content up grows the drawer before it scrolls. Defaults to true. */
+	expandOnScroll?: boolean;
+	/** What moves it: a spring that follows the pointer, or the browser's scrolling. Defaults to "auto". */
+	driver?: "auto" | "pointer" | "scroll-snap";
+	/** Keep a swipe at the left or right edge of the screen from leaving the page in iOS Safari. */
+	preventEdgeSwipe?: boolean;
+	/** Dim the page's theme-color with the backdrop, so the browser's bars follow. */
+	themeColor?: boolean;
+	/** CSS selector of the element to render the drawer into, instead of in place. */
+	container?: string;
+	/** CSS selector of elements that stay usable while the drawer makes the page inert. */
+	persistentElements?: string;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultOpen = false,
+	open,
+	snapPoints,
+	defaultSnapPoint,
+	snapPoint,
+	modal,
+	modalAbove,
+	dismissible,
+	closeOnOutsidePress,
+	expandOnScroll,
+	preventEdgeSwipe = false,
+	themeColor = false,
+	persistentElements,
+	pendingAnnouncement,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-drawer
+	default-open={defaultOpen || undefined}
+	open={open === false ? "false" : open}
+	snap-points={snapPoints?.join(",")}
+	default-snap-point={defaultSnapPoint}
+	snap-point={snapPoint}
+	modal={modal === false ? "false" : modal}
+	modal-above={modalAbove}
+	dismissible={dismissible === false ? "false" : dismissible}
+	close-on-outside-press={closeOnOutsidePress === false
+		? "false"
+		: closeOnOutsidePress}
+	expand-on-scroll={expandOnScroll === false ? "false" : expandOnScroll}
+	prevent-edge-swipe={preventEdgeSwipe || undefined}
+	theme-color={themeColor || undefined}
+	persistent-elements={persistentElements}
+	pending-announcement={pendingAnnouncement}
+	class={cn("contents", className)}
+	{...rest}
+>
+	<slot />
+</ui-drawer>
+
+<script>
+import "@ui-sdk/web/drawer";
+</script>

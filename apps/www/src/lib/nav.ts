@@ -29,8 +29,6 @@ export async function navigation() {
   })).filter((group) => group.pages.length);
 }
 
-/** The same, with only the pages that document a component. */
-export const componentGroups = async () =>
-  (await navigation())
-    .map(({ name, pages }) => ({ name, pages: pages.filter(isComponent) }))
-    .filter((group) => group.pages.length);
+/** The pages that document a component, in alphabetical order. */
+export const componentPages = async () =>
+  (await navigation()).flatMap(({ pages }) => pages.filter(isComponent));

@@ -1,0 +1,43 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+---
+
+<div data-demo="drawer-actions" class="flex flex-col items-center gap-3">
+	<Button variant="secondary">Photo options</Button>
+	<Drawer>
+		<DrawerBackdrop />
+		<DrawerContent>
+			<DrawerHeader>
+				<DrawerTitle>Sunrise.jpg</DrawerTitle>
+				<DrawerDescription>Taken today at 5:48.</DrawerDescription>
+			</DrawerHeader>
+			<DrawerFooter>
+				<DrawerClose variant="secondary" value="share">Share</DrawerClose>
+				<DrawerClose variant="secondary" value="duplicate">
+					Duplicate
+				</DrawerClose>
+				<DrawerClose variant="destructive" value="delete">Delete</DrawerClose>
+			</DrawerFooter>
+		</DrawerContent>
+	</Drawer>
+	<output class="text-sm text-muted-foreground">Nothing chosen.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="drawer-actions"]')) {
+	const drawer = demo.querySelector("ui-drawer");
+	const output = demo.querySelector("output");
+	demo.querySelector("ui-button")?.addEventListener("click", async () => {
+		const result = await drawer?.api.open();
+		if (output) output.value = `Chose ${result?.returnValue ?? "nothing"}.`;
+	});
+}
+</script>

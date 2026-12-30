@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "ghost". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Becomes the drawer's returnValue when this closes it. */
+	value?: string;
+	/** Fires `action` on a press and keeps the drawer open until the promise it is given is done. */
+	action?: boolean;
+};
+
+const {
+	variant = "ghost",
+	size,
+	class: className,
+	type = "button",
+	value,
+	action = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-drawer-close
+	for={htmlFor}
+	class="contents"
+	value={value}
+	action={action || undefined}
+>
+	<button
+		type={type}
+		data-variant={variant}
+		data-size={size}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-drawer-close>

@@ -11,7 +11,8 @@ const docs = defineCollection({
     description: z.string(),
     /** What people search for, when the title alone does not say it. */
     search: z.string().optional(),
-    group: z.enum(GROUPS),
+    /** A component needs none: they are one list, in alphabetical order. */
+    group: z.enum(GROUPS).default("Components"),
     order: z.number().default(0),
   }),
 });

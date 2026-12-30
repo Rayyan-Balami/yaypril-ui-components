@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+{/* Follows the drawer as it opens, like the page behind it. */}
+<ui-drawer-outlet
+	data-slot={asChild ? undefined : "drawer-outlet"}
+	class={className}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-drawer-outlet>

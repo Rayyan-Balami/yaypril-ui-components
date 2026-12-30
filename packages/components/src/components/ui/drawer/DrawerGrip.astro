@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { drawerBarClass, drawerGripClass } from "./variants";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* A bar that shows the drawer can be dragged. It does nothing itself: DrawerHandle does. */}
+<yp-drawer-grip
+	data-slot="drawer-grip"
+	aria-hidden="true"
+	class={cn(drawerGripClass, className)}
+	{...rest}
+>
+	<span class={drawerBarClass}></span>
+</yp-drawer-grip>
+
+<script>
+import "./drawer";
+</script>

@@ -1,0 +1,47 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerHandle from "@/components/ui/drawer/DrawerHandle.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+
+const trails = [
+	["Shivapuri Peak", "11 km"],
+	["Champadevi Ridge", "9 km"],
+	["Nagarjun Forest", "8 km"],
+	["Phulchowki", "14 km"],
+	["Chisapani", "18 km"],
+	["Namobuddha", "10 km"],
+	["Sundarijal Falls", "5 km"],
+	["Kakani", "12 km"],
+	["Lakuri Bhanjyang", "13 km"],
+	["Ranikot", "7 km"],
+	["Nagarkot Loop", "16 km"],
+	["Hattiban", "6 km"],
+] as const;
+---
+
+<Drawer snapPoints={[0.3, 0.6, 1]} defaultSnapPoint={0.6}>
+	<DrawerTrigger>Browse trails</DrawerTrigger>
+	<DrawerBackdrop />
+	<DrawerContent class="h-[calc(100dvh-3rem)] max-h-none">
+		<DrawerHandle />
+		<DrawerHeader>
+			<DrawerTitle>Trails nearby</DrawerTitle>
+			<DrawerDescription
+				>Drag, or press the bar, to see more.</DrawerDescription
+			>
+		</DrawerHeader>
+		<ul class="min-h-0 flex-1 divide-y overflow-y-auto text-sm">
+			{trails.map(([name, length]) => (
+				<li class="flex justify-between gap-4 py-3">
+					{name}
+					<span class="text-muted-foreground">{length}</span>
+				</li>
+			))}
+		</ul>
+	</DrawerContent>
+</Drawer>

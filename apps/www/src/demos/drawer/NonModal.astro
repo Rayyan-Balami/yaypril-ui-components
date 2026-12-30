@@ -1,0 +1,46 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerHandle from "@/components/ui/drawer/DrawerHandle.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+---
+
+<div data-demo="drawer-non-modal" class="flex flex-col items-center gap-3">
+	<Drawer snapPoints={["11rem", 0.6]} modalAbove="11rem">
+		<DrawerTrigger>Start timer</DrawerTrigger>
+		<DrawerBackdrop />
+		<DrawerContent class="h-[60dvh]">
+			<DrawerHandle />
+			<div class="flex items-start justify-between gap-4">
+				<DrawerHeader>
+					<DrawerTitle>Tea timer</DrawerTitle>
+					<DrawerDescription>Three minutes for green tea.</DrawerDescription>
+				</DrawerHeader>
+				<DrawerClose variant="secondary" size="sm">Stop</DrawerClose>
+			</div>
+			<p class="text-sm text-muted-foreground">
+				Drag it up and it takes over the page. Bring it back down to carry on.
+			</p>
+		</DrawerContent>
+	</Drawer>
+	<Button variant="outline" data-count>Cups poured: 0</Button>
+</div>
+
+<script>
+// The button behind the drawer still works while the drawer is low.
+for (const demo of document.querySelectorAll(
+	'[data-demo="drawer-non-modal"]',
+)) {
+	const button = demo.querySelector("[data-count]");
+	let cups = 0;
+	button?.addEventListener("click", () => {
+		button.textContent = `Cups poured: ${++cups}`;
+	});
+}
+</script>

@@ -29,6 +29,7 @@ const OPENED = {
   combobox: "click",
   "date-picker": "click",
   dialog: "click",
+  drawer: "click",
   menu: "click",
   popover: "click",
   select: "click",
@@ -57,7 +58,7 @@ const GUIDES = {
   "/docs/vue/": "./og/vue/Image.vue",
 };
 /** These are placed against the screen, not their button, which is left out. */
-const ALONE = new Set(["dialog", "toast"]);
+const ALONE = new Set(["dialog", "drawer", "toast"]);
 
 const browser = await chromium.launch();
 
@@ -164,7 +165,7 @@ async function photograph(path) {
     if (alone)
       await page.addStyleTag({
         content:
-          "[data-slot=dialog-backdrop] { display: none !important } [data-slot=tabs-panel] > div > * { visibility: hidden } [data-slot=dialog-content], [data-slot=toast] { visibility: visible } [data-slot=dialog-content] { max-width: 340px }",
+          "[data-slot$=-backdrop] { display: none !important } [data-slot=tabs-panel] > div > * { visibility: hidden } [data-slot=dialog-content], [data-slot=drawer-content], [data-slot=toast] { visibility: visible } [data-slot=dialog-content], [data-slot=drawer-content] { max-width: 340px }",
       });
     const target = { opened: Boolean(action), alone };
     let { scrolls, clip } = await stage.evaluate(measure, target);
@@ -181,8 +182,10 @@ async function photograph(path) {
     const across = Math.min(LARGEST, AREA.width / clip.width);
     const whole = Math.min(across, AREA.height / clip.height);
     const isCut = whole < Math.min(across, SMALLEST);
-    const scale = isCut ? CUT_WIDTH / clip.width : whole;
-    return `<img ${isCut ? 'class="cut"' : ""} width="${clip.width * scale}" src="data:image/png;base64,${picture.toString("base64")}">`;
+    // A drawer rests on the bottom edge, as it does on a screen.
+    const edge = name === "drawer" ? "rests" : isCut ? "cut" : "";
+    const scale = edge ? CUT_WIDTH / clip.width : whole;
+    return `<img class="${edge}" width="${clip.width * scale}" src="data:image/png;base64,${picture.toString("base64")}">`;
   }
 }
 
@@ -246,6 +249,7 @@ const style = `<style>
     display: grid; place-items: center; color: #171717; background: #fff }
   /* Runs off the bottom edge. */
   .result:has(.cut) { top: 116px; bottom: -20px; place-items: start center }
+  .result:has(.rests) { bottom: 0; padding-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0 }
   /* Small, so the code beside it can be read. */
   .logo { min-width: 0; min-height: 0; padding: 40px }
   .logo svg { width: 160px; height: 160px }

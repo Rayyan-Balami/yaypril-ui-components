@@ -1,0 +1,60 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerGrip from "@/components/ui/drawer/DrawerGrip.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Drawer>
+	<DrawerTrigger>Settings</DrawerTrigger>
+	<DrawerBackdrop />
+	<DrawerContent>
+		<DrawerGrip />
+		<DrawerHeader>
+			<DrawerTitle>Settings</DrawerTitle>
+			<DrawerDescription>What you hear from us, and when.</DrawerDescription>
+		</DrawerHeader>
+		<DrawerFooter>
+			<Drawer>
+				<DrawerTrigger>
+					Quiet hours
+					<Icon name="chevron-right" data-icon="inline-end" />
+				</DrawerTrigger>
+				<DrawerBackdrop />
+				<DrawerContent>
+					<DrawerGrip />
+					<DrawerHeader>
+						<DrawerTitle>Quiet hours</DrawerTitle>
+						<DrawerDescription>
+							Nothing rings between these times.
+						</DrawerDescription>
+					</DrawerHeader>
+					<div class="grid grid-cols-2 gap-3">
+						<Field>
+							<FieldLabel>From</FieldLabel>
+							<Input type="time" name="quiet-from" defaultValue="22:00" />
+						</Field>
+						<Field>
+							<FieldLabel>Until</FieldLabel>
+							<Input type="time" name="quiet-until" defaultValue="07:00" />
+						</Field>
+					</div>
+					<DrawerFooter>
+						<DrawerClose variant="default">Save</DrawerClose>
+					</DrawerFooter>
+				</DrawerContent>
+			</Drawer>
+			<DrawerClose variant="default">Done</DrawerClose>
+		</DrawerFooter>
+	</DrawerContent>
+</Drawer>

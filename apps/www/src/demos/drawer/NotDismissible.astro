@@ -1,0 +1,50 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerGrip from "@/components/ui/drawer/DrawerGrip.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+---
+
+<div data-demo="drawer-not-dismissible" class="contents">
+	<Drawer dismissible={false}>
+		<DrawerTrigger>Write a post</DrawerTrigger>
+		<DrawerBackdrop />
+		<DrawerContent>
+			<DrawerGrip />
+			<DrawerHeader>
+				<DrawerTitle>New post</DrawerTitle>
+				<DrawerDescription aria-live="polite">
+					Try to swipe it away.
+				</DrawerDescription>
+			</DrawerHeader>
+			<Field>
+				<FieldLabel>Post</FieldLabel>
+				<Textarea name="drawer-post" />
+			</Field>
+			<DrawerFooter>
+				<DrawerClose variant="default">Publish</DrawerClose>
+				<DrawerClose variant="destructive">Discard</DrawerClose>
+			</DrawerFooter>
+		</DrawerContent>
+	</Drawer>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll(
+	'[data-demo="drawer-not-dismissible"]',
+)) {
+	const text = demo.querySelector("ui-drawer-description");
+	demo.querySelector("ui-drawer")?.addEventListener("dismissattempt", () => {
+		if (text) text.textContent = "Publish it or discard it first.";
+	});
+}
+</script>

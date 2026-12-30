@@ -258,6 +258,20 @@
       }
     },
     {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "empty",
       "title": "Empty",
       "description": "An empty state for a list or page with nothing in it yet, with an action to start.",

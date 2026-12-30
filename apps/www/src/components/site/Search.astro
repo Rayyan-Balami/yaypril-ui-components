@@ -50,7 +50,7 @@ const groups = await navigation();
 							<CommandItem
 								value={href(page)}
 								label={page.data.title}
-								keywords={group.name}
+								keywords={page.data.search ?? group.name}
 								asChild
 							>
 								<a href={href(page)}>

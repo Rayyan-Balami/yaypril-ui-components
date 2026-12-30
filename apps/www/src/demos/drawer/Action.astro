@@ -1,0 +1,58 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerGrip from "@/components/ui/drawer/DrawerGrip.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+---
+
+<div data-demo="drawer-action" class="contents">
+	<Drawer>
+		<DrawerTrigger>Add a note</DrawerTrigger>
+		<DrawerBackdrop />
+		<DrawerContent keepMounted>
+			<DrawerGrip />
+			<DrawerHeader>
+				<DrawerTitle>Add a note</DrawerTitle>
+				<DrawerDescription
+					>What you type stays if you close it.</DrawerDescription
+				>
+			</DrawerHeader>
+			<Field>
+				<FieldLabel>Note</FieldLabel>
+				<Textarea name="drawer-note" />
+			</Field>
+			<DrawerFooter>
+				<DrawerClose variant="default" action>Save</DrawerClose>
+				<DrawerClose>Cancel</DrawerClose>
+			</DrawerFooter>
+		</DrawerContent>
+	</Drawer>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="drawer-action"]')) {
+	const close = demo.querySelector("ui-drawer-close[action]");
+	const button = close?.querySelector("button");
+	close?.addEventListener("action", (event) => {
+		if (!button) return;
+		button.textContent = "Saving";
+		// Stands in for your own request.
+		const saving = new Promise((resolve) => setTimeout(resolve, 1200));
+		(
+			event as CustomEvent<{ waitUntil(work: Promise<unknown>): void }>
+		).detail.waitUntil(saving);
+		saving.finally(() => {
+			button.textContent = "Save";
+		});
+	});
+}
+</script>

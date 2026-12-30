@@ -530,6 +530,75 @@ test("examples: a dialog's form checks itself, then closes the dialog", async ()
   await done();
 });
 
+test("drawer: moves between snap points, steps back for another, and swipes away", async () => {
+  const { page, demos, done } = await open("drawer");
+  const drawer = page.getByRole("dialog");
+  await demos.getByRole("button", { name: "Browse trails" }).click();
+  await checkPattern(drawer, "dialog");
+  const at = (point) =>
+    page.locator(`ui-drawer-content[data-snap-point="${point}"]`).waitFor();
+  await at("0.6");
+  const handle = drawer.getByRole("button", { name: "Resize" });
+  await handle.press("ArrowUp");
+  await at("1");
+  await handle.press("Home");
+  await at("0.3");
+  // Dragged down past its smallest snap point, it closes.
+  await page.waitForTimeout(400);
+  const { x, y, width, height } = await handle.boundingBox();
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width / 2, y + 400, { steps: 8 });
+  await page.mouse.up();
+  await drawer.waitFor({ state: "hidden" });
+
+  await demos.getByRole("button", { name: "Settings" }).click();
+  await drawer.getByRole("button", { name: "Quiet hours" }).click();
+  const beneath = page.locator("ui-drawer-content[data-nested-open]");
+  await beneath.waitFor();
+  await page.waitForFunction(
+    (el) => getComputedStyle(el).scale === "0.96",
+    await beneath.elementHandle(),
+  );
+  await page.keyboard.press("Escape");
+  await beneath.waitFor({ state: "detached" });
+  await page
+    .getByRole("dialog", { name: "Quiet hours" })
+    .waitFor({ state: "hidden" });
+  assert.equal(await drawer.count(), 1);
+  await page.keyboard.press("Escape");
+  await drawer.waitFor({ state: "hidden" });
+  await done();
+});
+
+test("examples: a drawer stays open until its action is done", async () => {
+  const { page, demos, done } = await open("drawer");
+  await demos.getByRole("button", { name: "Add a note" }).click();
+  const drawer = page.getByRole("dialog");
+  await drawer.getByRole("button", { name: "Save" }).click();
+  await drawer.getByRole("button", { name: "Saving" }).waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await drawer.count(), 1);
+  await drawer.waitFor({ state: "hidden" });
+  await done();
+});
+
+test("site: the components are one list, from A to Z", async () => {
+  const { page, done } = await openPage("/docs/components/");
+  const names = await page.locator("article a p:first-child").allTextContents();
+  assert.ok(names.includes("Drawer"));
+  assert.deepEqual(
+    names,
+    names.toSorted((a, b) => a.localeCompare(b)),
+  );
+  const sidebar = page.locator("aside nav[aria-label=Documentation]").first();
+  assert.deepEqual(
+    (await sidebar.locator("p").allTextContents()).map((name) => name.trim()),
+    ["Getting started", "Frameworks", "Components"],
+  );
+  await done();
+});
+
 test("examples: a select in a form, with options from a server", async () => {
   const { page, done } = await openPage("/docs/components/select/");
   const form = page.locator('[data-demo="select-form"]');

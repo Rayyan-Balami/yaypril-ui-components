@@ -1,0 +1,34 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+
+const sides = [
+	["top", "Top", "Notifications", "Nothing new since this morning."],
+	["right", "Right", "Bag", "Your bag is empty."],
+	["bottom", "Bottom", "Share", "Anyone with the link can view."],
+	["left", "Left", "Menu", "Pick where to go next."],
+] as const;
+---
+
+{sides.map(([side, label, title, text]) => (
+	<Drawer side={side}>
+		<DrawerTrigger>{label}</DrawerTrigger>
+		<DrawerBackdrop />
+		<DrawerContent>
+			<DrawerHeader>
+				<DrawerTitle>{title}</DrawerTitle>
+				<DrawerDescription>{text}</DrawerDescription>
+			</DrawerHeader>
+			<DrawerFooter>
+				<DrawerClose variant="secondary">Close</DrawerClose>
+			</DrawerFooter>
+		</DrawerContent>
+	</Drawer>
+))}

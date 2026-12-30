@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "secondary". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Keys that open the drawer, like "mod+j". */
+	shortcut?: string;
+	/** Text the drawer reports in payloadchange, such as the id of the row this button is in. */
+	payload?: string;
+	/** Stop the trigger from opening or closing anything. */
+	disabled?: boolean;
+	/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */
+	focusableWhenDisabled?: boolean;
+};
+
+const {
+	variant = "secondary",
+	size,
+	shortcut,
+	payload,
+	class: className,
+	type = "button",
+	disabled = false,
+	focusableWhenDisabled,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-drawer-trigger
+	for={htmlFor}
+	shortcut={shortcut}
+	payload={payload}
+	disabled={disabled || undefined}
+	class="contents"
+	focusable-when-disabled={focusableWhenDisabled || undefined}
+>
+	<button
+		type={type}
+		data-variant={variant}
+		data-size={size}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-drawer-trigger>

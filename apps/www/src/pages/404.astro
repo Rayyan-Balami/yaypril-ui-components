@@ -2,8 +2,6 @@
 import Combobox from "@/components/ui/combobox/Combobox.astro";
 import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
 import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
-import ComboboxGroup from "@/components/ui/combobox/ComboboxGroup.astro";
-import ComboboxGroupLabel from "@/components/ui/combobox/ComboboxGroupLabel.astro";
 import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
 import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
 import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
@@ -12,9 +10,9 @@ import InputGroup from "@/components/ui/input-group/InputGroup.astro";
 import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
 import HeatmapArt from "../components/site/HeatmapArt.astro";
 import Site from "../layouts/Site.astro";
-import { componentGroups, href } from "../lib/nav";
+import { componentPages, href } from "../lib/nav";
 
-const groups = await componentGroups();
+const pages = await componentPages();
 
 const art = [
 	".........................",
@@ -63,15 +61,8 @@ const art = [
 				<ComboboxContent>
 					<ComboboxList>
 						<ComboboxEmpty>No component found.</ComboboxEmpty>
-						{groups.map((group) => (
-							<ComboboxGroup>
-								<ComboboxGroupLabel>{group.name}</ComboboxGroupLabel>
-								{group.pages.map((page) => (
-									<ComboboxItem value={href(page)}>
-										{page.data.title}
-									</ComboboxItem>
-								))}
-							</ComboboxGroup>
+						{pages.map((page) => (
+							<ComboboxItem value={href(page)}>{page.data.title}</ComboboxItem>
 						))}
 					</ComboboxList>
 				</ComboboxContent>

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* Holds DrawerTitle and DrawerDescription. */}
+<yp-drawer-header
+	data-slot="drawer-header"
+	class={cn("flex flex-col gap-1.5 text-start", className)}
+	{...rest}
+>
+	<slot />
+</yp-drawer-header>
+
+<script>
+import "./drawer";
+</script>

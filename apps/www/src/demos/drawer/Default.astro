@@ -1,0 +1,49 @@
+---
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerGrip from "@/components/ui/drawer/DrawerGrip.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+
+const steps = [
+	["Out for delivery", "Today, 9:12 AM"],
+	["Left the warehouse", "Yesterday, 6:40 PM"],
+	["Order placed", "Monday, 11:05 AM"],
+] as const;
+---
+
+<Drawer>
+	<DrawerTrigger>Track order</DrawerTrigger>
+	<DrawerBackdrop />
+	<DrawerContent>
+		<DrawerGrip />
+		<DrawerHeader>
+			<DrawerTitle>Arriving today</DrawerTitle>
+			<DrawerDescription>Between 2 and 4 PM, at your door.</DrawerDescription>
+		</DrawerHeader>
+		<Timeline aria-label="Delivery">
+			{steps.map(([title, time]) => (
+				<TimelineItem>
+					<TimelineMarker />
+					<TimelineConnector />
+					<TimelineTitle>{title}</TimelineTitle>
+					<TimelineTime>{time}</TimelineTime>
+				</TimelineItem>
+			))}
+		</Timeline>
+		<DrawerFooter>
+			<DrawerClose variant="default">Done</DrawerClose>
+		</DrawerFooter>
+	</DrawerContent>
+</Drawer>

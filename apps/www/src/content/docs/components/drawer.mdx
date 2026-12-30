@@ -1,0 +1,181 @@
+---
+title: Drawer
+description: A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.
+search: Drawer (Bottom Sheet, Side Panel)
+---
+
+<Demo name="drawer/Default" />
+
+## Installation
+
+<Install item="drawer" />
+
+## Usage in Astro
+
+```ts
+import Drawer from "@/components/ui/drawer/Drawer.astro";
+import DrawerBackdrop from "@/components/ui/drawer/DrawerBackdrop.astro";
+import DrawerClose from "@/components/ui/drawer/DrawerClose.astro";
+import DrawerContent from "@/components/ui/drawer/DrawerContent.astro";
+import DrawerDescription from "@/components/ui/drawer/DrawerDescription.astro";
+import DrawerFooter from "@/components/ui/drawer/DrawerFooter.astro";
+import DrawerGrip from "@/components/ui/drawer/DrawerGrip.astro";
+import DrawerHeader from "@/components/ui/drawer/DrawerHeader.astro";
+import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
+import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
+```
+
+```astro
+<Drawer>
+  <DrawerTrigger>Filters</DrawerTrigger>
+  <DrawerBackdrop />
+  <DrawerContent>
+    <DrawerGrip />
+    <DrawerHeader>
+      <DrawerTitle>Filters</DrawerTitle>
+      <DrawerDescription>Narrow down the results.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose>Done</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Anatomy
+
+```txt
+Drawer                    holds the open state and the snap point
+├─ DrawerTrigger          opens it
+│  └─ DrawerShortcut      shows the trigger's keys
+├─ DrawerOutlet           optional, follows the drawer as it opens
+├─ DrawerBackdrop         dims the page
+└─ DrawerViewport         optional, the layer the panel sits in
+   └─ DrawerContent       the panel
+      ├─ DrawerHandle     a button that moves it between snap points
+      ├─ DrawerGrip       a bar to show it drags, when it has no snap points
+      ├─ DrawerHeader     groups the title and description
+      │  ├─ DrawerTitle
+      │  └─ DrawerDescription
+      ├─ DrawerFooter     holds the buttons
+      └─ DrawerClose      closes it
+```
+
+For a question in the middle of the screen, use [Dialog](/docs/components/dialog). To make that a sheet only on phones, give it `presentation="auto"`.
+
+## Examples
+
+### Sides
+
+`side` picks the edge. `start` and `end` follow the writing direction.
+
+<Demo name="drawer/Sides" />
+
+### Scrolling content
+
+Scroll one area inside the drawer, so the title and buttons stay in view. Dragging down scrolls that area to its top first, then moves the drawer.
+
+<Demo name="drawer/Scrollable" />
+
+### Snap points
+
+`snapPoints` are the places the drawer can rest: a fraction of the screen, a length, or `"content"` for its own size. The largest is limited by the size of `DrawerContent`, so make it tall. `DrawerHandle` moves between them from the keyboard too.
+
+<Demo name="drawer/SnapPoints" />
+
+### Beside a usable page
+
+At the `modalAbove` snap point and below, the page behind stays usable. Above it, the drawer is modal.
+
+<Demo name="drawer/NonModal" />
+
+### Nested
+
+A drawer opened inside another stacks on top of it, and the one beneath steps back. Escape closes one at a time.
+
+<Demo name="drawer/Nested" />
+
+### Saving before it closes
+
+`action` on `DrawerClose` keeps the drawer open until the promise you give `waitUntil` is done. `keepMounted` keeps what was typed.
+
+<Demo name="drawer/Action" />
+
+### Action sheet
+
+`api.open()` resolves when the drawer closes, with the `value` of the button that closed it.
+
+<Demo name="drawer/ActionSheet" />
+
+### Not dismissible
+
+With `dismissible={false}`, only the buttons close it. Listen for `dismissattempt` to answer a refused try.
+
+<Demo name="drawer/NotDismissible" />
+
+### Moving the page behind
+
+`DrawerOutlet` plays its `keyframes` as the drawer opens and as it is dragged.
+
+<Demo name="drawer/Outlet" />
+
+## API reference
+
+<PropsTable component="drawer" />
+
+## Styling
+
+Pass `class` to any part. Leave the panel's `translate` and the backdrop's opacity alone: the drawer moves them. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, backdrop, viewport, content, outlet", "While the drawer is open."],
+  ["data-closed", "trigger, backdrop, viewport, content, outlet", "While it is closed, including while it animates out."],
+  ["data-side", "viewport, content", "Always: top, right, bottom or left."],
+  ["data-snap-point", "content, handle", "The snap point it rests on, as you wrote it."],
+  ["data-expanded", "content, handle", "While it rests at its largest snap point."],
+  ["data-interactive", "backdrop, content", "While the page behind is usable."],
+  ["data-dragging", "backdrop, content", "While it is dragged."],
+  ["data-pending", "close", "While its action runs."],
+]} />
+
+The content and the outlet also have variables to animate with:
+
+<Table head={["Variable", "What it holds"]} rows={[
+  ["--drawer-progress", "How far open it is, from 0 to 1."],
+  ["--drawer-dim", "How dim the page behind is, from 0 to 1."],
+  ["--drawer-expand", "From 0 at the second largest snap point to 1 at the largest."],
+  ["--drawer-stack", "On the content, how many drawers are open above it."],
+]} />
+
+A drag that starts on an element with `data-drawer-no-drag`, like a map, does not move the drawer.
+
+## Keyboard and accessibility
+
+The content is named by `DrawerTitle` and described by `DrawerDescription`, so give every drawer a title. With reduced motion it fades instead of sliding.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "On the trigger, opens the drawer. On the handle, moves to the next snap point."],
+  ["Arrow keys", "On the handle, move one snap point."],
+  ["Home and End", "On the handle, move to the smallest or largest snap point."],
+  ["Tab and Shift+Tab", "Moves through the drawer and stays inside while it is modal."],
+  ["Escape", "Closes the top drawer and returns focus to its trigger."],
+  ["The trigger's shortcut", "Opens the drawer."],
+]} />
+
+## Events
+
+Listen on the `ui-drawer` element. Call `preventDefault()` on `openchange` or `snappointchange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason, returnValue", "The drawer is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["snappointchange", "value, reason", "It is about to move to another snap point."],
+  ["payloadchange", "value, reason", "A trigger with another payload opened it."],
+  ["dismissattempt", "reason", "A dismissal was refused."],
+]} />
+
+The element's `api` has `open`, `close`, `toggle`, `isOpen`, `getSnapPoint` and `setSnapPoint`.
+
+## Dependencies
+
+<Dependencies item="drawer" />
