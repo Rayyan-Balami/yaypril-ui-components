@@ -303,7 +303,8 @@ export function createStage(
     frame.toggleAttribute("data-instant", true);
     show(i);
     window.addEventListener("resize", layout);
-    if (options.defaultSidebarOpen && !alone()) setSidebar(true);
+    if (options.defaultSidebarOpen && !alone() && !compact.matches)
+      setSidebar(true);
     // Commit the start position, so the change below is a move, not a jump.
     look(startScale);
     void frame.offsetWidth;

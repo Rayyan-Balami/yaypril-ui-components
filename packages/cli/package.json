@@ -1,6 +1,6 @@
 {
   "name": "yaypril",
-  "version": "0.2.1",
+  "version": "0.2.0",
   "description": "Add yaypril/ui components to your project. The source is copied in, so you can change anything.",
   "type": "module",
   "license": "MIT",

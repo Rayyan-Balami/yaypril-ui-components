@@ -18,7 +18,7 @@ export type LightboxOptions = {
   zoom?: boolean;
   /** Whether a click on the empty space closes it. */
   closeOnOutsidePress?: boolean;
-  /** Whether the sidebar starts open. */
+  /** Whether the sidebar starts open on a wide screen. */
   defaultSidebarOpen?: boolean;
   /** Fired as `openchange`. Cancel it to keep the lightbox as it is. */
   onOpenChange?: (open: boolean) => void;
