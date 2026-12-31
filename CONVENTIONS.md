@@ -25,12 +25,14 @@ packages/components/src/components/ui/<name>/
   <Name>.astro           the root component
   <Name><Part>.astro     one file per part: SelectTrigger, SelectItem, …
   <name>.ts              the primitive of a custom component, or a re-export of a UI-SDK helper such as toast
-  variants.ts            styling only (see Styling)
+  variants.ts            styling only (see Styling), shared by the Astro and the React version
+  index.tsx              the React version: every part in one file, as named exports
   <topic>.ts             any other shared code, named for what it holds: heatmap/scale.ts
 ```
 
 The kit is not installed as a package: the `yaypril` command copies a folder into the user's `src/`, so `@/components/ui/…` is the path both here and there.
 
+- The React version is built on `@ui-sdk/react` and takes its classes from the same `variants.ts`. It looks and behaves like the Astro one, and follows the SDK where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link. Its icons come from `@remixicon/react`. The registry leaves it out for now.
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
 - `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.

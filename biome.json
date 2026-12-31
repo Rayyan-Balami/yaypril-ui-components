@@ -48,6 +48,16 @@
         "indentStyle": "tab",
         "indentWidth": 2
       }
+    },
+    {
+      "includes": ["**/*.astro", "**/*.ts"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
+          }
+        }
+      }
     }
   ]
 }

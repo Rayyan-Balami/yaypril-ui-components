@@ -38,7 +38,10 @@ const list = (dir) =>
     }));
 
 const walk = (dir) =>
-  list(dir).flatMap(({ path, folder }) => (folder ? walk(path) : [path]));
+  list(dir)
+    // The React version of a component sits beside the Astro one, which is what an item installs.
+    .filter(({ path }) => !path.endsWith(".tsx"))
+    .flatMap(({ path, folder }) => (folder ? walk(path) : [path]));
 
 // ---------- Items: every component folder, and the shared files they stand on
 const items = new Map();
