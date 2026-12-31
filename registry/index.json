@@ -181,7 +181,6 @@
       "registryDependencies": [
         "button",
         "copy-button",
-        "icon",
         "theme",
         "utils"
       ],

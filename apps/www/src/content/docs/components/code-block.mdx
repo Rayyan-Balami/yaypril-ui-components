@@ -47,18 +47,18 @@ CodeBlock                    variant, size and expanded state
 ├─ CodeBlockContent          the scrolling code
 │  └─ CodeBlockLine          for lines you write yourself
 └─ CodeBlockFooter
-   └─ CodeBlockExpand        Show more and Show less
+   └─ CodeBlockExpand        Expand and Collapse
 ```
 
 The header takes any button beside the copy button. The first demo has one that wraps the lines, by switching `data-wrap` on the content, and a link that downloads the file.
 
 ## Examples
 
-### Show more
+### Expand
 
 `collapsible` cuts long code short, until `CodeBlockExpand` opens it. The footer hides when the code already fits.
 
-<Demo name="code-block/ShowMore" />
+<Demo name="code-block/Expand" />
 
 ### Without a header
 
@@ -84,7 +84,7 @@ Leave out `code` to write each line yourself. `wrap` breaks long lines.
 
 ### Tabs
 
-Give each file a block of its own, in a tab.
+Give each file a block of its own, in a tab. Tabs can also go inside `CodeBlockHeader`.
 
 <Demo name="code-block/Tabs" />
 
@@ -123,7 +123,7 @@ The expand button reports whether the block is open. After copying, screen reade
 Call `preventDefault()` on `expandedchange` to refuse it. To start open, set `default-expanded` on `CodeBlock`.
 
 <Table head={["Event", "Detail", "When"]} rows={[
-  ["expandedchange", "value, reason", "On the block, when Show more or Show less is pressed."],
+  ["expandedchange", "value, reason", "On the block, when Expand or Collapse is pressed."],
 ]} />
 
 </For>

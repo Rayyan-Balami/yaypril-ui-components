@@ -12,7 +12,7 @@ type Props = {
 	code: string;
 	/** Highlighting language. */
 	lang: ComponentProps<typeof CodeBlockContent>["lang"];
-	/** Numbers the lines, and cuts a long one short until Show more. */
+	/** Numbers the lines, and cuts a long one short until Expand. */
 	long?: boolean;
 };
 const { code, lang, long } = Astro.props;

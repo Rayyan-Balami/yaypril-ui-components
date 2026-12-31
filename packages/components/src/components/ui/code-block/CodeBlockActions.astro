@@ -16,7 +16,7 @@ const { class: className, ...rest } = Astro.props;
 		// Quieter than the code, until pointed at or turned on.
 		"[&_:is(a,button):not(:hover,:focus-visible,[aria-pressed=true])]:text-muted-foreground",
 		"opacity-0 transition-opacity motion-reduce:transition-none group-focus-within/code-block:opacity-100 group-hover/code-block:opacity-100 pointer-coarse:opacity-100",
-		"in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:-my-1 in-data-[slot=code-block-header]:-me-1.5 in-data-[slot=code-block-header]:ms-auto in-data-[slot=code-block-header]:bg-transparent in-data-[slot=code-block-header]:opacity-100",
+		"in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:-me-1.5 in-data-[slot=code-block-header]:ms-auto in-data-[slot=code-block-header]:bg-transparent in-data-[slot=code-block-header]:opacity-100",
 		className,
 	)}
 	{...rest}

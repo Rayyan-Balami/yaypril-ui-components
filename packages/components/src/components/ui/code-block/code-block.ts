@@ -4,7 +4,7 @@ import { createParts, wrappedButton } from "@ui-sdk/web";
 type CodeBlockOptions = {
   /** Whether a collapsible block starts open. */
   defaultExpanded?: boolean;
-  /** Fired as `expandedchange` when Show more or Show less is pressed. */
+  /** Fired as `expandedchange` when Expand or Collapse is pressed. */
   onExpandedChange?: (expanded: boolean) => void;
 };
 
@@ -36,7 +36,7 @@ function focusWhenScrolling(el: HTMLElement) {
   };
 }
 
-/** A block of code with Show more and Show less for `collapsible` content. */
+/** A block of code with Expand and Collapse for `collapsible` content. */
 const codeBlock = definePrimitive({
   name: "code-block",
   options: { defaultExpanded: "boolean", onExpandedChange: "callback" },
@@ -87,7 +87,7 @@ const codeBlock = definePrimitive({
         };
         const fit = new ResizeObserver(measure);
         fit.observe(el);
-        // Short code that started expanded keeps its size on "Show less", so it is measured here.
+        // Short code that started expanded keeps its size on "Collapse", so it is measured here.
         let was = part.store.get().expanded;
         const stop = part.store.subscribe(() => {
           const { expanded } = part.store.get();

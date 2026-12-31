@@ -151,7 +151,7 @@ test("theme toggle: a click goes to the next theme and remembers it", async () =
   await done();
 });
 
-test("code block: Show more is a disclosure", async () => {
+test("code block: Expand is a disclosure", async () => {
   const { page, demos, done } = await open("code-block");
   const block = demos
     .locator("yp-code-block:visible")
@@ -1451,7 +1451,7 @@ test("docs: the Manual tab loads the files when it is opened", async () => {
   await install.getByRole("tab", { name: "Manual" }).click();
   await install.getByText("npx astro add tailwind").waitFor();
   await files.getByText("src/components/ui/button/Button.astro").waitFor();
-  await files.getByRole("button", { name: "Show more" }).first().click();
+  await files.getByRole("button", { name: "Expand" }).first().click();
   await done();
 });
 
@@ -1497,10 +1497,10 @@ test("docs: the page follows the framework chosen in the header", async () => {
   assert.equal(links.length, 2);
   for (const link of links)
     assert.ok(existsSync(join(SITE, new URL(link).pathname)), link);
-  // Its panel was hidden when the page loaded: Show more must still find what is cut off.
+  // Its panel was hidden when the page loaded: Expand must still find what is cut off.
   const box = install.locator("yp-code-block-content").first();
   const cut = await box.evaluate((el) => el.clientHeight);
-  await install.getByRole("button", { name: "Show more" }).click();
+  await install.getByRole("button", { name: "Expand" }).click();
   await page.waitForFunction(
     ([el, was]) => el.clientHeight > was,
     [await box.elementHandle(), cut],

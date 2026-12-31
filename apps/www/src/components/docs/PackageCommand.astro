@@ -54,7 +54,7 @@ const managers = [
 			return (
 				<TabsPanel value={name} defaultSelected={name === "npm"}>
 					<CodeBlockContent lang="bash" code={command} wrap />
-					<CodeBlockActions>
+					<CodeBlockActions class="top-2.5 opacity-100">
 						<CodeBlockCopyButton value={command} label="Copy command" />
 					</CodeBlockActions>
 				</TabsPanel>

@@ -28,7 +28,7 @@ const { path, text, width } = encodeBarcode(value, format);
 	value={value}
 	format={format}
 	class={cn(
-		"inline-flex h-20 w-(--barcode-width) max-w-full flex-col gap-1 overflow-hidden rounded-xl bg-white py-2 align-top text-black",
+		"inline-flex h-20 w-(--barcode-width) max-w-full flex-col gap-1 overflow-hidden rounded-lg bg-white py-2 align-top text-black",
 		// Also in print and in a high contrast mode, which would change or drop these colours.
 		"forced-color-adjust-none [print-color-adjust:exact]",
 		className,

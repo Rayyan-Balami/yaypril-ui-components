@@ -1,7 +1,6 @@
 ---
 import type { ComponentProps } from "astro/types";
 import Button from "@/components/ui/button/Button.astro";
-import Icon from "@/components/ui/icon/Icon.astro";
 
 type Props = ComponentProps<typeof Button>;
 
@@ -17,11 +16,7 @@ const { variant = "ghost-strong", size = "xs", ...rest } = Astro.props;
 		data-slot="code-block-expand"
 		aria-expanded="false"
 	>
-		<Icon
-			name="caret-down"
-			class="transition-transform in-aria-expanded:rotate-180 motion-reduce:transition-none"
-		/>
-		<span class="in-aria-expanded:hidden">Show more</span>
-		<span class="hidden in-aria-expanded:inline">Show less</span>
+		<span class="in-aria-expanded:hidden">Expand</span>
+		<span class="hidden in-aria-expanded:inline">Collapse</span>
 	</Button>
 </yp-code-block-expand>
