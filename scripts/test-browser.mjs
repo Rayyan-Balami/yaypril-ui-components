@@ -1488,6 +1488,24 @@ test("lightbox: a dialog that moves through its items", async () => {
   await done();
 });
 
+test("tooltip: opens at once, or after its delay", async () => {
+  const { page, demos, done } = await open("tooltip");
+  const root = demos.locator("ui-tooltip");
+  assert.equal(await root.first().getAttribute("delay"), "0");
+  const tip = page.getByRole("tooltip");
+  await root.first().locator("button").hover();
+  await tip.first().waitFor({ timeout: 300 });
+  await page.mouse.move(0, 0);
+  await tip.first().waitFor({ state: "detached" });
+  // Past the moment in which the next tooltip skips its delay.
+  await page.waitForTimeout(1000);
+  await demos.locator("ui-tooltip[delay='1000'] button").hover();
+  await page.waitForTimeout(400);
+  assert.equal(await tip.count(), 0);
+  await tip.first().waitFor();
+  await done();
+});
+
 test("lightbox: the page behind stays where it was", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = lightboxGroup(page, demos).first();

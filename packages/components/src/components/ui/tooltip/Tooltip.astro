@@ -3,9 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
-	/** Milliseconds the pointer rests on the trigger before the hint opens. */
+	/** Milliseconds the pointer rests on the trigger before the hint opens. Defaults to 0. */
 	delay?: number;
-	/** Milliseconds the hint stays after the pointer leaves. */
+	/** Milliseconds the hint stays after the pointer leaves. Defaults to 0. */
 	closeDelay?: number;
 	/** Never open the hint. */
 	disabled?: boolean;
@@ -28,6 +28,7 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
+	delay = 0,
 	closeDelay,
 	disabled = false,
 	class: className,
@@ -40,6 +41,7 @@ const {
 ---
 
 <ui-tooltip
+	delay={delay}
 	close-delay={closeDelay}
 	disabled={disabled || undefined}
 	class={cn("contents", className)}
