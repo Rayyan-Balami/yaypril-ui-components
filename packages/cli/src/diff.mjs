@@ -12,9 +12,9 @@ const [[MINE]] = diff(["a"], ["b"]).filter(([, text]) => text === "a");
 const linesOf = (text) => text.replaceAll("\r\n", "\n").split("\n");
 
 /** An item's files that differ from the project's, or null when the project does not have it. */
-export function changes(item, project) {
+export function changes(item, src) {
   const files = item.files.map(({ path, content }) => {
-    const file = join(project, "src", path);
+    const file = join(src, path);
     const mine = existsSync(file) ? linesOf(readFileSync(file, "utf8")) : null;
     return { path, mine, latest: linesOf(content) };
   });

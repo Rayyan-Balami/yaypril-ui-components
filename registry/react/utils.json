@@ -1,0 +1,14 @@
+{
+  "name": "utils",
+  "registryDependencies": [],
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "files": [
+    {
+      "path": "lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge class names, letting later Tailwind classes win over earlier ones. */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ]
+}

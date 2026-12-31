@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** yaypril: set a project up with the theme, and add components to it. */
 import { readFileSync } from "node:fs";
+import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 import { addAgents } from "./agents.mjs";
 import { changes, lines } from "./diff.mjs";
@@ -11,6 +12,7 @@ import {
   addTailwind,
   assertInstalled,
   hasAlias,
+  hasReactAlias,
   hasTailwind,
   install,
   packageManager,
@@ -27,8 +29,10 @@ const HELP = `yaypril: add UI components to your project
                     and a first page when the project is still empty
   add [name...]     add components; with no name, choose from a list
                       Astro: copies the files and installs the packages they need
-                      React, Vue, Angular, Svelte, Solid: copies a prompt for your
-                      coding agent, or prints it when the agent runs this itself
+                      React: the same, one file per component; a component without a
+                      React version yet comes as a prompt, as below
+                      Vue, Angular, Svelte, Solid: copies a prompt for your coding
+                      agent, or prints it when the agent runs this itself
   diff [name...]    compare your copy with the latest; with no name, list what differs
   list              every component
   view <name...>    print a component's files, without writing anything
@@ -39,10 +43,14 @@ const HELP = `yaypril: add UI components to your project
   --registry <url or folder>  read components from somewhere else
   --help, --version`;
 
-const report = ({ added, updated, kept }) => {
-  for (const path of added) console.log(`  added    src/${path}`);
-  for (const path of updated) console.log(`  updated  src/${path}`);
-  for (const path of kept) console.log(`  kept     src/${path}`);
+/** A file of the project's source folder, as seen from the project. */
+const shown = (project, path) =>
+  relative(project, join(readProject(project).src, path)).replaceAll("\\", "/");
+
+const report = (project, { added, updated, kept }) => {
+  for (const path of added) console.log(`  added    ${shown(project, path)}`);
+  for (const path of updated) console.log(`  updated  ${shown(project, path)}`);
+  for (const path of kept) console.log(`  kept     ${shown(project, path)}`);
   if (kept.length)
     console.log(
       "Kept files differ from the registry. To replace one, add its component by name with --overwrite.",
@@ -58,12 +66,12 @@ async function fetchItems(registry, names) {
 }
 
 function copy(project, { items, packages }, overwrite = []) {
-  report(write(items, project, { overwrite }));
+  report(project, write(items, readProject(project).src, { overwrite }));
   install(project, packages);
 }
 
-function tellAgents(project, astro) {
-  const done = addAgents(project, { astro });
+function tellAgents(project) {
+  const done = addAgents(project);
   if (done === "kept")
     console.warn(
       "Note: AGENTS.md has only one of the two yaypril markers, so it was left alone.",
@@ -75,9 +83,24 @@ function tellAgents(project, astro) {
 const components = async (registry) =>
   (await index(registry)).filter((item) => item.description);
 
+/** The React versions in a registry. */
+const reactOf = (registry) => `${registry.replace(/\/$/, "")}/react`;
+const reactNames = async (registry) =>
+  new Set((await index(reactOf(registry))).map((item) => item.name));
+
 /** Which of the project's files are not the latest ones, or with names, what differs in them. */
 async function compare(project, registry, names) {
-  if (!readProject(project).astro) {
+  const { astro, react, src } = readProject(project);
+  if (react) {
+    await collect(registry, names);
+    const ready = await reactNames(registry);
+    const without = names.filter((name) => !ready.has(name));
+    if (without.length)
+      throw new Error(
+        `No React version of ${without.join(", ")} yet, so there is no copy to compare.`,
+      );
+    registry = reactOf(registry);
+  } else if (!astro) {
     if (names.some((name) => name !== "theme"))
       throw new Error(
         "Your agent rebuilt the components for this framework, so there is no copy to compare. For the theme: yaypril diff theme",
@@ -89,7 +112,7 @@ async function compare(project, registry, names) {
   if (names.length) await collect(registry, names);
   const items = await only(registry, names.length ? names : all);
   const found = items
-    .map((item) => ({ name: item.name, files: changes(item, project) }))
+    .map((item) => ({ name: item.name, files: changes(item, src) }))
     .filter(({ files }) => files);
   for (const name of names)
     if (!found.some((item) => item.name === name))
@@ -112,7 +135,9 @@ async function compare(project, registry, names) {
   for (const { name, files } of found) {
     if (!files.length) console.log(`${name} is the same as the latest.`);
     for (const { path, mine, latest } of files) {
-      console.log(`\nsrc/${path}${mine ? "" : " (you do not have this file)"}`);
+      console.log(
+        `\n${shown(project, path)}${mine ? "" : " (you do not have this file)"}`,
+      );
       if (mine) console.log(lines(mine, latest).join("\n"));
     }
   }
@@ -168,9 +193,38 @@ async function main() {
   }
   if (command === "diff") return compare(project, registry, names);
   if (command === "init") {
-    if (!readProject(project).astro) {
+    const { astro, react, installed } = readProject(project);
+    if (react) {
+      copy(project, await fetchItems(reactOf(registry), ["theme", "utils"]));
+      if (agents) tellAgents(project);
+      console.log(`
+Done. Import the styles once, where your app imports its CSS now, in place of that file:
+
+  import "@/styles/globals.css";
+
+In Next.js that is app/layout.tsx, in Vite src/main.tsx. It already imports Tailwind and the fonts.
+Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation`);
+      if (!hasReactAlias(project))
+        console.log(`
+The components import from "@/". Add it to the "compilerOptions" of your tsconfig:
+
+  "paths": { "@/*": ["${shown(project, "*") === "*" ? "./*" : "./src/*"}"] }${
+    installed.vite
+      ? `
+
+and to vite.config.ts:
+
+  resolve: { tsconfigPaths: true }`
+      : ""
+  }`);
+      console.log(
+        `\nTo add a component: ${runner(project)} yaypril@latest add button`,
+      );
+      return;
+    }
+    if (!astro) {
       copy(project, await fetchItems(registry, ["theme"]));
-      if (agents) tellAgents(project, false);
+      if (agents) tellAgents(project);
       console.log(`
 Done. Import src/styles/globals.css once, in place of any other Tailwind import.
 Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation
@@ -197,7 +251,7 @@ It gives you a prompt for your coding agent, or the agent can run it itself.`);
         "  added    src/layouts/Layout.astro\n  updated  src/pages/index.astro",
       );
     }
-    if (agents) tellAgents(project, true);
+    if (agents) tellAgents(project);
     const manager = packageManager(project);
     console.log(
       empty
@@ -215,7 +269,7 @@ It already imports Tailwind and the fonts.`,
     return;
   }
   if (command === "add") {
-    const { astro, framework } = readProject(project);
+    const { astro, react, framework } = readProject(project);
     if (!framework)
       throw new Error(
         `No framework we know in package.json. The components are for Astro, React, Vue, Angular, Svelte and Solid: ${DOCS}`,
@@ -228,6 +282,19 @@ It already imports Tailwind and the fonts.`,
       if (!names.length) return console.log("Nothing was added.");
     }
     const wanted = await fetchItems(registry, names);
+    if (react) {
+      const ready = await reactNames(registry);
+      const native = names.filter((name) => ready.has(name));
+      if (native.length)
+        copy(
+          project,
+          await fetchItems(reactOf(registry), native),
+          overwrite ? native : [],
+        );
+      names.splice(0, Infinity, ...names.filter((name) => !ready.has(name)));
+      if (!names.length) return;
+      console.log(`No React version of ${names.join(", ")} yet.`);
+    }
     if (!astro) {
       const helper = wanted.items.find(
         (item) => names.includes(item.name) && !item.description,

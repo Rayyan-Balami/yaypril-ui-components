@@ -4,6 +4,7 @@ import {
   type ButtonProps as ButtonPrimitiveProps,
 } from "@ui-sdk/react/button";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/ui/utils";
 import {
   type ButtonSize,
   type ButtonVariant,
@@ -35,15 +36,14 @@ function ButtonContent({ children }: { children: ReactNode }) {
 }
 
 /** A button. It is pending while the promise its `onClick` returns runs. For a link, pass an `<a>` to `render`. */
-export function Button({
+function Button({
   variant = "default",
   size = "default",
   className,
   children,
   ...props
 }: ButtonProps) {
-  const classes = (own?: string) =>
-    buttonVariants({ variant, size, class: own });
+  const classes = (own?: string) => cn(buttonVariants({ variant, size }), own);
   return (
     <ButtonPrimitive
       {...props}
@@ -65,4 +65,4 @@ export function Button({
   );
 }
 
-export { buttonVariants };
+export { Button, buttonVariants };

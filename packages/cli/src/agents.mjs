@@ -1,40 +1,58 @@
 /** Telling a coding agent, in the project's AGENTS.md, how to work with the components. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { DOCS, INDEX } from "./links.mjs";
-import { runner } from "./project.mjs";
+import { readProject, runner } from "./project.mjs";
 
 const START = "<!-- yaypril:start -->";
 const END = "<!-- yaypril:end -->";
 
 /** What an agent should know. Links rather than copies, so it does not go out of date. */
-function guide(dir, astro) {
+function guide(dir) {
   const run = `${runner(dir)} yaypril@latest`;
-  const lines = astro
+  const { astro, react, src } = readProject(dir);
+  const at = src === resolve(dir) ? "" : "src/";
+  const lines = react
     ? [
-        "The components in `src/components/ui` were copied in, so they are this project's own code.",
+        `The components in \`${at}components/ui\` were copied in, so they are this project's own code. They are used like shadcn/ui, and are built on UI SDK (\`@ui-sdk/react\`).`,
         "",
-        `- Before you build a piece of interface, look in \`src/components/ui\`, then in the list of components: ${INDEX}`,
-        `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
+        `- Before you build a piece of interface, look in \`${at}components/ui\`, then in the list of components: ${INDEX}`,
+        `- Add one with \`${run} add <name>\`. It copies one file, or prints steps to follow when the component has no React version yet. It keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
         `- Read a component's page before you use it: ${DOCS}/<name>.md`,
-        '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
-        "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
-      ]
-    : [
-        "This project has the yaypril/ui theme. Its components are rebuilt here as this framework's own code.",
+        '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',
+        `- The app imports \`${at}styles/globals.css\`, once. It already imports Tailwind CSS.`,
         "",
-        `- Before you build a piece of interface, look at the components this project has, then in the list: ${INDEX}`,
-        `- To add one, run \`${run} add <name>\` and follow the steps it prints.`,
-        `- Read a component's page before you use it: ${DOCS}/<name>.md`,
-        "- `src/styles/globals.css` is imported once. It already imports Tailwind CSS.",
-      ];
+        "What differs from shadcn/ui:",
+        "",
+        '- There is no `asChild`. Pass the element to `render`: `<Button render={<a href="/home" />}>Home</Button>`.',
+        "- A button whose `onClick` returns a promise shows a spinner and ignores clicks until it settles. Do not add loading state for that.",
+      ]
+    : astro
+      ? [
+          "The components in `src/components/ui` were copied in, so they are this project's own code.",
+          "",
+          `- Before you build a piece of interface, look in \`src/components/ui\`, then in the list of components: ${INDEX}`,
+          `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
+          `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
+          `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+          '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
+          "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
+        ]
+      : [
+          "This project has the yaypril/ui theme. Its components are rebuilt here as this framework's own code.",
+          "",
+          `- Before you build a piece of interface, look at the components this project has, then in the list: ${INDEX}`,
+          `- To add one, run \`${run} add <name>\` and follow the steps it prints.`,
+          `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+          "- `src/styles/globals.css` is imported once. It already imports Tailwind CSS.",
+        ];
   return [
     START,
     "## UI components: yaypril/ui",
     "",
     ...lines,
-    "- Use the theme's colours, such as `bg-card`, `text-muted-foreground` and `border-border`, not fixed ones. They are in `src/styles/theme.css`, and change with the class `dark` on the `html` element.",
+    `- Use the theme's colours, such as \`bg-card\`, \`text-muted-foreground\` and \`border-border\`, not fixed ones. They are in \`${at}styles/theme.css\`, and change with the class \`dark\` on the \`html\` element.`,
     END,
   ].join("\n");
 }
@@ -43,9 +61,9 @@ function guide(dir, astro) {
  * Add the guide to AGENTS.md, or bring the one there up to date. Only what is between the two
  * markers is ever touched. Returns what was done, or null when nothing had to be.
  */
-export function addAgents(dir, { astro }) {
+export function addAgents(dir) {
   const file = join(dir, "AGENTS.md");
-  const text = guide(dir, astro);
+  const text = guide(dir);
   if (!existsSync(file)) {
     writeFileSync(file, `${text}\n`);
     return "added";

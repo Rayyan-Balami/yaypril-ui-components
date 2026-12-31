@@ -57,23 +57,27 @@ test("an unknown name is refused", async () => {
 test("a path outside src is refused before anything is written", () => {
   const dir = temp();
   assert.throws(
-    () => write([item("ok.txt"), item("../escape.txt")], dir),
-    /outside src/,
+    () => write([item("ok.txt"), item("../escape.txt")], join(dir, "src")),
+    /outside .*src/,
   );
   assert.ok(!existsSync(join(dir, "src/ok.txt")));
 });
 
 test("a changed file is kept unless overwrite is set", () => {
   const dir = temp();
-  assert.deepEqual(write([item("a.txt", "one")], dir).added, ["a.txt"]);
-  assert.deepEqual(write([item("a.txt", "one")], dir), {
+  assert.deepEqual(write([item("a.txt", "one")], join(dir, "src")).added, [
+    "a.txt",
+  ]);
+  assert.deepEqual(write([item("a.txt", "one")], join(dir, "src")), {
     added: [],
     updated: [],
     kept: [],
   });
-  assert.deepEqual(write([item("a.txt", "two")], dir).kept, ["a.txt"]);
+  assert.deepEqual(write([item("a.txt", "two")], join(dir, "src")).kept, [
+    "a.txt",
+  ]);
   assert.equal(readFileSync(join(dir, "src/a.txt"), "utf8"), "one");
-  write([item("a.txt", "two")], dir, { overwrite: ["a"] });
+  write([item("a.txt", "two")], join(dir, "src"), { overwrite: ["a"] });
   assert.equal(readFileSync(join(dir, "src/a.txt"), "utf8"), "two");
 });
 
@@ -118,6 +122,41 @@ test("without a framework, init copies the theme and add says what is missing", 
   assert.equal(add.status, 1);
   assert.match(add.stderr, /No framework we know/);
   assert.ok(!existsSync(join(dir, "src/components")));
+});
+
+test("React gets one file per component, in src/ or beside app/", async () => {
+  const dependencies = {
+    react: "19.0.0",
+    ...packagesOf(await collect(join(registry, "react"), ["button"])),
+  };
+  for (const at of ["src", "."]) {
+    const dir = temp();
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+    mkdirSync(join(dir, at), { recursive: true });
+    const run = (...args) =>
+      spawnSync(process.execPath, [CLI, ...args, "--registry", registry], {
+        cwd: dir,
+        encoding: "utf8",
+      });
+    const init = run("init");
+    assert.equal(init.status, 0, init.stderr);
+    assert.match(init.stdout, /"@\/\*"/);
+    assert.match(readFileSync(join(dir, "AGENTS.md"), "utf8"), /asChild/);
+    const add = run("add", "button");
+    assert.equal(add.status, 0, add.stderr);
+    const file = join(dir, at, "components/ui/button.tsx");
+    const button = readFileSync(file, "utf8");
+    assert.match(button, /export \{ Button, buttonVariants \}/);
+    assert.doesNotMatch(button, /\.\/variants|lib\/ui/);
+    assert.ok(existsSync(join(dir, at, "lib/utils.ts")));
+    assert.equal(existsSync(join(dir, "src")), at === "src");
+    assert.match(run("diff", "button").stdout, /same as the latest/);
+    assert.match(run("diff", "card").stderr, /No React version of card/);
+    writeFileSync(file, "mine");
+    assert.match(run("add", "button").stdout, /kept +(src\/)?components/);
+    run("add", "button", "--overwrite");
+    assert.equal(readFileSync(file, "utf8"), button);
+  }
 });
 
 test("the framework is read from package.json", () => {
@@ -173,23 +212,27 @@ test("only our part of AGENTS.md is ever changed", () => {
   const read = () => readFileSync(file, "utf8");
   writeFileSync(join(dir, "pnpm-lock.yaml"), "");
   writeFileSync(file, "# Mine\n");
-  assert.equal(addAgents(dir, { astro: true }), "updated");
+  writeFileSync(
+    join(dir, "package.json"),
+    '{ "dependencies": { "astro": "7.0.0" } }',
+  );
+  assert.equal(addAgents(dir), "updated");
   const first = read();
   assert.ok(first.startsWith("# Mine\n\n<!-- yaypril:start -->"));
   assert.match(first, /pnpm dlx yaypril@latest add/);
-  assert.equal(addAgents(dir, { astro: true }), null);
+  assert.equal(addAgents(dir), null);
 
   // An old guide is replaced where it stands, and what is around it stays.
   writeFileSync(
     file,
     `${first.replace("## UI components", "## Old")}\n## More of mine\n`,
   );
-  assert.equal(addAgents(dir, { astro: true }), "updated");
+  assert.equal(addAgents(dir), "updated");
   assert.equal(read(), `${first}\n## More of mine\n`);
 
   const broken = "# Mine\n<!-- yaypril:start -->\n";
   writeFileSync(file, broken);
-  assert.equal(addAgents(dir, { astro: true }), "kept");
+  assert.equal(addAgents(dir), "kept");
   assert.equal(read(), broken);
 });
 
@@ -219,9 +262,9 @@ test("the first page is the one in the docs", () => {
 test("diff finds what differs, and in which direction", () => {
   const dir = temp();
   const latest = item("a.txt", "1\n2\n3\n4\n5\n6\n7\nnew\n");
-  assert.equal(changes(latest, dir), null);
-  write([item("a.txt", "1\n2\n3\n4\n5\n6\n7\nmine\n")], dir);
-  const [file] = changes(latest, dir);
+  assert.equal(changes(latest, join(dir, "src")), null);
+  write([item("a.txt", "1\n2\n3\n4\n5\n6\n7\nmine\n")], join(dir, "src"));
+  const [file] = changes(latest, join(dir, "src"));
   assert.deepEqual(
     lines(file.mine, file.latest).map(stripVTControlCharacters),
     ["  ...", "  5", "  6", "  7", "- mine", "+ new", "  "],
@@ -231,7 +274,7 @@ test("diff finds what differs, and in which direction", () => {
     join(dir, "src/a.txt"),
     latest.files[0].content.replaceAll("\n", "\r\n"),
   );
-  assert.deepEqual(changes(latest, dir), []);
+  assert.deepEqual(changes(latest, join(dir, "src")), []);
 });
 
 test("components are chosen from the list with the keyboard", () => {
@@ -269,8 +312,10 @@ test("overwriting one item leaves what it builds on alone", () => {
     item("theme.css", text, "theme"),
     item("button.astro", text, "button"),
   ];
-  write(items("one"), dir);
-  const result = write(items("two"), dir, { overwrite: ["button"] });
+  write(items("one"), join(dir, "src"));
+  const result = write(items("two"), join(dir, "src"), {
+    overwrite: ["button"],
+  });
   assert.deepEqual(result.updated, ["button.astro"]);
   assert.deepEqual(result.kept, ["theme.css"]);
   assert.equal(readFileSync(join(dir, "src/theme.css"), "utf8"), "one");

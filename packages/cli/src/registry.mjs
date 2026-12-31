@@ -75,17 +75,16 @@ export function packagesOf(items) {
 }
 
 /**
- * Copy the items' files into `<project>/src`. A file that is already there and differs is
+ * Copy the items' files into the project's source folder. A file that is already there and differs is
  * kept, unless it belongs to an item named in `overwrite`: what that item builds on, such as
  * the theme, stays yours. Every path is checked before anything is written.
  */
-export function write(items, project, { overwrite = [] } = {}) {
-  const src = resolve(project, "src");
+export function write(items, src, { overwrite = [] } = {}) {
   const files = items.flatMap((item) =>
     item.files.map(({ path, content }) => {
       const target = resolve(src, path);
       if (!target.startsWith(src + sep))
-        throw new Error(`"${path}" would be written outside src/`);
+        throw new Error(`"${path}" would be written outside ${src}`);
       return { path, content, target, replace: overwrite.includes(item.name) };
     }),
   );

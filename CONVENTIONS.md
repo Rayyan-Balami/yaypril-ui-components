@@ -32,7 +32,7 @@ packages/components/src/components/ui/<name>/
 
 The kit is not installed as a package: the `yaypril` command copies a folder into the user's `src/`, so `@/components/ui/…` is the path both here and there.
 
-- The React version is built on `@ui-sdk/react` and takes its classes from the same `variants.ts`. It looks and behaves like the Astro one, and follows the SDK where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link. Its icons come from `@remixicon/react`. The registry leaves it out for now.
+- The React version is built on `@ui-sdk/react` and takes its classes from the same `variants.ts`. It looks and behaves like the Astro one, and follows the SDK where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link. Its icons come from `@remixicon/react`. `pnpm registry` joins it with `variants.ts` into the one file React users get, `registry/react/<name>.json`, so `variants.ts` holds styling only and says `class` where React gets `className`.
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
 - `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.

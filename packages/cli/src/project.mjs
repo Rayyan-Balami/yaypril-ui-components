@@ -53,8 +53,23 @@ export function readProject(dir) {
   const framework = FRAMEWORKS.find(({ packages }) =>
     packages.some((name) => installed[name]),
   );
-  return { installed, framework, astro: framework?.id === "astro" };
+  // Next.js can keep its code in the project's own folder. Everything else uses src/.
+  const inRoot = framework?.id === "react" && !existsSync(join(dir, "src"));
+  return {
+    installed,
+    framework,
+    astro: framework?.id === "astro",
+    react: framework?.id === "react",
+    src: inRoot ? resolve(dir) : resolve(dir, "src"),
+  };
 }
+
+/** Whether a React project's TypeScript config has the `@/*` alias. Vite keeps it in either file. */
+export const hasReactAlias = (dir) =>
+  ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((name) => {
+    const file = join(dir, name);
+    return existsSync(file) && readFileSync(file, "utf8").includes('"@/*"');
+  });
 
 /** Fail unless the project's packages are installed, so Astro's own command can run. */
 export function assertInstalled(dir) {

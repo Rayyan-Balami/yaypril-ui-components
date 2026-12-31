@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Buttons in every size and variant, with icons and a loading state.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@remixicon/react": "^4.9.0",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "theme",
+      "registryDependencies": [],
+      "dependencies": {
+        "@fontsource-variable/geist": "^5.3.1",
+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "tailwindcss": "^4.3.5"
+      }
+    },
+    {
+      "name": "utils",
+      "registryDependencies": [],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.3"
+      }
+    }
+  ]
+}
