@@ -20,6 +20,7 @@ import {
   sdk,
 } from "./registry";
 import { CLI, SITE_URL } from "./site";
+import { colours, themeFile } from "./theme";
 
 /** The kits a page is written out for. A component has a page of its own for React. */
 export const markdownKits = (page: Page): Kit[] =>
@@ -95,6 +96,12 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
       )
       .join("\n"),
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),
+  ThemeColours: () =>
+    table(
+      ["Token", "Text on it", "What it is for"],
+      colours.map(({ name, text, use }) => [name, text ?? "", use]),
+    ),
+  ThemeFile: () => fence("css", themeFile),
   ClassName: (_, kit) => (kit === "react" ? "`className`" : "`class`"),
   PropsTable(tag, kit) {
     const name = attribute(tag, "component");

@@ -49,6 +49,7 @@ const SAMPLES = {
   "/docs/hooks/": "sidebar",
   "/docs/installation/": "card",
   "/docs/shadcn-ui/": "select",
+  "/docs/theming/": "calendar",
 };
 /** As many lines of code as fit in the window. */
 const LINES = 14;

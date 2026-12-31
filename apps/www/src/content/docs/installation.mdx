@@ -33,19 +33,9 @@ It copies the theme and installs what it needs. In Astro it also sets up Tailwin
 
 In a monorepo, run it in the app's folder: sharing one copy from a separate UI package is not supported yet.
 
-## Smoother corners
+## Make it yours
 
-Corners are plain round ones. For the smoother kind known from iOS, called squircles, add this to your own stylesheet, after the import of `globals.css`:
-
-```css
-@layer base {
-  [class*="rounded"] {
-    corner-shape: superellipse(1.25);
-  }
-}
-```
-
-A higher number is squarer: `1` is a plain round corner and `2` is a full squircle. To keep one element round, give it the class `[corner-shape:round]`. A browser that does not know `corner-shape` shows round corners.
+Colours, corners, fonts and dark mode are all in one file. See [Theming](/docs/theming).
 
 ## If it does not look right
 

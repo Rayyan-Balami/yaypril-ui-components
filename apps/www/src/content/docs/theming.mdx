@@ -1,0 +1,120 @@
+---
+title: Theming
+description: Change the colours, corners and fonts of every component in one file, for light and dark.
+search: "Theming: Colours, Dark Mode, Radius and Fonts"
+group: Getting started
+order: 3
+---
+
+Every component takes its look from one file, `theme.css`. `init` copies it into `src/styles`, or `styles` in a React project without a `src` folder. It is yours: change it there, and no command replaces your changes.
+
+## Colours
+
+A colour is a token with a name that says what it is for. Its value is in `:root` for light, and in `.dark` for dark:
+
+```css
+:root {
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.181 0 0);
+}
+```
+
+Each token is also a Tailwind class. The plain name is the surface, and `-foreground` is the text on it, so the two go together: `bg-primary text-primary-foreground`. The page itself is `bg-background text-foreground`. Use them in your own markup too, and it changes with the theme.
+
+<ThemeColours />
+
+The last four are our own. The others have the names they have in shadcn/ui.
+
+## Use a shadcn/ui theme
+
+A theme made for shadcn/ui works here. Copy its values over the ones with the same name in `:root` and `.dark`, and keep the rest of the file. Then set our four to match, as that theme does not have them.
+
+## Dark mode
+
+The page is dark when the `html` element has the class `dark`, and light without it. [Theme toggle](/docs/components/theme-toggle) sets it for you. For a style of your own in dark only, use `dark:`, as in `dark:bg-card`.
+
+## Corners
+
+`--radius` sets every corner. `rounded-lg` is that size, and the others are worked out from it, so one number makes everything rounder or squarer:
+
+```css
+:root {
+  --radius: 0.5rem;
+}
+```
+
+<Table head={["Class", "Size", "Used for"]} rows={[
+  ["rounded-sm", "0.6 × radius", "Keys and small marks"],
+  ["rounded-md", "0.8 × radius", "Rows in a menu, tabs, tooltips"],
+  ["rounded-lg", "radius", "Buttons, fields, popups"],
+  ["rounded-xl", "1.4 × radius", "Cards, dialogs, alerts, code blocks"],
+  ["rounded-2xl", "1.8 × radius", "Toasts"],
+  ["rounded-4xl", "2.6 × radius", "Badges"]
+]} />
+
+### Smoother corners
+
+Corners are plain round ones. For the smoother kind known from iOS, called squircles, add this to the end of `theme.css`. It applies to everything with a `rounded` class:
+
+```css
+/* Squircle on everything with a rounded class. */
+@layer base {
+  @supports (corner-shape: superellipse(1.25)) {
+    [class*="rounded"] {
+      corner-shape: superellipse(1.25);
+    }
+  }
+}
+
+/* Opts an element out of the squircle. */
+@utility no-squircle {
+  corner-shape: round;
+}
+```
+
+To opt an element out, such as an avatar, give it the class `no-squircle`. A higher number is squarer: `1` is a plain round corner and `2` is a full squircle. A browser that does not know `corner-shape` shows round corners.
+
+## Fonts
+
+The theme uses Geist, and JetBrains Mono for code. To use others, install them, then change the two imports at the top of `theme.css` and these two lines:
+
+```css
+:root {
+  --ui-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: "Fira Code Variable", ui-monospace, monospace;
+}
+```
+
+## Add a colour
+
+Give it a value in `:root` and in `.dark`, then name it in `@theme inline` so Tailwind makes the classes:
+
+```css
+:root {
+  --warning: oklch(0.84 0.16 84);
+  --warning-foreground: oklch(0.28 0.07 46);
+}
+
+.dark {
+  --warning: oklch(0.41 0.11 46);
+  --warning-foreground: oklch(0.99 0.02 95);
+}
+
+@theme inline {
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+}
+```
+
+Now `bg-warning` and `text-warning-foreground` work anywhere.
+
+## The whole file
+
+This is the theme as `init` copies it. To see what you have changed since, run `diff theme`.
+
+<ThemeFile />

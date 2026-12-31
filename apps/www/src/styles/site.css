@@ -137,6 +137,10 @@
   padding: 0.625rem 1rem 0.625rem 0;
   vertical-align: top;
 }
+/* Rows with a colour in them are centred on it. */
+.docs-table.docs-swatches td {
+  vertical-align: middle;
+}
 /* A chip that wraps stays one box. */
 .docs-table .docs-chip {
   display: inline-block;

@@ -3,7 +3,7 @@ title: Compared with shadcn/ui
 description: What is the same as in shadcn/ui, what is different and why, and when to choose each one.
 search: A shadcn/ui Alternative for Astro, React and Vue
 group: Getting started
-order: 6
+order: 7
 ---
 
 Both put the source of a component in your project, where you can change it. If you know [shadcn/ui](https://ui.shadcn.com), you know most of yaypril/ui. The main difference is where it works: shadcn/ui is written in React, and yaypril/ui is made for Astro and React, with a prompt for other frameworks.
@@ -32,7 +32,7 @@ This was checked in December 2026. If something has changed, [tell us](https://g
 ## What is the same
 
 - **Files.** In React a component is one file, `components/ui/button.tsx`, with `lib/utils.ts` and `hooks/` beside it. You import it the same way.
-- **Theme.** Every colour has the same name, such as `--primary` and `--muted-foreground`, so a theme made for one is a good start for the other.
+- **Theme.** Every colour has the same name, such as `--primary` and `--muted-foreground`, so [a theme made for shadcn/ui](/docs/theming#use-a-shadcnui-theme) works here.
 - **Sizes.** Text, icons, buttons, fields, cards and tables have the same sizes and spacing, except for [the few below](#sizes).
 - **Classes.** `cn`, `buttonVariants` and `data-slot` work the same way. An icon takes the size of what holds it, unless you give it its own `size-*`.
 

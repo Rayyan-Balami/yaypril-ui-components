@@ -39,7 +39,7 @@
     },
     {
       "path": "components/ui/code-block/CodeBlockHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-code-block-header\n\tdata-slot=\"code-block-header\"\n\tclass={cn(\n\t\t\"flex min-h-12 items-center gap-2 px-4 py-2.5 text-muted-foreground group-data-[size=sm]/code-block:min-h-11 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-2\",\n\t\t// Tabs are taller than a title, so they need less room under them.\n\t\t\"has-data-[slot=tabs-list]:min-h-0 has-data-[slot=tabs-list]:pb-1\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-code-block-header>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-code-block-header\n\tdata-slot=\"code-block-header\"\n\tclass={cn(\n\t\t\"flex items-center gap-2 min-h-11 px-4 py-2.5 text-muted-foreground group-data-[size=sm]/code-block:min-h-10 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-2\",\n\t\t// Tabs are taller than a title, so they need less room under them.\n\t\t\"has-data-[slot=tabs-list]:min-h-0 has-data-[slot=tabs-list]:pb-1\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-code-block-header>\n"
     },
     {
       "path": "components/ui/code-block/CodeBlockLine.astro",
