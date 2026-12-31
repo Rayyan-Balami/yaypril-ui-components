@@ -25,7 +25,7 @@ type Props = HTMLAttributes<"div"> & {
 	zoom?: boolean;
 	/** Close when clicking the empty space around the content. A drag that ends there does not count. Defaults to true. When false, only Esc and the close button close it. */
 	closeOnOutsidePress?: boolean;
-	/** Whether the thumbnail sidebar is open when the lightbox opens. Only on a wide screen: on a small one it would cover the content, so it always starts closed. Defaults to false. */
+	/** Whether the thumbnail sidebar is open when the lightbox opens. On a small screen it lies over the content, and a tap beside it closes it. Defaults to false. */
 	defaultSidebarOpen?: boolean;
 	/** Whether there is a thumbnail sidebar, opened from the counter. When false, the counter is plain text and nothing is rendered for the sidebar. Defaults to true. */
 	sidebar?: boolean;

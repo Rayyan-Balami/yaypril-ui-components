@@ -1488,6 +1488,23 @@ test("lightbox: a dialog that moves through its items", async () => {
   await done();
 });
 
+test("lightbox: on a phone the thumbnails start open too, until one is picked", async () => {
+  const { page, demos, done } = await open("lightbox", {
+    viewport: { width: 390, height: 844 },
+  });
+  const group = page
+    .locator('yp-lightbox[default-sidebar-open="true"]')
+    .and(lightboxGroup(page, demos))
+    .first();
+  const sidebar = group.locator("yp-lightbox-sidebar");
+  await group.locator("yp-lightbox-trigger button").first().click();
+  await sidebar.and(page.locator("[data-open]")).waitFor();
+  await sidebar.locator("button").nth(1).click();
+  await sidebar.and(page.locator("[inert]")).waitFor({ state: "attached" });
+  assert.match(await group.locator("yp-lightbox-count").innerText(), /^2 /);
+  await done();
+});
+
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = lightboxGroup(page, demos).first();
