@@ -227,7 +227,7 @@ const style = `<style>
   @font-face { font-family: Geist; font-weight: 100 900; src: url(data:font/woff2;base64,${font}) }
   @font-face { font-family: Mono; font-weight: 100 800; src: url(data:font/woff2;base64,${mono}) }
   * { box-sizing: border-box; margin: 0 }
-  body { --background: oklch(0.182 0 0); position: relative; width: 1200px; height: 630px; overflow: hidden;
+  body { --background: oklch(0.145 0 0); position: relative; width: 1200px; height: 630px; overflow: hidden;
     color: oklch(0.985 0 0); background: var(--background);
     font: 600 34px/1 Geist; letter-spacing: -0.025em; -webkit-font-smoothing: antialiased }
   .dots { position: absolute; inset: 0; background: oklch(1 0 0 / 11%); mask: url(data:image/svg+xml;base64,${dots}) }
