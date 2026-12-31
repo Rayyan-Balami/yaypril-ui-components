@@ -1,9 +1,9 @@
-import { RiLoader4Line } from "@remixicon/react";
 import {
   Button as ButtonPrimitive,
   type ButtonProps as ButtonPrimitiveProps,
 } from "@ui-sdk/react/button";
 import type { ReactNode } from "react";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
   type ButtonSize,
@@ -12,6 +12,8 @@ import {
 } from "./variants";
 
 type ButtonProps = ButtonPrimitiveProps & {
+  className?: string;
+  children?: ReactNode;
   /** Visual style. Defaults to "default". */
   variant?: ButtonVariant;
   /** Height and padding. Defaults to "default". */
@@ -26,8 +28,8 @@ function ButtonContent({ children }: { children: ReactNode }) {
         {children}
       </span>
       <span className="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
-        <RiLoader4Line
-          aria-hidden="true"
+        <Icon
+          name="spinner"
           className="animate-spin motion-reduce:animate-none"
         />
       </span>
@@ -43,24 +45,14 @@ function Button({
   children,
   ...props
 }: ButtonProps) {
-  const classes = (own?: string) => cn(buttonVariants({ variant, size }), own);
   return (
     <ButtonPrimitive
       {...props}
       data-variant={variant}
       data-size={size}
-      // A function only when it was given one: a server component cannot pass functions on.
-      className={
-        typeof className === "function"
-          ? (state) => classes(className(state))
-          : classes(className)
-      }
+      className={cn(buttonVariants({ variant, size }), className)}
     >
-      {typeof children === "function" ? (
-        (state) => <ButtonContent>{children(state)}</ButtonContent>
-      ) : (
-        <ButtonContent>{children}</ButtonContent>
-      )}
+      <ButtonContent>{children}</ButtonContent>
     </ButtonPrimitive>
   );
 }

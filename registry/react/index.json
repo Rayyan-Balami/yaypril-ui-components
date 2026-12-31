@@ -1,16 +1,41 @@
 {
   "items": [
     {
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Collapsible sections that show and hide their content, such as an FAQ.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "button",
       "title": "Button",
       "description": "Buttons in every size and variant, with icons and a loading state.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "description": "Draws a named SVG icon inline, sized and coloured like the text around it.",
       "registryDependencies": [
         "theme",
         "utils"
       ],
       "dependencies": {
-        "@remixicon/react": "^4.9.0",
-        "@ui-sdk/react": "0.1.0-beta.26"
+        "@remixicon/react": "^4.9.0"
       }
     },
     {

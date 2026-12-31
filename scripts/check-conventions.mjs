@@ -125,7 +125,7 @@ for (const path of walk(UI)) {
 
   // ---------- Styling: icons only through <Icon>. A code draws its value, which is not an icon
   if (!["icon", "qr-code", "barcode"].includes(folder))
-    for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]/g))
+    for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]|"@remixicon\/react"/g))
       report(path, m.index, text, "Styling: draw icons with <Icon name=…>");
 
   // ---------- DOM contract: variant and size are on the element. One that renders a Button hands them on
@@ -155,6 +155,32 @@ for (const path of walk(UI)) {
   if (path.endsWith(".astro")) checkAstro(path, text);
   if (path.endsWith(".ts")) checkTs(path, text);
 }
+
+// ---------- React draws the same icons as Astro, under the same names
+const iconsOf = (text) =>
+  [...text.matchAll(/^ {2}"?([\w-]+)"?(?:: (\w+))?,$/gm)].map(
+    ([, name, drawing = name]) => [name, drawing],
+  );
+const registry = readFileSync(join(UI, "icon/registry.ts"), "utf8");
+const reactIcons = readFileSync(join(UI, "icon/index.tsx"), "utf8");
+const drawnInReact = new Map(iconsOf(reactIcons));
+// arrow-down-s-line.svg is RiArrowDownSLine there.
+const files = new Map(
+  [...registry.matchAll(/^import (\w+) from ".*\/([\w-]+)\.svg\?raw"/gm)].map(
+    ([, drawing, file]) => [
+      drawing,
+      `Ri${file.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`,
+    ],
+  ),
+);
+for (const [name, drawing] of iconsOf(registry))
+  if (files.has(drawing) && drawnInReact.get(name) !== files.get(drawing))
+    report(
+      join(UI, "icon/index.tsx"),
+      -1,
+      reactIcons,
+      `Styling: "${name}" must draw ${files.get(drawing)}, as in registry.ts`,
+    );
 
 // ---------- Every <yp-…> tag is registered, or it never becomes a part of its component
 const registered = new Set();

@@ -1,6 +1,6 @@
 /** Telling a coding agent, in the project's AGENTS.md, how to work with the components. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { DOCS, INDEX } from "./links.mjs";
 import { readProject, runner } from "./project.mjs";
 
@@ -10,8 +10,7 @@ const END = "<!-- yaypril:end -->";
 /** What an agent should know. Links rather than copies, so it does not go out of date. */
 function guide(dir) {
   const run = `${runner(dir)} yaypril@latest`;
-  const { astro, react, src } = readProject(dir);
-  const at = src === resolve(dir) ? "" : "src/";
+  const { astro, react, at } = readProject(dir);
   const lines = react
     ? [
         `The components in \`${at}components/ui\` were copied in, so they are this project's own code. They are used like shadcn/ui, and are built on UI SDK (\`@ui-sdk/react\`).`,
@@ -25,7 +24,9 @@ function guide(dir) {
         "",
         "What differs from shadcn/ui:",
         "",
+        '- Icons are `<Icon name="check" />` from `@/components/ui/icon`, not imports from an icon library. Add a missing one to the list in that file.',
         '- There is no `asChild`. Pass the element to `render`: `<Button render={<a href="/home" />}>Home</Button>`.',
+        "- An accordion has `AccordionPanel` for `AccordionContent`, and its trigger goes inside an `AccordionHeader`. It has no `type`: add `multiple` to keep several items open. `value` and `defaultValue` are always arrays.",
         "- A button whose `onClick` returns a promise shows a spinner and ignores clicks until it settles. Do not add loading state for that.",
       ]
     : astro

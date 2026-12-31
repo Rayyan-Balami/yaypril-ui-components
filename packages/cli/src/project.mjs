@@ -54,13 +54,15 @@ export function readProject(dir) {
     packages.some((name) => installed[name]),
   );
   // Next.js can keep its code in the project's own folder. Everything else uses src/.
-  const inRoot = framework?.id === "react" && !existsSync(join(dir, "src"));
+  const react = framework?.id === "react";
+  const at = react && !existsSync(join(dir, "src")) ? "" : "src/";
   return {
     installed,
     framework,
     astro: framework?.id === "astro",
-    react: framework?.id === "react",
-    src: inRoot ? resolve(dir) : resolve(dir, "src"),
+    react,
+    at,
+    src: resolve(dir, at),
   };
 }
 

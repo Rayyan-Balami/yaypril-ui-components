@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /** yaypril: set a project up with the theme, and add components to it. */
 import { readFileSync } from "node:fs";
-import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 import { addAgents } from "./agents.mjs";
 import { changes, lines } from "./diff.mjs";
@@ -43,14 +42,10 @@ const HELP = `yaypril: add UI components to your project
   --registry <url or folder>  read components from somewhere else
   --help, --version`;
 
-/** A file of the project's source folder, as seen from the project. */
-const shown = (project, path) =>
-  relative(project, join(readProject(project).src, path)).replaceAll("\\", "/");
-
-const report = (project, { added, updated, kept }) => {
-  for (const path of added) console.log(`  added    ${shown(project, path)}`);
-  for (const path of updated) console.log(`  updated  ${shown(project, path)}`);
-  for (const path of kept) console.log(`  kept     ${shown(project, path)}`);
+const report = (at, { added, updated, kept }) => {
+  for (const path of added) console.log(`  added    ${at}${path}`);
+  for (const path of updated) console.log(`  updated  ${at}${path}`);
+  for (const path of kept) console.log(`  kept     ${at}${path}`);
   if (kept.length)
     console.log(
       "Kept files differ from the registry. To replace one, add its component by name with --overwrite.",
@@ -66,7 +61,8 @@ async function fetchItems(registry, names) {
 }
 
 function copy(project, { items, packages }, overwrite = []) {
-  report(project, write(items, readProject(project).src, { overwrite }));
+  const { at, src } = readProject(project);
+  report(at, write(items, src, { overwrite }));
   install(project, packages);
 }
 
@@ -90,7 +86,7 @@ const reactNames = async (registry) =>
 
 /** Which of the project's files are not the latest ones, or with names, what differs in them. */
 async function compare(project, registry, names) {
-  const { astro, react, src } = readProject(project);
+  const { astro, react, at, src } = readProject(project);
   if (react) {
     await collect(registry, names);
     const ready = await reactNames(registry);
@@ -136,7 +132,7 @@ async function compare(project, registry, names) {
     if (!files.length) console.log(`${name} is the same as the latest.`);
     for (const { path, mine, latest } of files) {
       console.log(
-        `\n${shown(project, path)}${mine ? "" : " (you do not have this file)"}`,
+        `\n${at}${path}${mine ? "" : " (you do not have this file)"}`,
       );
       if (mine) console.log(lines(mine, latest).join("\n"));
     }
@@ -193,7 +189,7 @@ async function main() {
   }
   if (command === "diff") return compare(project, registry, names);
   if (command === "init") {
-    const { astro, react, installed } = readProject(project);
+    const { astro, react, at, installed } = readProject(project);
     if (react) {
       copy(project, await fetchItems(reactOf(registry), ["theme", "utils"]));
       if (agents) tellAgents(project);
@@ -208,7 +204,7 @@ Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/ins
         console.log(`
 The components import from "@/". Add it to the "compilerOptions" of your tsconfig:
 
-  "paths": { "@/*": ["${shown(project, "*") === "*" ? "./*" : "./src/*"}"] }${
+  "paths": { "@/*": ["./${at}*"] }${
     installed.vite
       ? `
 
@@ -282,6 +278,8 @@ It already imports Tailwind and the fonts.`,
       if (!names.length) return console.log("Nothing was added.");
     }
     const wanted = await fetchItems(registry, names);
+    // Outside Astro, an agent builds what has no version of its own.
+    let ported = names;
     if (react) {
       const ready = await reactNames(registry);
       const native = names.filter((name) => ready.has(name));
@@ -291,26 +289,26 @@ It already imports Tailwind and the fonts.`,
           await fetchItems(reactOf(registry), native),
           overwrite ? native : [],
         );
-      names.splice(0, Infinity, ...names.filter((name) => !ready.has(name)));
-      if (!names.length) return;
-      console.log(`No React version of ${names.join(", ")} yet.`);
+      ported = names.filter((name) => !ready.has(name));
+      if (!ported.length) return;
+      console.log(`No React version of ${ported.join(", ")} yet.`);
     }
     if (!astro) {
       const helper = wanted.items.find(
-        (item) => names.includes(item.name) && !item.description,
+        (item) => ported.includes(item.name) && !item.description,
       );
       if (helper)
         throw new Error(
           `${helper.name} is not a component. The theme comes with "yaypril init".`,
         );
-      const text = await prompts(names, framework.id);
+      const text = await prompts(ported, framework.id);
       // An agent that runs this reads what is printed. A person has somewhere to paste it.
       if (process.stdout.isTTY && copyText(text))
-        console.log(`Copied a prompt that adds ${names.join(", ")} to this ${framework.label} project.
+        console.log(`Copied a prompt that adds ${ported.join(", ")} to this ${framework.label} project.
 Paste it into your coding agent, such as Claude Code, Cursor or Codex.
 
 If you are the agent, follow the steps here:
-${names.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
+${ported.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
       else console.log(text);
       return;
     }
