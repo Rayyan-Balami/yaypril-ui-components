@@ -44,6 +44,7 @@ FieldSet                  a fieldset that names and disables a group
       ├─ FieldDescription describes the control
       └─ FieldError       shows a validation message
 
+FieldTitle                names a field that is inside its FieldLabel
 FieldContent              holds the text of a field whose control is beside it
 FieldSeparator            divides the fields of a group
 ```
@@ -62,6 +63,16 @@ Set `invalid` for an error your app decides, such as one from a server. Give tha
 
 <Demo name="field/Invalid" />
 
+In React, `FieldError` also takes the list of errors that a form library or a schema gives you. It shows each message once, several as a list, and nothing when there are none.
+
+```tsx
+<Field invalid={errors.length > 0}>
+  <FieldLabel>Password</FieldLabel>
+  <Input type="password" />
+  <FieldError errors={errors} />
+</Field>
+```
+
 ### Field set
 
 Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legend first. A set inside another takes `variant="label"` on its legend.
@@ -73,6 +84,12 @@ Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legen
 Textarea, checkbox, switch and radio group work inside a field too. Pressing the label toggles a checkbox or switch.
 
 <Demo name="field/Controls" />
+
+### Choice cards
+
+Put the whole `Field` inside its `FieldLabel` to make a card. Pressing it anywhere picks its control. Name it with `FieldTitle`, as it already is in a label.
+
+<Demo name="field/ChoiceCards" />
 
 ### Beside the label
 

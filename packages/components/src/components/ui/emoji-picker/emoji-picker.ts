@@ -102,7 +102,7 @@ export type EmojiPicker = HTMLElement & {
   api: Pick<ReturnType<typeof api>, "focus">;
 };
 
-/** The emoji-picker element of emoji-picker-element, in the look of the kit. */
+/** The emoji-picker element of emoji-picker-element, in the look of the other components. */
 const emojiPicker = definePrimitive({
   name: "emoji-picker",
   state: () => ({}),

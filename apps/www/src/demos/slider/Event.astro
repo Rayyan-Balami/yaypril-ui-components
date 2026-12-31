@@ -1,0 +1,25 @@
+---
+import Slider from "@/components/ui/slider/Slider.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+	<Slider
+		data-demo="slider-event"
+		defaultValue={30}
+		step={10}
+		aria-label="Font size"
+	/>
+	<output class="text-sm text-muted-foreground" aria-live="polite">
+		Saved at 30.
+	</output>
+</div>
+
+<script>
+for (const slider of document.querySelectorAll('[data-demo="slider-event"]')) {
+	const output = slider.parentElement?.querySelector("output");
+	slider.addEventListener("valuecommit", (event) => {
+		const { value } = (event as CustomEvent<{ value: number }>).detail;
+		if (output) output.textContent = `Saved at ${value}.`;
+	});
+}
+</script>

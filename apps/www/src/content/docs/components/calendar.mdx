@@ -1,0 +1,116 @@
+---
+title: Calendar
+description: A month to pick a date from, several dates, or a range, always in view.
+search: Calendar
+---
+
+<Demo name="calendar/Default" />
+
+## Installation
+
+<Install item="calendar" />
+
+## Usage in Astro
+
+```ts
+import Calendar from "@/components/ui/calendar/Calendar.astro";
+```
+
+```astro
+<Calendar defaultValue="2026-10-16" />
+```
+
+## Anatomy
+
+`Calendar` writes its parts by itself. Pass children to lay them out yourself. For a field that opens a calendar, use [Date Picker](/docs/components/date-picker).
+
+```txt
+Calendar                     holds the dates and the month
+├─ CalendarPrevious
+├─ CalendarHeading           names the month
+├─ CalendarMonthSelect       chooses the month
+├─ CalendarYearSelect        chooses the year
+├─ CalendarNext
+└─ CalendarGrid              one month
+   ├─ CalendarWeekdays
+   │  └─ CalendarWeekday     in a <template>
+   └─ CalendarWeeks
+      └─ CalendarDay         in a <template>
+```
+
+## Examples
+
+### Range
+
+<Demo name="calendar/Range" />
+
+### Several dates
+
+<Demo name="calendar/Multiple" />
+
+### Month and year lists
+
+For a date far away, such as a birthday. The years go from `min` to `max`.
+
+<Demo name="calendar/Dropdown" />
+
+### Two months
+
+They are under each other on a small screen. `pageBy="page"` turns both at once.
+
+<Demo name="calendar/TwoMonths" />
+
+### Limits
+
+`min` and `max` set the ends, and `unavailable` takes out single days.
+
+<Demo name="calendar/Limits" />
+
+### Reacting to changes
+
+Listen for `valuechange`.
+
+<Demo name="calendar/Event" />
+
+## API reference
+
+<PropsTable component="calendar" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-selected", "day", "On each chosen day."],
+  ["data-today", "day", "On the day of today."],
+  ["data-outside", "day", "On a day of the month before or after."],
+  ["data-unavailable", "day", "On a day that cannot be picked."],
+  ["data-range-start, data-range-middle, data-range-end", "day", "On the days of a range."],
+  ["data-preview", "day", "On the days of a range that is being picked."],
+  ["data-disabled", "root, day, previous, next", "While disabled, or past min or max."],
+]} />
+
+## Keyboard and accessibility
+
+Every grid is named by its month, and a change of month is announced.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Arrow keys", "Move by a day or a week."],
+  ["Home and End", "Move to the start or end of the week."],
+  ["Page Up and Page Down", "Move by a month. With Shift, by a year."],
+  ["Enter or Space", "Picks the day."],
+  ["Escape", "Drops a range that is being picked."],
+]} />
+
+## Events
+
+Listen on the `ui-calendar` element. Dates are text such as `"2026-10-16"`, with no time and no time zone.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The chosen date is about to change. Call preventDefault() to refuse it."],
+  ["monthchange", "value, reason", "The month shown is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="calendar" />

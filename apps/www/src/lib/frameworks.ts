@@ -1,10 +1,12 @@
 /** The frameworks a component can be added to, and what an agent is told for each. */
-import type { IconName } from "@/components/ui/icon/registry";
 import { chain, item, needs, sdk } from "./registry";
 import { CLI, NAME, RAW_REGISTRY, REPO, SITE_URL } from "./site";
 
-/** Its id is also the name of its logo. "helpers" are libraries its projects may already get behaviour from. */
-export type Framework = { id: IconName; label: string; helpers?: string };
+export type FrameworkId =
+  "angular" | "astro" | "react" | "solid" | "svelte" | "vue";
+
+/** "helpers" are libraries its projects may already get behaviour from. */
+export type Framework = { id: FrameworkId; label: string; helpers?: string };
 
 export const astro: Framework = { id: "astro", label: "Astro" };
 /** The ones an agent rebuilds a component for. */
@@ -26,8 +28,10 @@ export const ported: Framework[] = [
 export const frameworks = [astro, ...ported];
 
 /** Their names in a sentence: "React, Vue and Svelte". */
-export const portedNames = (type: "conjunction" | "disjunction") =>
-  new Intl.ListFormat("en-GB", { type }).format(ported.map((f) => f.label));
+export const portedNames = (
+  type: "conjunction" | "disjunction",
+  which = ported,
+) => new Intl.ListFormat("en-GB", { type }).format(which.map((f) => f.label));
 
 /** A framework by its id. */
 export function frameworkOf(id: string): Framework {
@@ -129,7 +133,7 @@ ${steps([
   `Set up the styles in the project's global stylesheet, unless the ${NAME} theme.css is already there.
    - ${behaviour ? "With UI SDK, import" : "If the project uses UI SDK, import"} @ui-sdk/core/layer.css and @ui-sdk/core/web.css in the order globals.css in theme.json does.
    - ${behaviour ? "With another library" : "If not"}, copy the rules for the data-slot values you use, the general [data-slot] rules and the --ui-* variables they read, from ${sdkFile("core", "dist/web.css")} into the components layer. Point the colour variables at the theme tokens, as theme.css does, and rename state attributes as in your classes.
-   - Add only the tokens and utilities it needs from theme.json. Keep the project's own fonts, page styles and way of doing dark mode, and its value where a name is taken. Changing a Tailwind default such as --radius-md or --ease-in would alter the rest of the project, so write those values into the component's own classes.`,
+   - Add only the tokens and utilities it needs from theme.json. Keep the project's own fonts, page styles and way of doing dark mode, and its value where a name is taken. Changing a Tailwind default such as --radius-md would alter the rest of the project, so write those values into the component's own classes.`,
   'Install any other package the code you port imports, at the version under "dependencies".',
   `Keep keyboard support, focus handling, screen reader names and reduced motion working as in the source.${behaviour ? " Where your library has its own keyboard behaviour, keep the library's and list the difference." : ""}`,
   "Run the project's type check and linter, and try the component in a browser if you can. Then show me a short usage example, and list anything you could not match or test.",

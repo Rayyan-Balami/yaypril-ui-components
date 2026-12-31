@@ -17,6 +17,8 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 	role="group"
 	class={cn(
 		"inline-flex w-fit items-stretch data-[orientation=vertical]:flex-col",
+		// Groups inside it stay apart.
+		"has-[>[data-slot=button-group]]:gap-2",
 		className,
 	)}
 	{...rest}
@@ -31,9 +33,17 @@ import "./button-group";
 <style is:global>
 /* Square the corners where two controls meet, and share their border. A control can sit inside a
    wrapper such as <ui-button>, and what a popup holds is not part of the group. */
-:where([data-slot="button-group"][data-orientation="horizontal"])
+:where(
+		[data-slot="button-group"][data-orientation="horizontal"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-slot="button-group"][data-orientation="horizontal"])
+:where(
+		[data-slot="button-group"][data-orientation="horizontal"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:first-child)
 	:where(button, a, input):not([popover] *) {
 	margin-inline-start: -1px;
@@ -41,18 +51,34 @@ import "./button-group";
 	border-end-start-radius: 0;
 }
 
-:where([data-slot="button-group"][data-orientation="horizontal"])
+:where(
+		[data-slot="button-group"][data-orientation="horizontal"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-slot="button-group"][data-orientation="horizontal"])
+:where(
+		[data-slot="button-group"][data-orientation="horizontal"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:last-child)
 	:where(button, a, input):not([popover] *) {
 	border-start-end-radius: 0;
 	border-end-end-radius: 0;
 }
 
-:where([data-slot="button-group"][data-orientation="vertical"])
+:where(
+		[data-slot="button-group"][data-orientation="vertical"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-slot="button-group"][data-orientation="vertical"])
+:where(
+		[data-slot="button-group"][data-orientation="vertical"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:first-child)
 	:where(button, a, input):not([popover] *) {
 	margin-block-start: -1px;
@@ -60,9 +86,17 @@ import "./button-group";
 	border-start-end-radius: 0;
 }
 
-:where([data-slot="button-group"][data-orientation="vertical"])
+:where(
+		[data-slot="button-group"][data-orientation="vertical"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-slot="button-group"][data-orientation="vertical"])
+:where(
+		[data-slot="button-group"][data-orientation="vertical"]:not(
+			:has(> [data-slot="button-group"])
+		)
+	)
 	> :not(:last-child)
 	:where(button, a, input):not([popover] *) {
 	border-end-start-radius: 0;

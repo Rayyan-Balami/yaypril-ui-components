@@ -14,7 +14,7 @@ type Props = HTMLAttributes<"input"> & {
 const { class: className, for: htmlFor, ...rest } = Astro.props;
 ---
 
-{/* The kit's InputGroup, flush with the panel: no border of its own. What is slotted goes after the input. */}
+{/* An InputGroup, flush with the panel: no border of its own. What is slotted goes after the input. */}
 <InputGroup class="rounded-none border-0 bg-transparent ps-4.5! pe-4.5! mt-1.5">
 	<InputGroupAddon>
 		<Icon name="search" />

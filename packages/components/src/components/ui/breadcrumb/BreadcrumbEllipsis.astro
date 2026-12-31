@@ -12,7 +12,7 @@ const { class: className, ...rest } = Astro.props;
 <yp-breadcrumb-ellipsis
 	data-slot="breadcrumb-ellipsis"
 	class={cn(
-		"flex size-5 items-center justify-center [&_svg]:size-4",
+		"flex size-5 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
 		className,
 	)}
 	{...rest}

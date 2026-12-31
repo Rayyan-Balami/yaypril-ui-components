@@ -11,8 +11,8 @@ order: 2
 Each guide starts from an empty project and ends with something on the screen.
 
 - [Astro](/docs/astro): one command copies the component's files.
-- [React](/docs/react), with Vite or Next.js: the command gives your coding agent a prompt.
-- [Vue](/docs/vue), with Vite or Nuxt: the same.
+- [React](/docs/react), with Vite or Next.js: the command copies one file, or gives your coding agent a prompt when a component is not ready for React yet.
+- [Vue](/docs/vue), with Vite or Nuxt: the command gives your coding agent a prompt.
 - [Angular](/docs/angular): the same.
 - [Svelte](/docs/svelte), with SvelteKit or Vite: the same.
 - [Solid](/docs/solid): the same.
@@ -21,7 +21,7 @@ Each guide starts from an empty project and ends with something on the screen.
 
 - Node 22.23.4 or newer. Some frameworks ask for a newer one.
 - [Tailwind CSS 4](https://tailwindcss.com). In Astro, our command sets it up for you.
-- Outside Astro, a coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
+- For Vue, Angular, Svelte and Solid, and for components not ready for React yet, a coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
 
 ## Set up
 
@@ -37,7 +37,7 @@ In a monorepo, run it in the app's folder: sharing one copy from a separate UI p
 
 - **No styles at all.** Check that `globals.css` is imported once, and that Tailwind is set up in your build.
 - **Some styles are off.** Look for a second Tailwind import, or for styles that came with your starter. `globals.css` already imports Tailwind.
-- **`@/components/…` is not found.** Check that `paths` in `tsconfig.json` points `@/*` at `./src/*`.
+- **`@/components/…` is not found.** Check that `paths` in `tsconfig.json` points `@/*` at the folder that holds `components`, such as `./src/*`.
 - **Always light, or always dark.** The theme is dark when the `html` element has the class `dark`. [Theme toggle](/docs/components/theme-toggle) sets it for you.
 
 Still stuck? [Open an issue](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).

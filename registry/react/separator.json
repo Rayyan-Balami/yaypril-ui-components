@@ -1,0 +1,17 @@
+{
+  "name": "separator",
+  "title": "Separator",
+  "description": "A divider line between groups of content, horizontal or vertical.",
+  "registryDependencies": [
+    "theme"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/separator.tsx",
+      "content": "export { Separator } from \"@ui-sdk/react/separator\";\n"
+    }
+  ]
+}

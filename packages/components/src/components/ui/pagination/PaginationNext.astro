@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonVariants } from "@/components/ui/button/variants";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { paginationStepClass } from "./variants";
+
+type Props = Omit<HTMLAttributes<"button"> | HTMLAttributes<"a">, "type"> & {
+	/** URL of the page. Makes it a link, which works without a script. */
+	href?: string;
+	/** Shows that there is no page to go to, before the script runs. */
+	disabled?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	href,
+	disabled = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const type = href ? undefined : ("button" as const);
+---
+
+<ui-pagination-next for={htmlFor} class="contents">
+	<Tag
+		type={type}
+		href={disabled ? undefined : href}
+		role={href && disabled ? "link" : undefined}
+		aria-disabled={disabled || undefined}
+		data-disabled={disabled || undefined}
+		class={cn(
+			buttonVariants({ variant: "ghost" }),
+			paginationStepClass,
+			className,
+		)}
+		{...rest}
+	>
+		<slot>
+			<span>Next</span>
+			<Icon name="chevron-right" class="rtl:-scale-x-100" />
+		</slot>
+	</Tag>
+</ui-pagination-next>

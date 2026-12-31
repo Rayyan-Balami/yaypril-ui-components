@@ -102,7 +102,10 @@ const toastIcons = [
 >
 	<template>
 		<Toast>
-			<span aria-hidden="true" class="flex size-4 shrink-0 [&_svg]:size-4">
+			<span
+				aria-hidden="true"
+				class="flex size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4"
+			>
 				{toastIcons.map((icon) => <Icon name={icon.name} class={icon.class} />)}
 			</span>
 			<ToastTitle />

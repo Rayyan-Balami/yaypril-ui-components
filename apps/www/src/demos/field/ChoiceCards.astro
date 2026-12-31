@@ -1,0 +1,33 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldContent from "@/components/ui/field/FieldContent.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import FieldTitle from "@/components/ui/field/FieldTitle.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+
+const plans = [
+	["hobby", "Hobby", "Free for your own projects."],
+	["pro", "Pro", "More room for a growing team."],
+] as const;
+---
+
+<RadioGroup
+	name="field-plan"
+	defaultValue="hobby"
+	aria-label="Plan"
+	class="w-full max-w-sm"
+>
+	{plans.map(([value, title, text]) => (
+		<FieldLabel>
+			<Field orientation="horizontal">
+				<FieldContent>
+					<FieldTitle>{title}</FieldTitle>
+					<FieldDescription>{text}</FieldDescription>
+				</FieldContent>
+				<RadioGroupItem value={value} />
+			</Field>
+		</FieldLabel>
+	))}
+</RadioGroup>

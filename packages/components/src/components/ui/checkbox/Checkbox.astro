@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, inLabelClass } from "@/lib/ui/utils";
+import { cn, hitAreaClass, inLabelClass } from "@/lib/ui/utils";
 import CheckboxIndicator from "./CheckboxIndicator.astro";
 
 type Props = Omit<
@@ -64,6 +64,7 @@ const state = checked ?? defaultChecked;
 		// Fixed: following --radius would turn a box this small into a circle.
 		"rounded-[5px]",
 		inLabelClass,
+		hitAreaClass,
 		"[--control-size:1rem]",
 		"not-data-disabled:not-data-checked:not-data-indeterminate:not-aria-invalid:hover:border-border-hover",
 		className,

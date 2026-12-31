@@ -13,6 +13,13 @@ export const fieldOrientationClass: Record<FieldOrientation, string> = {
     "@md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-3 @md/field-group:has-data-[slot=field-content]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto",
 };
 
+/** A FieldLabel around a whole Field: a card that can be pressed anywhere, and shows when its control is on. */
+export const fieldCardClass =
+  "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-3 " +
+  "transition-colors motion-reduce:transition-none has-[>[data-slot=field]]:not-has-data-disabled:hover:bg-muted/50 " +
+  "has-[>[data-slot=field]]:has-data-checked:border-primary/30 has-[>[data-slot=field]]:has-data-checked:bg-primary/5 " +
+  "has-[>[data-slot=field]]:has-focus-visible:border-border-strong";
+
 /** Height and padding for Input-sized fields. */
 export const fieldSizeClass: Record<FieldSize, string> = {
   xs: "h-7 px-2 text-xs [--file-line:1.75rem]",
@@ -32,7 +39,9 @@ export const fieldAreaSizeClass: Record<FieldSize, string> = {
 /** Shared chrome for Input and Textarea. Size classes stay on the control. */
 export const fieldControlClass =
   "w-full rounded-md border border-input bg-card text-foreground placeholder:text-muted-foreground " +
-  "transition-colors duration-(--duration-ui) ease-[var(--ease-in)] not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none " +
+  // An iPhone zooms in on a field with smaller text.
+  "pointer-coarse:text-base " +
+  "transition-colors not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none " +
   // A file input: a line as tall as the box puts its button and its text in the middle.
   "[[type=file]&]:leading-[calc(var(--file-line)-2px)] [[type=file]&]:py-0 [[type=file]&]:text-muted-foreground file:me-3 file:border-0 file:bg-transparent file:p-0 file:font-medium file:text-foreground " +
   "outline-none " +

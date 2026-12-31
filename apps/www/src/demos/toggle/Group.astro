@@ -1,0 +1,13 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Toggle from "@/components/ui/toggle/Toggle.astro";
+import ToggleGroup from "@/components/ui/toggle/ToggleGroup.astro";
+---
+
+<ToggleGroup multiple defaultValue="bold" aria-label="Text formatting">
+	<Toggle value="bold" aria-label="Bold"><Icon name="bold" /></Toggle>
+	<Toggle value="italic" aria-label="Italic"><Icon name="italic" /></Toggle>
+	<Toggle value="underline" aria-label="Underline"
+		><Icon name="underline" /></Toggle
+	>
+</ToggleGroup>

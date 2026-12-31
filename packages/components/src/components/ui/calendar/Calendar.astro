@@ -1,0 +1,140 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import CalendarGrid from "./CalendarGrid.astro";
+import CalendarHeading from "./CalendarHeading.astro";
+import CalendarMonthSelect from "./CalendarMonthSelect.astro";
+import CalendarNext from "./CalendarNext.astro";
+import CalendarPrevious from "./CalendarPrevious.astro";
+import CalendarYearSelect from "./CalendarYearSelect.astro";
+import {
+	type CalendarCaptionVariant,
+	calendarClass,
+	calendarHeaderClass,
+	calendarMonthsClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Whether people pick one date, several, or a range. Defaults to "single". */
+	mode?: "single" | "multiple" | "range";
+	/** The date it starts with, such as "2026-10-16". For several dates or a range, put commas between them. */
+	defaultValue?: string;
+	/** The chosen date or dates. Set it to control the calendar. */
+	value?: string;
+	/** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
+	captionLayout?: CalendarCaptionVariant;
+	/** How many months show at once. Defaults to 1. */
+	months?: number;
+	/** The month shown, such as "2026-10". Set it to control the calendar. */
+	month?: string;
+	/** The month shown at first. Defaults to the one of the chosen date, or of today. */
+	defaultMonth?: string;
+	/** The first date that can be picked. */
+	min?: string;
+	/** The last date that can be picked. */
+	max?: string;
+	/** Dates that cannot be picked, with commas between them. For weekdays or a rule, set the property of the same name in a script. */
+	unavailable?: string;
+	/** Lets a range run over dates that cannot be picked. */
+	allowUnavailable?: boolean;
+	/** The fewest days in a range, both ends counted. */
+	minDays?: number;
+	/** The most days in a range, both ends counted. */
+	maxDays?: number;
+	/** Turn the calendar off. */
+	disabled?: boolean;
+	/** Dates can be focused but not picked. */
+	readOnly?: boolean;
+	/** Pressing the chosen date again clears it. */
+	deselectable?: boolean;
+	/** Shows the days of the months before and after at the edges. Defaults to true. */
+	showOutsideDays?: boolean;
+	/** Every month shows six weeks, so the calendar keeps its height. */
+	fixedWeeks?: boolean;
+	/** Whether Previous and Next turn one month or all the months shown. Defaults to "month". */
+	pageBy?: "month" | "page";
+	/** Language of the names. Defaults to the one of the page. */
+	locale?: string;
+	/** The first day of the week, 0 for Sunday. Defaults to the one of the language. */
+	weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+	/** How weekdays are written. */
+	weekdayFormat?: "narrow" | "two-letter" | "short" | "long";
+	/** How months are written. */
+	monthFormat?: "narrow" | "short" | "long";
+	/** The date of today, if it is not the one of the browser. */
+	today?: string;
+	/** The time zone that says what day it is, such as "America/New_York". */
+	timeZone?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	captionLayout = "label",
+	months = 1,
+	defaultMonth,
+	allowUnavailable,
+	minDays,
+	maxDays,
+	disabled,
+	readOnly,
+	deselectable,
+	showOutsideDays = true,
+	fixedWeeks,
+	pageBy,
+	weekStartsOn,
+	weekdayFormat,
+	monthFormat,
+	timeZone,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-calendar
+	data-slot="calendar"
+	default-value={defaultValue}
+	months={months}
+	default-month={defaultMonth}
+	allow-unavailable={allowUnavailable || undefined}
+	min-days={minDays}
+	max-days={maxDays}
+	disabled={disabled || undefined}
+	read-only={readOnly || undefined}
+	deselectable={deselectable === false ? "false" : deselectable}
+	show-outside-days={showOutsideDays ? true : "false"}
+	fixed-weeks={fixedWeeks || undefined}
+	page-by={pageBy}
+	week-starts-on={weekStartsOn}
+	weekday-format={weekdayFormat}
+	month-format={monthFormat}
+	time-zone={timeZone}
+	class={cn(calendarClass, className)}
+	{...rest}
+>
+	<slot>
+		<div class={calendarHeaderClass}>
+			<CalendarPrevious />
+			<CalendarHeading
+				class={captionLayout === "dropdown" ? "sr-only" : undefined}
+			/>
+			{captionLayout === "dropdown" && (
+				<div class="flex items-center gap-1">
+					<CalendarMonthSelect />
+					<CalendarYearSelect />
+				</div>
+			)}
+			<CalendarNext />
+		</div>
+		<div class={calendarMonthsClass}>
+			{Array.from({ length: months }, (_, offset) => (
+				<CalendarGrid offset={offset} />
+			))}
+		</div>
+	</slot>
+</ui-calendar>
+
+<script>
+import "@ui-sdk/web/calendar";
+</script>

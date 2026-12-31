@@ -17,7 +17,7 @@ const photos = [
 ] as const;
 ---
 
-<Card class="overflow-hidden border pt-0">
+<Card class="overflow-hidden pt-0">
 	<Lightbox defaultSidebarOpen class="grid grid-cols-5 gap-1">
 		{photos.map(([file, alt], i) => (
 			<LightboxTrigger

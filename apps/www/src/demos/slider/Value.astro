@@ -1,0 +1,17 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Slider from "@/components/ui/slider/Slider.astro";
+import SliderValue from "@/components/ui/slider/SliderValue.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<Slider defaultValue={60}>
+		<div class="flex items-center justify-between">
+			<FieldLabel>Brightness</FieldLabel>
+			<SliderValue />
+		</div>
+	</Slider>
+	<FieldDescription>How bright the screen is.</FieldDescription>
+</Field>

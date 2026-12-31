@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** yaypril: set a project up with the theme, and add components to it. */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { addAgents } from "./agents.mjs";
 import { changes, lines } from "./diff.mjs";
@@ -11,7 +12,6 @@ import {
   addTailwind,
   assertInstalled,
   hasAlias,
-  hasReactAlias,
   hasTailwind,
   install,
   packageManager,
@@ -62,8 +62,49 @@ async function fetchItems(registry, names) {
 
 function copy(project, { items, packages }, overwrite = []) {
   const { at, src } = readProject(project);
-  report(at, write(items, src, { overwrite }));
+  const result = write(items, src, { overwrite });
+  report(at, result);
   install(project, packages);
+  return result;
+}
+
+const STYLES = "styles/globals.css";
+
+/** What is left to do by hand in a React project, once the files are in. */
+function reactSteps(project, { items }, { added, kept }) {
+  const { at, src, aliased, installed } = readProject(project);
+  if (
+    kept.includes(STYLES) &&
+    !readFileSync(join(src, STYLES), "utf8").includes("./theme.css")
+  )
+    console.log(`
+You already had ${at}${STYLES}, so it was kept. Put this at its top, in place of its Tailwind import:
+
+${items
+  .flatMap(({ files }) => files)
+  .find(({ path }) => path === STYLES)
+  .content.trim()}`);
+  else if (added.includes(STYLES))
+    console.log(`
+Import the styles once, where your app imports its CSS now, in place of that file:
+
+  import "@/${STYLES}";
+
+It already imports Tailwind and the fonts. Move what you still need from the old file into it, below the imports.
+Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation`);
+  if (!aliased)
+    console.log(`
+The components import from "@/". Add it to the "compilerOptions" of your tsconfig:
+
+  "paths": { "@/*": ["./${at}*"] }${
+    installed.vite
+      ? `
+
+and to vite.config.ts, with fileURLToPath from "node:url":
+
+  resolve: { alias: { "@": fileURLToPath(new URL("./${at.slice(0, -1)}", import.meta.url)) } }`
+      : ""
+  }`);
 }
 
 function tellAgents(project) {
@@ -173,8 +214,15 @@ async function main() {
   }
   if (command === "view") {
     if (!names.length) throw new Error("Which component? yaypril view button");
-    for (const item of await collect(registry, names)) {
-      if (!names.includes(item.name)) continue;
+    // Looking needs no project. In a React one, show what it would get.
+    const { react, at } = existsSync(join(project, "package.json"))
+      ? readProject(project)
+      : { at: "src/" };
+    const ready = react ? await reactNames(registry) : new Set();
+    await collect(registry, names);
+    for (const name of names) {
+      const from = ready.has(name) ? reactOf(registry) : registry;
+      const [item] = await only(from, [name]);
       console.log(`# ${item.name}`);
       console.log(
         `needs: ${item.registryDependencies.join(", ") || "nothing"}`,
@@ -183,36 +231,18 @@ async function main() {
         `packages: ${Object.keys(item.dependencies).join(", ") || "none"}`,
       );
       for (const file of item.files)
-        console.log(`\n--- src/${file.path} ---\n${file.content}`);
+        console.log(`\n--- ${at}${file.path} ---\n${file.content}`);
     }
     return;
   }
   if (command === "diff") return compare(project, registry, names);
   if (command === "init") {
-    const { astro, react, at, installed } = readProject(project);
+    const { astro, react } = readProject(project);
     if (react) {
-      copy(project, await fetchItems(reactOf(registry), ["theme", "utils"]));
+      const wanted = await fetchItems(reactOf(registry), ["theme", "utils"]);
+      const result = copy(project, wanted);
       if (agents) tellAgents(project);
-      console.log(`
-Done. Import the styles once, where your app imports its CSS now, in place of that file:
-
-  import "@/styles/globals.css";
-
-In Next.js that is app/layout.tsx, in Vite src/main.tsx. It already imports Tailwind and the fonts.
-Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation`);
-      if (!hasReactAlias(project))
-        console.log(`
-The components import from "@/". Add it to the "compilerOptions" of your tsconfig:
-
-  "paths": { "@/*": ["./${at}*"] }${
-    installed.vite
-      ? `
-
-and to vite.config.ts:
-
-  resolve: { tsconfigPaths: true }`
-      : ""
-  }`);
+      reactSteps(project, wanted, result);
       console.log(
         `\nTo add a component: ${runner(project)} yaypril@latest add button`,
       );
@@ -278,22 +308,11 @@ It already imports Tailwind and the fonts.`,
       if (!names.length) return console.log("Nothing was added.");
     }
     const wanted = await fetchItems(registry, names);
-    // Outside Astro, an agent builds what has no version of its own.
-    let ported = names;
-    if (react) {
-      const ready = await reactNames(registry);
-      const native = names.filter((name) => ready.has(name));
-      if (native.length)
-        copy(
-          project,
-          await fetchItems(reactOf(registry), native),
-          overwrite ? native : [],
-        );
-      ported = names.filter((name) => !ready.has(name));
-      if (!ported.length) return;
-      console.log(`No React version of ${ported.join(", ")} yet.`);
-    }
     if (!astro) {
+      const ready = react ? await reactNames(registry) : new Set();
+      const native = names.filter((name) => ready.has(name));
+      // An agent builds what has no version for this framework.
+      const ported = names.filter((name) => !ready.has(name));
       const helper = wanted.items.find(
         (item) => ported.includes(item.name) && !item.description,
       );
@@ -301,6 +320,12 @@ It already imports Tailwind and the fonts.`,
         throw new Error(
           `${helper.name} is not a component. The theme comes with "yaypril init".`,
         );
+      if (native.length) {
+        const own = await fetchItems(reactOf(registry), native);
+        reactSteps(project, own, copy(project, own, overwrite ? native : []));
+      }
+      if (!ported.length) return;
+      if (react) console.log(`\nNo React version of ${ported.join(", ")} yet.`);
       const text = await prompts(ported, framework.id);
       // An agent that runs this reads what is printed. A person has somewhere to paste it.
       if (process.stdout.isTTY && copyText(text))

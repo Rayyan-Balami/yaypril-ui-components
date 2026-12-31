@@ -18,7 +18,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 	data-slot={asChild ? undefined : "number-input-scrub-area-cursor"}
 	hidden
 	as-child={asChild || undefined}
-	class={cn("z-50 [&>svg]:size-5", className)}
+	class={cn("z-50 [&>svg:not([class*='size-'])]:size-5", className)}
 	{...rest}
 >
 	<slot>

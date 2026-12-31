@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Field name sent with the form. */
@@ -39,7 +40,7 @@ const {
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	class={className}
+	class={cn("gap-3", className)}
 	loop={loop === false ? "false" : loop}
 	{...rest}
 >

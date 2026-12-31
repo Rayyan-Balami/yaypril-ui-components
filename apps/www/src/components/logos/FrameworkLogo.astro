@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { FrameworkId } from "../../lib/frameworks";
+import Angular from "./Angular.astro";
+import Astro_ from "./Astro.astro";
+import React from "./React.astro";
+import Solid from "./Solid.astro";
+import Svelte from "./Svelte.astro";
+import Vue from "./Vue.astro";
+
+type Props = HTMLAttributes<"svg"> & {
+	/** Whose logo to draw. */
+	id: FrameworkId;
+};
+
+const logos = {
+	angular: Angular,
+	astro: Astro_,
+	react: React,
+	solid: Solid,
+	svelte: Svelte,
+	vue: Vue,
+};
+const { id, ...rest } = Astro.props;
+const Logo = logos[id];
+---
+
+<Logo {...rest} />

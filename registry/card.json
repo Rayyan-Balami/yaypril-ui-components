@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "components/ui/card/Card.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: \"sm\" | \"default\";\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-card\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\t\"group/card flex flex-col gap-4 rounded-lg bg-card py-5 text-card-foreground data-[size=sm]:gap-3 data-[size=sm]:py-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card>\n\n<script>\nimport \"./card\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: \"sm\" | \"default\";\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-card\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\t\"group/card flex flex-col gap-6 rounded-lg border bg-card py-6 text-card-foreground data-[size=sm]:gap-4 data-[size=sm]:py-4\",\n\t\t// An image placed first or last reaches the edge.\n\t\t\"has-[>:is(img,yp-image):first-child]:overflow-hidden has-[>:is(img,yp-image):first-child]:pt-0 has-[>:is(img,yp-image):last-child]:overflow-hidden has-[>:is(img,yp-image):last-child]:pb-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card>\n\n<script>\nimport \"./card\";\n</script>\n"
     },
     {
       "path": "components/ui/card/CardAction.astro",
@@ -21,7 +21,7 @@
     },
     {
       "path": "components/ui/card/CardContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-content\n\tdata-slot=\"card-content\"\n\tclass={cn(\"block px-5 group-data-[size=sm]/card:px-4 text-sm\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-content>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-content\n\tdata-slot=\"card-content\"\n\tclass={cn(\"block px-6 group-data-[size=sm]/card:px-4 text-sm\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-content>\n"
     },
     {
       "path": "components/ui/card/CardDescription.astro",
@@ -29,11 +29,11 @@
     },
     {
       "path": "components/ui/card/CardFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-footer\n\tdata-slot=\"card-footer\"\n\tclass={cn(\n\t\t\"flex items-center gap-2 px-5 group-data-[size=sm]/card:px-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-footer>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-footer\n\tdata-slot=\"card-footer\"\n\tclass={cn(\n\t\t\"flex items-center gap-2 px-6 group-data-[size=sm]/card:px-4 [.border-t]:pt-6 group-data-[size=sm]/card:[.border-t]:pt-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-footer>\n"
     },
     {
       "path": "components/ui/card/CardHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-header\n\tdata-slot=\"card-header\"\n\tclass={cn(\n\t\t\"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 px-5 group-data-[size=sm]/card:px-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-header>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-header\n\tdata-slot=\"card-header\"\n\tclass={cn(\n\t\t\"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1.5 px-6 group-data-[size=sm]/card:px-4 [.border-b]:pb-6 group-data-[size=sm]/card:[.border-b]:pb-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-header>\n"
     },
     {
       "path": "components/ui/card/CardTitle.astro",

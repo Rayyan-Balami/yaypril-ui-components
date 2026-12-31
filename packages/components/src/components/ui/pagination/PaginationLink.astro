@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+import { paginationLinkClass } from "./variants";
+
+type Props = Omit<HTMLAttributes<"button"> | HTMLAttributes<"a">, "type"> & {
+	/** The page it goes to, from 1. In a `<template>` the pagination writes it. */
+	page?: number;
+	/** URL of the page. Makes it a link, which works without a script. */
+	href?: string;
+	/** Marks the page that is open, before the script runs. */
+	isActive?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	page,
+	href,
+	isActive = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const type = href ? undefined : ("button" as const);
+---
+
+<ui-pagination-link for={htmlFor} page={page} class="contents">
+	<Tag
+		type={type}
+		href={href}
+		aria-current={isActive ? "page" : undefined}
+		data-current={isActive || undefined}
+		class={cn(
+			buttonVariants({ variant: "ghost" }),
+			paginationLinkClass,
+			className,
+		)}
+		{...rest}
+		><slot>{page}</slot></Tag
+	>
+</ui-pagination-link>

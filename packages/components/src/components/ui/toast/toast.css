@@ -46,8 +46,8 @@
   user-select: none;
   pointer-events: auto;
   transition-property: translate, scale, opacity, height;
-  transition-duration: var(--duration-in);
-  transition-timing-function: var(--ease-out);
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-slot="toast"]:not([data-front], [data-expanded]) {
@@ -90,10 +90,6 @@
   [data-ending-style]
 ) {
   opacity: 0;
-}
-
-[data-slot="toast"][data-ending-style] {
-  transition-duration: var(--duration-out);
 }
 
 [data-slot="toast"][data-swiping] {

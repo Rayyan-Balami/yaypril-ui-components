@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads. */
+	defaultOpen?: boolean;
+	/** Whether Escape and Back can close the dialog. A press outside never does. Defaults to true. */
+	dismissible?: boolean;
+	/** CSS selector of the element to render the dialog into, instead of in place. */
+	container?: string;
+	/** Whether the dialog is open. Set it to control the dialog. */
+	open?: boolean;
+	/** CSS selector of elements that stay usable while the dialog makes the page inert. */
+	persistentElements?: string;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultOpen = false,
+	dismissible = true,
+	class: className,
+	open,
+	persistentElements,
+	pendingAnnouncement,
+	...rest
+} = Astro.props;
+---
+
+<ui-alert-dialog
+	default-open={defaultOpen || undefined}
+	dismissible={dismissible ? undefined : "false"}
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	persistent-elements={persistentElements}
+	pending-announcement={pendingAnnouncement}
+	{...rest}
+>
+	<slot />
+</ui-alert-dialog>
+
+<script>
+import "@ui-sdk/web/alert-dialog";
+</script>

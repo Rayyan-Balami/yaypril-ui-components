@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { paginationListClass } from "./variants";
+
+type Props = HTMLAttributes<"ul"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-pagination-list
+	data-slot={asChild ? undefined : "pagination-list"}
+	as-child={asChild || undefined}
+	class={cn(paginationListClass, className)}
+	{...rest}
+>
+	<slot />
+</ui-pagination-list>

@@ -1,0 +1,116 @@
+---
+title: Alert Dialog
+description: A window that asks people to confirm something before it happens, and waits for an answer.
+search: Alert Dialog (Confirm)
+---
+
+<Demo name="alert-dialog/Default" />
+
+## Installation
+
+<Install item="alert-dialog" />
+
+## Usage in Astro
+
+```ts
+import AlertDialog from "@/components/ui/alert-dialog/AlertDialog.astro";
+import AlertDialogBackdrop from "@/components/ui/alert-dialog/AlertDialogBackdrop.astro";
+import AlertDialogClose from "@/components/ui/alert-dialog/AlertDialogClose.astro";
+import AlertDialogContent from "@/components/ui/alert-dialog/AlertDialogContent.astro";
+import AlertDialogDescription from "@/components/ui/alert-dialog/AlertDialogDescription.astro";
+import AlertDialogTitle from "@/components/ui/alert-dialog/AlertDialogTitle.astro";
+import AlertDialogTrigger from "@/components/ui/alert-dialog/AlertDialogTrigger.astro";
+```
+
+```astro
+<AlertDialog>
+  <AlertDialogTrigger>Delete</AlertDialogTrigger>
+  <AlertDialogBackdrop />
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+    <AlertDialogDescription>You cannot undo this.</AlertDialogDescription>
+    <AlertDialogClose>Cancel</AlertDialogClose>
+    <AlertDialogClose value="confirm">Delete</AlertDialogClose>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Anatomy
+
+Use it for a question that needs an answer. For anything else use a [Dialog](/docs/components/dialog).
+
+```txt
+AlertDialog                     holds the open state
+├─ AlertDialogTrigger           opens it
+│  └─ AlertDialogShortcut       shows the trigger's keys
+├─ AlertDialogBackdrop          dims the page
+└─ AlertDialogContent           the window
+   ├─ AlertDialogHeader         groups what is asked
+   │  ├─ AlertDialogMedia       an icon or a picture
+   │  ├─ AlertDialogTitle       the question
+   │  └─ AlertDialogDescription what will happen
+   └─ AlertDialogFooter         holds the answers
+      └─ AlertDialogClose       an answer
+```
+
+## Examples
+
+### With an icon
+
+<Demo name="alert-dialog/Media" />
+
+### Small
+
+`size="sm"` puts the two answers side by side.
+
+<Demo name="alert-dialog/Small" />
+
+### Waiting for an action
+
+With `action`, the answer fires an `action` event. Pass a promise to `waitUntil()`: the button shows a spinner, and the dialog closes when the promise resolves. Listen on the answer itself, because an open dialog moves to the end of the page. In React, `action` is a function that returns the promise.
+
+<Demo name="alert-dialog/Action" />
+
+## API reference
+
+<PropsTable component="alert-dialog" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, backdrop, content", "While the dialog is open."],
+  ["data-closed", "trigger, backdrop, content", "While it is closed, including while it animates out."],
+  ["data-starting-style", "backdrop, content", "On the first frame, to animate from."],
+  ["data-ending-style", "backdrop, content", "While it animates out."],
+  ["data-pending", "close", "While its action runs."],
+]} />
+
+## Keyboard and accessibility
+
+A press outside does not close it. The content is named by `AlertDialogTitle` and described by `AlertDialogDescription`. Put Cancel first, so focus starts there.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "On the trigger, opens the dialog."],
+  ["Tab and Shift+Tab", "Moves through the dialog and stays inside."],
+  ["Escape", "Closes it without an answer, and returns focus to its trigger."],
+]} />
+
+## Events
+
+Listen on the `ui-alert-dialog` element. `returnValue` is the `value` of the answer.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason, returnValue", "The dialog is about to open or close. Call preventDefault() to refuse it."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["dismissattempt", "reason", "A dismissal was refused."],
+]} />
+
+An answer with an `action` fires `action` on its own `ui-alert-dialog-close` element, with `waitUntil` in its detail.
+
+To ask from a script and wait for the answer, use `createConfirm` from `@ui-sdk/web/alert-dialog`.
+
+## Dependencies
+
+<Dependencies item="alert-dialog" />

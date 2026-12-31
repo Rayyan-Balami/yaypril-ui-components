@@ -1,0 +1,113 @@
+---
+title: Toggle
+description: A button that stays pressed until you press it again, alone or in a group.
+search: Toggle Button and Toggle Group
+---
+
+<Demo name="toggle/Default" />
+
+## Installation
+
+<Install item="toggle" />
+
+## Usage in Astro
+
+```ts
+import Toggle from "@/components/ui/toggle/Toggle.astro";
+import ToggleGroup from "@/components/ui/toggle/ToggleGroup.astro";
+```
+
+```astro
+<ToggleGroup multiple aria-label="Text formatting">
+  <Toggle value="bold">Bold</Toggle>
+  <Toggle value="italic">Italic</Toggle>
+</ToggleGroup>
+```
+
+## Anatomy
+
+A toggle works alone too. In a group, give each one a `value`.
+
+```txt
+ToggleGroup          holds the value, optional
+└─ Toggle            the button
+   └─ ToggleIcon     flips an icon in right-to-left text, optional
+```
+
+## Examples
+
+### Variants
+
+<Demo name="toggle/Variants" />
+
+### Sizes
+
+They are as high as the buttons of the same size.
+
+<Demo name="toggle/Sizes" />
+
+### Disabled
+
+<Demo name="toggle/Disabled" />
+
+### Group
+
+`multiple` lets several be on at once. The group gives its `variant` and `size` to every toggle in it.
+
+<Demo name="toggle/Group" />
+
+### Joined
+
+With `spacing={0}` the toggles make one bar. `deselectable={false}` always keeps one on.
+
+<Demo name="toggle/Joined" />
+
+### Vertical
+
+<Demo name="toggle/Vertical" />
+
+### Reacting to changes
+
+Listen for `valuechange` on a group, or `pressedchange` on a toggle alone.
+
+<Demo name="toggle/Event" />
+
+## API reference
+
+<PropsTable component="toggle" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-pressed", "toggle", "While pressed."],
+  ["data-mixed", "toggle", "While partly pressed."],
+  ["data-disabled", "toggle, group", "While disabled."],
+  ["data-orientation", "group, and toggles in it", "Always: horizontal or vertical."],
+]} />
+
+## Keyboard and accessibility
+
+A toggle keeps the same name in both states, as screen readers say whether it is pressed. One with only an icon needs an `aria-label`. A group is one stop for Tab.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Turns the toggle on or off."],
+  ["Arrow keys", "Move between the toggles of a group."],
+  ["Home and End", "Move to the first or last toggle of a group."],
+]} />
+
+## Events
+
+Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["pressedchange", "value, reason", "A toggle is about to turn on or off."],
+  ["valuechange", "value, reason", "The value of a group is about to change. It is always a list."],
+]} />
+
+Toggles are not sent with a form. Use [Checkbox](/docs/components/checkbox) or [Radio Group](/docs/components/radio-group) there.
+
+## Dependencies
+
+<Dependencies item="toggle" />

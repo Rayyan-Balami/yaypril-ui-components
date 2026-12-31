@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import {
+	progressClass,
+	progressIndicatorClass,
+	progressTrackClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** How far the task is, between `min` and `max`. Leave it out while that is not known. */
+	value?: number | null;
+	/** The lowest value. Defaults to 0. */
+	min?: number;
+	/** The highest value. Defaults to 100. */
+	max?: number;
+	/** Language the value is written in. Defaults to the one of the page. */
+	locale?: string;
+};
+
+const { value, min = 0, max = 100, class: className, ...rest } = Astro.props;
+// Where the script will put it, so the first paint is already right.
+const known = value !== undefined && value !== null;
+const filled = known
+	? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100))
+	: 0;
+---
+
+<ui-progress
+	data-slot="progress"
+	value={known ? value : undefined}
+	min={min}
+	max={max}
+	class={cn(progressClass, className)}
+	{...rest}
+>
+	<slot />
+	<ui-progress-track data-slot="progress-track" class={progressTrackClass}>
+		<ui-progress-indicator
+			data-slot="progress-indicator"
+			data-indeterminate={!known || undefined}
+			style={known ? `width:${filled}%` : undefined}
+			class={progressIndicatorClass}
+		></ui-progress-indicator>
+	</ui-progress-track>
+</ui-progress>
+
+<script>
+import "@ui-sdk/web/progress";
+</script>

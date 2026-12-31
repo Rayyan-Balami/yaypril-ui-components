@@ -1,0 +1,132 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import {
+	sliderClass,
+	sliderControlClass,
+	sliderIndicatorClass,
+	sliderThumbClass,
+	sliderTrackClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Where it starts. A list such as `[20, 80]` makes a range, with a thumb for each number. Defaults to `min`. */
+	defaultValue?: number | number[];
+	/** Where it is. Set it to control the slider. */
+	value?: number | number[];
+	/** The lowest value. Defaults to 0. */
+	min?: number;
+	/** The highest value. Defaults to 100. */
+	max?: number;
+	/** How far one step moves. Defaults to 1. */
+	step?: number;
+	/** How far Page Up, Page Down and Shift with an arrow key move. */
+	largeStep?: number;
+	/** How many steps apart two thumbs stay. */
+	minStepsBetweenThumbs?: number;
+	/** The direction it runs in. A vertical one grows upward. Defaults to "horizontal". */
+	orientation?: "horizontal" | "vertical";
+	/** "edge" keeps the thumb inside the rail at both ends, "center" lets half of it hang past. Defaults to "edge". */
+	thumbAlignment?: "center" | "edge";
+	/** The name of each thumb of a range, for screen readers. Two are "Minimum" and "Maximum" by default. */
+	thumbLabels?: string[];
+	/** Turn the slider off: it cannot be used and is not sent with the form. */
+	disabled?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Name the value is sent under with the form. A range is sent as "20/80". */
+	name?: string;
+	/** Id of a form elsewhere on the page that this slider belongs to. */
+	form?: string;
+	/** Language the value is written in. Defaults to the one of the page. */
+	locale?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	value,
+	min = 0,
+	max = 100,
+	orientation = "horizontal",
+	thumbAlignment = "edge",
+	thumbLabels,
+	largeStep,
+	minStepsBetweenThumbs,
+	disabled,
+	readOnly,
+	class: className,
+	"aria-label": ariaLabel,
+	...rest
+} = Astro.props;
+const written = (each?: number | number[]) =>
+	Array.isArray(each) ? each.join("/") : each;
+const values = [value ?? defaultValue ?? min].flat();
+const range = values.length > 1;
+const labels =
+	thumbLabels ??
+	(range ? (values.length === 2 ? ["Minimum", "Maximum"] : []) : [ariaLabel]);
+
+// Where the script will put them, so the first paint is already right.
+const at = (each: number) =>
+	Math.min(1, Math.max(0, (each - min) / (max - min)));
+const from = range ? at(values[0]) : 0;
+const to = at(values[values.length - 1]);
+const vertical = orientation === "vertical";
+const [start, length] = vertical
+	? ["bottom", "height"]
+	: ["inset-inline-start", "width"];
+---
+
+<ui-slider
+	data-slot="slider"
+	data-orientation={orientation}
+	default-value={written(defaultValue)}
+	value={written(value)}
+	min={min}
+	max={max}
+	orientation={orientation}
+	thumb-alignment={thumbAlignment}
+	large-step={largeStep}
+	min-steps-between-thumbs={minStepsBetweenThumbs}
+	disabled={disabled || undefined}
+	read-only={readOnly || undefined}
+	aria-label={range ? ariaLabel : undefined}
+	class={cn(sliderClass, className)}
+	{...rest}
+>
+	<slot />
+	<ui-slider-control
+		data-slot="slider-control"
+		data-orientation={orientation}
+		data-disabled={disabled || undefined}
+		class={sliderControlClass}
+	>
+		<ui-slider-track
+			data-slot="slider-track"
+			data-orientation={orientation}
+			class={sliderTrackClass}
+		>
+			<ui-slider-indicator
+				data-slot="slider-indicator"
+				style={`position:absolute;${vertical ? "inset-inline" : "inset-block"}:0;${start}:${from * 100}%;${length}:${(to - from) * 100}%`}
+				class={sliderIndicatorClass}
+			></ui-slider-indicator>
+			{values.map((each, index) => (
+				<ui-slider-thumb
+					data-slot="slider-thumb"
+					index={index}
+					aria-label={labels[index]}
+					data-disabled={disabled || undefined}
+					style={`position:absolute;${vertical ? "left" : "top"}:50%;translate:${vertical ? "-50% 0" : "0 -50%"};${start}:calc(${at(each)} * (100% - 1rem))`}
+					class={sliderThumbClass}
+				></ui-slider-thumb>
+			))}
+		</ui-slider-track>
+	</ui-slider-control>
+</ui-slider>
+
+<script>
+import "@ui-sdk/web/slider";
+</script>

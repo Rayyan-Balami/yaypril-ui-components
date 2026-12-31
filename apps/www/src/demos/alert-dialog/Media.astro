@@ -1,0 +1,33 @@
+---
+import AlertDialog from "@/components/ui/alert-dialog/AlertDialog.astro";
+import AlertDialogBackdrop from "@/components/ui/alert-dialog/AlertDialogBackdrop.astro";
+import AlertDialogClose from "@/components/ui/alert-dialog/AlertDialogClose.astro";
+import AlertDialogContent from "@/components/ui/alert-dialog/AlertDialogContent.astro";
+import AlertDialogDescription from "@/components/ui/alert-dialog/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/alert-dialog/AlertDialogFooter.astro";
+import AlertDialogHeader from "@/components/ui/alert-dialog/AlertDialogHeader.astro";
+import AlertDialogMedia from "@/components/ui/alert-dialog/AlertDialogMedia.astro";
+import AlertDialogTitle from "@/components/ui/alert-dialog/AlertDialogTitle.astro";
+import AlertDialogTrigger from "@/components/ui/alert-dialog/AlertDialogTrigger.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<AlertDialog>
+	<AlertDialogTrigger>Share location</AlertDialogTrigger>
+	<AlertDialogBackdrop />
+	<AlertDialogContent>
+		<AlertDialogHeader>
+			<AlertDialogMedia><Icon name="shield" /></AlertDialogMedia>
+			<AlertDialogTitle>Share your location?</AlertDialogTitle>
+			<AlertDialogDescription>
+				Your team sees where you are until you turn it off.
+			</AlertDialogDescription>
+		</AlertDialogHeader>
+		<AlertDialogFooter>
+			<AlertDialogClose>Not now</AlertDialogClose>
+			<AlertDialogClose value="confirm" variant="default">
+				Share
+			</AlertDialogClose>
+		</AlertDialogFooter>
+	</AlertDialogContent>
+</AlertDialog>

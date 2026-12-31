@@ -1,11 +1,11 @@
 ---
 import Button from "@/components/ui/button/Button.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
-import Icon from "@/components/ui/icon/Icon.astro";
 import { demo } from "../../lib/demos";
 import { frameworks, guideHref, portedNames } from "../../lib/frameworks";
 import { TAGLINE } from "../../lib/site";
 import PackageCommand from "../docs/PackageCommand.astro";
+import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
 const { Example, source } = await demo("lightbox/Default");
 // Without the imports.
@@ -33,7 +33,7 @@ const code = source.split(/^---$/m).at(-1)?.trim();
 					aria-label={framework.label}
 					class="text-foreground transition-opacity hover:opacity-70"
 				>
-					<Icon name={framework.id} class="size-7" />
+					<FrameworkLogo id={framework.id} class="size-7" />
 				</a>
 			))}
 		</nav>

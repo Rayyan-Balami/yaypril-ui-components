@@ -1,12 +1,14 @@
 ---
 title: React
-description: Add accessible UI components to React, Next.js or Vite with a prompt for your coding agent.
-search: UI Components for React and Next.js, by AI Prompt
+description: Add accessible UI components to React, Next.js or Vite, one file each, that you own.
+search: UI Components for React and Next.js
 group: Frameworks
 order: 2
 ---
 
-There is a ready prompt for React on every component page. Your coding agent uses it to rebuild the component as React code in your project, with your folders and naming.
+A command copies a component into your project as one file, such as `components/ui/button.tsx`. If you know shadcn/ui, it works the same way, with [a few differences](/docs/shadcn-ui#what-is-different).
+
+Not every component is [ready for React](#ready-for-react) yet. For the others the same command gives your coding agent a prompt to build it.
 
 ## Requirements
 
@@ -40,9 +42,11 @@ In your project folder:
 
 <PackageCommand run="init" />
 
-It copies the colours, corners and motion into `src/styles` and installs the packages they need. If your project already has a theme you want to keep, skip this step: the prompt tells your agent to add only what a component needs.
+It copies the theme into `src/styles` and `cn` into `src/lib/utils.ts`, and installs the packages they need. A project without a `src` folder gets `styles` and `lib`.
 
-Then import it once, in `src/main.tsx`. Put it in place of `./index.css`, which holds the starter's own styles:
+It also prints how to set up the `@/` alias, if you do not have it. With Vite it goes in two files, `tsconfig.app.json` and `vite.config.ts`.
+
+Then import the styles once, in `src/main.tsx`. Put them in place of `./index.css`, which holds the starter's own styles:
 
 ```ts
 import "./styles/globals.css";
@@ -62,19 +66,43 @@ For dark mode, put the class `dark` on the `html` element.
 
 Name one or several. [See them all](/docs/components).
 
-<PackageCommand run="add dialog" />
+<PackageCommand run="add button" />
 
-It sees that this is a React project and copies a prompt. Paste it into your coding agent. An agent that runs the command itself, such as Claude Code, gets the prompt directly.
+Then use it:
 
-The same prompt is on every component's page, under Installation. This is the one for [Dialog](/docs/components/dialog):
+```tsx
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+
+export function Next() {
+  return (
+    <Button variant="outline">
+      Next
+      <Icon name="arrow-right" data-icon="inline-end" />
+    </Button>
+  );
+}
+```
+
+The examples on the component pages are written for Astro. In React the parts have the same names, you import them all from one file, and `class` is `className`.
+
+### Ready for React
+
+<ReactReady />
+
+More are on the way.
+
+### Not ready yet
+
+For any other component, `add` copies a prompt. Paste it into your coding agent. An agent that runs the command itself, such as Claude Code, gets the prompt directly. It reads the source and writes the React component into your project. Review it as you would any other change.
+
+The same prompt is on the component's page, under Installation. This is the one for [Dialog](/docs/components/dialog):
 
 <Prompt item="dialog" framework="react" />
 
-Your agent reads the source and writes React components into your project. Review them as you would any other change.
-
 ## What it is built on
 
-If your components already use a library such as Base UI or Radix, the prompt tells your agent to keep using it. If not, behaviour comes from `@ui-sdk/react`, which the agent installs.
+Behaviour comes from `@ui-sdk/react`, which the command installs. With a prompt, your agent keeps using the library your components already have, such as Base UI or Radix.
 
 To use its parts yourself, install it:
 
@@ -116,9 +144,9 @@ cd my-app
 [Add the theme](#add-the-theme) in the same way, then import it in `app/layout.tsx`, in place of `./globals.css`:
 
 ```ts
-import "../src/styles/globals.css";
+import "@/styles/globals.css";
 ```
 
-If your `app` folder is inside `src`, the path is `../styles/globals.css`.
+The `@/` alias is already set up.
 
 The UI SDK modules already include `"use client"`, so a server component can render them directly. Add it to your own component when that uses state or event handlers.

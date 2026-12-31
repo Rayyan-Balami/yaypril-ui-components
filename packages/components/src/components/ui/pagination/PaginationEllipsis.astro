@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { paginationEllipsisClass } from "./variants";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-pagination-ellipsis
+	data-slot={asChild ? undefined : "pagination-ellipsis"}
+	as-child={asChild || undefined}
+	class={cn(paginationEllipsisClass, className)}
+	{...rest}
+>
+	<slot>
+		<Icon name="dots-three" />
+	</slot>
+</ui-pagination-ellipsis>

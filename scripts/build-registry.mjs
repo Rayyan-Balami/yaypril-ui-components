@@ -1,7 +1,8 @@
 /**
  * Writes registry/: one JSON file per installable item, which the yaypril command copies into a
- * project. registry/react/ has the same for React, where a component is a single file. An item's files are its source; what it depends on is read from their imports, so there is
- * no list to keep by hand. With --check, fails when registry/ no longer matches the source.
+ * project. registry/react/ has the same for React, where a component is a single file. An item's
+ * files are its source; what it depends on is read from their imports, so there is no list to keep
+ * by hand. With --check, fails when registry/ no longer matches the source.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -40,8 +41,8 @@ const list = (dir) =>
 
 const walk = (dir) =>
   list(dir)
-    // The React version of a component sits beside the Astro one, and has an item of its own.
-    .filter(({ path }) => !path.endsWith(".tsx"))
+    // The React version of a component or a hook has an item of its own.
+    .filter(({ path }) => !path.endsWith(".tsx") && path !== "hooks/react")
     .flatMap(({ path, folder }) => (folder ? walk(path) : [path]));
 
 // ---------- Items: every component folder, and the shared files they stand on
@@ -105,21 +106,106 @@ function tidy(path, content) {
   return stdout;
 }
 
-/** A component's React version as one file, with its variants written into it. */
+/** Import statements with each name once, however many files asked for it. */
+function joinImports(statements) {
+  const named = new Map();
+  const others = new Set();
+  for (const statement of statements) {
+    const [, type = "", names, from] =
+      statement.match(/^import (type )?\{([^}]*)\} from ("[^"]+");/) ?? [];
+    if (!from) {
+      others.add(statement);
+      continue;
+    }
+    const known = named.get(from) ?? new Set();
+    for (const name of names.split(",").map((each) => each.trim()))
+      if (name) known.add(name.startsWith("type ") ? name : type + name);
+    named.set(from, known);
+  }
+  return [
+    ...others,
+    ...[...named].map(
+      ([from, names]) => `import { ${[...names].join(", ")} } from ${from};\n`,
+    ),
+  ].join("");
+}
+
+const IMPORT = /^import\b[^;]*;\n/gm;
+/** Where styling that several files share is: a component's variants, or lib/ui. */
+const SHARED =
+  /"(\.\/variants|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
+
+/** The names an import statement brings in. */
+const namesIn = (statement) =>
+  (statement.match(/\{([^}]*)\}/)?.[1] ?? "")
+    .split(",")
+    .map((each) => each.trim().replace(/^type /, ""))
+    .filter(Boolean);
+
+/**
+ * The declarations of `names` in a shared file, with what they stand on in turn, so a React file
+ * has the styling it uses and no more. Gives them in the order they have to be in.
+ */
+function declarations(path, names, found = new Map()) {
+  const text = readFileSync(join(SRC, path), "utf8");
+  const blocks = new Map();
+  for (const block of text
+    .replace(IMPORT, "")
+    .trim()
+    .split(/\n\n(?=\S)/)) {
+    const name = block.match(
+      /^(?:export )?(?:async )?(?:const|function|type) (\w+)/m,
+    )?.[1];
+    if (name) blocks.set(name, block);
+  }
+  const from = new Map();
+  for (const line of text.match(IMPORT) ?? [])
+    if (SHARED.test(line))
+      for (const name of namesIn(line)) from.set(name, shared(path, line));
+  const seen = new Set();
+  const visit = (name) => {
+    if (found.has(name) || seen.has(name)) return;
+    seen.add(name);
+    if (from.has(name)) return declarations(from.get(name), [name], found);
+    const block = blocks.get(name);
+    if (!block) return;
+    // What it stands on goes first. A word in a comment or in a class is not a name.
+    const code = block.replace(/\/\*[\s\S]*?\*\/|\/\/.*|"[^"]*"/g, "");
+    for (const [word] of code.matchAll(/\b[A-Za-z]\w*\b/g))
+      if (blocks.has(word) || from.has(word)) visit(word);
+    found.set(name, block);
+  };
+  for (const name of blocks.keys()) if (names.includes(name)) visit(name);
+  return found;
+}
+
+/** The path of the shared file an import statement names. */
+const shared = (path, statement) => {
+  const id = statement.match(SHARED)[1];
+  return `${id.startsWith("@/") ? id.slice(2) : posix.join(dirname(path), id)}.ts`;
+};
+
+/** A component's React version as one file, with the styling it uses written into it. */
 function reactFile(name) {
-  const dir = join(SRC, "components/ui", name);
-  const IMPORT = /^import\b[^;]*;\n/gm;
-  const split = (text) => [
-    (text.match(IMPORT) ?? []).filter((line) => !line.includes('"./variants"')),
-    text.replace(IMPORT, "").trim(),
-  ];
-  const [imports, body] = split(readFileSync(join(dir, "index.tsx"), "utf8"));
-  const variants = join(dir, "variants.ts");
-  const [shared, classes] = existsSync(variants)
-    ? split(readFileSync(variants, "utf8"))
-    : [[], ""];
+  const path = `components/ui/${name}/index.tsx`;
+  const CLIENT = /^"use client";\n/;
+  const source = readFileSync(join(SRC, path), "utf8");
+  const statements = source.match(IMPORT) ?? [];
+  const body = source.replace(CLIENT, "").replace(IMPORT, "").trim();
+  const found = new Map();
+  for (const line of statements)
+    if (SHARED.test(line))
+      declarations(shared(path, line), namesIn(line), found);
+  const classes = [...found.values()].join("\n\n");
   const text = [
-    [...new Set([...imports, ...shared])].join(""),
+    // Only the first lines of a file can say "use client".
+    source.match(CLIENT)?.[0] ?? "",
+    joinImports([
+      ...statements.filter((line) => !SHARED.test(line)),
+      ...(/\bcn\(/.test(classes)
+        ? ['import { cn } from "@/lib/ui/utils";\n']
+        : []),
+    ]),
     // What the component exports is listed at its end. React says className.
     classes
       .replace(/^export /gm, "")
@@ -127,25 +213,60 @@ function reactFile(name) {
       .replace(/\bopts\.class\b/g, "opts.className"),
     body,
   ].join("\n\n");
-  return tidy(`${name}.tsx`, text.replaceAll("@/lib/ui/utils", "@/lib/utils"));
+  return tidy(
+    `${name}.tsx`,
+    text
+      .replaceAll("@/lib/ui/", "@/lib/")
+      .replaceAll("@/hooks/react/", "@/hooks/"),
+  );
 }
 
-/** The class helper alone, where React projects look for it. */
-function reactUtils() {
-  const text = readFileSync(join(SRC, "lib/ui/utils.ts"), "utf8");
-  const end = text.indexOf("\n}\n") + 3;
-  if (!text.slice(0, end).includes("export function cn("))
-    fail("lib/ui/utils.ts no longer starts with cn");
-  return text.slice(0, end);
+/** A shared file up to the end of its first function, which is the part React uses. */
+function firstFunction(path, name) {
+  const text = readFileSync(join(SRC, path), "utf8");
+  const start = text.slice(0, text.indexOf("\n}\n") + 3);
+  if (!start.includes(`export function ${name}(`))
+    fail(`${path} no longer starts with ${name}`);
+  return start;
+}
+
+/** A hook's React version, with the function it shares with the Astro one written into it. */
+function reactHook(name, shared) {
+  const source = readFileSync(join(SRC, `hooks/react/${name}.ts`), "utf8");
+  const line = `import { ${shared} } from "@/hooks/ui/${name}";\n`;
+  if (!source.includes(line)) fail(`hooks/react/${name}.ts has no ${line}`);
+  const own = firstFunction(`hooks/ui/${name}.ts`, shared);
+  return tidy(
+    `${name}.ts`,
+    source.replace(line, `\n${own.replace(/^export /m, "")}`),
+  );
+}
+
+/** What gives away that a file was written for the other framework. */
+const FOREIGN = {
+  astro: /\.tsx\b|\bclassName=|@ui-sdk\/react|@remixicon\/react|from "react"/,
+  react: /\bastro\b|\byp-|<\/?ui-[a-z]|@ui-sdk\/web|\bclass=\{/i,
+};
+/** A user gets files native to their framework, which name no file that they do not have. */
+function checkNative(framework, set) {
+  const paths = [...set.values()].flat().map(({ path }) => path);
+  for (const { path, content } of [...set.values()].flat()) {
+    const foreign = content.match(FOREIGN[framework])?.[0];
+    if (foreign) fail(`${path} for ${framework} has "${foreign}" in it`);
+    for (const [, named] of content.matchAll(
+      /\bsrc\/((?:components|hooks|lib|styles)\/[\w/.-]*\w)/g,
+    ))
+      if (!paths.some((each) => each.startsWith(named)))
+        fail(`${path} for ${framework} names src/${named}, which is not there`);
+  }
 }
 
 /** An item from its files. `find` gives the item an import path belongs to. */
 function build(name, files, find) {
   const needs = new Set();
   const packages = new Set();
-  // Every component is styled by the theme's tokens and utilities, which no import shows.
-  if (name !== "theme" && files[0].path.startsWith("components/"))
-    needs.add("theme");
+  // Components are styled by the theme's tokens, and hooks read them, which no import shows.
+  if (/^(components|hooks)\//.test(files[0].path)) needs.add("theme");
 
   for (const { path, content } of files) {
     if (UNREADABLE.test(content))
@@ -206,18 +327,76 @@ function add(folder, set, find) {
 const astro = new Map([...items].map(([name, paths]) => [name, read(paths)]));
 const react = new Map([
   ["theme", astro.get("theme")],
-  ["utils", [{ path: "lib/utils.ts", content: reactUtils() }]],
+  [
+    "utils",
+    [
+      {
+        path: "lib/utils.ts",
+        content: firstFunction("lib/ui/utils.ts", "cn"),
+      },
+    ],
+  ],
+  [
+    "use-breakpoint",
+    [
+      {
+        path: "hooks/use-breakpoint.ts",
+        content: reactHook("use-breakpoint", "breakpointQuery"),
+      },
+    ],
+  ],
 ]);
 for (const name of items.keys())
   if (existsSync(join(SRC, "components/ui", name, "index.tsx")))
     react.set(name, [
       { path: `components/ui/${name}.tsx`, content: reactFile(name) },
     ]);
+checkNative("astro", astro);
+checkNative("react", react);
 const reactOwner = new Map(
   [...react].flatMap(([name, files]) =>
     files.map(({ path }) => [path.replace(/\.tsx?$/, ""), name]),
   ),
 );
+
+/** Checks the types of the React files as a user gets them, away from the rest of the kit. */
+function checkReact() {
+  const home = join(ROOT, "packages/components");
+  // In node_modules, so git and the linter leave it alone and packages are found.
+  const dir = join(home, "node_modules/.registry-react");
+  rmSync(dir, { recursive: true, force: true });
+  const files = [...react.values()]
+    .flat()
+    .filter(({ path }) => /\.tsx?$/.test(path));
+  for (const { path, content } of files) {
+    mkdirSync(join(dir, dirname(path)), { recursive: true });
+    writeFileSync(join(dir, path), content);
+  }
+  writeFileSync(
+    join(dir, "tsconfig.json"),
+    json({
+      compilerOptions: {
+        strict: true,
+        noEmit: true,
+        skipLibCheck: true,
+        jsx: "react-jsx",
+        module: "esnext",
+        moduleResolution: "bundler",
+        target: "es2022",
+        lib: ["es2022", "dom", "dom.iterable"],
+        types: [],
+        paths: { "@/*": ["./*"] },
+      },
+      files: files.map(({ path }) => path),
+    }),
+  );
+  const { status, stdout } = spawnSync(
+    join(ROOT, "apps/www/node_modules/.bin/tsc"),
+    ["-p", dir],
+    { encoding: "utf8" },
+  );
+  if (status !== 0) fail(`the React files have type errors:\n${stdout}`);
+}
 
 const count = add("", astro, (path) => owner.get(resolve(path)));
 const reactCount = add("react/", react, (path) => reactOwner.get(path));
@@ -236,6 +415,7 @@ if (process.argv.includes("--check")) {
   ].map(([file]) => file);
   if (stale.length)
     fail(`out of date (${stale.join(", ")}). Run pnpm registry.`);
+  checkReact();
   console.log(`Registry: ${count} items, ${reactCount} for React, up to date.`);
 } else {
   rmSync(OUT, { recursive: true, force: true });

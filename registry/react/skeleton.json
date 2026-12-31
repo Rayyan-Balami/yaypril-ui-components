@@ -1,0 +1,16 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "A pulsing loading placeholder, shaped like the content on its way.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/skeleton.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** A placeholder shaped like what is loading. Give it a size. Screen readers skip it. */\nfunction Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"block animate-pulse rounded-md bg-muted motion-reduce:animate-none\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n"
+    }
+  ]
+}

@@ -32,12 +32,11 @@ packages/components/src/components/ui/<name>/
 
 The kit is not installed as a package: the `yaypril` command copies a folder into the user's `src/`, so `@/components/ui/…` is the path both here and there.
 
-- The React version is built on `@ui-sdk/react` and takes its classes from the same `variants.ts`. It looks and behaves like the Astro one, and follows the SDK where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link. Its icons are `<Icon name="…">` too. A part takes the SDK's own props with `className` narrowed to a string (`AccordionPanelProps & { className?: string }`), because `cn` drops a function without a word; styles follow state through the `data-*` attributes. A part that adds nothing is exported as the SDK made it. `pnpm registry` joins it with `variants.ts` into the one file React users get, `registry/react/<name>.json`, so `variants.ts` holds styling only and says `class` where React gets `className`.
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
 - `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.
 - A UI-SDK part writes only the attributes it renames or changes (`default-value={defaultValue}`, `disabled={disabled || undefined}`) and then spreads `{...rest}`, which carries the others: never `debug={debug}`. A boolean the SDK turns on by default is written as `"false"` when off: `loop={loop === false ? "false" : loop}`.
-- A hook is a helper a script calls to start something and stop it later, named `use…`. It lives in `src/hooks/ui`. `use-breakpoint` (`useBreakpoint("md:max-lg")`) gives scripts Tailwind's breakpoint names, read from the theme.
+- A hook is a helper a script calls to start something and stop it later, named `use…`. It lives in `src/hooks/ui`, and its React version, a real React hook, in `src/hooks/react`. `use-breakpoint` (`useBreakpoint("md:max-lg")`) gives scripts Tailwind's breakpoint names, read from the theme.
 - A UI-SDK component imports `@ui-sdk/web/<name>` from the root component's `<script>`. Closed popups keep `hidden` until the elements upgrade.
 
 ## Props
@@ -84,7 +83,7 @@ The markup is the interface between a component, UI-SDK, and anyone styling it.
 
 Where an `yp-` element wraps a native one (`<kbd>`, `<img>`, `<table>`, a list, a link or a paragraph), `class` and the other attributes go on the native element.
 
-Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it. The SDK lays calendar weeks out with flex; `date-picker.css` makes them table rows again.
+Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it.
 
 ## Scripts
 
@@ -117,14 +116,33 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 
 - Import `@ui-sdk/core/layer.css` before Tailwind, and `@ui-sdk/core/web.css` in `layer(components)` after it. Start from the SDK look and animations; add CSS only for what they do not cover. `theme.css` maps the `--ui-*` variables to the kit tokens.
 - Tailwind classes in the markup. A `<style>` block only when the CSS needs maths that would be unreadable as classes. Scope it with `:where([data-slot="<name>"])` so it adds no specificity.
-- Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). `QrCode` and `Barcode` are the exception: their `<svg>` draws a value, not an icon. A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets, or where it has none that fits, a component in `icon/svg` built on `Svg`) under a name of our own, and used by that name. `icon/index.tsx` gives React the same drawing from `@remixicon/react` under the same name; it leaves out the components in `icon/svg`, which only the docs use. Swapping the drawing behind a name never touches a component. Size and colour come from classes; `size-4` is the default.
+- Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). `QrCode` and `Barcode` are the exception: their `<svg>` draws a value, not an icon. A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets, or where it has none that fits, a component in `icon/svg` built on `Svg`) under a name of our own, and used by that name. `icon/index.tsx` gives React the same drawing from `@remixicon/react` under the same name. Swapping the drawing behind a name never touches a component. Size and colour come from classes. What holds an icon sizes it with `[&_svg:not([class*='size-'])]:size-4`, as shadcn does, so an icon with a size of its own keeps it. Alone it is 1rem.
 - Popups, dialogs and their backdrops take their surface from `web.css`. A container is one step rounder than what it holds: `rounded-lg` for one that holds buttons and fields (Card, Dialog, Drawer, Popover, Toast), `rounded-md` for buttons, fields and lists of rows (Menu, Select), and `rounded-sm` for the rows. Rounded corners are squircles; add `corner-round` to opt one element out.
-- Motion uses the theme tokens (`--duration-in`, `--duration-out`, `--ease-in`, …) and honours `prefers-reduced-motion` in CSS.
+- Motion is Tailwind's: `transition-*` alone is 150ms, and only what needs longer says so (`duration-300`). It honours `prefers-reduced-motion` in CSS.
+- Text is `text-sm`, and the theme gives UI-SDK the same size through `--ui-font-size`. Sizes, icon sizes and spacing we choose ourselves are those of shadcn/ui, whose UI SDK version (`registry/bases/ui-sdk` in its repository) is the one to compare with; spacing that comes from UI-SDK stays. Use the scale, not a size in pixels.
+- A field has 16px text on a touch screen (`pointer-coarse:text-base`), or an iPhone zooms in on it.
+- The theme has every token of shadcn/ui under the same name, and few of its own. What one component needs is a variable of that component with a default: `var(--heatmap,var(--foreground))`.
 - `variants.ts` holds styling only:
   - `<name>Variants(options)`: builds classes from options.
   - `<name>Class`: a fixed class string, or a map of them keyed by size or variant.
   - Types: `<Name>Size`, `<Name>Variant`, `<Name>Align`, `<Name>Orientation`.
   - Shared list styling for every popover-based component lives in `lib/ui/popup.ts`.
+
+## React
+
+`index.tsx` holds the React version of a component. It looks and behaves like the Astro one.
+
+- `pnpm registry` writes the shared styling it uses into it, from `variants.ts` files and `lib/ui`, and only that. The result is the one file React users get, `registry/react/<name>.json`. There `class` in `variants.ts` becomes `className`. `pnpm check` checks the types of the joined files, as a user would get them.
+- Behaviour comes from `@ui-sdk/react`, and follows it where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link.
+- A part of the SDK that needs nothing from us is exported as it is. One we style takes the props of the SDK's part with `className` narrowed to a string (`ComponentProps<typeof AccordionPanelPrimitive> & { className?: string }`), because `cn` drops a function without a word. The SDK's `AccordionPanelProps` has its options only, not `id` or `onClick`. Styles follow state through the `data-*` attributes.
+- A part with no behaviour is a plain element typed `ComponentProps<"div">`, with the same `data-slot` as in Astro and no primitive.
+- `{...props}` goes last on a plain element and first on a component, as `{...rest}` does in Astro.
+- Icons are `<Icon name="…">` from `@/components/ui/icon`.
+- A file starts with `"use client"` only when it needs it: it uses a hook, or it passes a function to a part of the SDK, as Calendar does. A server page cannot do either.
+- Every part of the Astro version is in `index.tsx`, under the same name. One that React has no use for is listed in `NOT_IN_REACT` in `scripts/check-conventions.mjs`.
+- Everything is where a shadcn/ui project has it: `components/ui/<name>.tsx`, `lib/utils.ts` and `hooks/<name>.ts`.
+- What is not as in shadcn/ui is there because UI SDK does it so or because it is better, stays small, and is written in `apps/www/src/content/docs/shadcn-ui.mdx`. The part `yaypril init` adds to `AGENTS.md` links to that page and repeats only what matters in every file.
+- A user gets files that belong to their framework only. A React file does not mention Astro, `yp-*` or `@ui-sdk/web`, an Astro file has no React in it, and neither names a file the user does not get. What only the docs site draws, such as the logos of frameworks, lives in `apps/www`.
 
 ## Comments
 

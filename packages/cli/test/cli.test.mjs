@@ -150,6 +150,9 @@ test("React gets one file per component, in src/ or beside app/", async () => {
     assert.doesNotMatch(button, /\.\/variants|lib\/ui/);
     assert.ok(existsSync(join(dir, at, "lib/utils.ts")));
     assert.equal(existsSync(join(dir, "src")), at === "src");
+    // A hook is a file in hooks/, as a component is one in components/ui/.
+    assert.match(run("add", "use-breakpoint").stdout, /added +(src\/)?hooks/);
+    assert.ok(existsSync(join(dir, at, "hooks/use-breakpoint.ts")));
     assert.match(run("diff", "button").stdout, /same as the latest/);
     assert.match(run("diff", "card").stderr, /No React version of card/);
     writeFileSync(file, "mine");
@@ -157,6 +160,38 @@ test("React gets one file per component, in src/ or beside app/", async () => {
     run("add", "button", "--overwrite");
     assert.equal(readFileSync(file, "utf8"), button);
   }
+});
+
+test("a React project's alias says where the files go, and its own styles are kept", async () => {
+  const dependencies = {
+    next: "16.0.0",
+    ...packagesOf(await collect(join(registry, "react"), ["button"])),
+  };
+  const dir = temp();
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+  writeFileSync(
+    join(dir, "tsconfig.json"),
+    '{ "compilerOptions": { "paths": { "@/*": ["./app/*"] } } }',
+  );
+  mkdirSync(join(dir, "app/styles"), { recursive: true });
+  writeFileSync(join(dir, "app/styles/globals.css"), "/* mine */");
+  const run = (...args) =>
+    spawnSync(process.execPath, [CLI, ...args, "--registry", registry], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+  const add = run("add", "button");
+  assert.ok(existsSync(join(dir, "app/components/ui/button.tsx")));
+  assert.match(add.stdout, /kept +app\/styles\/globals\.css/);
+  assert.match(add.stdout, /Put this at its top[\s\S]*theme\.css/);
+  assert.doesNotMatch(add.stdout, /compilerOptions/);
+  assert.match(
+    run("view", "button").stdout,
+    /app\/components\/ui\/button\.tsx/,
+  );
+  const mixed = run("add", "alert", "popup");
+  assert.equal(mixed.status, 1);
+  assert.ok(!existsSync(join(dir, "app/components/ui/alert.tsx")));
 });
 
 test("the framework is read from package.json", () => {

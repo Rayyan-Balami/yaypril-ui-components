@@ -189,11 +189,8 @@ export function createStage(
     frame: () => frame,
     geometry: () => ({ ...size, fitScale, frameScale, inset }),
     duration: () =>
-      reducedMotion.matches
-        ? 0
-        : Number.parseFloat(
-            getComputedStyle(dialog).getPropertyValue("--duration-lightbox"),
-          ) || 0,
+      // As long as the frame takes, which has duration-300.
+      reducedMotion.matches ? 0 : 300,
     // The state only says whether it is at an end, so a pinch does not update it on every step.
     onChange: (level) =>
       store.set({

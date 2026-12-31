@@ -11,6 +11,16 @@ const fieldContent = definePrimitive({
 
 createParts(fieldContent, { root: "yp-field-content" });
 
+/** The name of a field that is inside its label. */
+const fieldTitle = definePrimitive({
+  name: "field-title",
+  state: () => ({}),
+  api: () => ({}),
+  slots: (slot) => ({ root: slot({}) }),
+});
+
+createParts(fieldTitle, { root: "yp-field-title" });
+
 /** A line between fields, with or without text. */
 const fieldSeparator = definePrimitive({
   name: "field-separator",

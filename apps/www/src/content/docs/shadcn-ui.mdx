@@ -1,43 +1,119 @@
 ---
 title: Compared with shadcn/ui
-description: How yaypril/ui and shadcn/ui differ in frameworks, components and setup, and when to choose each one.
-search: A shadcn/ui Alternative for Astro, Vue and Svelte
+description: What is the same as in shadcn/ui, what is different and why, and when to choose each one.
+search: A shadcn/ui Alternative for Astro, React and Vue
 group: Getting started
-order: 5
+order: 6
 ---
 
-Both put the source of a component in your project, where you can change it. The main difference is the framework. [shadcn/ui](https://ui.shadcn.com) is written in React. yaypril/ui is written in Astro, with a prompt that rebuilds each component in React, Vue, Angular, Svelte or Solid.
+Both put the source of a component in your project, where you can change it. If you know [shadcn/ui](https://ui.shadcn.com), you know most of yaypril/ui. The main difference is where it works: shadcn/ui is written in React, and yaypril/ui is made for Astro and React, with a prompt for other frameworks.
 
 ## Which one to choose
 
-**Choose yaypril/ui if** you want the same kind of components in the framework you already use. In Astro a command adds them. In React, Vue, Angular, Svelte and Solid your coding agent reads our source and rebuilds it in your project, with the same parts, props and look.
+**Choose yaypril/ui if** you work in Astro, want the same components in Astro and React, or want your coding agent to rebuild them for Vue, Angular, Svelte or Solid.
 
-**Choose shadcn/ui if** you work in React and want a command to copy ready files, with no agent involved.
-
-yaypril/ui is growing: more components are coming, and blocks and templates too.
+**Choose shadcn/ui if** you work only in React and need every component as a ready file today. Here [some are ready](/docs/react#ready-for-react), and a prompt covers the rest.
 
 ## Side by side
 
 <Table plain head={["", "yaypril/ui", "shadcn/ui"]} rows={[
   ["You own the code", "Yes", "Yes"],
   ["Price", "Free, MIT", "Free, MIT"],
-  ["Written in", "Astro", "React"],
   ["In Astro", "Astro files, no React", "React components, with React added"],
-  ["In React", "A prompt for your coding agent", "A command"],
+  ["In React", "A command for the components that are ready, a prompt for the rest", "A command"],
   ["In other frameworks", "A prompt for Vue, Angular, Svelte and Solid", "Not from the project itself"],
-  ["Behaviour from", "UI SDK, in beta, or the library you already use outside Astro", "Base UI, Radix or React Aria"],
+  ["Behaviour from", "UI SDK, in beta", "Base UI, Radix, React Aria or UI SDK"],
   ["Styling", "Tailwind CSS 4", "Tailwind CSS"],
   ["Not in the other", "QR code, barcode, lightbox, heatmap, timeline", "Charts, data table, carousel"],
 ]} />
 
 This was checked in December 2026. If something has changed, [tell us](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).
 
+## What is the same
+
+- **Files.** In React a component is one file, `components/ui/button.tsx`, with `lib/utils.ts` and `hooks/` beside it. You import it the same way.
+- **Theme.** Every colour has the same name, such as `--primary` and `--muted-foreground`, so a theme made for one is a good start for the other.
+- **Sizes.** Text, icons, buttons, fields, cards and tables have the same sizes and spacing, except for [the few below](#sizes).
+- **Classes.** `cn`, `buttonVariants` and `data-slot` work the same way. An icon takes the size of what holds it, unless you give it its own `size-*`.
+
+## What is different
+
+A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behaviour, works that way, or because we think it is better.
+
+### Everywhere
+
+- **Icons go by name.** Write `<Icon name="check" />`, not an import from an icon library. To change the icon library you edit one file, and the names stay.
+- **`render`, not `asChild`, in React.** Write `<Button render={<a href="/home" />}>Home</Button>`. The Base UI and UI SDK versions of shadcn/ui do the same. In Astro, Button takes an `href`.
+- **Parts have the names of UI SDK.** Most are the same. shadcn/ui keeps its own names in its UI SDK version too: `AccordionPanel` is `AccordionContent` there, `TabsTab` is `TabsTrigger`, and `DialogBackdrop` is `DialogOverlay`. `Menu` is `DropdownMenu` there, and `OtpInput` is `InputOTP`.
+- **Focus is a stronger border,** not a ring around the control.
+
+### Sizes
+
+- **Small controls are larger,** so they are easier to press: the `xs` button is 28 pixels high and Switch is 24.
+- **A large button has 16 pixel text,** as a large field has. Fields come in the same four sizes as buttons.
+- **Textarea starts taller,** and grows with its text only when you set `autoResize`.
+- **Forms and accordions are closer together.** That spacing comes from UI SDK.
+- **A row in a command list is taller,** and a badge has small round corners, not a full pill.
+- **A table cell wraps** its text, so a long one does not push the table wide.
+
+### Accordion
+
+- The trigger goes inside an `AccordionHeader`, so you choose the level of the heading.
+- There is no `type`. One item is open at a time, and `multiple` keeps several open.
+- In React `value` and `defaultValue` are always arrays. In Astro they are text, with commas between the values.
+
+### Alert Dialog
+
+- `AlertDialogClose` is every answer. The one that agrees takes `value="confirm"`, where shadcn/ui has `AlertDialogAction` and `AlertDialogCancel`.
+- **It can wait for your work.** Return a promise from `action`, and the dialog stays open with a spinner until it is done.
+
+### Alert
+
+- A long title wraps. It is not cut after one line.
+- `AlertAction` holds buttons or links, under the text.
+
+### Button
+
+- **It does not submit a form by accident.** Say `type="submit"` when it should.
+- **It has a loading state.** In React, return a promise from `onClick`: the button shows a spinner and ignores clicks until it settles. In Astro, see [Pending](/docs/components/button#pending).
+- There are more variants, such as `brand` and `card`.
+
+### Calendar
+
+- It is built on UI SDK, not React DayPicker, so the props differ. A date is text, such as `"2026-10-16"`.
+
+### Dialog
+
+- You place `DialogBackdrop` yourself, so you can leave it out or style it.
+- The close button in the corner is off until you add `showCloseButton`. There it is on.
+
+### Pagination
+
+- **It works out the pages.** Give it a `pageCount` and it draws the numbers, the gaps and both ends. Pass children to lay it out yourself.
+- `getHref` makes every page a link.
+
+### Sidebar
+
+- It is remembered in a cookie only when you name one with `cookie`.
+- On a phone it can push the page aside, with `mobile="push"`.
+- `useSidebar` returns the same values.
+
+### Slider
+
+- Each thumb of a range has a name for screen readers, which you set with `thumbLabels`.
+
+### Toggle
+
+- `ToggleGroup` comes in the same file as `Toggle`, and holds `Toggle` parts. There is no `ToggleGroupItem`.
+
+### Hooks
+
+- **`useBreakpoint` takes the place of `useIsMobile`.** `useBreakpoint("max-md")` is the same question, and it can ask about any breakpoint. See [Hooks](/docs/hooks).
+
 ## In Astro
 
 shadcn/ui works in Astro too. Its components are React, so you add Astro's React integration, and an interactive one needs a `client:` directive to load React in the browser. The components here are `.astro` files. They arrive as HTML, and only the interactive ones load a small script.
 
-## Moving between them
+## Use both
 
-The parts have the same names where both have the component, such as `DialogTrigger` and `DialogContent`, and so do the theme variables, such as `--primary` and `--muted`. A theme made for one is a good start for the other.
-
-You can also use both in one project, if you keep them in separate folders.
+You can have both in one project, if you keep them in separate folders. In React both use `components/ui`, so change the folder of one of them.

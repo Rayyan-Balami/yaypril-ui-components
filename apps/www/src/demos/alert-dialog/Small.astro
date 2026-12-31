@@ -1,0 +1,30 @@
+---
+import AlertDialog from "@/components/ui/alert-dialog/AlertDialog.astro";
+import AlertDialogBackdrop from "@/components/ui/alert-dialog/AlertDialogBackdrop.astro";
+import AlertDialogClose from "@/components/ui/alert-dialog/AlertDialogClose.astro";
+import AlertDialogContent from "@/components/ui/alert-dialog/AlertDialogContent.astro";
+import AlertDialogDescription from "@/components/ui/alert-dialog/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/alert-dialog/AlertDialogFooter.astro";
+import AlertDialogHeader from "@/components/ui/alert-dialog/AlertDialogHeader.astro";
+import AlertDialogTitle from "@/components/ui/alert-dialog/AlertDialogTitle.astro";
+import AlertDialogTrigger from "@/components/ui/alert-dialog/AlertDialogTrigger.astro";
+---
+
+<AlertDialog>
+	<AlertDialogTrigger>Sign out</AlertDialogTrigger>
+	<AlertDialogBackdrop />
+	<AlertDialogContent size="sm">
+		<AlertDialogHeader>
+			<AlertDialogTitle>Sign out?</AlertDialogTitle>
+			<AlertDialogDescription>
+				Your drafts stay on this device.
+			</AlertDialogDescription>
+		</AlertDialogHeader>
+		<AlertDialogFooter>
+			<AlertDialogClose>Stay</AlertDialogClose>
+			<AlertDialogClose value="confirm" variant="default">
+				Sign out
+			</AlertDialogClose>
+		</AlertDialogFooter>
+	</AlertDialogContent>
+</AlertDialog>

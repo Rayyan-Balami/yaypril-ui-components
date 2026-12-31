@@ -12,23 +12,25 @@ Run them in your project's folder. There is nothing to install first.
 
 <Table head={["Command", "What it does", "Changes your files"]} rows={[
   ["init", "Sets the project up. You run it once.", "Yes"],
-  ["add button", "Adds a component. In Astro it copies the files. Elsewhere it gives a prompt.", "In Astro"],
-  ["add", "The same, for components you choose from a list.", "In Astro"],
+  ["add button", "Adds a component. In Astro and React it copies the files. Elsewhere it gives a prompt.", "In Astro and React"],
+  ["add", "The same, for components you choose from a list.", "In Astro and React"],
   ["diff", "Lists which of your components differ from the latest.", "No"],
   ["diff button", "Shows the lines that differ.", "No"],
   ["list", "Lists every component.", "No"],
   ["view button", "Prints a component's files.", "No"]
 ]} />
 
-Every command works in [Astro](/docs/astro), [React](/docs/react), [Vue](/docs/vue), [Angular](/docs/angular), [Svelte](/docs/svelte) and [Solid](/docs/solid) projects, but `add` and `diff` do less outside Astro. The framework is read from your `package.json`.
+Every command works in [Astro](/docs/astro), [React](/docs/react), [Vue](/docs/vue), [Angular](/docs/angular), [Svelte](/docs/svelte) and [Solid](/docs/solid) projects, but `add` and `diff` do less outside Astro and React. The framework is read from your `package.json`.
 
 ## init
 
 In every project, it:
 
-- copies the theme into `src/styles`
+- copies the theme into `src/styles`, or `styles` in a React project without a `src` folder
 - installs the fonts and packages the theme needs
 - adds a short part to `AGENTS.md`, [for your coding agent](#for-your-coding-agent)
+
+In React, it also adds `lib/utils.ts`, and prints what is left for you to do: where to import the styles, and the `@/` alias if you have none.
 
 In Astro, it also:
 
@@ -62,9 +64,13 @@ It copies three things into your project:
 
 A file you have changed is kept. `--overwrite` replaces your copy of the components you name, but not what they are built on.
 
-### In React, Vue, Angular, Svelte and Solid
+### In React
 
-The components are written in Astro, so your coding agent rebuilds them for your framework. `add` gives it a prompt with the steps, and changes no files itself:
+A component that is [ready for React](/docs/react#ready-for-react) is copied as one file, such as `components/ui/button.tsx`, with what it is built on and the packages it needs. As in Astro, a file you have changed is kept. For a component that is not ready yet you get a prompt, as below.
+
+### In Vue, Angular, Svelte and Solid
+
+Your coding agent rebuilds the component for your framework. `add` gives it a prompt with the steps, and changes no files itself:
 
 - **When you run it,** the prompt is copied. Paste it into your agent.
 - **When your agent runs it,** the prompt is printed, and the agent starts from there. You can ask it to "run `npx yaypril@latest add dialog` and follow the steps".
@@ -73,7 +79,7 @@ The components are written in Astro, so your coding agent rebuilds them for your
 
 <PackageCommand run="diff button" />
 
-It compares your copy in an Astro project. In other frameworks your agent rebuilt the components, so only `diff theme` works there.
+It compares your copy in an Astro or React project. In other frameworks your agent rebuilt the components, so only `diff theme` works there.
 
 A line with `-` is only in your copy. A line with `+` is only in the latest. Your own edits show as `-` too, because it compares two files and cannot know who changed what.
 
@@ -82,7 +88,7 @@ To update a component you have edited, copy over the lines you want, or ask your
 ## Options
 
 <Table head={["Option", "Used with", "What it does"]} rows={[
-  ["--overwrite", "add, in Astro", "Replaces your copy of the components you name."],
+  ["--overwrite", "add, in Astro and React", "Replaces your copy of the components you name."],
   ["--no-starter", "init", "Does not make a first page."],
   ["--no-agents", "init", "Leaves AGENTS.md alone."],
   ["--registry", "all", "Reads components from another URL or folder."],

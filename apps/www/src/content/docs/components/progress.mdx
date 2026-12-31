@@ -1,0 +1,76 @@
+---
+title: Progress
+description: A bar that shows how far a task is, or that it is under way when the end is not known.
+search: Progress Bar
+---
+
+<Demo name="progress/Default" />
+
+## Installation
+
+<Install item="progress" />
+
+## Usage in Astro
+
+```ts
+import Progress from "@/components/ui/progress/Progress.astro";
+import ProgressLabel from "@/components/ui/progress/ProgressLabel.astro";
+import ProgressValue from "@/components/ui/progress/ProgressValue.astro";
+```
+
+```astro
+<Progress value={60}>
+  <ProgressLabel>Uploading photos</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
+## Anatomy
+
+```txt
+Progress               holds the value and draws the bar
+├─ ProgressLabel       names the task
+└─ ProgressValue       shows the value as text
+```
+
+## Examples
+
+### Without a label
+
+Name it with `aria-label`.
+
+<Demo name="progress/Plain" />
+
+### Unknown end
+
+Leave out `value` while you do not know how far the task is. With reduced motion the bar is pale and still.
+
+<Demo name="progress/Indeterminate" />
+
+### Changing the value
+
+Set `value` on the element. With `max` it counts in your own units.
+
+<Demo name="progress/Live" />
+
+## API reference
+
+<PropsTable component="progress" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-progressing", "every part", "While the task is under way."],
+  ["data-indeterminate", "every part", "While there is no value."],
+  ["data-complete", "every part", "When the value reaches the highest one."],
+]} />
+
+## Keyboard and accessibility
+
+It is announced as a progress bar, with its label and its value. The visible value is hidden from screen readers, so it is not read twice. It cannot be focused.
+
+## Dependencies
+
+<Dependencies item="progress" />

@@ -1,8 +1,5 @@
-import {
-  Button as ButtonPrimitive,
-  type ButtonProps as ButtonPrimitiveProps,
-} from "@ui-sdk/react/button";
-import type { ReactNode } from "react";
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
@@ -11,7 +8,7 @@ import {
   buttonVariants,
 } from "./variants";
 
-type ButtonProps = ButtonPrimitiveProps & {
+type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
   className?: string;
   children?: ReactNode;
   /** Visual style. Defaults to "default". */
@@ -24,7 +21,7 @@ type ButtonProps = ButtonPrimitiveProps & {
 function ButtonContent({ children }: { children: ReactNode }) {
   return (
     <>
-      <span className="inline-flex items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
+      <span className="inline-flex grow items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
         {children}
       </span>
       <span className="absolute inset-0 hidden items-center justify-center in-data-pending:flex">

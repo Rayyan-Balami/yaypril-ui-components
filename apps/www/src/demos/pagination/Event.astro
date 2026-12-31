@@ -1,0 +1,22 @@
+---
+import Pagination from "@/components/ui/pagination/Pagination.astro";
+---
+
+<div class="flex w-full flex-col items-center gap-3">
+	<Pagination data-demo="pagination-event" pageCount={8} />
+	<output class="text-sm text-muted-foreground" aria-live="polite">
+		Page 1 of 8.
+	</output>
+</div>
+
+<script>
+for (const pages of document.querySelectorAll(
+	'[data-demo="pagination-event"]',
+)) {
+	const output = pages.parentElement?.querySelector("output");
+	pages.addEventListener("pagechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: number }>).detail;
+		if (output) output.textContent = `Page ${value} of 8.`;
+	});
+}
+</script>

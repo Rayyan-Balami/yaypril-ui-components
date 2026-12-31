@@ -4,7 +4,7 @@ import Card from "@/components/ui/card/Card.astro";
 import Image from "@/components/ui/image/Image.astro";
 ---
 
-<Card class="gap-0 overflow-hidden border py-0">
+<Card class="gap-0 overflow-hidden py-0">
 	<Image
 		src="/lightbox/three.avif"
 		alt="Snow peak above green hills"
@@ -12,7 +12,7 @@ import Image from "@/components/ui/image/Image.astro";
 		class="h-36 w-full object-cover object-[50%_35%]"
 	/>
 	<form
-		class="grid grid-cols-[minmax(0,1fr)_8rem] gap-4 p-5"
+		class="grid grid-cols-[minmax(0,1fr)_8rem] gap-4 p-6"
 		data-example="postcard"
 	>
 		{/* Ruled like paper: each line of text sits on a line. */}
@@ -20,7 +20,7 @@ import Image from "@/components/ui/image/Image.astro";
 			name="message"
 			aria-label="Message"
 			maxlength="140"
-			class="size-full min-h-42 resize-none bg-[repeating-linear-gradient(transparent_0_1.6875rem,var(--border)_1.6875rem_1.75rem)] text-sm leading-7 outline-none"
+			class="size-full min-h-42 resize-none bg-[repeating-linear-gradient(transparent_0_1.6875rem,var(--border)_1.6875rem_1.75rem)] text-sm leading-7 outline-none pointer-coarse:text-base pointer-coarse:leading-7"
 		>
 Dear Mum, my legs have filed a complaint. The view has replied. Home on the 20th.</textarea>
 		<div class="flex flex-col items-end justify-between border-s ps-4">

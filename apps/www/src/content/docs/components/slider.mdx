@@ -1,0 +1,98 @@
+---
+title: Slider
+description: Pick a number or a range by dragging a thumb along a line, or with the arrow keys.
+search: Range Slider
+---
+
+<Demo name="slider/Default" />
+
+## Installation
+
+<Install item="slider" />
+
+## Usage in Astro
+
+```ts
+import Slider from "@/components/ui/slider/Slider.astro";
+```
+
+```astro
+<Slider defaultValue={50} aria-label="Volume" />
+```
+
+## Anatomy
+
+`Slider` draws the line and a thumb for each number in its value. What you put in it shows above the line.
+
+```txt
+Slider               the control
+└─ SliderValue       shows the value as text
+```
+
+## Examples
+
+### Range
+
+A list of numbers gives each one a thumb. `thumbLabels` names them for screen readers.
+
+<Demo name="slider/Range" />
+
+### With a label and value
+
+In a `Field`, the label names the slider.
+
+<Demo name="slider/Value" />
+
+### Vertical
+
+It is as high as what it is in, and at least 160 pixels.
+
+<Demo name="slider/Vertical" />
+
+### Disabled
+
+<Demo name="slider/Disabled" />
+
+### Saving the value
+
+`valuecommit` runs once, when the thumb is let go. `valuechange` runs on every step.
+
+<Demo name="slider/Event" />
+
+## API reference
+
+<PropsTable component="slider" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-orientation", "every part", "Always: horizontal or vertical."],
+  ["data-disabled", "every part", "While disabled."],
+  ["data-dragging", "every part, and the thumb that moves", "While a thumb is dragged."],
+]} />
+
+## Keyboard and accessibility
+
+Each thumb is a native range input, so phones and screen readers can move it. Name a slider with a `FieldLabel` or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Arrow keys", "Move the thumb by one step."],
+  ["Page Up and Page Down", "Move it by a large step."],
+  ["Home and End", "Move it to the lowest or highest value."],
+  ["Tab", "Moves to the next thumb or control."],
+]} />
+
+## Events
+
+Listen on the `ui-slider` element. With `name`, the value is sent with the form.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, thumb, reason", "The value is about to change. Call preventDefault() to refuse it."],
+  ["valuecommit", "value, reason", "A drag or a key press that changed the value has ended."],
+]} />
+
+## Dependencies
+
+<Dependencies item="slider" />

@@ -1,0 +1,16 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "description": "An alert box for a message that stands out, with an icon and actions if you need them.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/alert.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** Visual style of an alert. */\ntype AlertVariant = \"default\" | \"destructive\";\n\n// An <Icon> placed first gets a column of its own.\nconst base =\n  \"grid w-full grid-cols-[minmax(0,1fr)] items-start gap-y-1 rounded-lg border border-border bg-card px-4 py-3 text-sm \" +\n  \"has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg:not([class*='size-'])]:size-4 [&>svg~*]:col-start-2\";\n\nconst variants: Record<AlertVariant, string> = {\n  default: \"text-card-foreground\",\n  destructive:\n    \"text-destructive [&_[data-slot=alert-description]]:text-destructive/90\",\n};\n\n/** Classes for an alert. */\nfunction alertVariants(\n  opts: { variant?: AlertVariant; className?: string | null } = {},\n) {\n  const { variant = \"default\" } = opts;\n  return cn(base, variants[variant], opts.className);\n}\n\ntype AlertProps = ComponentProps<\"div\"> & {\n  /** Visual style. Defaults to \"default\". */\n  variant?: AlertVariant;\n};\n\n/** A message that stands out. Screen readers announce it at once; for one that can wait pass `role=\"status\"`. */\nfunction Alert({ variant = \"default\", className, ...props }: AlertProps) {\n  return (\n    <div\n      data-slot=\"alert\"\n      data-variant={variant}\n      role=\"alert\"\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction AlertTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cn(\"font-medium leading-snug\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction AlertDescription({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cn(\"text-muted-foreground [&_p]:leading-relaxed\", className)}\n      {...props}\n    />\n  );\n}\n\n/** Buttons or links under the text. */\nfunction AlertAction({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-action\"\n      className={cn(\"mt-2 flex gap-2\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Alert, AlertAction, AlertDescription, AlertTitle, alertVariants };\n"
+    }
+  ]
+}

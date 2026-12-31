@@ -3,13 +3,16 @@ import {
   RiAddLine,
   RiAlertLine,
   RiArrowDownSFill,
+  RiArrowLeftDoubleLine,
   RiArrowLeftLine,
   RiArrowLeftSFill,
   RiArrowLeftSLine,
+  RiArrowRightDoubleLine,
   RiArrowRightLine,
   RiArrowRightSFill,
   RiArrowRightSLine,
   RiArrowUpSFill,
+  RiBold,
   RiBox3Line,
   RiCalendarLine,
   RiCheckLine,
@@ -17,6 +20,7 @@ import {
   RiClaudeLine,
   RiCloseLine,
   RiComputerLine,
+  RiDeleteBinLine,
   RiEmotionLine,
   RiExpandHorizontalSLine,
   RiExpandUpDownLine,
@@ -28,6 +32,7 @@ import {
   RiFullscreenLine,
   RiGithubFill,
   RiInformationLine,
+  RiItalic,
   RiLayoutLeft2Line,
   RiLayoutRight2Line,
   RiLoader4Line,
@@ -44,6 +49,7 @@ import {
   RiSubtractLine,
   RiSunLine,
   RiTerminalBoxLine,
+  RiUnderline,
   RiUserLine,
   RiVolumeMuteLine,
   RiVolumeUpLine,
@@ -59,6 +65,7 @@ const icons = {
   "arrow-right": RiArrowRightLine,
   "arrows-horizontal": RiExpandHorizontalSLine,
   bell: RiNotification3Line,
+  bold: RiBold,
   box: RiBox3Line,
   calendar: RiCalendarLine,
   "caret-down": RiArrowDownSFill,
@@ -69,6 +76,8 @@ const icons = {
   check: RiCheckLine,
   "chevron-left": RiArrowLeftSLine,
   "chevron-right": RiArrowRightSLine,
+  "chevrons-left": RiArrowLeftDoubleLine,
+  "chevrons-right": RiArrowRightDoubleLine,
   "chevrons-up-down": RiExpandUpDownLine,
   claude: RiClaudeLine,
   close: RiCloseLine,
@@ -83,6 +92,7 @@ const icons = {
   "fit-screen": RiFullscreenLine,
   github: RiGithubFill,
   info: RiInformationLine,
+  italic: RiItalic,
   lock: RiLockLine,
   markdown: RiMarkdownLine,
   minus: RiSubtractLine,
@@ -98,6 +108,8 @@ const icons = {
   spinner: RiLoader4Line,
   sun: RiSunLine,
   terminal: RiTerminalBoxLine,
+  trash: RiDeleteBinLine,
+  underline: RiUnderline,
   user: RiUserLine,
   volume: RiVolumeUpLine,
   "volume-off": RiVolumeMuteLine,
@@ -125,7 +137,8 @@ function Icon({ name, className, ...props }: IconProps) {
       {...props}
       role={label ? "img" : undefined}
       aria-hidden={label ? undefined : true}
-      className={cn("size-4 shrink-0", className)}
+      // A size of your own replaces this one, and so does what holds the icon. It looks for "size-", so it is not size-4.
+      className={cn("h-4 w-4 shrink-0", className)}
     />
   );
 }

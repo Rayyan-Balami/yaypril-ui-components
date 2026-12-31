@@ -12,12 +12,12 @@ const details = [
 ];
 ---
 
-<Card class="gap-6 border" data-example="boarding-pass">
-	<div class="flex items-center justify-between px-5 text-sm">
+<Card data-example="boarding-pass">
+	<div class="flex items-center justify-between px-6 text-sm">
 		<span class="font-semibold">Boarding pass</span>
 		<span class="text-muted-foreground">Mountains on the left</span>
 	</div>
-	<div class="flex items-center gap-4 px-5">
+	<div class="flex items-center gap-4 px-6">
 		<p>
 			<span class="block text-3xl font-semibold tracking-tight">KTM</span>
 			<span class="text-sm text-muted-foreground">Kathmandu</span>
@@ -32,7 +32,7 @@ const details = [
 			<span class="text-sm text-muted-foreground">Lukla</span>
 		</p>
 	</div>
-	<dl class="grid grid-cols-4 px-5 text-sm">
+	<dl class="grid grid-cols-4 px-6 text-sm">
 		{details.map(([name, value]) => (
 			<div class="last:text-end">
 				<dt class="text-muted-foreground">{name}</dt>
@@ -42,7 +42,7 @@ const details = [
 	</dl>
 	{/* Where the ticket tears. Each notch covers the card's border and shows only its inner half. */}
 	<div class="relative" aria-hidden="true">
-		<div class="mx-5 border-t border-dashed border-border-strong"></div>
+		<div class="mx-6 border-t border-dashed border-border-strong"></div>
 		<span
 			class="absolute -start-2.5 -top-2.5 size-5 rounded-full border bg-background [clip-path:inset(0_0_0_45%)]"
 		> </span>
@@ -50,7 +50,7 @@ const details = [
 			class="absolute -end-2.5 -top-2.5 size-5 rounded-full border bg-background [clip-path:inset(0_45%_0_0)]"
 		> </span>
 	</div>
-	<div class="flex items-center gap-4 px-5">
+	<div class="flex items-center gap-4 px-6">
 		<Barcode value="KTMLUA4A" class="h-14 min-w-0 flex-1" />
 		<Button data-check-in>Check in</Button>
 	</div>

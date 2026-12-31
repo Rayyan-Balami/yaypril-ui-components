@@ -21,11 +21,11 @@
     },
     {
       "path": "components/ui/table/TableCaption.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"caption\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<caption\n\tdata-slot=\"table-caption\"\n\tclass={cn(\"mt-3 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</caption>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"caption\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<caption\n\tdata-slot=\"table-caption\"\n\tclass={cn(\"mt-4 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</caption>\n"
     },
     {
       "path": "components/ui/table/TableCell.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"td\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<td\n\tdata-slot=\"table-cell\"\n\tclass={cn(\"px-3 py-2.5 align-middle\", className)}\n\t{...rest}\n>\n\t<slot />\n</td>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"td\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<td data-slot=\"table-cell\" class={cn(\"p-2 align-middle\", className)} {...rest}>\n\t<slot />\n</td>\n"
     },
     {
       "path": "components/ui/table/TableFooter.astro",
@@ -33,7 +33,7 @@
     },
     {
       "path": "components/ui/table/TableHead.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"th\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<th\n\tdata-slot=\"table-head\"\n\tclass={cn(\n\t\t\"h-10 px-3 text-start align-middle font-medium whitespace-nowrap text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</th>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"th\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<th\n\tdata-slot=\"table-head\"\n\tclass={cn(\n\t\t\"h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</th>\n"
     },
     {
       "path": "components/ui/table/TableHeader.astro",
@@ -41,7 +41,7 @@
     },
     {
       "path": "components/ui/table/TableRow.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors duration-(--duration-ui) hover:bg-muted/50 data-selected:bg-muted motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors hover:bg-muted/50 data-selected:bg-muted motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
     },
     {
       "path": "components/ui/table/table.ts",

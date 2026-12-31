@@ -1,0 +1,43 @@
+---
+import AlertDialog from "@/components/ui/alert-dialog/AlertDialog.astro";
+import AlertDialogBackdrop from "@/components/ui/alert-dialog/AlertDialogBackdrop.astro";
+import AlertDialogClose from "@/components/ui/alert-dialog/AlertDialogClose.astro";
+import AlertDialogContent from "@/components/ui/alert-dialog/AlertDialogContent.astro";
+import AlertDialogDescription from "@/components/ui/alert-dialog/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/alert-dialog/AlertDialogFooter.astro";
+import AlertDialogHeader from "@/components/ui/alert-dialog/AlertDialogHeader.astro";
+import AlertDialogTitle from "@/components/ui/alert-dialog/AlertDialogTitle.astro";
+import AlertDialogTrigger from "@/components/ui/alert-dialog/AlertDialogTrigger.astro";
+---
+
+<AlertDialog data-demo="alert-dialog-action" pendingAnnouncement="Archiving">
+	<AlertDialogTrigger>Archive project</AlertDialogTrigger>
+	<AlertDialogBackdrop />
+	<AlertDialogContent>
+		<AlertDialogHeader>
+			<AlertDialogTitle>Archive this project?</AlertDialogTitle>
+			<AlertDialogDescription>
+				You can bring it back at any time.
+			</AlertDialogDescription>
+		</AlertDialogHeader>
+		<AlertDialogFooter>
+			<AlertDialogClose>Cancel</AlertDialogClose>
+			<AlertDialogClose action value="confirm" variant="default">
+				Archive
+			</AlertDialogClose>
+		</AlertDialogFooter>
+	</AlertDialogContent>
+</AlertDialog>
+
+<script>
+for (const answer of document.querySelectorAll(
+	'[data-demo="alert-dialog-action"] ui-alert-dialog-close[action]',
+))
+	answer.addEventListener("action", (event) => {
+		const { waitUntil } = (
+			event as CustomEvent<{ waitUntil: (work: Promise<unknown>) => void }>
+		).detail;
+		// Your request goes here. When it fails, the dialog stays open.
+		waitUntil(new Promise((resolve) => setTimeout(resolve, 1500)));
+	});
+</script>

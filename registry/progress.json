@@ -1,0 +1,30 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "A bar that shows how far a task is, or that it is under way when the end is not known.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/progress/Progress.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport {\n\tprogressClass,\n\tprogressIndicatorClass,\n\tprogressTrackClass,\n} from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** How far the task is, between `min` and `max`. Leave it out while that is not known. */\n\tvalue?: number | null;\n\t/** The lowest value. Defaults to 0. */\n\tmin?: number;\n\t/** The highest value. Defaults to 100. */\n\tmax?: number;\n\t/** Language the value is written in. Defaults to the one of the page. */\n\tlocale?: string;\n};\n\nconst { value, min = 0, max = 100, class: className, ...rest } = Astro.props;\n// Where the script will put it, so the first paint is already right.\nconst known = value !== undefined && value !== null;\nconst filled = known\n\t? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100))\n\t: 0;\n---\n\n<ui-progress\n\tdata-slot=\"progress\"\n\tvalue={known ? value : undefined}\n\tmin={min}\n\tmax={max}\n\tclass={cn(progressClass, className)}\n\t{...rest}\n>\n\t<slot />\n\t<ui-progress-track data-slot=\"progress-track\" class={progressTrackClass}>\n\t\t<ui-progress-indicator\n\t\t\tdata-slot=\"progress-indicator\"\n\t\t\tdata-indeterminate={!known || undefined}\n\t\t\tstyle={known ? `width:${filled}%` : undefined}\n\t\t\tclass={progressIndicatorClass}\n\t\t></ui-progress-indicator>\n\t</ui-progress-track>\n</ui-progress>\n\n<script>\nimport \"@ui-sdk/web/progress\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/progress/ProgressLabel.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { progressLabelClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-progress-label\n\tdata-slot={asChild ? undefined : \"progress-label\"}\n\tas-child={asChild || undefined}\n\tclass={cn(progressLabelClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-progress-label>\n"
+    },
+    {
+      "path": "components/ui/progress/ProgressValue.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { progressValueClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-progress-value\n\tdata-slot={asChild ? undefined : \"progress-value\"}\n\tas-child={asChild || undefined}\n\tclass={cn(progressValueClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-progress-value>\n"
+    },
+    {
+      "path": "components/ui/progress/variants.ts",
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** The label and the value share the first row, and the bar takes the one below. */\nexport const progressClass = \"flex w-full min-w-0 flex-wrap gap-3\";\n\n/** The name of the task. */\nexport const progressLabelClass = \"text-sm font-medium\";\n\n/** How far it is, at the end of the row. */\nexport const progressValueClass =\n  \"ms-auto text-sm text-muted-foreground tabular-nums\";\n\n/** The rail. */\nexport const progressTrackClass =\n  \"relative block h-1.5 w-full overflow-hidden rounded-full bg-muted\";\n\n/** What fills the rail. While the end is not known, a part of it moves along. */\nexport const progressIndicatorClass = cn(\n  \"block h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none\",\n  \"data-indeterminate:w-2/5 data-indeterminate:bg-none data-indeterminate:bg-primary\",\n  \"motion-safe:data-indeterminate:animate-progress motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:opacity-40\",\n);\n"
+    }
+  ]
+}

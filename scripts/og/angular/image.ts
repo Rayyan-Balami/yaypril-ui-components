@@ -8,7 +8,7 @@ import { afterNextRender, Directive, ElementRef, inject, signal } from "@angular
     "(load)": "read()",
     "(error)": "read()",
     class:
-      "opacity-0 transition-opacity duration-(--duration-fade) data-loaded:opacity-100 motion-reduce:transition-none",
+      "opacity-0 transition-opacity duration-300 data-loaded:opacity-100 motion-reduce:transition-none",
   },
 })
 export class Image {

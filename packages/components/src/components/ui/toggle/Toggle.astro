@@ -1,0 +1,71 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+	type ToggleSize,
+	type ToggleVariant,
+	toggleVariants,
+} from "./variants";
+
+type Props = Omit<HTMLAttributes<"button">, "type" | "value"> & {
+	/** Pressed when the page loads. In a group, use the group's `defaultValue`. */
+	defaultPressed?: boolean | "mixed";
+	/** Whether it is pressed. Set it to control the toggle. "mixed" shows it as partly pressed. */
+	pressed?: boolean | "mixed";
+	/** What it adds to the value of its group while pressed. */
+	value?: string;
+	/** "outline" has a border. In a group, set it on the group. Defaults to "default". */
+	variant?: ToggleVariant;
+	/** Height and padding. In a group, set it on the group. Defaults to "default". */
+	size?: ToggleSize;
+	/** Stops it from being pressed. */
+	disabled?: boolean;
+	/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */
+	focusableWhenDisabled?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultPressed,
+	pressed,
+	value,
+	variant = "default",
+	size = "default",
+	disabled = false,
+	focusableWhenDisabled = false,
+	debug = false,
+	class: className,
+	...rest
+} = Astro.props;
+// The state as the script will write it, so the first paint is already right.
+const on = pressed ?? defaultPressed ?? false;
+---
+
+<ui-toggle
+	default-pressed={defaultPressed || undefined}
+	pressed={pressed === false ? "false" : pressed}
+	value={value}
+	disabled={disabled || undefined}
+	focusable-when-disabled={focusableWhenDisabled || undefined}
+	debug={debug || undefined}
+	class="contents"
+>
+	<button
+		type="button"
+		data-slot="toggle"
+		data-variant={variant}
+		data-size={size}
+		aria-pressed={String(on) as "true" | "false" | "mixed"}
+		data-pressed={on === true || undefined}
+		data-mixed={on === "mixed" || undefined}
+		disabled={(disabled && !focusableWhenDisabled) || undefined}
+		class={toggleVariants({ variant, size, class: className })}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-toggle>
+
+<script>
+import "@ui-sdk/web/toggle";
+</script>

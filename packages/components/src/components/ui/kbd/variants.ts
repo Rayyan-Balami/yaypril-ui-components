@@ -5,13 +5,13 @@ export type KbdSize = "sm" | "default";
 
 // Keycap: raised face with a thicker bottom edge. min-h so larger text grows the cap.
 const base = [
-  "inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-b-[1.5px] border-b-border-strong/60 bg-muted px-1.5 font-sans font-normal leading-none text-foreground",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-b-[1.5px] border-b-border-strong/60 bg-muted px-1 py-0 font-sans font-normal leading-none text-foreground",
   "transition-colors motion-reduce:transition-none data-pressed:border-brand data-pressed:bg-brand data-pressed:text-brand-foreground",
 ];
 
 const sizes: Record<KbdSize, string> = {
-  sm: "min-h-4.75 min-w-5 text-[10.5px]",
-  default: "min-h-5.5 min-w-6 text-[11px]",
+  sm: "min-h-4.5 min-w-4.5 text-[0.625rem]",
+  default: "min-h-5 min-w-5 text-xs",
 };
 
 /** Classes for a keycap. */

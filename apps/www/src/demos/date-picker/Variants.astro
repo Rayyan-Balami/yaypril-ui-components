@@ -3,18 +3,7 @@ import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
 import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
 import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
 
-const variants = [
-	"default",
-	"brand",
-	"secondary",
-	"secondary-outline",
-	"outline",
-	"card",
-	"link",
-	"ghost",
-	"ghost-strong",
-	"destructive",
-] as const;
+const variants = ["outline", "secondary", "card", "ghost", "brand"] as const;
 ---
 
 {variants.map((variant) => (

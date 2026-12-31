@@ -18,7 +18,7 @@ const { alt, class: className, ...rest } = Astro.props;
 		data-slot="image"
 		alt={alt}
 		class={cn(
-			"opacity-0 transition-opacity duration-(--duration-fade) ease-[var(--ease-in)]",
+			"opacity-0 transition-opacity duration-300",
 			"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none",
 			className,
 		)}

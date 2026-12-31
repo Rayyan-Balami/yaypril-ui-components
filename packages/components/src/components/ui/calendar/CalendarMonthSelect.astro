@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { calendarSelectClass } from "./variants";
+
+type Props = HTMLAttributes<"select"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+<ui-calendar-month-select
+	for={htmlFor}
+	class="relative inline-flex items-center"
+>
+	<select
+		aria-label={rest["aria-label"] ?? "Month"}
+		class={cn(calendarSelectClass, className)}
+		{...rest}
+	></select>
+	<Icon
+		name="caret-down"
+		class="pointer-events-none absolute end-1.5 size-4 text-muted-foreground"
+	/>
+</ui-calendar-month-select>

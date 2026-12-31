@@ -1,0 +1,119 @@
+---
+import { paginationRange } from "@ui-sdk/core/pagination";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import PaginationEllipsis from "./PaginationEllipsis.astro";
+import PaginationItem from "./PaginationItem.astro";
+import PaginationLink from "./PaginationLink.astro";
+import PaginationList from "./PaginationList.astro";
+import PaginationNext from "./PaginationNext.astro";
+import PaginationPrevious from "./PaginationPrevious.astro";
+import { paginationClass } from "./variants";
+
+type Props = HTMLAttributes<"nav"> & {
+	/** The page that is open, from 1. */
+	page?: number;
+	/** The page it starts on, when nothing else sets `page`. Defaults to 1. */
+	defaultPage?: number;
+	/** How many pages there are. Or pass `total` and `pageSize`. */
+	pageCount?: number;
+	/** How many items there are in all. */
+	total?: number;
+	/** How many items a page shows. Defaults to 10. */
+	pageSize?: number;
+	/** How many pages show on each side of the open one. Defaults to 1. */
+	siblings?: number;
+	/** How many pages always show at each end. Defaults to 1. */
+	boundaries?: number;
+	/** The URL of a page. With it every page is a link, written on the server. */
+	getHref?: (page: number) => string;
+	/** Turn every page and step off, such as while results load. */
+	disabled?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	page,
+	defaultPage,
+	total,
+	pageSize = 10,
+	pageCount = total === undefined
+		? 1
+		: Math.max(1, Math.ceil(total / pageSize)),
+	siblings = 1,
+	boundaries = 1,
+	getHref,
+	disabled,
+	class: className,
+	"aria-label": ariaLabel = "Pagination",
+	...rest
+} = Astro.props;
+const open = page ?? defaultPage ?? 1;
+const items = getHref
+	? paginationRange({ page: open, pageCount, siblings, boundaries })
+	: [];
+---
+
+<ui-pagination
+	data-slot="pagination"
+	aria-label={ariaLabel}
+	page={page}
+	default-page={defaultPage}
+	page-count={pageCount}
+	siblings={siblings}
+	boundaries={boundaries}
+	disabled={disabled || undefined}
+	class={cn(paginationClass, className)}
+	{...rest}
+>
+	<slot>
+		<PaginationList>
+			<PaginationItem>
+				<PaginationPrevious
+					href={getHref?.(Math.max(1, open - 1))}
+					disabled={disabled || open <= 1}
+				/>
+			</PaginationItem>
+			{getHref ? (
+				items.map((item) => (
+					<PaginationItem>
+						{typeof item === "number" ? (
+							<PaginationLink
+								page={item}
+								href={getHref(item)}
+								isActive={item === open}
+							/>
+						) : (
+							<PaginationEllipsis />
+						)}
+					</PaginationItem>
+				))
+			) : (
+				<>
+					{/* The script copies these for each page and each gap. */}
+					<template>
+						<PaginationItem>
+							<PaginationLink />
+						</PaginationItem>
+					</template>
+					<template data-ellipsis>
+						<PaginationItem>
+							<PaginationEllipsis />
+						</PaginationItem>
+					</template>
+				</>
+			)}
+			<PaginationItem>
+				<PaginationNext
+					href={getHref?.(Math.min(pageCount, open + 1))}
+					disabled={disabled || open >= pageCount}
+				/>
+			</PaginationItem>
+		</PaginationList>
+	</slot>
+</ui-pagination>
+
+<script>
+import "@ui-sdk/web/pagination";
+</script>

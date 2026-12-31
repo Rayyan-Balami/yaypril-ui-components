@@ -11,6 +11,7 @@ const UI = join(ROOT, "packages/components/src/components/ui");
 const LIBS = [
   join(ROOT, "packages/components/src/lib/ui"),
   join(ROOT, "packages/components/src/hooks/ui"),
+  join(ROOT, "packages/components/src/hooks/react"),
 ];
 
 const problems = [];
@@ -45,6 +46,8 @@ function tagEnd(text, start) {
 }
 
 const SIZES = new Set(["xs", "sm", "default", "lg"]);
+/** The SDK for React adds these itself, or has them inside another part. */
+const NOT_IN_REACT = new Set(["DrawerViewport"]);
 const DASHES = /[\u2013\u2014]/;
 
 const folders = readdirSync(UI).filter((name) =>
@@ -64,6 +67,18 @@ for (const folder of folders) {
         "",
         `Files: component name must start with "${family}"`,
       );
+  }
+
+  // ---------- React: every part, under the same name
+  if (files.includes("index.tsx")) {
+    const path = join(dir, "index.tsx");
+    const text = readFileSync(path, "utf8");
+    for (const name of files.filter((each) => each.endsWith(".astro"))) {
+      const part = name.replace(".astro", "");
+      if (NOT_IN_REACT.has(part)) continue;
+      if (!new RegExp(`\\b${part}\\b`).test(text))
+        report(path, -1, text, `React: ${part} is missing`);
+    }
   }
 
   const scriptName = `${folder}.ts`;
@@ -127,6 +142,15 @@ for (const path of walk(UI)) {
   if (!["icon", "qr-code", "barcode"].includes(folder))
     for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]|"@remixicon\/react"/g))
       report(path, m.index, text, "Styling: draw icons with <Icon name=…>");
+
+  // ---------- Styling: what holds an icon gives it a size only when it has none of its own
+  for (const m of text.matchAll(/\[&[_>]svg\]:size-/g))
+    report(
+      path,
+      m.index,
+      text,
+      "Styling: write [&_svg:not([class*='size-'])]:size-…, so an icon keeps its own size",
+    );
 
   // ---------- DOM contract: variant and size are on the element. One that renders a Button hands them on
   if (path.endsWith(".astro") && !/<Button\b/.test(text))

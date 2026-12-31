@@ -1,5 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { calendarGridClass } from "@/components/ui/calendar/variants";
+import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -22,7 +24,7 @@ const {
 	data-slot={asChild ? undefined : "calendar-grid"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={className}
+	class={cn(calendarGridClass, className)}
 	{...rest}
 >
 	<slot />

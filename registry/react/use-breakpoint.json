@@ -1,0 +1,13 @@
+{
+  "name": "use-breakpoint",
+  "registryDependencies": [
+    "theme"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-breakpoint.ts",
+      "content": "import { useCallback, useMemo, useSyncExternalStore } from \"react\";\n\n/** The media query for Tailwind's breakpoint names. The widths are the theme's --breakpoint-* values. */\nfunction breakpointQuery(spec: string) {\n  const styles = getComputedStyle(document.documentElement);\n  const conditions = spec.split(\":\").map((token) => {\n    const name = token.replace(/^max-/, \"\");\n    const width = styles.getPropertyValue(`--breakpoint-${name}`).trim();\n    if (!width) throw new Error(`useBreakpoint: no breakpoint named \"${name}\"`);\n    return token === name ? `(width >= ${width})` : `(width < ${width})`;\n  });\n  return conditions.join(\" and \");\n}\n\n/**\n * Whether the screen width matches, in the same words as Tailwind: \"md\" (md and wider), \"max-lg\"\n * (narrower than lg), \"md:max-lg\" (md up to, not including, lg). A `max-lg:` class and\n * `useBreakpoint(\"max-lg\")` always agree. It is false on the server and while the page hydrates.\n */\nexport function useBreakpoint(spec: string) {\n  const query = useMemo(\n    () =>\n      typeof window === \"undefined\" ? null : matchMedia(breakpointQuery(spec)),\n    [spec],\n  );\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      query?.addEventListener(\"change\", onChange);\n      return () => query?.removeEventListener(\"change\", onChange);\n    },\n    [query],\n  );\n  return useSyncExternalStore(\n    subscribe,\n    () => query?.matches ?? false,\n    () => false,\n  );\n}\n"
+    }
+  ]
+}

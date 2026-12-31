@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ButtonContent from "@/components/ui/button/ButtonContent.astro";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "outline", for Cancel. */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** The answer it gives. "confirm" is the one that agrees. */
+	value?: string;
+	/** Fires an `action` event when pressed, and can wait for your work before it closes. */
+	action?: boolean;
+};
+
+const {
+	variant = "outline",
+	size = "default",
+	class: className,
+	type = "button",
+	value,
+	action = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-alert-dialog-close
+	for={htmlFor}
+	class="contents"
+	value={value}
+	action={action || undefined}
+>
+	<button
+		type={type}
+		data-variant={variant}
+		data-size={size}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<ButtonContent>
+			<slot />
+		</ButtonContent>
+	</button>
+</ui-alert-dialog-close>

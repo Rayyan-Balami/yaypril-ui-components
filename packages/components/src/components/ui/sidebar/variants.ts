@@ -6,10 +6,9 @@ export type SidebarVariant = "sidebar" | "floating" | "inset";
 /** Height and text size of a row in the menu. */
 export type SidebarMenuButtonSize = "sm" | "default" | "lg";
 
-const moves =
-  "motion-safe:group-data-moves/sidebar-wrapper:duration-(--duration-sidebar) ease-[var(--ease-in)]";
+const moves = "motion-safe:group-data-moves/sidebar-wrapper:duration-250";
 const ring =
-  "ring-sidebar-ring outline-none focus-visible:ring-2 [&_svg]:size-4 [&_svg]:shrink-0";
+  "ring-sidebar-ring outline-none focus-visible:ring-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0";
 /** A link has no disabled of its own, so it says so with `aria-disabled`. */
 const rowDisabled =
   "disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40";
@@ -58,7 +57,7 @@ export const sidebarInnerClass =
 
 /** The page beside it, which "inset" makes a card. */
 export const sidebarInsetClass = cn(
-  "relative flex min-w-0 flex-1 flex-col bg-background transition-opacity duration-(--duration-sidebar) motion-reduce:transition-none",
+  "relative flex min-w-0 flex-1 flex-col bg-background transition-opacity duration-250 motion-reduce:transition-none",
   "md:group-has-data-[variant=inset]/sidebar-wrapper:m-2 md:group-has-data-[variant=inset]/sidebar-wrapper:rounded-lg md:group-has-data-[variant=inset]/sidebar-wrapper:shadow-sm",
   // The open sidebar has a gap of its own on that side.
   "md:group-has-[[data-variant=inset][data-side=left][data-state=expanded]]/sidebar-wrapper:ms-0 md:group-has-[[data-variant=inset][data-side=right][data-state=expanded]]/sidebar-wrapper:me-0",
@@ -77,7 +76,7 @@ export const sidebarRailClass = cn(
 /** The name of a group. It leaves when only the icons are left. */
 export const sidebarGroupLabelClass = cn(
   "flex h-8 w-full shrink-0 items-center rounded-md px-2 text-start text-xs font-medium text-sidebar-foreground/70",
-  "transition-[margin,opacity,visibility] duration-(--duration-sidebar) motion-reduce:transition-none",
+  "transition-[margin,opacity,visibility] duration-250 motion-reduce:transition-none",
   "group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
   ring,
 );
@@ -130,7 +129,7 @@ export function sidebarMenuButtonVariants(
   const { variant = "default", size = "default" } = opts;
   return cn(
     "flex min-h-0 w-full cursor-pointer items-center justify-start gap-2 overflow-hidden rounded-md border-0 p-2 text-start font-normal text-sidebar-foreground no-underline",
-    "transition-[width,height,padding] duration-(--duration-sidebar) motion-reduce:transition-none",
+    "transition-[width,height,padding] duration-250 motion-reduce:transition-none",
     "group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
     "active:bg-sidebar-accent active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent",
     "aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground",

@@ -1,0 +1,33 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Progress from "@/components/ui/progress/Progress.astro";
+import ProgressLabel from "@/components/ui/progress/ProgressLabel.astro";
+import ProgressValue from "@/components/ui/progress/ProgressValue.astro";
+---
+
+<div data-demo="progress-live" class="flex w-full max-w-sm flex-col gap-4">
+	<Progress value={0} max={5}>
+		<ProgressLabel>Sending 5 files</ProgressLabel>
+		<ProgressValue />
+	</Progress>
+	<div class="flex gap-2">
+		<Button size="sm">Send next</Button>
+		<Button size="sm" variant="ghost">Start again</Button>
+	</div>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="progress-live"]')) {
+	const bar = demo.querySelector<HTMLElement & { value: number | null }>(
+		"ui-progress",
+	);
+	const [next, reset] = demo.querySelectorAll("button");
+	let sent = 0;
+	const show = (count: number) => {
+		sent = Math.min(5, count);
+		if (bar) bar.value = sent;
+	};
+	next?.addEventListener("click", () => show(sent + 1));
+	reset?.addEventListener("click", () => show(0));
+}
+</script>

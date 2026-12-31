@@ -14,7 +14,7 @@ import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
 import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
 import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
 import { astro, ported, source } from "../../lib/frameworks";
-import { chain, packages } from "../../lib/registry";
+import { chain, packages, reactReady } from "../../lib/registry";
 import FrameworkSelect from "./FrameworkSelect.astro";
 import PackageCommand from "./PackageCommand.astro";
 import Prompt from "./Prompt.astro";
@@ -24,6 +24,7 @@ type Props = {
 	item: string;
 };
 const name = Astro.props.item;
+const inReact = reactReady.some((each) => each.name === name);
 const deps = packages(name).join(" ");
 const alias = `{
   "compilerOptions": {
@@ -42,7 +43,7 @@ const steps = [
 ] as const;
 ---
 
-{/* Astro has files to copy. Any other framework gets a prompt for a coding agent. */}
+{/* Astro has files to copy, and so has React when the component is ready for it. The rest is a prompt for a coding agent. */}
 <div class="docs-block relative" data-install data-pagefind-ignore>
 	{/* Beside the tabs, and above them on a phone, where both do not fit. */}
 	<div class="mb-3 w-36 sm:absolute sm:end-0 sm:top-0 sm:z-10 sm:mb-0">
@@ -110,18 +111,32 @@ const steps = [
 			</TabsPanel>
 		</Tabs>
 	</div>
-	{ported.map((framework) => (
-		<div data-for={framework.id} hidden>
-			<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
-				Prompt for your coding agent
-			</p>
-			<Prompt item={name} framework={framework.id} />
-			<p class="mt-4 mb-3 text-sm text-muted-foreground">
-				Or ask your agent to run this command, which gives it the same prompt:
-			</p>
-			<PackageCommand run={`add ${name}`} />
-		</div>
-	))}
+	{ported.map((framework) =>
+		framework.id === "react" && inReact ? (
+			<div data-for={framework.id} hidden>
+				<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
+					Command
+				</p>
+				<PackageCommand run={`add ${name}`} />
+				<p class="mt-4 text-sm text-muted-foreground">
+					It copies one file,{" "}
+					<code class="docs-chip">components/ui/{name}.tsx</code>. The examples
+					here are written for Astro. The parts have the same names in React.
+				</p>
+			</div>
+		) : (
+			<div data-for={framework.id} hidden>
+				<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
+					Prompt for your coding agent
+				</p>
+				<Prompt item={name} framework={framework.id} />
+				<p class="mt-4 mb-3 text-sm text-muted-foreground">
+					Or ask your agent to run this command, which gives it the same prompt:
+				</p>
+				<PackageCommand run={`add ${name}`} />
+			</div>
+		),
+	)}
 </div>
 
 <script>

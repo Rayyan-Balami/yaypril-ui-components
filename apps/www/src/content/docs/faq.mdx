@@ -8,7 +8,7 @@ order: 4
 
 ## What is yaypril/ui?
 
-yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro it copies the files. In React, Vue, Angular, Svelte and Solid it gives your coding agent a prompt to rebuild them.
+yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro and React it copies the files. In Vue, Angular, Svelte and Solid, and for components not ready for React yet, it gives your coding agent a prompt to rebuild them.
 
 ## Is it free?
 
@@ -16,11 +16,11 @@ Yes. It is open source under the MIT license, for personal and commercial work.
 
 ## Does it work with Next.js or Nuxt?
 
-Yes, with a prompt. Your coding agent rebuilds the component as React code for [Next.js](/docs/react#nextjs) or as Vue code for [Nuxt](/docs/vue#nuxt). The [`add`](/docs/commands#add) command gives you the prompt. It does not copy ready React or Vue files.
+Yes. In [Next.js](/docs/react#nextjs) the [`add`](/docs/commands#add) command copies the components that are [ready for React](/docs/react#ready-for-react), and gives a prompt for the rest. In [Nuxt](/docs/vue#nuxt) it always gives a prompt, and your coding agent rebuilds the component as Vue code.
 
 ## Do I need Astro?
 
-No. The source is written in Astro, but the prompt tells your agent to rebuild it as native code for your framework and not to add Astro.
+No. In React you get React files. For other frameworks the source is written in Astro, but the prompt tells your agent to rebuild it as native code for your framework and not to add Astro.
 
 ## What does the prompt do?
 
@@ -28,7 +28,7 @@ It links your agent to the docs and the full source of one component, and lists 
 
 ## I already use Base UI, Radix or Reka UI. Do I need UI SDK?
 
-No. The prompt tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component.
+With a prompt, no. It tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component. The ready Astro and React files are built on UI SDK.
 
 ## Is the rebuilt component the same as the original?
 
@@ -44,7 +44,7 @@ Keyboard support, focus handling and screen reader names come from UI SDK, or fr
 
 ## How do I update a component?
 
-In Astro, [`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first. In other frameworks, run `add` again and give your agent the new prompt.
+In Astro and React, [`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first. In other frameworks, run `add` again and give your agent the new prompt.
 
 ## Is it ready for production?
 
@@ -56,4 +56,4 @@ Yes. More components, blocks and templates are on the way. There is no date yet.
 
 ## How is it different from shadcn/ui?
 
-Both give you code to own. shadcn/ui is written for React, and a command copies its files. yaypril/ui has native Astro files that need no React, and a prompt that rebuilds them in five other frameworks, React included. See [the full comparison](/docs/shadcn-ui).
+Both give you code to own. shadcn/ui is written for React. yaypril/ui has native files for Astro and for React, and a prompt that rebuilds them in other frameworks. See [the full comparison](/docs/shadcn-ui).

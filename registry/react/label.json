@@ -1,0 +1,18 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "A form label that names a control, and passes a click on its text to it.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/label.tsx",
+      "content": "import { Label as LabelPrimitive } from \"@ui-sdk/react/label\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** Classes for Label and FieldLabel: every label does something when clicked, unless its control is off. */\nconst labelCursorClass =\n  \"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default\";\n\n/** Names a control: put the control in it, or give both the same id with `htmlFor`. */\nfunction Label({\n  className,\n  ...props\n}: ComponentProps<typeof LabelPrimitive> & { className?: string }) {\n  return (\n    <LabelPrimitive\n      {...props}\n      className={cn(\n        \"text-sm font-medium text-foreground\",\n        labelCursorClass,\n        \"peer-disabled:cursor-default peer-disabled:opacity-40\",\n        className,\n      )}\n    />\n  );\n}\n\nexport { Label };\n"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ type Props = HTMLAttributes<"svg"> & {
 };
 
 const { "aria-label": ariaLabel, class: className, ...rest } = Astro.props;
+
+// A size of your own replaces this one, and so does what holds the icon. It looks for "size-", so it is not size-4.
 ---
 
 <svg
@@ -15,7 +17,7 @@ const { "aria-label": ariaLabel, class: className, ...rest } = Astro.props;
 	role={ariaLabel ? "img" : undefined}
 	aria-label={ariaLabel}
 	aria-hidden={ariaLabel ? undefined : "true"}
-	class={cn("size-4 shrink-0", className)}
+	class={cn("h-4 w-4 shrink-0", className)}
 	{...rest}
 >
 	<slot />

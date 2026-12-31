@@ -502,6 +502,25 @@ test("site: a link in On this page glides to its section", async () => {
   await done();
 });
 
+test("field: a card picks its control wherever it is pressed", async () => {
+  const { page, done } = await openPage("/docs/components/field/");
+  const plans = page.getByRole("radiogroup", { name: "Plan" });
+  await plans.getByText("More room for a growing team.").click();
+  const pro = plans.getByRole("radio", { name: /^Pro/ });
+  assert.equal(await pro.getAttribute("aria-checked"), "true");
+  await done();
+});
+
+test("checkbox: a press just beside it counts", async () => {
+  const { page, demos, done } = await open("checkbox");
+  const box = demos.getByRole("checkbox").first();
+  const before = await box.getAttribute("aria-checked");
+  const { x, y } = await box.boundingBox();
+  await page.mouse.click(x - 5, y + 8);
+  assert.notEqual(await box.getAttribute("aria-checked"), before);
+  await done();
+});
+
 test("input: only our own clear button shows", async () => {
   const { page, demos, done } = await open("input");
   const group = demos.locator("ui-input-group:has(ui-input-clear)");
@@ -851,11 +870,19 @@ test("collapsible: opens, closes, and says which", async () => {
   await trigger.click();
   await tea.waitFor();
   // All of its height is in the panel, so nothing is left to jump at the end.
-  const heightOf = (locator) => locator.evaluate((el) => el.offsetHeight);
+  // Read at once: it is still opening.
+  const [whole, ...parts] = await all
+    .first()
+    .evaluate((el) =>
+      [
+        el,
+        el.querySelector("button"),
+        el.querySelector("ui-collapsible-panel"),
+      ].map((each) => each.offsetHeight),
+    );
   assert.equal(
-    await heightOf(all.first()),
-    (await heightOf(trigger)) +
-      (await heightOf(all.first().locator("ui-collapsible-panel"))),
+    whole,
+    parts.reduce((sum, height) => sum + height),
   );
   const small = all.nth(1).locator("ui-collapsible-panel");
   assert.equal(await small.getAttribute("hidden"), "until-found");
@@ -1837,6 +1864,88 @@ test("table: only an overflowing one takes focus", async () => {
 
 /** Demos that show what happens when a file is not there. */
 const MISSING = /missing-(avatar|image)/;
+
+test("alert dialog: only an answer or Escape closes it, and it waits for its action", async () => {
+  const { page, demos, done } = await open("alert-dialog");
+  const dialog = page.getByRole("alertdialog");
+  await demos.getByRole("button", { name: "Delete project" }).click();
+  await dialog.waitFor();
+  assert.equal(
+    await page.evaluate(() => document.activeElement.textContent.trim()),
+    "Cancel",
+  );
+  await page.mouse.click(5, 5);
+  assert.ok(await dialog.isVisible(), "a press outside leaves it open");
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+
+  await demos.getByRole("button", { name: "Archive project" }).click();
+  const answer = dialog.getByRole("button", { name: "Archive" });
+  await answer.click();
+  assert.equal(await answer.getAttribute("aria-busy"), "true");
+  await page.keyboard.press("Escape");
+  assert.ok(await dialog.isVisible(), "it stays while the action runs");
+  await dialog.waitFor({ state: "hidden" });
+  await done();
+});
+
+test("calendar: moves by month, picks a day and says which", async () => {
+  const { demos, done } = await open("calendar");
+  const calendar = demos.locator('[data-demo="calendar-event"]');
+  await calendar.getByRole("button", { name: "Next month" }).click();
+  await calendar.getByText("November 2026").first().waitFor();
+  await calendar.getByText("12", { exact: true }).click();
+  await demos.getByText("You picked 2026-11-12.").waitFor();
+  await done();
+});
+
+test("pagination: goes to a page and says which, and its links work without a script", async () => {
+  const { demos, done } = await open("pagination");
+  const pages = demos.locator('[data-demo="pagination-event"]');
+  await pages.getByText("Next", { exact: true }).click();
+  await demos.getByText("Page 2 of 8.").waitFor();
+  assert.equal(
+    (await pages.locator("[aria-current=page]").textContent()).trim(),
+    "2",
+  );
+  assert.equal(
+    await demos.locator('a[href="?page=3#links"]').first().isVisible(),
+    true,
+  );
+  await done();
+});
+
+test("progress: follows its value", async () => {
+  const { demos, done } = await open("progress");
+  const bar = demos
+    .locator('[data-demo="progress-live"]')
+    .getByRole("progressbar");
+  await demos.getByRole("button", { name: "Send next" }).click();
+  assert.equal(await bar.getAttribute("aria-valuenow"), "1");
+  await done();
+});
+
+test("slider: the keys move it, and every thumb has a name", async () => {
+  const { page, demos, done } = await open("slider");
+  const size = demos.getByRole("slider", { name: "Font size" });
+  await size.focus();
+  await page.keyboard.press("ArrowRight");
+  await demos.getByText("Saved at 40.").waitFor();
+  for (const name of ["Lowest price", "Highest price"])
+    assert.equal(await demos.getByRole("slider", { name }).count(), 1);
+  await done();
+});
+
+test("toggle: stays pressed, and a group says what is on", async () => {
+  const { demos, done } = await open("toggle");
+  const group = demos.locator('[data-demo="toggle-event"]');
+  const bold = group.getByRole("button", { name: "Bold" });
+  await bold.click();
+  assert.equal(await bold.getAttribute("aria-pressed"), "true");
+  await group.getByRole("button", { name: "Italic" }).click();
+  await demos.getByText("On: bold, italic.").waitFor();
+  await done();
+});
 
 test("every component page: no errors, no sideways scroll on a phone", async () => {
   const names = readdirSync(join(ROOT, "apps/www/src/content/docs/components"))

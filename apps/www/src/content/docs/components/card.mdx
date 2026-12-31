@@ -56,7 +56,7 @@ Card
 
 ### With an image
 
-An image placed first can reach the top edge. Remove the top padding with `pt-0`.
+An image placed first reaches the top edge, and one placed last the bottom edge.
 
 <Demo name="card/WithImage" />
 
@@ -72,7 +72,7 @@ Ask before an action that is hard to undo.
 
 ## Styling
 
-Pass `class` to any part. A card has a background and rounded corners but no border, so add `border` when it sits on the same color.
+Pass `class` to any part. For a card without a border, add `border-0`. A header with `border-b` or a footer with `border-t` gets room beside its line.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-slot", "every part", "Always: card, card-header, card-title and so on."],

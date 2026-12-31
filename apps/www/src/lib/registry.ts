@@ -1,3 +1,5 @@
+import { items as reactItems } from "../../../../registry/react/index.json";
+
 /** One item of the generated registry. */
 export type Item = {
   name: string;
@@ -12,6 +14,10 @@ export const items = Object.values(
     ["../../../../registry/*.json", "!../../../../registry/index.json"],
     { eager: true, import: "default" },
   ),
+);
+/** The components with a React version, which the command copies as one file. */
+export const reactReady = reactItems.flatMap(({ name, title }) =>
+  title ? [{ name, title }] : [],
 );
 const byName = new Map(items.map((item) => [item.name, item]));
 

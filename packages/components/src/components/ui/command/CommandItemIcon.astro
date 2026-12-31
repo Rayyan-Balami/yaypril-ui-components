@@ -25,7 +25,10 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	mirror={mirror || undefined}
-	class={cn("text-muted-foreground [&_svg]:size-4", className)}
+	class={cn(
+		"text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+		className,
+	)}
 	{...rest}
 >
 	<slot />

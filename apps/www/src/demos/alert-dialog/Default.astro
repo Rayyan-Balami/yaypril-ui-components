@@ -1,0 +1,31 @@
+---
+import AlertDialog from "@/components/ui/alert-dialog/AlertDialog.astro";
+import AlertDialogBackdrop from "@/components/ui/alert-dialog/AlertDialogBackdrop.astro";
+import AlertDialogClose from "@/components/ui/alert-dialog/AlertDialogClose.astro";
+import AlertDialogContent from "@/components/ui/alert-dialog/AlertDialogContent.astro";
+import AlertDialogDescription from "@/components/ui/alert-dialog/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/alert-dialog/AlertDialogFooter.astro";
+import AlertDialogHeader from "@/components/ui/alert-dialog/AlertDialogHeader.astro";
+import AlertDialogTitle from "@/components/ui/alert-dialog/AlertDialogTitle.astro";
+import AlertDialogTrigger from "@/components/ui/alert-dialog/AlertDialogTrigger.astro";
+---
+
+<AlertDialog>
+	<AlertDialogTrigger>Delete project</AlertDialogTrigger>
+	<AlertDialogBackdrop />
+	<AlertDialogContent>
+		<AlertDialogHeader>
+			<AlertDialogTitle>Delete this project?</AlertDialogTitle>
+			<AlertDialogDescription>
+				Its files and history are deleted for everyone on your team. You cannot
+				undo this.
+			</AlertDialogDescription>
+		</AlertDialogHeader>
+		<AlertDialogFooter>
+			<AlertDialogClose>Cancel</AlertDialogClose>
+			<AlertDialogClose value="confirm" variant="destructive">
+				Delete
+			</AlertDialogClose>
+		</AlertDialogFooter>
+	</AlertDialogContent>
+</AlertDialog>

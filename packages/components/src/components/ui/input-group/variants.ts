@@ -5,7 +5,7 @@ import { cn } from "@/lib/ui/utils";
 /** The box around a control and what sits beside it. */
 export const inputGroupBoxClass = cn(
   "relative flex w-full min-w-0 items-center rounded-md border border-input bg-card text-foreground outline-none",
-  "transition-colors duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+  "transition-colors motion-reduce:transition-none",
   "not-has-[input:disabled,textarea:disabled]:not-has-focus-visible:not-has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:hover:border-border-hover",
   "has-[input:focus-visible,textarea:focus-visible]:border-border-strong",
   "has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:border-destructive",
@@ -38,10 +38,10 @@ export const inputGroupAddonAlignClass: Record<InputGroupAlign, string> = {
   "inline-start": "order-first has-[button]:-ms-2 has-[>kbd]:-ms-1",
   "inline-end": "order-last has-[button]:-me-2 has-[>kbd]:-me-1",
   "block-start":
-    "order-first w-full justify-start px-3 pt-2 [.border-b]:pb-2 " +
+    "order-first w-full justify-start px-3 pt-3 [.border-b]:pb-3 " +
     blockButtonNudge,
   "block-end":
-    "order-last w-full justify-start px-3 pb-2 [.border-t]:pt-2 " +
+    "order-last w-full justify-start px-3 pb-3 [.border-t]:pt-3 " +
     blockButtonNudge,
 };
 

@@ -1,22 +1,29 @@
 import {
-  Accordion,
   AccordionHeader as AccordionHeaderPrimitive,
-  type AccordionHeaderProps,
   AccordionItem,
   AccordionPanel as AccordionPanelPrimitive,
-  type AccordionPanelProps,
+  Accordion as AccordionPrimitive,
   AccordionTrigger as AccordionTriggerPrimitive,
-  type AccordionTriggerProps,
 } from "@ui-sdk/react/accordion";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
+
+/** Sections that open and close. `value` and `defaultValue` are arrays, also with one item open. */
+function Accordion({
+  className,
+  ...props
+}: ComponentProps<typeof AccordionPrimitive> & { className?: string }) {
+  return (
+    <AccordionPrimitive {...props} className={cn("max-w-none", className)} />
+  );
+}
 
 /** The heading around a trigger, an `h3`. For another level pass it to `render`, such as `<h2 />`. */
 function AccordionHeader({
   className,
   ...props
-}: AccordionHeaderProps & { className?: string }) {
+}: ComponentProps<typeof AccordionHeaderPrimitive> & { className?: string }) {
   return (
     <AccordionHeaderPrimitive {...props} className={cn("flex", className)} />
   );
@@ -27,7 +34,10 @@ function AccordionTrigger({
   className,
   children,
   ...props
-}: AccordionTriggerProps & { className?: string; children?: ReactNode }) {
+}: ComponentProps<typeof AccordionTriggerPrimitive> & {
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
     <AccordionTriggerPrimitive
       {...props}
@@ -36,7 +46,7 @@ function AccordionTrigger({
       {children}
       <Icon
         name="caret-down"
-        className="size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-ui) group-data-open/accordion:rotate-180 motion-reduce:transition-none"
+        className="size-4 shrink-0 text-muted-foreground transition-transform group-data-open/accordion:rotate-180 motion-reduce:transition-none"
       />
     </AccordionTriggerPrimitive>
   );
@@ -47,14 +57,17 @@ function AccordionPanel({
   className,
   children,
   ...props
-}: AccordionPanelProps & { className?: string; children?: ReactNode }) {
+}: ComponentProps<typeof AccordionPanelPrimitive> & {
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
     <AccordionPanelPrimitive
       {...props}
       className={cn(
         "overflow-hidden pb-0",
         "h-(--accordion-panel-height) data-starting-style:h-0 data-ending-style:h-0",
-        "transition-[height] duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none",
+        "transition-[height] motion-reduce:transition-none",
         className,
       )}
     >

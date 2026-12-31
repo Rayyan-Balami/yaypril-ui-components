@@ -1,7 +1,7 @@
 /** Telling a coding agent, in the project's AGENTS.md, how to work with the components. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { DOCS, INDEX } from "./links.mjs";
+import { DIFFERENCES, DOCS, INDEX } from "./links.mjs";
 import { readProject, runner } from "./project.mjs";
 
 const START = "<!-- yaypril:start -->";
@@ -18,16 +18,9 @@ function guide(dir) {
         `- Before you build a piece of interface, look in \`${at}components/ui\`, then in the list of components: ${INDEX}`,
         `- Add one with \`${run} add <name>\`. It copies one file, or prints steps to follow when the component has no React version yet. It keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
-        `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+        `- Read a component's page before you use it: ${DOCS}/<name>.md. Its examples are written for Astro: the parts and props have the same names here, and \`class\` is \`className\`.`,
         '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',
         `- The app imports \`${at}styles/globals.css\`, once. It already imports Tailwind CSS.`,
-        "",
-        "What differs from shadcn/ui:",
-        "",
-        '- Icons are `<Icon name="check" />` from `@/components/ui/icon`, not imports from an icon library. Add a missing one to the list in that file.',
-        '- There is no `asChild`. Pass the element to `render`: `<Button render={<a href="/home" />}>Home</Button>`.',
-        "- An accordion has `AccordionPanel` for `AccordionContent`, and its trigger goes inside an `AccordionHeader`. It has no `type`: add `multiple` to keep several items open. `value` and `defaultValue` are always arrays.",
-        "- A button whose `onClick` returns a promise shows a spinner and ignores clicks until it settles. Do not add loading state for that.",
       ]
     : astro
       ? [
@@ -36,7 +29,7 @@ function guide(dir) {
           `- Before you build a piece of interface, look in \`src/components/ui\`, then in the list of components: ${INDEX}`,
           `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
           `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
-          `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+          `- Read a component's page before you use it: ${DOCS}/<name>.md. What is not as in shadcn/ui: ${DIFFERENCES}`,
           '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
           "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
         ]
@@ -48,12 +41,24 @@ function guide(dir) {
           `- Read a component's page before you use it: ${DOCS}/<name>.md`,
           "- `src/styles/globals.css` is imported once. It already imports Tailwind CSS.",
         ];
+  // Only what matters in every file. The page has the rest, so this stays short.
+  const differences = react
+    ? [
+        "",
+        `Three things are not as in shadcn/ui wherever you write code. Read the rest before you use a component the way you know it from there: ${DIFFERENCES}`,
+        "",
+        '- Icons are `<Icon name="check" />` from `@/components/ui/icon`, not imports from an icon library. Add a missing one to the list in that file.',
+        '- There is no `asChild`. Pass the element to `render`: `<Button render={<a href="/home" />}>Home</Button>`.',
+        '- A button in a form does not submit it unless it says `type="submit"`.',
+      ]
+    : [];
   return [
     START,
     "## UI components: yaypril/ui",
     "",
     ...lines,
     `- Use the theme's colours, such as \`bg-card\`, \`text-muted-foreground\` and \`border-border\`, not fixed ones. They are in \`${at}styles/theme.css\`, and change with the class \`dark\` on the \`html\` element.`,
+    ...differences,
     END,
   ].join("\n");
 }

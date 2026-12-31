@@ -51,7 +51,7 @@ const {
 
 // Controls on the screen fade the moment closing starts, not when the dialog is finally gone.
 const chrome = cn(
-	"absolute opacity-0 transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+	"absolute opacity-0 transition-opacity motion-reduce:transition-none",
 	"group-data-shown/lightbox-content:opacity-100",
 );
 ---
@@ -76,7 +76,7 @@ const chrome = cn(
 		{/* Fades with the content, by data-shown, so it is gone by the time the dialog closes. */}
 		<DialogBackdrop
 			data-part="backdrop"
-			class="bg-background/80 opacity-0 duration-(--duration-lightbox) data-shown:opacity-100"
+			class="bg-background/80 opacity-0 duration-300 data-shown:opacity-100"
 		/>
 		{/* The content covers the screen and draws nothing itself: no panel, and no motion of its own. The script handles touch, so the browser must not. */}
 		<DialogContent
@@ -93,10 +93,10 @@ const chrome = cn(
 					"absolute inset-0 m-auto h-[var(--lightbox-h,0px)] w-[var(--lightbox-w,0px)] select-none empty:hidden",
 					"[transform:translate(var(--lightbox-x),var(--lightbox-y))_scale(var(--lightbox-from,1))]",
 					"group-data-shown/lightbox-content:[transform:translate(calc(var(--lightbox-slide-x,0px)_+_var(--lightbox-inset,0px)/2),var(--lightbox-slide-y,0px))_scale(var(--lightbox-scale))]",
-					"opacity-(--lightbox-fade,1) transition-[transform,width,height,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)]",
+					"opacity-(--lightbox-fade,1) transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)]",
 					"data-instant:transition-none motion-reduce:transition-none",
-					"[&>*]:transition-[border-radius,border-width] [&>*]:duration-(--duration-lightbox) [&>*]:ease-[var(--ease-in)]",
-					"[&>[data-smooth]]:transition-[transform,border-radius,border-width] [&>[data-smooth]]:ease-[var(--ease-out)]",
+					"[&>*]:transition-[border-radius,border-width] [&>*]:duration-300 [&>*]:ease-[cubic-bezier(0.2,0,0,1)]",
+					"[&>[data-smooth]]:transition-[transform,border-radius,border-width] [&>[data-smooth]]:ease-in",
 					"motion-reduce:[&>*]:transition-none",
 				)}
 			></yp-lightbox-frame>
@@ -109,7 +109,7 @@ const chrome = cn(
 						aria-hidden="true"
 						class={cn(
 							"pointer-events-none absolute inset-0 z-5 bg-background/70 opacity-0 backdrop-blur-xs md:hidden",
-							"transition-opacity duration-(--duration-lightbox) ease-[var(--ease-in)] motion-reduce:transition-none",
+							"transition-opacity duration-300 motion-reduce:transition-none",
 							"[[data-part=content][data-shown]:has([data-slot=lightbox-sidebar][data-open])_&]:pointer-events-auto [[data-part=content][data-shown]:has([data-slot=lightbox-sidebar][data-open])_&]:opacity-100",
 						)}
 					></yp-lightbox-sidebar-backdrop>
@@ -120,7 +120,7 @@ const chrome = cn(
 						class={cn(
 							"absolute inset-y-0 start-0 flex w-44 flex-col gap-2 overflow-y-auto overscroll-contain p-5 pt-20 opacity-0 scroll-fade-y scrollbar-thin max-md:z-10",
 							"ltr:-translate-x-full rtl:translate-x-full data-open:translate-x-0",
-							"transition-[translate,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)] motion-reduce:transition-none",
+							"transition-[translate,opacity] duration-300 motion-reduce:transition-none",
 							"group-data-shown/lightbox-content:data-open:opacity-100",
 						)}
 					></yp-lightbox-sidebar>
@@ -268,7 +268,7 @@ const chrome = cn(
 								// Steps aside for the sidebar with CSS alone: the dialog sees the sidebar open, and the arrow moves by the sidebar's width (w-44). Below md the sidebar covers the content, so it stays.
 								"md:ltr:group-has-[[data-slot=lightbox-sidebar][data-open]]/lightbox-content:translate-x-44 md:rtl:group-has-[[data-slot=lightbox-sidebar][data-open]]/lightbox-content:-translate-x-44",
 								"group-data-shown/lightbox-content:opacity-100",
-								"transition-[opacity,translate] [transition-duration:var(--duration-ui),var(--duration-lightbox)] ease-[var(--ease-in-out)] motion-reduce:transition-none",
+								"transition-[opacity,translate] [transition-duration:150ms,300ms] motion-reduce:transition-none",
 							)}
 						>
 							<Icon name="caret-left" />

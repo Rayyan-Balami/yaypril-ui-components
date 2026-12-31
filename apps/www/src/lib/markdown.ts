@@ -3,10 +3,8 @@ import { demoSource } from "./demos";
 import { frameworkOf, ported, portedNames, prompt } from "./frameworks";
 import type { Page } from "./nav";
 import { note, parts } from "./props";
-import { chain, item, needs, packages, sdk } from "./registry";
-import { CLI } from "./site";
-
-const [example] = ported;
+import { chain, item, needs, packages, reactReady, sdk } from "./registry";
+import { CLI, SITE_URL } from "./site";
 
 /** Where a page's Markdown lives. */
 export const markdownHref = (page: Page) => `/docs/${page.id}.md`;
@@ -45,14 +43,29 @@ const writers: Record<string, (tag: string) => string> = {
   Install(tag) {
     const name = attribute(tag, "item");
     const files = chain(name).flatMap((n) => item(n).files);
+    const ready = reactReady.some((each) => each.name === name);
+    const others = ready ? ported.filter(({ id }) => id !== "react") : ported;
+    const [example] = others;
     return [
       "In Astro:",
       fence("bash", `npx ${CLI} add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
-      `For ${portedNames("conjunction")}, run the same command in the project. It prints the steps for a coding agent. For ${example.label}, they are:`,
+      ready
+        ? `In React the same command copies one file, \`components/ui/${name}.tsx\`.`
+        : "",
+      `For ${portedNames("conjunction", others)}, run the same command in the project. It prints the steps for a coding agent. For ${example.label}, they are:`,
       fence("md", prompt(name, example)),
-    ].join("\n\n");
+    ]
+      .filter(Boolean)
+      .join("\n\n");
   },
+  ReactReady: () =>
+    reactReady
+      .map(
+        ({ name, title }) =>
+          `- [${title}](${new URL(`/docs/components/${name}.md`, SITE_URL)})`,
+      )
+      .join("\n"),
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),
   PropsTable(tag) {
     const found = parts(attribute(tag, "component"));

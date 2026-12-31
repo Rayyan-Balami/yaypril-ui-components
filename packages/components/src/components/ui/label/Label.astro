@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, labelCursorClass } from "@/lib/ui/utils";
+import { cn } from "@/lib/ui/utils";
+import { labelCursorClass } from "./variants";
 
 type Props = HTMLAttributes<"label"> & {
 	/** Logs every state change with its reason to the console, in development builds. */

@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Open item values when the page loads. A comma-separated string, matching UI-SDK. */
@@ -38,7 +39,7 @@ const {
 	multiple={multiple || undefined}
 	collapsible={collapsible ? undefined : "false"}
 	disabled={disabled || undefined}
-	class={className}
+	class={cn("max-w-none", className)}
 	keep-mounted={keepMounted === false ? "false" : keepMounted}
 	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
 	{...rest}

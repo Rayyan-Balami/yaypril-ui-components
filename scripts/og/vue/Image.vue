@@ -20,7 +20,7 @@ onMounted(read);
     :alt="alt"
     data-slot="image"
     :data-loaded="loaded || undefined"
-    class="opacity-0 transition-opacity duration-(--duration-fade) data-loaded:opacity-100 motion-reduce:transition-none"
+    class="opacity-0 transition-opacity duration-300 data-loaded:opacity-100 motion-reduce:transition-none"
     @load="read"
     @error="read"
   />

@@ -5,6 +5,8 @@ export const DEFAULT_REGISTRY =
   "https://raw.githubusercontent.com/Rayyan-Balami/yaypril-ui-components/main/registry";
 /** Every component has a page here. */
 export const DOCS = "https://ui.yaypril.com/docs/components";
+/** What is not as in shadcn/ui, for agents that know that one. */
+export const DIFFERENCES = "https://ui.yaypril.com/docs/shadcn-ui.md";
 /** The same prompts on their own, as `<framework>/<component>.md`. */
 export const PROMPTS = "https://ui.yaypril.com/docs/prompts";
 /** Every page of the docs, as a list for coding agents. */

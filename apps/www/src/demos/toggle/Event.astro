@@ -1,0 +1,31 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Toggle from "@/components/ui/toggle/Toggle.astro";
+import ToggleGroup from "@/components/ui/toggle/ToggleGroup.astro";
+---
+
+<div class="flex flex-col items-center gap-3">
+	<ToggleGroup data-demo="toggle-event" multiple aria-label="Text formatting">
+		<Toggle value="bold" aria-label="Bold"><Icon name="bold" /></Toggle>
+		<Toggle value="italic" aria-label="Italic"><Icon name="italic" /></Toggle>
+		<Toggle value="underline" aria-label="Underline"
+			><Icon name="underline" /></Toggle
+		>
+	</ToggleGroup>
+	<output class="text-sm text-muted-foreground" aria-live="polite">
+		Nothing is on.
+	</output>
+</div>
+
+<script>
+for (const group of document.querySelectorAll('[data-demo="toggle-event"]')) {
+	const output = group.parentElement?.querySelector("output");
+	group.addEventListener("valuechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string[] }>).detail;
+		if (output)
+			output.textContent = value.length
+				? `On: ${value.join(", ")}.`
+				: "Nothing is on.";
+	});
+}
+</script>

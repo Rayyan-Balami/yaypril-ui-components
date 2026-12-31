@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"h2"> & {
 	/** Names the root when this part sits outside it. */
@@ -13,7 +14,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 
 <ui-dialog-title
 	data-slot={asChild ? undefined : "dialog-title"}
-	class={className}
+	class={cn("text-lg leading-none", className)}
 	as-child={asChild || undefined}
 	{...rest}
 >

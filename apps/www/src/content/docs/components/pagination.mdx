@@ -1,0 +1,90 @@
+---
+title: Pagination
+description: Move between pages with links or buttons, with gaps where there are too many to show.
+search: Pagination
+---
+
+<Demo name="pagination/Default" />
+
+## Installation
+
+<Install item="pagination" />
+
+## Usage in Astro
+
+```ts
+import Pagination from "@/components/ui/pagination/Pagination.astro";
+```
+
+```astro
+<Pagination page={2} pageCount={9} getHref={(page) => `/blog/${page}`} />
+```
+
+## Anatomy
+
+`Pagination` shows Previous, the pages and Next by itself. Pass children to write them yourself.
+
+```txt
+Pagination                   holds the page
+└─ PaginationList            the row
+   └─ PaginationItem         one place in it
+      ├─ PaginationFirst     goes to the first page
+      ├─ PaginationPrevious
+      ├─ PaginationLink      a page
+      ├─ PaginationEllipsis  a gap
+      ├─ PaginationNext
+      └─ PaginationLast      goes to the last page
+```
+
+## Examples
+
+### Links
+
+With `getHref` every page is a link, written on the server. It works without a script.
+
+<Demo name="pagination/Links" />
+
+### From a number of items
+
+Pass `total` and `pageSize` in place of `pageCount`. `siblings` sets how many pages show beside the open one.
+
+<Demo name="pagination/Items" />
+
+### Only steps
+
+<Demo name="pagination/Steps" />
+
+### Reacting to changes
+
+Without `getHref` the pages are buttons. Listen for `pagechange` to load the page.
+
+<Demo name="pagination/Event" />
+
+## API reference
+
+<PropsTable component="pagination" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-current", "link", "On the page that is open."],
+  ["data-disabled", "root, link, steps", "While disabled, and on a step with no page to go to."],
+]} />
+
+## Keyboard and accessibility
+
+It is a navigation landmark named "Pagination". Change the name with `aria-label` when a page has two. The open page is announced as the current one, and gaps are hidden from screen readers. Previous and Next keep their names on a small screen, where only their icons show.
+
+## Events
+
+Listen on the `ui-pagination` element. Call `preventDefault()` to stay on the page.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["pagechange", "value, reason", "The page is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="pagination" />

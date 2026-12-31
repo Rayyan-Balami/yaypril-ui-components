@@ -1,0 +1,31 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Pagination from "@/components/ui/pagination/Pagination.astro";
+import PaginationFirst from "@/components/ui/pagination/PaginationFirst.astro";
+import PaginationItem from "@/components/ui/pagination/PaginationItem.astro";
+import PaginationLast from "@/components/ui/pagination/PaginationLast.astro";
+import PaginationList from "@/components/ui/pagination/PaginationList.astro";
+import PaginationNext from "@/components/ui/pagination/PaginationNext.astro";
+import PaginationPrevious from "@/components/ui/pagination/PaginationPrevious.astro";
+---
+
+<Pagination pageCount={20} defaultPage={4} aria-label="Results">
+	<PaginationList>
+		<PaginationItem>
+			<PaginationFirst
+				><Icon name="chevrons-left" /><span class="sr-only"
+					>First</span
+				></PaginationFirst
+			>
+		</PaginationItem>
+		<PaginationItem><PaginationPrevious /></PaginationItem>
+		<PaginationItem><PaginationNext /></PaginationItem>
+		<PaginationItem>
+			<PaginationLast
+				><span class="sr-only">Last</span><Icon
+					name="chevrons-right"
+				/></PaginationLast
+			>
+		</PaginationItem>
+	</PaginationList>
+</Pagination>

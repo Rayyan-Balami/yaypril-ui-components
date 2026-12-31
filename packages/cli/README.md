@@ -9,11 +9,12 @@ npx yaypril@latest add button
 
 It reads your framework from `package.json`: Astro, React, Vue, Angular, Svelte or Solid.
 
-- `init` sets the project up, once: the theme, and a part in `AGENTS.md` for your coding agent. In Astro also Tailwind, the `@/` alias, and a first page if the project is empty.
+- `init` sets the project up, once: the theme, and a part in `AGENTS.md` for your coding agent. In React also `lib/utils.ts`. In Astro also Tailwind, the `@/` alias, and a first page if the project is empty.
 - `add [name...]` adds components. With no name, you choose from a list.
   - In Astro it copies the files into `src/` and installs the packages they need.
+  - In React it does the same, with one file per component. A component without a React version yet comes as a prompt.
   - Elsewhere it copies a prompt for your coding agent, or prints it when the agent runs the command itself.
-- `diff [name...]` compares your copy with the latest, in Astro. With no name, it lists what differs.
+- `diff [name...]` compares your copy with the latest, in Astro and React. With no name, it lists what differs.
 - `list` lists every component.
 - `view <name...>` prints a component's files, without writing anything.
 

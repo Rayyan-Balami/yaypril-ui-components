@@ -20,7 +20,7 @@ const { class: className, for: htmlFor, ...rest } = Astro.props;
 		data-slot="number-input-control"
 		class={cn(
 			inputGroupControlClass,
-			"m-0 h-full w-full px-3 text-start text-[length:inherit] tabular-nums",
+			"m-0 h-full w-full px-3 text-start text-[length:inherit] tabular-nums pointer-coarse:text-base",
 			// Between two buttons it is centred.
 			"[ui-number-input-decrement+*>&]:px-1 [ui-number-input-decrement+*>&]:text-center",
 			className,

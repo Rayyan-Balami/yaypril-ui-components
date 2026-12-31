@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* The name of a field that is inside its FieldLabel, where a second label would not fit. */}
+<yp-field-title
+	data-slot="field-title"
+	class={cn("block text-sm font-medium", className)}
+	{...rest}
+>
+	<slot />
+</yp-field-title>
+
+<script>
+import "./field";
+</script>

@@ -1,5 +1,4 @@
 ---
-import Icon from "@/components/ui/icon/Icon.astro";
 import Select from "@/components/ui/select/Select.astro";
 import SelectContent from "@/components/ui/select/SelectContent.astro";
 import SelectItem from "@/components/ui/select/SelectItem.astro";
@@ -12,6 +11,7 @@ import SelectValue from "@/components/ui/select/SelectValue.astro";
 import SelectValueIcon from "@/components/ui/select/SelectValueIcon.astro";
 import { listItemVariants } from "@/lib/ui/popup";
 import { astro, frameworks } from "../../lib/frameworks";
+import FrameworkLogo from "../logos/FrameworkLogo.astro";
 ---
 
 {/* Install.astro listens to it. */}
@@ -28,7 +28,7 @@ import { astro, frameworks } from "../../lib/frameworks";
 				<SelectItem value={id} label={label} asChild>
 					<div class={listItemVariants({ class: "gap-2" })}>
 						<SelectItemIcon>
-							<Icon name={id} />
+							<FrameworkLogo id={id} />
 						</SelectItemIcon>
 						<SelectItemText>{label}</SelectItemText>
 						<SelectItemIndicator />

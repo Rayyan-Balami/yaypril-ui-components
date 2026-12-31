@@ -28,6 +28,7 @@ const SMALLEST = 1.25;
 const CUT_WIDTH = 350;
 /** Closed, these are only a button. */
 const OPENED = {
+  "alert-dialog": "click",
   combobox: "click",
   "date-picker": "click",
   dialog: "click",
@@ -45,6 +46,7 @@ const SAMPLES = {
   "/docs/commands/": "menu",
   "/docs/components/": "command",
   "/docs/faq/": "accordion",
+  "/docs/hooks/": "sidebar",
   "/docs/installation/": "card",
   "/docs/shadcn-ui/": "select",
 };
@@ -61,7 +63,7 @@ const GUIDES = {
   "/docs/vue/": "./og/vue/Image.vue",
 };
 /** These are placed against the screen, not their button, which is left out. */
-const ALONE = new Set(["dialog", "drawer", "toast"]);
+const ALONE = new Set(["alert-dialog", "dialog", "drawer", "toast"]);
 
 const browser = await chromium.launch();
 
@@ -170,7 +172,7 @@ async function photograph(path) {
     if (alone)
       await page.addStyleTag({
         content:
-          "[data-slot$=-backdrop] { display: none !important } [data-slot=tabs-panel] > div > * { visibility: hidden } [data-slot=dialog-content], [data-slot=drawer-content], [data-slot=toast] { visibility: visible } [data-slot=dialog-content], [data-slot=drawer-content] { max-width: 340px }",
+          "[data-slot$=-backdrop] { display: none !important } [data-slot=tabs-panel] > div > * { visibility: hidden } [data-slot$=dialog-content], [data-slot=drawer-content], [data-slot=toast] { visibility: visible } [data-slot$=dialog-content], [data-slot=drawer-content] { max-width: 340px }",
       });
     const target = { opened: Boolean(action), alone };
     let { scrolls, clip } = await stage.evaluate(measure, target);

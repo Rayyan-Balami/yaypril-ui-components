@@ -14,6 +14,7 @@ import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import { astro, frameworks, prompt } from "../../lib/frameworks";
 import { CLI } from "../../lib/site";
 import ExampleCard from "../examples/ExampleCard.astro";
+import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
 /** What each look takes out of the theme and puts in. The example is styled by the lines it shows. */
 const looks = [
@@ -108,7 +109,7 @@ const keys = [
 							aria-label={label}
 							title={label}
 						>
-							<Icon name={id} />
+							<FrameworkLogo id={id} />
 						</TabsTab>
 					))}
 					<TabsIndicator />

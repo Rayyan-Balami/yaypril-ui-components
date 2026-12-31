@@ -1,0 +1,17 @@
+{
+  "name": "panel-button",
+  "title": "Panel button",
+  "description": "An icon button for opening a sidebar, which shows the side it is on.",
+  "registryDependencies": [
+    "button",
+    "icon",
+    "theme"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/panel-button.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Icon } from \"@/components/ui/icon\";\n\n/** A button that opens and closes a panel. Its icon shows a panel on that `side`. */\nfunction PanelButton({\n  side = \"left\",\n  size = \"icon\",\n  children,\n  ...props\n}: ComponentProps<typeof Button> & {\n  /** Which edge the panel sits on. Defaults to \"left\". */\n  side?: \"left\" | \"right\";\n}) {\n  return (\n    <Button aria-label=\"Toggle panel\" {...props} size={size}>\n      {children ?? <Icon name={`panel-${side}`} />}\n    </Button>\n  );\n}\n\nexport { PanelButton };\n"
+    }
+  ]
+}

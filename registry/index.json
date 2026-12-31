@@ -27,6 +27,20 @@
       }
     },
     {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "A window that asks people to confirm something before it happens, and waits for an answer.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "avatar",
       "title": "Avatar",
       "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
@@ -116,6 +130,20 @@
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "A month to pick a date from, several dates, or a range, always in view.",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -231,6 +259,7 @@
       "description": "A calendar datepicker for one date or a range, with presets and limits.",
       "registryDependencies": [
         "button",
+        "calendar",
         "combobox",
         "field",
         "icon",
@@ -251,6 +280,7 @@
       "description": "A modal window over the page for a task or a question, with focus kept inside.",
       "registryDependencies": [
         "button",
+        "icon",
         "theme",
         "utils"
       ],
@@ -308,6 +338,7 @@
       "title": "Field",
       "description": "Ties a form control to its label, description and validation errors, and groups related fields.",
       "registryDependencies": [
+        "label",
         "separator",
         "theme",
         "utils"
@@ -493,6 +524,21 @@
       }
     },
     {
+      "name": "pagination",
+      "title": "Pagination",
+      "description": "Move between pages with links or buttons, with gaps where there are too many to show.",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "panel-button",
       "title": "Panel button",
       "description": "An icon button for opening a sidebar, which shows the side it is on.",
@@ -539,6 +585,18 @@
         "utils"
       ],
       "dependencies": {}
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "description": "A bar that shows how far a task is, or that it is under way when the end is not known.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "qr-code",
@@ -627,6 +685,18 @@
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "description": "Pick a number or a range by dragging a thumb along a line, or with the arrow keys.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -744,6 +814,18 @@
       }
     },
     {
+      "name": "toggle",
+      "title": "Toggle",
+      "description": "A button that stays pressed until you press it again, alone or in a group.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "tooltip",
       "title": "Tooltip",
       "description": "A short hint that shows when a control is hovered or focused.",
@@ -758,7 +840,9 @@
     },
     {
       "name": "use-breakpoint",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "theme"
+      ],
       "dependencies": {}
     },
     {

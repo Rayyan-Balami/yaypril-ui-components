@@ -1,0 +1,71 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import {
+	type ToggleSize,
+	type ToggleVariant,
+	toggleGroupClass,
+	toggleGroupSpacingClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The toggles pressed when the page loads, by value. Put commas between several. */
+	defaultValue?: string;
+	/** The pressed toggles, by value. Set it to control the group. */
+	value?: string;
+	/** Lets several toggles be pressed at once. */
+	multiple?: boolean;
+	/** Whether the pressed toggle can be pressed again to turn it off, when only one can be on. Defaults to true. */
+	deselectable?: boolean;
+	/** The look of every toggle in the group. Defaults to "default". */
+	variant?: ToggleVariant;
+	/** Height and padding of every toggle in the group. Defaults to "default". */
+	size?: ToggleSize;
+	/** The room between the toggles. With 0 they are joined into one bar. Defaults to 2. */
+	spacing?: 0 | 1 | 2;
+	/** The direction of the group, and which arrow keys move in it. Defaults to "horizontal". */
+	orientation?: "horizontal" | "vertical";
+	/** Whether the arrow keys go from the last toggle to the first. Defaults to true. */
+	loop?: boolean;
+	/** Stops every toggle from being pressed. */
+	disabled?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	multiple = false,
+	deselectable,
+	variant = "default",
+	size = "default",
+	spacing = 2,
+	orientation = "horizontal",
+	loop,
+	disabled,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-toggle-group
+	data-slot="toggle-group"
+	data-variant={variant}
+	data-size={size}
+	data-spacing={spacing}
+	data-orientation={orientation}
+	default-value={defaultValue}
+	multiple={multiple || undefined}
+	deselectable={deselectable === false ? "false" : deselectable}
+	orientation={orientation}
+	loop={loop === false ? "false" : loop}
+	disabled={disabled || undefined}
+	class={cn(toggleGroupClass, toggleGroupSpacingClass[spacing], className)}
+	{...rest}
+>
+	<slot />
+</ui-toggle-group>
+
+<script>
+import "@ui-sdk/web/toggle";
+</script>

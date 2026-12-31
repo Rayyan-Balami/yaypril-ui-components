@@ -63,7 +63,7 @@ export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
 
 /** Shared label chrome for list groups. */
 export const listGroupLabelClass =
-  "px-2.5 pt-1.5 pb-1 text-xs font-medium text-muted-foreground select-none";
+  "px-2 py-1.5 text-xs font-medium text-muted-foreground select-none";
 
 /**
  * The line that says what a list is doing: a spinner while it loads, then its own text. With no
@@ -84,7 +84,7 @@ export function listStatusVariants(opts: {
 export const popupClass = [
   "border-border bg-popover text-start text-popover-foreground shadow-popup",
   "data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
-  "transition-[opacity,scale] duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none",
+  "transition-[opacity,scale] motion-reduce:transition-none",
 ].join(" ");
 
 /**

@@ -28,7 +28,7 @@ This repository holds the components of yaypril/ui, the command that copies them
 - **You own the code.** Components are copied into a project as source files, not installed as a package.
 - **Accessible.** Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.
 - **Styled with Tailwind CSS 4.** Colours, corners and motion come from one theme file.
-- **Made for coding agents too.** Every component page has a prompt that an agent follows to build it in React, Vue, Angular, Svelte or Solid.
+- **Made for coding agents too.** Every component page has a prompt that an agent follows to build it in Vue, Angular, Svelte or Solid, or in React when it has no React version yet.
 
 To use the components in a project, start with the [installation guide](https://ui.yaypril.com/docs/installation).
 
@@ -38,7 +38,7 @@ It is a pnpm workspace.
 
 | Path                                         | What it holds                                                                                         |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [`packages/components`](packages/components) | The components, written in Astro and TypeScript. The one source for everything else.                  |
+| [`packages/components`](packages/components) | The components, written in Astro, and in React where a component is ready for it.                     |
 | [`packages/cli`](packages/cli)               | The `yaypril` command, published on npm.                                                              |
 | [`apps/www`](apps/www)                       | The website and the docs.                                                                             |
 | [`registry`](registry)                       | The components as JSON, which the command and coding agents read. Generated, so never edited by hand. |

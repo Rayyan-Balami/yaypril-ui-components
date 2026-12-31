@@ -1,0 +1,27 @@
+---
+import Calendar from "@/components/ui/calendar/Calendar.astro";
+---
+
+<div class="flex flex-col items-center gap-3">
+	<Calendar
+		data-demo="calendar-event"
+		defaultMonth="2026-10"
+		class="rounded-lg border"
+	/>
+	<output class="text-sm text-muted-foreground" aria-live="polite">
+		Pick a day.
+	</output>
+</div>
+
+<script>
+for (const calendar of document.querySelectorAll(
+	'[data-demo="calendar-event"]',
+)) {
+	const output = calendar.parentElement?.querySelector("output");
+	calendar.addEventListener("valuechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string | null }>).detail;
+		if (output)
+			output.textContent = value ? `You picked ${value}.` : "Pick a day.";
+	});
+}
+</script>

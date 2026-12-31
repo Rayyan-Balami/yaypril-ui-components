@@ -23,8 +23,8 @@ export const heatmapLegendSizeClass: Record<HeatmapSize, string> = {
  * opacity change over time, so a hovered cell does not move its neighbours.
  */
 export const heatmapCellClass =
-  "m-(--heatmap-inset) block aspect-square rounded-[35%] corner-round border bg-[color-mix(in_oklab,var(--heatmap)_var(--heat),var(--heatmap-empty))] transition-[background-color,border-color,opacity] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none data-dim:opacity-30 data-match:border-border-strong data-active:outline-1 data-active:outline-offset-1 data-active:outline-foreground/25";
+  "m-(--heatmap-inset) block aspect-square rounded-[35%] corner-round border bg-[color-mix(in_oklab,var(--heatmap,var(--foreground))_var(--heat),var(--heatmap-empty,var(--muted)))] transition-[background-color,border-color,opacity] motion-reduce:transition-none data-dim:opacity-30 data-match:border-border-strong data-active:outline-1 data-active:outline-offset-1 data-active:outline-foreground/25";
 
 /** The hover readout: the same dark hint as a tooltip. */
 export const heatmapReadoutClass =
-  "z-50 block w-max max-w-64 rounded-md bg-foreground px-2.5 py-1.5 text-xs leading-snug font-normal text-background";
+  "z-50 block w-max max-w-64 rounded-md bg-foreground px-3 py-1.5 text-xs leading-snug font-normal text-background";

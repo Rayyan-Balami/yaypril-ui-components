@@ -53,25 +53,40 @@ export function readProject(dir) {
   const framework = FRAMEWORKS.find(({ packages }) =>
     packages.some((name) => installed[name]),
   );
-  // Next.js can keep its code in the project's own folder. Everything else uses src/.
   const react = framework?.id === "react";
-  const at = react && !existsSync(join(dir, "src")) ? "" : "src/";
+  const aliased = react ? aliasFolder(dir) : null;
+  // React projects differ in where their code is. The alias says, and without one there is src/.
+  const at = aliased ?? (react && !existsSync(join(dir, "src")) ? "" : "src/");
   return {
     installed,
     framework,
     astro: framework?.id === "astro",
     react,
     at,
+    aliased: aliased !== null,
     src: resolve(dir, at),
   };
 }
 
-/** Whether a React project's TypeScript config has the `@/*` alias. Vite keeps it in either file. */
-export const hasReactAlias = (dir) =>
-  ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((name) => {
+/** The folder `@/*` points at in a React project, as "src/", or "" for the project's own. */
+function aliasFolder(dir) {
+  // Vite keeps the alias in tsconfig.app.json.
+  for (const name of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
     const file = join(dir, name);
-    return existsSync(file) && readFileSync(file, "utf8").includes('"@/*"');
-  });
+    if (!existsSync(file)) continue;
+    const options = parseLoose(readFileSync(file, "utf8"))?.compilerOptions;
+    const target = [options?.paths?.["@/*"] ?? []].flat()[0];
+    if (!target?.endsWith("*")) continue;
+    const folder = relative(
+      dir,
+      resolve(dir, options.baseUrl ?? ".", target.slice(0, -1)),
+    );
+    // Another package's folder is not ours to write in.
+    if (folder.startsWith("..")) continue;
+    return folder ? `${folder.split(sep).join("/")}/` : "";
+  }
+  return null;
+}
 
 /** Fail unless the project's packages are installed, so Astro's own command can run. */
 export function assertInstalled(dir) {

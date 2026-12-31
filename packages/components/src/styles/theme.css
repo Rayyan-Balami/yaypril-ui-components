@@ -1,4 +1,4 @@
-/* Theme tokens: redefine the :root and .dark blocks to retheme the kit. The page is white in
+/* Theme tokens: change the :root and .dark blocks to make them yours. The page is white in
    light and near black (#0a0a0a) in dark. Light is the default; class="dark" on <html> switches
    to dark. */
 
@@ -30,7 +30,6 @@
   --accent: oklch(0.955 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.525 0.215 27.325);
-  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.915 0 0);
   --input: oklch(0.937 0 0);
   --ring: oklch(0.708 0 0);
@@ -52,18 +51,7 @@
   --border-strong: oklch(0.845 0 0);
   --border-hover: oklch(0.879 0 0);
   --secondary-strong: oklch(0.91 0 0);
-  --heatmap: var(--foreground);
-  --heatmap-empty: var(--muted);
   --popup-shadow: 0 4px 16px oklch(0 0 0 / 0.05), 0 1px 3px oklch(0 0 0 / 0.04);
-  --ease-in: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.4, 0, 1, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration-ui: 150ms;
-  --duration-in: 150ms;
-  --duration-out: 150ms;
-  --duration-sidebar: 250ms;
-  --duration-lightbox: 300ms;
-  --duration-fade: 300ms;
 }
 
 .dark {
@@ -86,7 +74,6 @@
   --accent: oklch(0.218 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 7%);
   --input: oklch(1 0 0 / 7%);
   --ring: oklch(0.556 0 0);
@@ -125,21 +112,36 @@
   --ui-ring-border: var(--ring);
   --ui-shadow: var(--popup-shadow);
   --ui-radius: var(--radius);
+  /* The size of text-sm, as in every component. */
+  --ui-font-size: 0.875rem;
   /* font-sans and font-mono read these too. */
   --ui-font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --ui-font-mono:
     "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Breakpoints. Tailwind reads them for sm: md: max-lg: and so on, and scripts read the same
-   values through useBreakpoint (src/hooks/ui/use-breakpoint.ts), so both always agree. "static"
-   keeps them in the page even when no class uses them. */
+/* Breakpoints. Tailwind reads them for sm: md: max-lg: and so on, and "static" keeps them in
+   the page even when no class uses them, so scripts can read the same values. */
 @theme static {
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;
+}
+
+/* A progress bar with no known end: a part of it crosses the rail. */
+@theme {
+  --animate-progress: progress 1.5s ease-in-out infinite;
+
+  @keyframes progress {
+    from {
+      inset-inline-start: -40%;
+    }
+    to {
+      inset-inline-start: 100%;
+    }
+  }
 }
 
 @theme inline {
@@ -160,7 +162,6 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

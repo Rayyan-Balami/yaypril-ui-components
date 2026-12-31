@@ -17,7 +17,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 <ui-otp-input-separator
 	data-slot={asChild ? undefined : "otp-input-separator"}
 	as-child={asChild || undefined}
-	class={cn("[&_svg]:size-4", className)}
+	class={cn("[&_svg:not([class*='size-'])]:size-4", className)}
 	{...rest}
 >
 	<slot>

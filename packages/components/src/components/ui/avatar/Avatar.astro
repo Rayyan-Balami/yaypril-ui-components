@@ -22,7 +22,13 @@ const {
 	data-slot="avatar"
 	data-size={size}
 	debug={debug || undefined}
-	class={cn(avatarClass, avatarSizeClass[size], className)}
+	class={cn(
+		avatarClass,
+		avatarSizeClass[size],
+		// Until the script runs, an image and its fallback would sit side by side.
+		"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden",
+		className,
+	)}
 	{...rest}
 >
 	<slot />

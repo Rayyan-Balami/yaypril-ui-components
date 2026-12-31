@@ -40,13 +40,13 @@ export function messageBubbleVariants(
     "has-[[data-slot=message-reactions][data-side=bottom]:not([hidden])]:mb-4 has-[[data-slot=message-reactions][data-side=top]:not([hidden])]:mt-4",
     colors[variant],
     pressable &&
-      "cursor-pointer outline-offset-2 outline-ring transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] hover:opacity-85 focus-visible:outline-2 motion-reduce:transition-none",
+      "cursor-pointer outline-offset-2 outline-ring transition-opacity hover:opacity-85 focus-visible:outline-2 motion-reduce:transition-none",
   );
 }
 
 /** Beside the bubble, on the side that faces the other people. */
 export const messageActionsClass =
-  "absolute start-full top-1/2 z-10 flex -translate-y-1/2 items-center px-1 text-foreground opacity-0 transition-opacity duration-(--duration-ui) motion-reduce:transition-none " +
+  "absolute start-full top-1/2 z-10 flex -translate-y-1/2 items-center px-1 text-foreground opacity-0 transition-opacity motion-reduce:transition-none " +
   "md:pointer-fine:group-hover/bubble:opacity-100 md:pointer-fine:has-data-open:opacity-100 not-data-held:not-has-data-open:has-focus-visible:opacity-100 " +
   // Without a mouse and the room for it, holding the bubble shows them as a menu, and only a keyboard shows them here.
   "max-md:start-0 max-md:top-auto max-md:bottom-full max-md:translate-y-0 pointer-coarse:start-0 pointer-coarse:top-auto pointer-coarse:bottom-full pointer-coarse:translate-y-0 max-md:not-has-data-open:pointer-events-none pointer-coarse:not-has-data-open:pointer-events-none " +

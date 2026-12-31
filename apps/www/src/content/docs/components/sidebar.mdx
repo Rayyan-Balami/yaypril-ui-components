@@ -165,6 +165,12 @@ The `api` of the `yp-sidebar` element is what `useSidebar` is in React: `state`,
 document.querySelector("yp-sidebar")?.api.toggleSidebar();
 ```
 
+In React, call `useSidebar` in any component inside `SidebarProvider`. It returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+
+```tsx
+const { state, toggleSidebar } = useSidebar();
+```
+
 ## Styling
 
 Pass `class` to any part. Set the widths on `SidebarProvider`, as in `class="[--sidebar-width:20rem]"`. The colors are the `--sidebar` tokens of the theme.
@@ -173,7 +179,6 @@ Pass `class` to any part. Set the widths on `SidebarProvider`, as in `class="[--
   ["--sidebar-width", "Its width when open. Defaults to 16rem."],
   ["--sidebar-width-icon", "Its width with only the icons. Defaults to 3rem."],
   ["--sidebar-width-mobile", "Its width on a phone. Defaults to 18rem, or 85% of the screen when that is less."],
-  ["--duration-sidebar", "How long it takes to open, in the theme."],
 ]} />
 
 To hide something while only the icons are left, use `group-data-[collapsible=icon]:hidden`.

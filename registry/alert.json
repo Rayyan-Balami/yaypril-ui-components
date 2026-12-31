@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "components/ui/alert/Alert.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type AlertVariant, alertClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: AlertVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-alert\n\tdata-slot=\"alert\"\n\tdata-variant={variant}\n\trole=\"alert\"\n\tclass={cn(\n\t\t\"grid w-full grid-cols-[minmax(0,1fr)] items-start gap-y-1 rounded-lg border border-border bg-card px-4 py-3 text-sm\",\n\t\t\"has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg~*]:col-start-2\",\n\t\talertClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-alert>\n\n<script>\nimport \"./alert\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { type AlertVariant, alertVariants } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: AlertVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-alert\n\tdata-slot=\"alert\"\n\tdata-variant={variant}\n\trole=\"alert\"\n\tclass={alertVariants({ variant, class: className })}\n\t{...rest}\n>\n\t<slot />\n</yp-alert>\n\n<script>\nimport \"./alert\";\n</script>\n"
     },
     {
       "path": "components/ui/alert/AlertAction.astro",
@@ -33,7 +33,7 @@
     },
     {
       "path": "components/ui/alert/variants.ts",
-      "content": "/** Visual style of an alert. */\nexport type AlertVariant = \"default\" | \"destructive\";\n\n/** Colours by variant. An <Icon> placed first gets a column of its own. */\nexport const alertClass: Record<AlertVariant, string> = {\n  default: \"text-card-foreground\",\n  destructive:\n    \"text-destructive [&_[data-slot=alert-description]]:text-destructive/90\",\n};\n"
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Visual style of an alert. */\nexport type AlertVariant = \"default\" | \"destructive\";\n\n// An <Icon> placed first gets a column of its own.\nconst base =\n  \"grid w-full grid-cols-[minmax(0,1fr)] items-start gap-y-1 rounded-lg border border-border bg-card px-4 py-3 text-sm \" +\n  \"has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg:not([class*='size-'])]:size-4 [&>svg~*]:col-start-2\";\n\nconst variants: Record<AlertVariant, string> = {\n  default: \"text-card-foreground\",\n  destructive:\n    \"text-destructive [&_[data-slot=alert-description]]:text-destructive/90\",\n};\n\n/** Classes for an alert. */\nexport function alertVariants(\n  opts: { variant?: AlertVariant; class?: string | null } = {},\n) {\n  const { variant = \"default\" } = opts;\n  return cn(base, variants[variant], opts.class);\n}\n"
     }
   ]
 }
