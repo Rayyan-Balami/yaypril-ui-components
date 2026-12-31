@@ -46,7 +46,7 @@ It is a pnpm workspace.
 
 ## Development
 
-You need Node 22.23.4 or newer, and pnpm.
+You need Node 26.15.1 or newer, and pnpm.
 
 ```sh
 pnpm install
