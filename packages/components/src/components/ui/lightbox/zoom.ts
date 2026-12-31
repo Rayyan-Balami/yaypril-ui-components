@@ -11,7 +11,7 @@ const FIT: View = { zoom: 1, panX: 0, panY: 0 };
 
 type Options = {
   /** False leaves the content fitted: nothing here then moves it. */
-  enabled: boolean;
+  enabled: () => boolean;
   /** The element showing the current item. Its first child is what zooms. */
   frame: () => HTMLElement;
   /** The item's natural size, its scale on screen, the frame's own scale, and the sidebar's push. */
@@ -88,7 +88,7 @@ export function createZoom({
   // while it runs (the browser draws a stretched copy until it ends), so this steps the scale
   // itself, like a pinch does, and every step is drawn sharp.
   const glide = (to: View) => {
-    if (!enabled) return;
+    if (!enabled()) return;
     stop();
     const from = { zoom, panX, panY };
     const length = duration();
@@ -123,7 +123,7 @@ export function createZoom({
     },
     /** Zoom at once, as a pinch or the wheel does. */
     at(x: number, y: number, to: number) {
-      if (!enabled) return;
+      if (!enabled()) return;
       stop();
       ({ zoom, panX, panY } = around(x, y, to));
       apply();

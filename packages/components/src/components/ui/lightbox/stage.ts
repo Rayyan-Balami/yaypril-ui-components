@@ -2,7 +2,7 @@ import { createChange, elements, type PrimitiveContext } from "@ui-sdk/core";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
 import { contentOf, copyOf, createThumbnails, labelOf } from "./content";
 import { bindGestures, CONTENT, CONTROLS } from "./gestures";
-import type { LightboxOptions, LightboxState } from "./lightbox";
+import type { ItemOptions, LightboxOptions, LightboxState } from "./lightbox";
 import { createZoom, MAX_ZOOM } from "./zoom";
 
 // The motion of one lightbox: where the copy starts and lands, the change of item, the
@@ -75,11 +75,6 @@ export function createStage(
   const { store } = context;
   const change = createChange(context);
   const options = context.options();
-  const margin = options.margin ?? 0;
-  // The enlarged content is square and borderless unless the original's shape is kept.
-  const { rounded = false, bordered = false } = options;
-  // Without zoom the content stays fitted: no pinch, wheel, double click, keys or zoom buttons.
-  const zoomable = options.zoom ?? true;
   // Which axes the items move along. "freeform" uses both; the buttons and a thumbnail pick use one.
   const sideways = options.direction !== "vertical";
   const upDown = options.direction !== "horizontal";
@@ -96,8 +91,16 @@ export function createStage(
 
   // Read again on every opening, so triggers added to the page later join the group.
   let triggers: HTMLElement[] = [];
+  let itemOptions: ItemOptions[] = [];
   const readTriggers = () => {
-    triggers = elements(context, "trigger").map((trigger) => trigger.el);
+    const found = elements<ItemOptions>(context, "trigger");
+    triggers = found.map(({ el }) => el);
+    itemOptions = found.map(({ props }) => ({
+      margin: props.margin ?? options.margin,
+      rounded: props.rounded ?? options.rounded,
+      bordered: props.bordered ?? options.bordered,
+      zoom: props.zoom ?? options.zoom,
+    }));
     store.set({ total: triggers.length });
   };
   const alone = () => triggers.length < 2;
@@ -115,6 +118,9 @@ export function createStage(
   // Scale it starts at, so that it looks the original's size.
   let startScale = 1;
   let fluid = false;
+  // How the current item is enlarged. Without zoom it stays fitted: no pinch, wheel, double
+  // click, keys or zoom buttons.
+  let item: ItemOptions = options;
   // Pixels the sidebar pushes the content over, towards the end side. 0 when it is shut.
   let inset = 0;
   let thumbs: HTMLElement[] = [];
@@ -144,6 +150,7 @@ export function createStage(
 
   // Grow to fill the room the sidebar leaves.
   const fit = () => {
+    const { margin = 0 } = item;
     fitScale = Math.min(
       (window.innerWidth - Math.abs(inset) - margin * 2) / size.width,
       (window.innerHeight - margin * 2) / size.height,
@@ -164,12 +171,13 @@ export function createStage(
   // copy and do not pop in after it lands.
   const look = (scale: number, all = false) => {
     const el = frame.firstElementChild as HTMLElement | null;
-    if (!el || !(all || rounded || bordered)) return;
+    if (!el || !(all || item.rounded || item.bordered)) return;
     const own = getComputedStyle(source);
     const size = (length: string) =>
       length.endsWith("%") ? length : `${Number.parseFloat(length) / scale}px`;
-    if (all || rounded) el.style.borderRadius = size(own.borderTopLeftRadius);
-    if (all || bordered) {
+    if (all || item.rounded)
+      el.style.borderRadius = size(own.borderTopLeftRadius);
+    if (all || item.bordered) {
       el.style.borderStyle = own.borderTopStyle;
       el.style.borderColor = own.borderTopColor;
       el.style.borderWidth = size(own.borderTopWidth);
@@ -177,7 +185,7 @@ export function createStage(
   };
 
   const zoom = createZoom({
-    enabled: zoomable,
+    enabled: () => item.zoom ?? true,
     frame: () => frame,
     geometry: () => ({ ...size, fitScale, frameScale, inset }),
     duration: () =>
@@ -231,6 +239,8 @@ export function createStage(
     triggers[was]?.removeAttribute("data-active");
     triggers[i].toggleAttribute("data-active", true);
     source = el;
+    item = itemOptions[i];
+    store.set({ zoomable: item.zoom ?? true });
     size = { width: box.width, height: box.height };
     frame.replaceChildren(copyOf(el));
     dialog.setAttribute("aria-label", labelOf(triggers[i], "Enlarged view"));

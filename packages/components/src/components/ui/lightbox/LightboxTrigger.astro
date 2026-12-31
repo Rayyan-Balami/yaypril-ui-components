@@ -2,13 +2,35 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
 
-type Props = Omit<HTMLAttributes<"button">, "type">;
+type Props = Omit<HTMLAttributes<"button">, "type"> & {
+	/** Keep this item's rounded corners when it is enlarged. Defaults to what the Lightbox says. */
+	rounded?: boolean;
+	/** Keep this item's border when it is enlarged. Defaults to what the Lightbox says. */
+	bordered?: boolean;
+	/** Space in pixels kept free around this item when it is enlarged. Defaults to what the Lightbox says. */
+	margin?: number;
+	/** Whether this item can be zoomed and panned. Defaults to what the Lightbox says. */
+	zoom?: boolean;
+};
 
-const { class: className, ...rest } = Astro.props;
+const {
+	rounded,
+	bordered,
+	margin,
+	zoom,
+	class: className,
+	...rest
+} = Astro.props;
 ---
 
 {/* The thumbnail, as a button, so it opens with Enter and Space. Its name is its image's alt text, or aria-label. While its copy is enlarged the original stays in place but invisible, and the copy grows from exactly where it sits. */}
-<yp-lightbox-trigger class="contents">
+<yp-lightbox-trigger
+	rounded={rounded?.toString()}
+	bordered={bordered?.toString()}
+	margin={margin}
+	zoom={zoom?.toString()}
+	class="contents"
+>
 	<button
 		type="button"
 		data-slot="lightbox-trigger"

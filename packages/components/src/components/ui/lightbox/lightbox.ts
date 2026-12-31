@@ -26,6 +26,12 @@ export type LightboxOptions = {
   onIndexChange?: (index: number) => void;
 };
 
+/** The options a trigger can set for its own item. What it leaves out comes from the root. */
+export type ItemOptions = Pick<
+  LightboxOptions,
+  "margin" | "rounded" | "bordered" | "zoom"
+>;
+
 /** What the controls show. */
 export type LightboxState = {
   loop: boolean;
@@ -35,6 +41,8 @@ export type LightboxState = {
   total: number;
   /** Whether the sidebar is open. */
   sidebar: boolean;
+  /** Whether the current item can be zoomed. */
+  zoomable: boolean;
   /** How far the content is zoomed: not at all, partly, or as far as it goes. */
   zoomed: "none" | "some" | "max";
 };
@@ -134,13 +142,20 @@ const lightbox = definePrimitive({
     index: 0,
     total: 0,
     sidebar: false,
+    zoomable: options.zoom ?? true,
     zoomed: "none",
   }),
   api,
   agent: { actions: ["close", "next", "previous", "goTo"] },
   slots: (slot) => ({
     root: slot({ bind: (el, part) => part.api.mount(el) }),
-    trigger: slot({
+    trigger: slot<ItemOptions>({
+      props: {
+        margin: "number",
+        rounded: "boolean",
+        bordered: "boolean",
+        zoom: "boolean",
+      },
       press: ({ api, el }, event) => {
         if (el) api.open(el, event);
       },
@@ -183,23 +198,25 @@ const lightbox = definePrimitive({
       }),
       press: ({ api, props }) => api.goTo(props.value),
     }),
-    toolbar: slot({}),
+    toolbar: slot({
+      attrs: (state) => ({ hidden: flag(!state.zoomable) }),
+    }),
     "fit-trigger": slot(
       control(
         (api) => api.fit(),
-        (state) => state.zoomed === "none",
+        (state) => !state.zoomable || state.zoomed === "none",
       ),
     ),
     "zoom-in-trigger": slot(
       control(
         (api) => api.zoomIn(),
-        (state) => state.zoomed === "max",
+        (state) => !state.zoomable || state.zoomed === "max",
       ),
     ),
     "zoom-out-trigger": slot(
       control(
         (api) => api.zoomOut(),
-        (state) => state.zoomed === "none",
+        (state) => !state.zoomable || state.zoomed === "none",
       ),
     ),
     nav: slot({ attrs: (state) => ({ hidden: flag(alone(state)) }) }),

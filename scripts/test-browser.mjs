@@ -1540,6 +1540,75 @@ test("lightbox: the page behind stays where it was", async () => {
   await done();
 });
 
+test("lightbox: a trigger decides for its own item, over the Lightbox", async () => {
+  const { page, demos, done } = await open("lightbox");
+  const enlarged = async (lightbox, own = {}) => {
+    const trigger = lightbox.locator("yp-lightbox-trigger button").last();
+    await trigger.evaluate((el, attributes) => {
+      const part = el.closest("yp-lightbox-trigger");
+      for (const name of ["rounded", "bordered", "margin", "zoom"]) {
+        if (name in attributes) part.setAttribute(name, attributes[name]);
+        else part.removeAttribute(name);
+      }
+      el.click();
+    }, own);
+    const copy = lightbox.locator("yp-lightbox-frame > *");
+    await copy.waitFor();
+    await page.keyboard.press("+");
+    const look = await copy.evaluate((el) => {
+      const { borderTopWidth, borderTopLeftRadius } = getComputedStyle(el);
+      const { width, height } = el.parentElement.getBoundingClientRect();
+      return {
+        border: borderTopWidth !== "0px",
+        round: borderTopLeftRadius !== "0px",
+        free: Math.round(Math.min(innerWidth - width, innerHeight - height)),
+        zoomed: el.style.transform !== "",
+      };
+    });
+    const zoom = lightbox.locator('[data-part="zoom-in-trigger"]');
+    const buttons = await zoom.isVisible();
+    await page.keyboard.press("Escape");
+    await copy.waitFor({ state: "detached" });
+    return { ...look, buttons };
+  };
+  const plain = demos
+    .locator(
+      "yp-lightbox[bordered='false'][zoom='true'][default-sidebar-open='false']",
+    )
+    .first();
+  const none = { border: false, round: false, free: 0 };
+  const zooms = { zoomed: true, buttons: true };
+  const fixed = { zoomed: false, buttons: false };
+  assert.deepEqual(await enlarged(plain), { ...none, ...zooms });
+  assert.deepEqual(
+    await enlarged(plain, {
+      bordered: "true",
+      rounded: "true",
+      margin: "20",
+      zoom: "false",
+    }),
+    { border: true, round: true, free: 40, ...fixed },
+  );
+  const kept = demos.locator("yp-lightbox[bordered='true']").first();
+  assert.deepEqual(await enlarged(kept), {
+    border: true,
+    round: true,
+    free: 64,
+    ...zooms,
+  });
+  assert.deepEqual(
+    await enlarged(kept, { bordered: "false", rounded: "false", margin: "0" }),
+    { ...none, ...zooms },
+  );
+  const limited = demos.locator("yp-lightbox[zoom='false']").first();
+  assert.deepEqual(await enlarged(limited), { ...none, ...fixed });
+  assert.deepEqual(await enlarged(limited, { zoom: "true" }), {
+    ...none,
+    ...zooms,
+  });
+  await done();
+});
+
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = lightboxGroup(page, demos).first();

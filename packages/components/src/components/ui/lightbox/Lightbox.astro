@@ -21,7 +21,7 @@ type Props = HTMLAttributes<"div"> & {
 	bordered?: boolean;
 	/** Whether going past the last item returns to the first, and the other way round. When false, the previous button is disabled on the first item, the next on the last, and keys and swipes stop at the ends. Defaults to true. */
 	loop?: boolean;
-	/** Whether the content can be zoomed and panned: pinch (or ctrl and wheel), double click, the + - and 0 keys and the zoom buttons. When false, the content stays fitted and the buttons are left out. Defaults to true. */
+	/** Whether the content can be zoomed and panned: pinch (or ctrl and wheel), double click, the + - and 0 keys and the zoom buttons. When false, the content stays fitted and the buttons are hidden. Defaults to true. */
 	zoom?: boolean;
 	/** Close when clicking the empty space around the content. A drag that ends there does not count. Defaults to true. When false, only Esc and the close button close it. */
 	closeOnOutsidePress?: boolean;
@@ -135,50 +135,48 @@ const chrome = cn(
 					</template>
 				</>
 			)}
-			{/* Zoom controls: a stack of ghost buttons on one card. */}
-			{zoom && (
-				<yp-lightbox-toolbar
-					data-slot="lightbox-toolbar"
-					class={cn(
-						chrome,
-						"bottom-5 end-5 flex flex-col rounded-md bg-card p-1",
-					)}
-				>
-					<yp-lightbox-fit-trigger class="contents">
-						<Button
-							data-part="fit-trigger"
-							variant="ghost"
-							size="icon-sm"
-							aria-label="Fit to screen"
-							class="rounded-sm"
-						>
-							<Icon name="fit-screen" />
-						</Button>
-					</yp-lightbox-fit-trigger>
-					<yp-lightbox-zoom-in-trigger class="contents">
-						<Button
-							data-part="zoom-in-trigger"
-							variant="ghost"
-							size="icon-sm"
-							aria-label="Zoom in"
-							class="rounded-sm"
-						>
-							<Icon name="zoom-in" />
-						</Button>
-					</yp-lightbox-zoom-in-trigger>
-					<yp-lightbox-zoom-out-trigger class="contents">
-						<Button
-							data-part="zoom-out-trigger"
-							variant="ghost"
-							size="icon-sm"
-							aria-label="Zoom out"
-							class="rounded-sm"
-						>
-							<Icon name="zoom-out" />
-						</Button>
-					</yp-lightbox-zoom-out-trigger>
-				</yp-lightbox-toolbar>
-			)}
+			{/* Zoom controls: a stack of ghost buttons on one card. Hidden while the current item cannot zoom. */}
+			<yp-lightbox-toolbar
+				data-slot="lightbox-toolbar"
+				class={cn(
+					chrome,
+					"bottom-5 end-5 flex flex-col rounded-md bg-card p-1",
+				)}
+			>
+				<yp-lightbox-fit-trigger class="contents">
+					<Button
+						data-part="fit-trigger"
+						variant="ghost"
+						size="icon-sm"
+						aria-label="Fit to screen"
+						class="rounded-sm"
+					>
+						<Icon name="fit-screen" />
+					</Button>
+				</yp-lightbox-fit-trigger>
+				<yp-lightbox-zoom-in-trigger class="contents">
+					<Button
+						data-part="zoom-in-trigger"
+						variant="ghost"
+						size="icon-sm"
+						aria-label="Zoom in"
+						class="rounded-sm"
+					>
+						<Icon name="zoom-in" />
+					</Button>
+				</yp-lightbox-zoom-in-trigger>
+				<yp-lightbox-zoom-out-trigger class="contents">
+					<Button
+						data-part="zoom-out-trigger"
+						variant="ghost"
+						size="icon-sm"
+						aria-label="Zoom out"
+						class="rounded-sm"
+					>
+						<Icon name="zoom-out" />
+					</Button>
+				</yp-lightbox-zoom-out-trigger>
+			</yp-lightbox-toolbar>
 			{/* The corner button: with a sidebar it opens it (the counter as text, or a panel icon without the counter); without one the counter is plain text. The sidebar sits on the start side, so in right-to-left the panel icon is mirrored. */}
 			{sidebar ? (
 				counter ? (
