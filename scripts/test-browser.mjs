@@ -1488,6 +1488,40 @@ test("lightbox: a dialog that moves through its items", async () => {
   await done();
 });
 
+test("lightbox: the page behind stays where it was", async () => {
+  const { page, demos, done } = await open("lightbox");
+  const group = lightboxGroup(page, demos).first();
+  const triggers = group.locator("yp-lightbox-trigger button");
+  const content = group.locator('[data-part="content"]');
+  // The first picture is half above the top of the screen.
+  await triggers.first().evaluate((el) => {
+    const { top, height } = el.getBoundingClientRect();
+    window.scrollBy({ top: top + height / 2, behavior: "instant" });
+  });
+  const places = () =>
+    triggers.evaluateAll((all) =>
+      all.map((el) => {
+        const { x, y } = el.getBoundingClientRect();
+        return [Math.round(x), Math.round(y)];
+      }),
+    );
+  const before = await places();
+  assert.ok(before[0][1] < 0);
+  const last = (await triggers.count()) - 1;
+  for (const item of [0, last]) {
+    await triggers.first().evaluate((el) => el.click());
+    await content.and(page.locator("[data-shown]")).waitFor();
+    await group.evaluate((el, i) => el.api.goTo(i), item);
+    assert.deepEqual(await places(), before);
+    await page.keyboard.press("Escape");
+    await content
+      .and(page.locator("[data-open]"))
+      .waitFor({ state: "detached" });
+    assert.deepEqual(await places(), before);
+  }
+  await done();
+});
+
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = lightboxGroup(page, demos).first();

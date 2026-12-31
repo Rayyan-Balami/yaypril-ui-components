@@ -43,6 +43,15 @@ function focusQuietly(el: HTMLElement | null) {
   window.removeEventListener("focusin", hush, true);
 }
 
+/** Whether any of the element shows on the page, also inside rows and boxes that scroll. */
+const inSight = (el: HTMLElement) =>
+  new Promise<boolean>((resolve) => {
+    new IntersectionObserver(([entry], observer) => {
+      observer.disconnect();
+      resolve(entry.intersectionRatio > 0);
+    }).observe(el);
+  });
+
 /** Pixels an item travels when you move to another: a short move, with a fade. */
 const TRAVEL = 30;
 /** How visible it is as it starts that move: never so faint that the page flashes through. */
@@ -212,12 +221,8 @@ export function createStage(
   // Put trigger `i` in the frame: "hidden" when it has no size to start from.
   const show = (i: number): "shown" | "hidden" | "cancelled" => {
     const el = contentOf(triggers[i]);
-    // The frame returns to the original on close, so bring it on screen.
-    el.scrollIntoView({
-      block: "nearest",
-      inline: "nearest",
-      behavior: "instant",
-    });
+    // The page stays where it is, so a lazy picture may still be out of sight: load it now.
+    if (el instanceof HTMLImageElement) el.loading = "eager";
     const box = el.getBoundingClientRect();
     if (!box.width || !box.height) return "hidden";
 
@@ -357,13 +362,20 @@ export function createStage(
     swapAlong(i, pickAxis, pickAxis === "x" ? by * dir() : by);
   };
 
-  // Keep the dialog open while the frame travels back to the original, then close it.
+  // Keep the dialog open while the frame travels back to the original, then close it. The page
+  // never scrolls for this: an item whose original is out of sight fades out where it is.
   const close = async (event?: Event) => {
     if (!host?.open || closing) return;
     if (!change("open", false, { reason: "imperative", event })) return;
     closing = true;
+    const home = await inSight(source);
     zoom.reset(true);
-    place();
+    if (home) place();
+    else {
+      setVar("x", 0);
+      setVar("y", 0);
+      slide(0, 0, 0);
+    }
     look(startScale, true);
     reveal(false);
     await motionDone(frame);
