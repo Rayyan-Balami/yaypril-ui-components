@@ -15,7 +15,7 @@ export function uid(prefix: string) {
  * Runs `after` now and whenever code sets `element[property]`, which fires no event.
  * Returns what undoes it.
  */
-export function onPropertySet(
+function onPropertySet(
   element: HTMLElement,
   property: string,
   after: () => void,

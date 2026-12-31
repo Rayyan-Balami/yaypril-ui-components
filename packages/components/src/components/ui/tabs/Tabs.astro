@@ -37,7 +37,7 @@ const {
 	data-orientation={orientation}
 	activation={activation === "automatic" ? undefined : activation}
 	class={cn(
-		"group/tabs flex min-w-0 gap-2 data-[orientation=horizontal]:flex-col",
+		"group/tabs flex min-w-0 gap-2 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-4",
 		className,
 	)}
 	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}

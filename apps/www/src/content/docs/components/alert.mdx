@@ -10,7 +10,9 @@ search: Alert Message
 
 <Install item="alert" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Alert from "@/components/ui/alert/Alert.astro";
@@ -24,6 +26,25 @@ import AlertTitle from "@/components/ui/alert/AlertTitle.astro";
   <AlertDescription>Reload when you finish editing.</AlertDescription>
 </Alert>
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+```
+
+```tsx
+<Alert>
+  <AlertTitle>A new version is out</AlertTitle>
+  <AlertDescription>Reload when you finish editing.</AlertDescription>
+</Alert>
+```
+
+</For>
 
 ## Anatomy
 
@@ -57,7 +78,7 @@ An icon placed first gets its own column. Without one the text takes the full wi
 
 ## Styling
 
-Pass `class` to any part. Each part has a `data-slot`, such as `alert-title`.
+Pass <ClassName /> to any part. Each part has a `data-slot`, such as `alert-title`.
 
 ## Keyboard and accessibility
 

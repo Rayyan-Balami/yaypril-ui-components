@@ -32,8 +32,8 @@ const {
 		<slot />
 	) : (
 		<>
-			<Spinner class="not-in-data-loading:hidden" />
-			<span class="in-data-loading:hidden">
+			<Spinner class="[:not([data-loading])>&]:hidden" />
+			<span class="[[data-loading]>&]:hidden">
 				<slot />
 			</span>
 		</>

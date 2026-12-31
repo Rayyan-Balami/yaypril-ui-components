@@ -10,7 +10,9 @@ search: Collapsible (Show More, Disclosure)
 
 <Install item="collapsible" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
@@ -26,6 +28,8 @@ import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.a
 ```
 
 For several that belong together, use [Accordion](/docs/components/accordion).
+
+</For>
 
 ## Anatomy
 
@@ -69,6 +73,8 @@ The trigger says whether the panel is open with `aria-expanded`. With reduced mo
   ["Enter or Space", "On the trigger, opens or closes the panel."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-collapsible` element.
@@ -79,6 +85,8 @@ Listen on the `ui-collapsible` element.
 ]} />
 
 The element's `api` has `open`, `close`, `toggle`, `setOpen` and `isOpen`.
+
+</For>
 
 ## Dependencies
 

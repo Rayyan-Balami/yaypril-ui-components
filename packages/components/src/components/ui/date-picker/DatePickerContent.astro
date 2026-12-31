@@ -1,20 +1,13 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import CalendarBody from "@/components/ui/calendar/CalendarBody.astro";
 import { type PopupSide, popupClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import DatePickerDay from "./DatePickerDay.astro";
-import DatePickerGrid from "./DatePickerGrid.astro";
-import DatePickerHeading from "./DatePickerHeading.astro";
-import DatePickerMonthSelect from "./DatePickerMonthSelect.astro";
-import DatePickerNext from "./DatePickerNext.astro";
-import DatePickerPrevious from "./DatePickerPrevious.astro";
-import DatePickerWeekday from "./DatePickerWeekday.astro";
-import DatePickerWeekdays from "./DatePickerWeekdays.astro";
-import DatePickerWeeks from "./DatePickerWeeks.astro";
-import DatePickerYearSelect from "./DatePickerYearSelect.astro";
 
 type Props = HTMLAttributes<"div"> & {
-	/** How many month grids to show. Defaults to 1. Use 2 for a range; a narrow screen shows one. */
+	/** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
+	captionLayout?: ComponentProps<typeof CalendarBody>["captionLayout"];
+	/** How many months it draws. Give the root the same number. Defaults to 1. A narrow screen shows one. */
 	months?: 1 | 2;
 	/** Side of the trigger the popup opens on. It flips when there is no room. */
 	side?: PopupSide;
@@ -43,6 +36,7 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
+	captionLayout,
 	months = 1,
 	side = "bottom",
 	align = "start",
@@ -77,46 +71,15 @@ const {
 	as-child={asChild || undefined}
 	{...rest}
 >
-	<div class="flex flex-col items-center gap-3">
-		<DatePickerHeading class="sr-only" />
-		<div class="flex items-center justify-between gap-1 self-stretch">
-			<DatePickerPrevious />
-			<div class="flex items-center gap-1">
-				<DatePickerMonthSelect />
-				<DatePickerYearSelect />
-			</div>
-			<DatePickerNext />
-		</div>
-		<div class="flex gap-4">
-			{[0, 1].slice(0, months).map((offset) => (
-				<DatePickerGrid
-					offset={offset}
-					class={offset ? "max-sm:hidden" : undefined}
-				>
-					<DatePickerWeekdays>
-						<template>
-							<DatePickerWeekday />
-						</template>
-					</DatePickerWeekdays>
-					<DatePickerWeeks>
-						<template>
-							<DatePickerDay />
-						</template>
-					</DatePickerWeeks>
-				</DatePickerGrid>
-			))}
-		</div>
-	</div>
-	{/* Quick options: a column before the calendar, or under it on a narrow screen, where they take no width of their own so they wrap instead of widening the popup. */}
+	<CalendarBody
+		captionLayout={captionLayout}
+		months={months}
+		class="max-sm:[&_[data-slot=calendar-grid]~[data-slot=calendar-grid]]:hidden"
+	/>
+	{/* Quick options: a column before the calendar, or under it on a narrow screen, where they wrap and do not widen the popup. */}
 	{Astro.slots.has("default") && (
 		<div class="w-0 min-w-full sm:order-first sm:w-32 sm:min-w-0 sm:self-stretch">
 			<slot />
 		</div>
 	)}
-	{/* Keeps the month and year comboboxes in step with the calendar. */}
-	<yp-date-picker-calendar hidden></yp-date-picker-calendar>
 </ui-date-picker-content>
-
-<script>
-import "./calendar-controls";
-</script>

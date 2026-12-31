@@ -34,8 +34,8 @@ const managers = [
 
 <CodeBlock>
 	<Tabs defaultValue="npm" class="w-full gap-0" data-package-manager>
-		<CodeBlockHeader class="ps-3">
-			<Icon name="terminal" class="text-muted-foreground" />
+		<CodeBlockHeader>
+			<Icon name="terminal" />
 			<TabsList aria-label="Package manager" variant="ghost">
 				{managers.map(([name]) => (
 					<TabsTab
@@ -54,7 +54,7 @@ const managers = [
 			return (
 				<TabsPanel value={name} defaultSelected={name === "npm"}>
 					<CodeBlockContent lang="bash" code={command} wrap />
-					<CodeBlockActions class="top-2 end-2">
+					<CodeBlockActions>
 						<CodeBlockCopyButton value={command} label="Copy command" />
 					</CodeBlockActions>
 				</TabsPanel>

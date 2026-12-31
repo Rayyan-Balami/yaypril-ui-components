@@ -10,7 +10,9 @@ search: Dark Mode Toggle
 
 <Install item="theme-toggle" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 Put `ThemeToggleScript` in the `head` of your layout. It applies the theme before the page is painted. Then place the toggle anywhere.
 
@@ -29,6 +31,8 @@ import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.as
   </body>
 </html>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -77,11 +81,15 @@ It is a button named "Toggle theme" unless you pass `aria-label`.
   ["Enter or Space", "Goes to the next theme, and a screen reader says which."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["theme-change", "none", "The choice changes. Listen on window."],
 ]} />
+
+</For>
 
 ## Dependencies
 

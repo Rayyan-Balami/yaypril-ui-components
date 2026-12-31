@@ -1,0 +1,32 @@
+import { PanelButton } from "@/components/ui/panel-button";
+
+export function PanelButtonVariantsDemo() {
+  return (
+    <>
+      <PanelButton aria-label="Toggle panel, default" />
+      <PanelButton variant="secondary" aria-label="Toggle panel, secondary" />
+      <PanelButton variant="outline" aria-label="Toggle panel, outline" />
+      <PanelButton variant="ghost" aria-label="Toggle panel, ghost" />
+      <PanelButton
+        variant="outline"
+        size="icon-xs"
+        aria-label="Toggle panel, extra small"
+      />
+      <PanelButton
+        variant="outline"
+        size="icon-sm"
+        aria-label="Toggle panel, small"
+      />
+      <PanelButton
+        variant="outline"
+        size="icon-lg"
+        aria-label="Toggle panel, large"
+      />
+      <PanelButton
+        variant="outline"
+        disabled
+        aria-label="Toggle panel, disabled"
+      />
+    </>
+  );
+}

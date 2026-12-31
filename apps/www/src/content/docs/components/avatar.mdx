@@ -10,7 +10,9 @@ search: Avatar and Avatar Group
 
 <Install item="avatar" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Avatar from "@/components/ui/avatar/Avatar.astro";
@@ -24,6 +26,25 @@ import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
   <AvatarFallback>AL</AvatarFallback>
 </Avatar>
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src="/avery.jpg" alt="Avery Lane" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+```
+
+</For>
 
 ## Anatomy
 
@@ -74,7 +95,7 @@ When the name is already written, use an empty `alt` and hide the fallback from 
 
 ## Styling
 
-Pass `class` to any part.
+Pass <ClassName /> to any part.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-size", "avatar", "Always: xs, sm, default or lg."],
@@ -85,11 +106,15 @@ Pass `class` to any part.
 
 An avatar does not take focus. Give the image `alt` text with the person's name. When you show initials, add the full name as hidden text, as the demos do. To make an avatar clickable, put it inside a button that has an `aria-label`.
 
+<For framework="astro">
+
 ## Events
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["loadingstatuschange", "value, reason, event", "On the avatar, when the image's loading status changes. It does not bubble."],
 ]} />
+
+</For>
 
 ## Dependencies
 

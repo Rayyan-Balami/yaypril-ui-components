@@ -33,7 +33,7 @@ export function messageBubbleVariants(
 ) {
   const { variant = "default", pressable = false } = opts;
   return cn(
-    "group/bubble relative block w-fit max-w-[80%] rounded-lg border border-transparent px-3 py-2 text-start text-sm wrap-anywhere no-underline",
+    "group/bubble relative block w-fit max-w-[80%] rounded-xl border border-transparent px-3 py-2 text-start text-sm wrap-anywhere no-underline",
     // Holding it opens its actions, and must not select the text.
     "pointer-coarse:has-[[data-slot=message-actions]]:select-none",
     // Room for the reactions, which hang over the edge.

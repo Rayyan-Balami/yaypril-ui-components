@@ -7,9 +7,9 @@ export type ToggleVariant = "default" | "outline";
 export type ToggleSize = "xs" | "sm" | "default" | "lg";
 
 const base = cn(
-  "relative m-0 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent bg-transparent text-sm font-medium text-foreground",
+  "relative m-0 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent bg-transparent text-sm font-medium text-foreground",
   "transition-[color,background-color,border-color] motion-reduce:transition-none",
-  "not-disabled:not-data-disabled:hover:bg-muted data-pressed:bg-muted data-mixed:bg-muted",
+  "not-disabled:not-data-disabled:hover:bg-accent data-pressed:bg-accent data-mixed:bg-accent",
   "outline-none focus-visible:z-10 focus-visible:border-border-strong",
   "disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
   // A group gives its toggles one look and one size.
@@ -19,8 +19,8 @@ const base = cn(
   "group-data-[size=lg]/toggle-group:h-10 group-data-[size=lg]/toggle-group:min-w-10",
   // With no space between them they share their borders, and only the ends are round.
   "group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:group-data-[orientation=horizontal]/toggle-group:-ms-px group-data-[spacing=0]/toggle-group:group-data-[orientation=vertical]/toggle-group:-mt-px data-pressed:z-1",
-  "group-data-[spacing=0]/toggle-group:group-data-[orientation=horizontal]/toggle-group:[&:is([data-slot=toggle-group]>:first-child,[data-slot=toggle-group]>:first-child>*)]:rounded-s-md group-data-[spacing=0]/toggle-group:group-data-[orientation=horizontal]/toggle-group:[&:is([data-slot=toggle-group]>:last-child,[data-slot=toggle-group]>:last-child>*)]:rounded-e-md",
-  "group-data-[spacing=0]/toggle-group:group-data-[orientation=vertical]/toggle-group:[&:is([data-slot=toggle-group]>:first-child,[data-slot=toggle-group]>:first-child>*)]:rounded-t-md group-data-[spacing=0]/toggle-group:group-data-[orientation=vertical]/toggle-group:[&:is([data-slot=toggle-group]>:last-child,[data-slot=toggle-group]>:last-child>*)]:rounded-b-md",
+  "group-data-[spacing=0]/toggle-group:group-data-[orientation=horizontal]/toggle-group:[&:is([data-slot=toggle-group]>:first-child,[data-slot=toggle-group]>:first-child>*)]:rounded-s-lg group-data-[spacing=0]/toggle-group:group-data-[orientation=horizontal]/toggle-group:[&:is([data-slot=toggle-group]>:last-child,[data-slot=toggle-group]>:last-child>*)]:rounded-e-lg",
+  "group-data-[spacing=0]/toggle-group:group-data-[orientation=vertical]/toggle-group:[&:is([data-slot=toggle-group]>:first-child,[data-slot=toggle-group]>:first-child>*)]:rounded-t-lg group-data-[spacing=0]/toggle-group:group-data-[orientation=vertical]/toggle-group:[&:is([data-slot=toggle-group]>:last-child,[data-slot=toggle-group]>:last-child>*)]:rounded-b-lg",
 );
 
 const variants: Record<ToggleVariant, string> = {
@@ -29,7 +29,7 @@ const variants: Record<ToggleVariant, string> = {
 };
 
 const sizes: Record<ToggleSize, string> = {
-  xs: "h-7 min-w-7 px-1.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+  xs: "h-7 rounded-[min(var(--radius-md),10px)] min-w-7 px-1.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
   sm: "h-8 min-w-8 px-2",
   default: "h-9 min-w-9 px-2.5",
   lg: "h-10 min-w-10 px-2.5",

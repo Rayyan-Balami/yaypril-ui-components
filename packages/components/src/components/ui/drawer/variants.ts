@@ -6,11 +6,11 @@ export type DrawerVariant = "default" | "floating";
 const variants: Record<DrawerVariant, string> = {
   // Rounded on the side that faces the page.
   default:
-    "data-[side=bottom]:rounded-t-lg data-[side=left]:rounded-r-lg data-[side=right]:rounded-l-lg data-[side=top]:rounded-b-lg",
+    "data-[side=bottom]:rounded-t-xl data-[side=left]:rounded-r-xl data-[side=right]:rounded-l-xl data-[side=top]:rounded-b-xl",
   // The panel still reaches the edge, as the SDK measures it, and draws its surface inside the gap.
   floating: cn(
     "isolate border-0 bg-transparent p-8 shadow-none after:hidden",
-    "before:absolute before:inset-2 before:-z-10 before:rounded-lg before:border before:border-border before:bg-background before:shadow-popup",
+    "before:absolute before:inset-2 before:-z-10 before:rounded-xl before:border before:border-border before:bg-background before:shadow-popup",
   ),
 };
 
@@ -34,3 +34,19 @@ export const drawerGripClass =
 
 /** The bar in `DrawerHandle` and `DrawerGrip`. */
 export const drawerBarClass = "h-1 w-10 rounded-full bg-border-strong";
+
+/** Classes for DrawerHeader. */
+export const drawerHeaderClass =
+  "flex flex-col gap-2 text-start *:data-[slot=drawer-description]:m-0";
+
+/** Classes for DrawerHandle: the grip as a button. */
+export const drawerHandleClass = cn(
+  drawerGripClass,
+  "group cursor-pointer rounded-full outline-none",
+);
+
+/** The bar in `DrawerHandle`, which answers the pointer and the keyboard. */
+export const drawerHandleBarClass = cn(
+  drawerBarClass,
+  "transition-colors group-hover:bg-muted-foreground group-focus-visible:bg-foreground motion-reduce:transition-none",
+);

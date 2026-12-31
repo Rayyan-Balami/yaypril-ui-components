@@ -4,37 +4,62 @@ import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro"
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
 import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
 import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 
-const commands = [
-	["pnpm", "pnpm dlx yaypril add code-block"],
-	["npm", "npx yaypril add code-block"],
+const files = [
+	{
+		name: "index.astro",
+		path: "src/pages/index.astro",
+		lang: "astro",
+		code: `---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Button href="/docs">Read the docs</Button>`,
+	},
+	{
+		name: "globals.css",
+		path: "src/styles/globals.css",
+		lang: "css",
+		code: `:root {
+  --radius: 0.8rem;
+  --primary: oklch(0.55 0.2 260);
+}`,
+	},
+	{
+		name: ".env",
+		path: ".env",
+		lang: "bash",
+		code: "API_KEY=your-key",
+	},
 ] as const;
 ---
 
-<CodeBlock class="w-full max-w-xl">
-	<Tabs defaultValue="pnpm">
-		<CodeBlockHeader>
-			<TabsList aria-label="Package manager" variant="ghost">
-				{commands.map(([name], i) => (
-					<TabsTab value={name} defaultSelected={i === 0}>
-						{name}
-					</TabsTab>
-				))}
-				<TabsIndicator />
-			</TabsList>
-		</CodeBlockHeader>
-		{commands.map(([name, command], i) => (
-			<TabsPanel value={name} defaultSelected={i === 0} class="relative">
-				<CodeBlockContent code={command} lang="bash" />
-				<CodeBlockActions>
-					<CodeBlockCopyButton value={command} label={`Copy ${name} command`} />
-				</CodeBlockActions>
-			</TabsPanel>
+<Tabs defaultValue={files[0].name} class="w-full max-w-md">
+	<TabsList aria-label="Files">
+		{files.map(({ name }, i) => (
+			<TabsTab value={name} defaultSelected={i === 0}>
+				{name}
+			</TabsTab>
 		))}
-	</Tabs>
-</CodeBlock>
+		<TabsIndicator />
+	</TabsList>
+	{files.map(({ name, path, lang, code }, i) => (
+		<TabsPanel value={name} defaultSelected={i === 0}>
+			<CodeBlock>
+				<CodeBlockHeader>
+					<CodeBlockTitle>{path}</CodeBlockTitle>
+					<CodeBlockActions>
+						<CodeBlockCopyButton value={code} label={`Copy ${name}`} />
+					</CodeBlockActions>
+				</CodeBlockHeader>
+				<CodeBlockContent code={code} lang={lang} lineNumbers />
+			</CodeBlock>
+		</TabsPanel>
+	))}
+</Tabs>

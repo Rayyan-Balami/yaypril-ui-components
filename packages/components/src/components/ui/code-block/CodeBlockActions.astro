@@ -7,11 +7,16 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-{/* In a header it sits at the end. Without one it floats over the code. */}
+{/* In a header it sits at the end. Without one it floats over the code, and shows while the block is pointed at or has the focus. */}
 <yp-code-block-actions
 	data-slot="code-block-actions"
 	class={cn(
-		"absolute end-3 top-2.5 z-10 flex items-center gap-1 rounded-md bg-inherit in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:ms-auto",
+		// The colour of the block, so a long line does not show through the button.
+		"absolute end-3 top-3 z-10 flex items-center gap-1 rounded-lg bg-muted group-data-[variant=destructive]/code-block:bg-transparent group-data-[size=sm]/code-block:end-2 group-data-[size=sm]/code-block:top-2",
+		// Quieter than the code, until pointed at or turned on.
+		"[&_:is(a,button):not(:hover,:focus-visible,[aria-pressed=true])]:text-muted-foreground",
+		"opacity-0 transition-opacity motion-reduce:transition-none group-focus-within/code-block:opacity-100 group-hover/code-block:opacity-100 pointer-coarse:opacity-100",
+		"in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:-my-1 in-data-[slot=code-block-header]:-me-1.5 in-data-[slot=code-block-header]:ms-auto in-data-[slot=code-block-header]:bg-transparent in-data-[slot=code-block-header]:opacity-100",
 		className,
 	)}
 	{...rest}

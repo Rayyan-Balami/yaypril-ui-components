@@ -44,8 +44,6 @@ In your project folder:
 
 It copies the theme into `src/styles` and `cn` into `src/lib/utils.ts`, and installs the packages they need. A project without a `src` folder gets `styles` and `lib`.
 
-It also prints how to set up the `@/` alias, if you do not have it. With Vite it goes in two files, `tsconfig.app.json` and `vite.config.ts`.
-
 Then import the styles once, in `src/main.tsx`. Put them in place of `./index.css`, which holds the starter's own styles:
 
 ```ts
@@ -61,6 +59,22 @@ To see that it works, put this on a page and start the app. It is a box with a b
 ```
 
 For dark mode, put the class `dark` on the `html` element.
+
+### The alias
+
+The components import from `@/`. Next.js has this set up. With Vite, add it to the `compilerOptions` of `tsconfig.app.json`:
+
+```json
+"paths": { "@/*": ["./src/*"] }
+```
+
+And to `vite.config.ts`, beside `plugins`, with `fileURLToPath` imported from `node:url`:
+
+```ts
+resolve: {
+  alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+},
+```
 
 ## Add a component
 
@@ -84,7 +98,7 @@ export function Next() {
 }
 ```
 
-The examples on the component pages are written for Astro. In React the parts have the same names, you import them all from one file, and `class` is `className`.
+Choose React at the top of the page, and every component page shows its React code, commands and props.
 
 ### Ready for React
 
@@ -146,7 +160,5 @@ cd my-app
 ```ts
 import "@/styles/globals.css";
 ```
-
-The `@/` alias is already set up.
 
 The UI SDK modules already include `"use client"`, so a server component can render them directly. Add it to your own component when that uses state or event handlers.

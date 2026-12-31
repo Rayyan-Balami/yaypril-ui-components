@@ -10,7 +10,9 @@ search: Radio Button Group
 
 <Install item="radio-group" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Label from "@/components/ui/label/Label.astro";
@@ -30,6 +32,8 @@ import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
   </Label>
 </RadioGroup>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -94,6 +98,8 @@ Name the group with a `FieldLegend`, a `FieldLabel` or `aria-label`, and each op
   ["Enter", "Submits the form."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-radio-group` element. Call `preventDefault()` to refuse the change.
@@ -101,6 +107,8 @@ Listen on the `ui-radio-group` element. Call `preventDefault()` to refuse the ch
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The chosen value is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

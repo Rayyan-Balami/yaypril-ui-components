@@ -1,21 +1,12 @@
 ---
-import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
-import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
-import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
-import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
-import Timeline from "@/components/ui/timeline/Timeline.astro";
-import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
-import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
-import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
-import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
-import { astro, ported, source } from "../../lib/frameworks";
-import { chain, packages, reactReady } from "../../lib/registry";
-import FrameworkSelect from "./FrameworkSelect.astro";
+import { frameworks } from "../../lib/frameworks";
+import { hasFiles } from "../../lib/registry";
+import InstallManual from "./InstallManual.astro";
 import PackageCommand from "./PackageCommand.astro";
 import Prompt from "./Prompt.astro";
 
@@ -24,119 +15,37 @@ type Props = {
 	item: string;
 };
 const name = Astro.props.item;
-const inReact = reactReady.some((each) => each.name === name);
-const deps = packages(name).join(" ");
-const alias = `{
-  "compilerOptions": {
-    "paths": { "@/*": ["./src/*"] }
-  }
-}`;
-const styles = `---
-import "@/styles/globals.css";
----`;
-const steps = [
-	["tailwind", "Set up Tailwind, if the project does not have it."],
-	["packages", "Install the packages."],
-	["alias", "Point @/* at src/ in tsconfig.json."],
-	["files", "Copy these files into src/."],
-	["styles", "Import the styles once, in your layout."],
-] as const;
 ---
 
-{/* Astro has files to copy, and so has React when the component is ready for it. The rest is a prompt for a coding agent. */}
-<div class="docs-block relative" data-install data-pagefind-ignore>
-	{/* Beside the tabs, and above them on a phone, where both do not fit. */}
-	<div class="mb-3 w-36 sm:absolute sm:end-0 sm:top-0 sm:z-10 sm:mb-0">
-		<FrameworkSelect />
-	</div>
-	<div data-for={astro.id}>
-		<Tabs defaultValue="command" class="w-full">
-			<TabsList aria-label="How to install">
-				<TabsTab value="command" defaultSelected>Command</TabsTab>
-				<TabsTab value="prompt">Prompt</TabsTab>
-				<TabsTab value="manual">Manual</TabsTab>
-				<TabsIndicator />
-			</TabsList>
-			<TabsPanel value="command" defaultSelected>
-				<PackageCommand run={`add ${name}`} />
-			</TabsPanel>
-			<TabsPanel value="prompt">
-				<Prompt item={name} framework={astro.id} />
-			</TabsPanel>
-			<TabsPanel value="manual">
-				<Timeline aria-label="Manual installation" class="mt-4">
-					{steps.map(([step, title], index) => (
-						<TimelineItem>
-							<TimelineMarker>{index + 1}</TimelineMarker>
-							<TimelineConnector />
-							<TimelineTitle>{title}</TimelineTitle>
-							<div class="mt-3 flex min-w-0 flex-col gap-3">
-								{step === "tailwind" && (
-									<PackageCommand bin="astro" run="add tailwind" />
-								)}
-								{step === "packages" && <PackageCommand add={deps} />}
-								{step === "alias" && (
-									<CodeBlock>
-										<CodeBlockContent code={alias} lang="json" />
-										<CodeBlockActions>
-											<CodeBlockCopyButton value={alias} />
-										</CodeBlockActions>
-									</CodeBlock>
-								)}
-								{step === "files" && (
-									<div
-										class="flex min-w-0 flex-col gap-3"
-										data-files={chain(name).join(" ")}
-									>
-										<a
-											class="text-sm underline underline-offset-4"
-											href={source(name)}
-										>
-											See the files on GitHub
-										</a>
-									</div>
-								)}
-								{step === "styles" && (
-									<CodeBlock>
-										<CodeBlockContent code={styles} />
-										<CodeBlockActions>
-											<CodeBlockCopyButton value={styles} />
-										</CodeBlockActions>
-									</CodeBlock>
-								)}
-							</div>
-						</TimelineItem>
-					))}
-				</Timeline>
-			</TabsPanel>
-		</Tabs>
-	</div>
-	{ported.map((framework) =>
-		framework.id === "react" && inReact ? (
-			<div data-for={framework.id} hidden>
-				<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
-					Command
-				</p>
-				<PackageCommand run={`add ${name}`} />
-				<p class="mt-4 text-sm text-muted-foreground">
-					It copies one file,{" "}
-					<code class="docs-chip">components/ui/{name}.tsx</code>. The examples
-					here are written for Astro. The parts have the same names in React.
-				</p>
-			</div>
-		) : (
-			<div data-for={framework.id} hidden>
-				<p class="mb-2 flex items-center text-sm font-medium sm:h-9 sm:pe-36">
-					Prompt for your coding agent
-				</p>
-				<Prompt item={name} framework={framework.id} />
-				<p class="mt-4 mb-3 text-sm text-muted-foreground">
-					Or ask your agent to run this command, which gives it the same prompt:
-				</p>
-				<PackageCommand run={`add ${name}`} />
-			</div>
-		),
-	)}
+{/* A framework with files of its own has three ways. For the others an agent does it. */}
+<div class="docs-block" data-install data-pagefind-ignore>
+	{frameworks.map(({ id }) => (
+		<div data-for={id}>
+			{hasFiles(name, id) ? (
+				<Tabs defaultValue="command" class="w-full">
+					<TabsList aria-label="How to install">
+						<TabsTab value="command" defaultSelected>
+							Command
+						</TabsTab>
+						<TabsTab value="prompt">Prompt</TabsTab>
+						<TabsTab value="manual">Manual</TabsTab>
+						<TabsIndicator />
+					</TabsList>
+					<TabsPanel value="command" defaultSelected>
+						<PackageCommand run={`add ${name}`} />
+					</TabsPanel>
+					<TabsPanel value="prompt">
+						<Prompt item={name} framework={id} />
+					</TabsPanel>
+					<TabsPanel value="manual">
+						<InstallManual item={name} kit={id} />
+					</TabsPanel>
+				</Tabs>
+			) : (
+				<Prompt item={name} framework={id} />
+			)}
+		</div>
+	))}
 </div>
 
 <script>
@@ -153,41 +62,15 @@ const watch = new IntersectionObserver(
 );
 // When it cannot be fetched, the link to GitHub stays.
 const load = async (el: HTMLElement) => {
-	const names = el.dataset.files?.split(" ") ?? [];
+	const items = el.dataset.files?.split(" ") ?? [];
 	const parts = await Promise.all(
-		names.map(async (name) => {
-			const answer = await fetch(`/docs/files/${name}/`);
-			if (!answer.ok) throw new Error(`No files for ${name}`);
+		items.map(async (item) => {
+			const answer = await fetch(`/docs/files/${item}/`);
+			if (!answer.ok) throw new Error(`No files for ${item}`);
 			return answer.text();
 		}),
 	).catch(() => null);
 	if (parts) el.innerHTML = parts.join("");
 };
 for (const el of document.querySelectorAll("[data-files]")) watch.observe(el);
-
-// The chosen framework is remembered and applied to every component page.
-const KEY = "framework";
-type SelectElement = HTMLElement & { value: string | null };
-const show = (install: HTMLElement, id: string) => {
-	for (const el of install.querySelectorAll<HTMLElement>("[data-for]"))
-		el.hidden = el.dataset.for !== id;
-};
-for (const install of document.querySelectorAll<HTMLElement>(
-	"[data-install]",
-)) {
-	const select = install.querySelector<SelectElement>("[data-framework]");
-	if (!select) continue;
-	select.addEventListener("valuechange", (event) => {
-		const { value } = (event as CustomEvent<{ value: string }>).detail;
-		show(install, value);
-		localStorage.setItem(KEY, value);
-	});
-	const saved = localStorage.getItem(KEY);
-	if (saved && install.querySelector(`[data-for="${CSS.escape(saved)}"]`)) {
-		show(install, saved);
-		customElements.whenDefined("ui-select").then(() => {
-			select.value = saved;
-		});
-	}
-}
 </script>

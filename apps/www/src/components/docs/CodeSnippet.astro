@@ -1,0 +1,34 @@
+---
+import type { ComponentProps } from "astro/types";
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+
+type Props = {
+	/** The code shown and copied. */
+	code: string;
+	/** Highlighting language. */
+	lang: ComponentProps<typeof CodeBlockContent>["lang"];
+	/** Numbers the lines, and cuts a long one short until Show more. */
+	long?: boolean;
+};
+const { code, lang, long } = Astro.props;
+---
+
+<CodeBlock>
+	<CodeBlockContent
+		code={code}
+		lang={lang}
+		lineNumbers={long}
+		collapsible={long}
+	/>
+	<CodeBlockActions><CodeBlockCopyButton value={code} /></CodeBlockActions>
+	{long && (
+		<CodeBlockFooter>
+			<CodeBlockExpand />
+		</CodeBlockFooter>
+	)}
+</CodeBlock>

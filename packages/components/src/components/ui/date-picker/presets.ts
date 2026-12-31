@@ -55,31 +55,6 @@ const wire = (list: HTMLElement, signal: AbortSignal) => {
   writeAll();
   // The day may have changed since the page loaded.
   picker?.addEventListener("openchange", writeAll, { signal });
-
-  const box = list.querySelector<HTMLElement & { value?: string | null }>(
-    "ui-combobox",
-  );
-  const label = box?.querySelector("[data-combobox-label]");
-  if (!(box && label)) return;
-  const placeholder = label.textContent?.trim() ?? "";
-  box.addEventListener(
-    "valuechange",
-    (event) => {
-      const id = (event as CustomEvent<{ value: string | null }>).detail.value;
-      if (!id) return;
-      list.querySelector<HTMLElement>(`[data-date-preset="${id}"]`)?.click();
-      // An action, not a setting: show the placeholder again, so it can't go stale.
-      queueMicrotask(() => {
-        box.value = null;
-        label.textContent = placeholder;
-        label.toggleAttribute("data-placeholder", true);
-      });
-    },
-    { signal },
-  );
-  // The options' own events are not the picker's.
-  for (const type of ["input", "change", "valuechange"])
-    list.addEventListener(type, (event) => event.stopPropagation(), { signal });
 };
 
 /** Dates offered as one press beside the calendar. */

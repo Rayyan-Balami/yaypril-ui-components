@@ -10,7 +10,9 @@ search: Toggle Button and Toggle Group
 
 <Install item="toggle" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Toggle from "@/components/ui/toggle/Toggle.astro";
@@ -24,6 +26,25 @@ import ToggleGroup from "@/components/ui/toggle/ToggleGroup.astro";
 </ToggleGroup>
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Toggle, ToggleGroup } from "@/components/ui/toggle";
+```
+
+```tsx
+<ToggleGroup multiple aria-label="Text formatting">
+  <Toggle value="bold">Bold</Toggle>
+  <Toggle value="italic">Italic</Toggle>
+</ToggleGroup>
+```
+
+</For>
+
 ## Anatomy
 
 A toggle works alone too. In a group, give each one a `value`.
@@ -31,7 +52,6 @@ A toggle works alone too. In a group, give each one a `value`.
 ```txt
 ToggleGroup          holds the value, optional
 └─ Toggle            the button
-   └─ ToggleIcon     flips an icon in right-to-left text, optional
 ```
 
 ## Examples
@@ -68,7 +88,16 @@ With `spacing={0}` the toggles make one bar. `deselectable={false}` always keeps
 
 ### Reacting to changes
 
+<For not="react">
+
 Listen for `valuechange` on a group, or `pressedchange` on a toggle alone.
+
+</For>
+<For framework="react">
+
+Use `onValueChange` on a group, or `onPressedChange` on a toggle alone.
+
+</For>
 
 <Demo name="toggle/Event" />
 
@@ -78,7 +107,7 @@ Listen for `valuechange` on a group, or `pressedchange` on a toggle alone.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-pressed", "toggle", "While pressed."],
@@ -89,13 +118,15 @@ Pass `class` to any part. These attributes reflect state:
 
 ## Keyboard and accessibility
 
-A toggle keeps the same name in both states, as screen readers say whether it is pressed. One with only an icon needs an `aria-label`. A group is one stop for Tab.
+A toggle keeps the same name in both states, as screen readers say whether it is pressed. One with only an icon needs an `aria-label`. A group is one stop for Tab. Toggles are not sent with a form. Use [Checkbox](/docs/components/checkbox) or [Radio Group](/docs/components/radio-group) there.
 
 <Table head={["Key", "What it does"]} rows={[
   ["Enter or Space", "Turns the toggle on or off."],
   ["Arrow keys", "Move between the toggles of a group."],
   ["Home and End", "Move to the first or last toggle of a group."],
 ]} />
+
+<For framework="astro">
 
 ## Events
 
@@ -106,7 +137,7 @@ Call `preventDefault()` to refuse the change.
   ["valuechange", "value, reason", "The value of a group is about to change. It is always a list."],
 ]} />
 
-Toggles are not sent with a form. Use [Checkbox](/docs/components/checkbox) or [Radio Group](/docs/components/radio-group) there.
+</For>
 
 ## Dependencies
 

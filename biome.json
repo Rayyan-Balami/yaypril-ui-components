@@ -43,6 +43,17 @@
   },
   "overrides": [
     {
+      "includes": ["apps/www/src/demos/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noNoninteractiveTabindex": "off",
+            "useHeadingContent": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.astro"],
       "formatter": {
         "indentStyle": "tab",

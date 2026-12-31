@@ -28,6 +28,7 @@ import fileText from "remixicon/icons/Document/file-text-line.svg?raw";
 import markdown from "remixicon/icons/Document/markdown-line.svg?raw";
 import bold from "remixicon/icons/Editor/bold.svg?raw";
 import italic from "remixicon/icons/Editor/italic.svg?raw";
+import textWrap from "remixicon/icons/Editor/text-wrap.svg?raw";
 import underline from "remixicon/icons/Editor/underline.svg?raw";
 import claude from "remixicon/icons/Logos/claude-line.svg?raw";
 import github from "remixicon/icons/Logos/github-fill.svg?raw";
@@ -42,6 +43,7 @@ import warning from "remixicon/icons/System/alert-line.svg?raw";
 import check from "remixicon/icons/System/check-line.svg?raw";
 import close from "remixicon/icons/System/close-line.svg?raw";
 import trash from "remixicon/icons/System/delete-bin-line.svg?raw";
+import download from "remixicon/icons/System/download-line.svg?raw";
 import eye from "remixicon/icons/System/eye-line.svg?raw";
 import eyeOff from "remixicon/icons/System/eye-off-line.svg?raw";
 import info from "remixicon/icons/System/information-line.svg?raw";
@@ -83,6 +85,7 @@ export const icons = {
   claude,
   close,
   dot,
+  download,
   emoji,
   eye,
   "eye-off": eyeOff,
@@ -110,6 +113,7 @@ export const icons = {
   sun,
   volume,
   "volume-off": volumeOff,
+  "text-wrap": textWrap,
   terminal,
   trash,
   underline,

@@ -57,6 +57,16 @@
   }
 }
 
+/* Of what is marked for some frameworks, only the parts for the chosen one are shown. */
+[data-framework="astro"] [data-for]:not([data-for~="astro"]),
+[data-framework="react"] [data-for]:not([data-for~="react"]),
+[data-framework="vue"] [data-for]:not([data-for~="vue"]),
+[data-framework="angular"] [data-for]:not([data-for~="angular"]),
+[data-framework="svelte"] [data-for]:not([data-for~="svelte"]),
+[data-framework="solid"] [data-for]:not([data-for~="solid"]) {
+  display: none;
+}
+
 /* Page text. Only direct children are styled, so nothing reaches into a preview or a table. */
 .prose > h2 {
   display: flex;

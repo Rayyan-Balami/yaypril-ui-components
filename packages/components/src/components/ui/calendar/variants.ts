@@ -5,7 +5,10 @@ export type CalendarCaptionVariant = "label" | "dropdown";
 
 /** The calendar has no surface of its own, so it fits in a card or a popup. */
 export const calendarClass =
-  "flex w-fit flex-col gap-3 rounded-none border-0 bg-transparent p-3 text-sm data-disabled:opacity-40";
+  "w-fit rounded-none border-0 bg-transparent p-3 text-sm data-disabled:opacity-40";
+
+/** The header above the months. */
+export const calendarBodyClass = "flex flex-col gap-3";
 
 /** Previous, the month, and Next. */
 export const calendarHeaderClass =
@@ -20,7 +23,7 @@ export const calendarMonthsClass = "flex flex-col gap-4 sm:flex-row";
 /** The native select of the month or the year, drawn as a small button. */
 export const calendarSelectClass = cn(
   "h-8 cursor-pointer appearance-none rounded-md border border-transparent bg-transparent ps-2 pe-6 text-sm font-medium text-foreground pointer-coarse:text-base",
-  "transition-colors motion-reduce:transition-none not-disabled:hover:bg-muted outline-none focus-visible:border-border-strong disabled:cursor-default",
+  "transition-colors motion-reduce:transition-none not-disabled:hover:bg-accent outline-none focus-visible:border-border-strong disabled:cursor-default",
 );
 
 /** One month. */
@@ -51,3 +54,7 @@ export const calendarDayClass = cn(
   "data-outside:pointer-events-none data-outside:text-muted-foreground data-outside:opacity-40",
   "data-disabled:pointer-events-none data-disabled:text-muted-foreground data-disabled:opacity-40 data-unavailable:pointer-events-none data-unavailable:text-muted-foreground data-unavailable:opacity-40",
 );
+
+/** The caret over the native select. */
+export const calendarSelectIconClass =
+  "pointer-events-none absolute end-1.5 size-4 text-muted-foreground";

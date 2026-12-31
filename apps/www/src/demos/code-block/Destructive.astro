@@ -1,23 +1,29 @@
 ---
 import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
 import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
 import CodeBlockLine from "@/components/ui/code-block/CodeBlockLine.astro";
 import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 
-const error =
-	'Cannot find module "@/components/ui/button/Button.astro". Run yaypril add button, then build again.';
+const error = [
+	'Cannot find module "@/components/ui/button/Button.astro"',
+	"    at src/pages/index.astro:2:8",
+];
 ---
 
-<CodeBlock variant="destructive" class="w-full max-w-xl">
+<CodeBlock variant="destructive" class="w-full max-w-md">
 	<CodeBlockHeader>
-		<CodeBlockTitle>
-			<Icon name="warning" slot="icon" />Build failed
-		</CodeBlockTitle>
+		<CodeBlockTitle
+			><Icon name="warning" slot="icon" />Build failed</CodeBlockTitle
+		>
+		<CodeBlockActions>
+			<CodeBlockCopyButton value={error.join("\n")} />
+		</CodeBlockActions>
 	</CodeBlockHeader>
 	<CodeBlockContent wrap>
-		<CodeBlockLine>$ pnpm build</CodeBlockLine>
-		<CodeBlockLine variant="highlighted">{error}</CodeBlockLine>
+		{error.map((line) => <CodeBlockLine>{line}</CodeBlockLine>)}
 	</CodeBlockContent>
 </CodeBlock>

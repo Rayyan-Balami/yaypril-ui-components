@@ -4,7 +4,7 @@ import { cn } from "@/lib/ui/utils";
 
 /** The box around a control and what sits beside it. */
 export const inputGroupBoxClass = cn(
-  "relative flex w-full min-w-0 items-center rounded-md border border-input bg-card text-foreground outline-none",
+  "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-card text-foreground outline-none",
   "transition-colors motion-reduce:transition-none",
   "not-has-[input:disabled,textarea:disabled]:not-has-focus-visible:not-has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:hover:border-border-hover",
   "has-[input:focus-visible,textarea:focus-visible]:border-border-strong",
@@ -21,7 +21,7 @@ export const inputGroupControlClass =
 export const inputGroupIconButtonClass = cn(
   buttonVariants({ variant: "ghost", size: "icon-xs" }),
   // The smallest field has less room inside than the button is tall.
-  "rounded-sm in-data-[size=xs]:size-6",
+  "rounded-[calc(var(--radius)-3px)] in-[[data-slot=input-group][data-size=xs]]:size-6",
 );
 
 /** Where an addon sits relative to the control. */

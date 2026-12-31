@@ -10,7 +10,9 @@ search: Heatmap (Contribution Graph)
 
 <Install item="heatmap" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
@@ -24,6 +26,8 @@ import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
 ```
 
 `values` fills each column from the top. An entry is a number, `null` for a gap, or an object with `value` and `label`.
+
+</For>
 
 ## Anatomy
 
@@ -98,6 +102,8 @@ Say what the chart shows and its headline in `aria-label`. An interactive grid t
   ["Enter or Space", "Pins the focused legend step, or lets it go."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-heatmap` element. Call `preventDefault()` to refuse the change.
@@ -106,6 +112,8 @@ Listen on the `yp-heatmap` element. Call `preventDefault()` to refuse the change
   ["pinnedchange", "value, reason", "A level is about to be pinned or let go. The value is null when let go."],
   ["activechange", "value, reason", "The cell being read is about to change. The value is its index, or null."],
 ]} />
+
+</For>
 
 ## Dependencies
 

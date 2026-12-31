@@ -6,7 +6,7 @@ import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 ---
 
-<div class="flex w-full max-w-sm flex-col gap-6">
+<div class="flex w-48 flex-col gap-6">
 	{(["default", "ghost", "line"] as const).map((variant) => (
 		<Tabs defaultValue="day">
 			<TabsList aria-label={`Range, ${variant}`} variant={variant}>

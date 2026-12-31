@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Separator from "@/components/ui/separator/Separator.astro";
 import { cn } from "@/lib/ui/utils";
+import { fieldSeparatorClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -11,7 +12,7 @@ const { class: className, ...rest } = Astro.props;
 {/* A line between the fields of a group, around its text when it has any. */}
 <yp-field-separator
 	data-slot="field-separator"
-	class={cn("flex items-center gap-3 text-xs text-muted-foreground", className)}
+	class={cn(fieldSeparatorClass, className)}
 	{...rest}
 >
 	<Separator class="flex-1" />

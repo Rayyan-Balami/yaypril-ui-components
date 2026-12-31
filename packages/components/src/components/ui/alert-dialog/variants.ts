@@ -5,7 +5,7 @@ export type AlertDialogSize = "sm" | "default";
 
 /** Look and motion of the panel, the same as a dialog's. */
 export const alertDialogContentClass = cn(
-  "group/alert-dialog-content gap-6 rounded-lg wrap-break-word data-[size=sm]:w-[min(20rem,calc(100%-2rem))]",
+  "group/alert-dialog-content gap-6 rounded-xl wrap-break-word data-[size=sm]:w-[min(20rem,calc(100%-2rem))]",
   "origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
   "transition-[opacity,scale] motion-reduce:transition-none",
 );

@@ -10,7 +10,9 @@ search: Code Block with Copy Button
 
 <Install item="code-block" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
@@ -32,6 +34,8 @@ const code = `const greeting = "Hello";`;
 
 The code is highlighted when the page is built.
 
+</For>
+
 ## Anatomy
 
 ```txt
@@ -46,11 +50,19 @@ CodeBlock                    variant, size and expanded state
    └─ CodeBlockExpand        Show more and Show less
 ```
 
-The first demo is a long block with `collapsible` content. The footer hides when the code already fits.
+The header takes any button beside the copy button. The first demo has one that wraps the lines, by switching `data-wrap` on the content, and a link that downloads the file.
 
 ## Examples
 
+### Show more
+
+`collapsible` cuts long code short, until `CodeBlockExpand` opens it. The footer hides when the code already fits.
+
+<Demo name="code-block/ShowMore" />
+
 ### Without a header
+
+The copy button floats over the code. It shows while the mouse is over the block or the focus is in it, and always on a touch screen.
 
 <Demo name="code-block/Floating" />
 
@@ -72,7 +84,7 @@ Leave out `code` to write each line yourself. `wrap` breaks long lines.
 
 ### Tabs
 
-Put tabs inside the block to switch between versions.
+Give each file a block of its own, in a tab.
 
 <Demo name="code-block/Tabs" />
 
@@ -89,6 +101,7 @@ Pass `class` to any part. A `max-h-*` class on the content caps its height.
   ["data-size", "block", "Always: default or sm."],
   ["data-expanded", "block", "While a collapsible block is open."],
   ["data-collapsible", "content", "When the content is collapsible."],
+  ["data-wrap", "content", "While long lines wrap. Set or remove it to switch."],
   ["data-variant", "line", "Always: default, highlighted, added or removed."],
   ["data-copied", "copy button wrapper", "For two seconds after copying."],
 ]} />
@@ -103,6 +116,8 @@ Pass `class` to any part. A `max-h-*` class on the content caps its height.
 
 The expand button reports whether the block is open. After copying, screen readers hear "Copied". The code always reads left to right.
 
+<For framework="astro">
+
 ## Events
 
 Call `preventDefault()` on `expandedchange` to refuse it. To start open, set `default-expanded` on `CodeBlock`.
@@ -110,6 +125,8 @@ Call `preventDefault()` on `expandedchange` to refuse it. To start open, set `de
 <Table head={["Event", "Detail", "When"]} rows={[
   ["expandedchange", "value, reason", "On the block, when Show more or Show less is pressed."],
 ]} />
+
+</For>
 
 ## Dependencies
 

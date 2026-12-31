@@ -6,7 +6,7 @@ group: Getting started
 order: 5
 ---
 
-A hook is a helper you call from your own code. There is one, `useBreakpoint`. A component that needs it brings it along, and you can add it on its own:
+A hook is a helper you call from your own code. There is one, `useBreakpoint`. A component that needs it brings it along. In Astro and React you can add it on its own:
 
 <PackageCommand run="add use-breakpoint" />
 
@@ -23,6 +23,8 @@ The words are the ones you use in classes, and the widths come from your theme. 
 ]} />
 
 If a class can do the job, use the class. It needs no script and is right from the first paint.
+
+<For not="astro">
 
 ## In React
 
@@ -42,6 +44,10 @@ export function Hint() {
 It is `false` on the server and while the page hydrates, so both render the same thing. Then it is right.
 
 If you come from shadcn/ui, this takes the place of `useIsMobile()`.
+
+</For>
+
+<For not="react">
 
 ## In Astro
 
@@ -63,3 +69,5 @@ Call it in a `<script>`. `matches` is always current, and the function runs when
 ```
 
 Call `mobile.stop()` when you no longer need it.
+
+</For>

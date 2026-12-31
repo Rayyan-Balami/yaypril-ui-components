@@ -15,14 +15,14 @@ export const fieldOrientationClass: Record<FieldOrientation, string> = {
 
 /** A FieldLabel around a whole Field: a card that can be pressed anywhere, and shows when its control is on. */
 export const fieldCardClass =
-  "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-3 " +
-  "transition-colors motion-reduce:transition-none has-[>[data-slot=field]]:not-has-data-disabled:hover:bg-muted/50 " +
+  "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border *:data-[slot=field]:p-3 " +
+  "transition-colors motion-reduce:transition-none has-[>[data-slot=field]]:not-has-data-disabled:hover:bg-accent/50 " +
   "has-[>[data-slot=field]]:has-data-checked:border-primary/30 has-[>[data-slot=field]]:has-data-checked:bg-primary/5 " +
   "has-[>[data-slot=field]]:has-focus-visible:border-border-strong";
 
 /** Height and padding for Input-sized fields. */
 export const fieldSizeClass: Record<FieldSize, string> = {
-  xs: "h-7 px-2 text-xs [--file-line:1.75rem]",
+  xs: "h-7 rounded-[min(var(--radius-md),10px)] px-2 text-xs [--file-line:1.75rem]",
   sm: "h-8 px-2.5 text-sm [--file-line:2rem]",
   default: "h-9 px-3 text-sm [--file-line:2.25rem]",
   lg: "h-10 px-4 text-base [--file-line:2.5rem]",
@@ -38,7 +38,7 @@ export const fieldAreaSizeClass: Record<FieldSize, string> = {
 
 /** Shared chrome for Input and Textarea. Size classes stay on the control. */
 export const fieldControlClass =
-  "w-full rounded-md border border-input bg-card text-foreground placeholder:text-muted-foreground " +
+  "w-full rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground " +
   // An iPhone zooms in on a field with smaller text.
   "pointer-coarse:text-base " +
   "transition-colors not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none " +
@@ -47,9 +47,17 @@ export const fieldControlClass =
   "outline-none " +
   "aria-invalid:border-destructive user-invalid:border-destructive disabled:cursor-default disabled:opacity-40";
 
-/** A button that opens a popup and shows its value: a field's width, with the icon at the end. */
+/** A button that opens a popup and shows its value: a field's width, less what stands beside it, with the icon at the end. */
 export const fieldTriggerClass =
-  "w-full min-w-0 justify-between text-start font-normal aria-invalid:border-destructive";
+  "w-full min-w-0 shrink justify-between text-start font-normal aria-invalid:border-destructive";
 
 /** Inputs keep a strong border for as long as they are focused. */
 export const fieldFocusClass = "focus:border-border-strong";
+
+/** Classes for FieldLegend. */
+export const fieldLegendClass =
+  "mb-3 text-base font-medium data-[variant=label]:mb-1.5 data-[variant=label]:text-sm";
+
+/** Classes for FieldSeparator. */
+export const fieldSeparatorClass =
+  "flex items-center gap-3 text-xs text-muted-foreground";

@@ -10,7 +10,9 @@ search: Checkbox and Checkbox Group
 
 <Install item="checkbox" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Label from "@/components/ui/label/Label.astro";
@@ -24,6 +26,8 @@ import CheckboxGroup from "@/components/ui/checkbox/CheckboxGroup.astro";
   Send me the newsletter
 </Label>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -89,6 +93,8 @@ Name each checkbox with a label or `aria-label`. Name a group with a `FieldLegen
   ["Tab", "Moves to the next checkbox."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Events fire on their own element and do not bubble. Call `preventDefault()` to refuse the change.
@@ -97,6 +103,8 @@ Events fire on their own element and do not bubble. Call `preventDefault()` to r
   ["checkedchange", "value, reason", "A ui-checkbox is about to change."],
   ["valuechange", "value, reason", "The checked values of a ui-checkbox-group are about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

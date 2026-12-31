@@ -1,0 +1,33 @@
+---
+/** One registry item's own files, as the Manual tab shows them. Not a page of its own. */
+import type { ComponentProps } from "astro/types";
+import CodePanel from "../../../../components/docs/CodePanel.astro";
+import { type Item, kits } from "../../../../lib/registry";
+
+export const partial = true;
+
+export const getStaticPaths = () =>
+	Object.entries(kits).flatMap(([kit, items]) =>
+		[...items.values()].map((item) => ({
+			params: { kit, name: item.name },
+			props: { item, at: kit === "astro" ? "src/" : "" },
+		})),
+	);
+
+type Props = {
+	item: Item;
+	/** The folder the files go in. */
+	at: string;
+};
+type Lang = ComponentProps<typeof CodePanel>["lang"];
+const { item, at } = Astro.props;
+---
+
+{item.files.map(({ path, content }) => (
+	<CodePanel
+		title={`${at}${path}`}
+		icon="file"
+		code={content}
+		lang={path.split(".").pop() as Lang}
+	/>
+))}

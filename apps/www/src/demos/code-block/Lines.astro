@@ -1,30 +1,42 @@
 ---
 import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
 import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
 import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
 
-const code = `const greeting = "Hello";\nconsole.log(greeting);`;
-const change = `const greeting = "Hi";\nconst greeting = "Hello";`;
+const page = `const { slug } = Astro.params;
+const post = await getEntry("blog", slug);
+
+if (!post) return Astro.redirect("/404");`;
+
+const change = `export function greet(name: string) {
+  return "Hello " + name;
+  return \`Hello, \${name.trim()}!\`;
+}`;
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
+<div class="flex w-full max-w-md flex-col gap-4">
 	<CodeBlock>
 		<CodeBlockHeader>
-			<CodeBlockTitle>Numbered from 12, one line highlighted</CodeBlockTitle>
+			<CodeBlockTitle>src/pages/blog/[slug].astro</CodeBlockTitle>
 		</CodeBlockHeader>
 		<CodeBlockContent
-			code={code}
+			code={page}
 			lang="ts"
 			lineNumbers
 			startLine={12}
-			highlight={[2]}
+			highlight={[4]}
 		/>
 	</CodeBlock>
 	<CodeBlock>
 		<CodeBlockHeader>
-			<CodeBlockTitle>A change</CodeBlockTitle>
+			<CodeBlockTitle>src/lib/greet.ts</CodeBlockTitle>
+			<CodeBlockActions>
+				<CodeBlockCopyButton value={change} />
+			</CodeBlockActions>
 		</CodeBlockHeader>
-		<CodeBlockContent code={change} lang="ts" removed={[1]} added={[2]} />
+		<CodeBlockContent code={change} lang="ts" removed={[2]} added={[3]} />
 	</CodeBlock>
 </div>

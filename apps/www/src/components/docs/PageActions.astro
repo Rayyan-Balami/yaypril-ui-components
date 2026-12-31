@@ -9,7 +9,8 @@ import MenuContent from "@/components/ui/menu/MenuContent.astro";
 import MenuItem from "@/components/ui/menu/MenuItem.astro";
 import MenuItemIcon from "@/components/ui/menu/MenuItemIcon.astro";
 import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
-import { markdown, markdownHref } from "../../lib/markdown";
+import { idsFor } from "../../lib/frameworks";
+import { markdown, markdownHref, markdownKits } from "../../lib/markdown";
 import { href, type Page } from "../../lib/nav";
 
 type Props = {
@@ -21,7 +22,12 @@ type Props = {
 	next?: Page;
 };
 const { page, previous, next } = Astro.props;
-const raw = markdownHref(page);
+const kits = markdownKits(page).map((kit, _, all) => ({
+	raw: markdownHref(page, kit),
+	text: markdown(page, kit),
+	ids:
+		kit === "react" ? "react" : idsFor(all.length > 1 ? { not: "react" } : {}),
+}));
 const assistants = [
 	["chatgpt", "Open in ChatGPT", "https://chatgpt.com/?q="],
 	["claude", "Open in Claude", "https://claude.ai/new?q="],
@@ -33,37 +39,41 @@ const arrows = [
 ---
 
 <div class="flex shrink-0 gap-2" data-pagefind-ignore>
-	<ButtonGroup aria-label="Page actions">
-		<CopyButton value={markdown(page)} variant="secondary" size="sm">
-			<Icon name="copy" class="in-data-copied:hidden" />
-			<Icon name="check" class="hidden in-data-copied:block" />
-			Copy page
-		</CopyButton>
-		<ButtonGroupSeparator class="bg-border" />
-		<Menu>
-			<MenuTrigger size="icon-sm" aria-label="More page actions">
-				<Icon name="caret-down" />
-			</MenuTrigger>
-			<MenuContent align="end">
-				<MenuItem value="markdown" asChild>
-					<a href={raw}>
-						<MenuItemIcon><Icon name="markdown" /></MenuItemIcon>
-						View as Markdown
-					</a>
-				</MenuItem>
-				{assistants.map(([icon, label, url]) => (
-					<MenuItem value={icon} asChild>
-						<a href={url} target="_blank" rel="noreferrer" data-ask={raw}>
+	{kits.map(({ raw, text, ids }) => (
+		<ButtonGroup aria-label="Page actions" data-for={ids}>
+			<CopyButton value={text} variant="secondary" size="sm">
+				<Icon name="copy" class="in-data-copied:hidden" />
+				<Icon name="check" class="hidden in-data-copied:block" />
+				Copy page
+			</CopyButton>
+			<ButtonGroupSeparator class="bg-border" />
+			<Menu>
+				<MenuTrigger size="icon-sm" aria-label="More page actions">
+					<Icon name="caret-down" />
+				</MenuTrigger>
+				<MenuContent align="end">
+					<MenuItem value="markdown" asChild>
+						<a href={raw}>
 							<MenuItemIcon>
-								<Icon name={icon} />
+								<Icon name="markdown" />
 							</MenuItemIcon>
-							{label}
+							View as Markdown
 						</a>
 					</MenuItem>
-				))}
-			</MenuContent>
-		</Menu>
-	</ButtonGroup>
+					{assistants.map(([icon, label, url]) => (
+						<MenuItem value={icon} asChild>
+							<a href={url} target="_blank" rel="noreferrer" data-ask={raw}>
+								<MenuItemIcon>
+									<Icon name={icon} />
+								</MenuItemIcon>
+								{label}
+							</a>
+						</MenuItem>
+					))}
+				</MenuContent>
+			</Menu>
+		</ButtonGroup>
+	))}
 	{arrows.map(([icon, label, other]) => (
 		<Button
 			href={other && href(other)}

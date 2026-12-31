@@ -8,9 +8,9 @@ import FieldLabel from "@/components/ui/field/FieldLabel.astro";
 
 <div class="flex w-full max-w-xs flex-col gap-4">
 	<Field class="w-full">
-		<FieldLabel>Fixed six weeks with outside days</FieldLabel>
-		<DatePicker showOutsideDays fixedWeeks defaultMonth="2027-02">
-			<DatePickerTrigger aria-label="Fixed six weeks with outside days">
+		<FieldLabel>Always six weeks</FieldLabel>
+		<DatePicker fixedWeeks defaultMonth="2027-02">
+			<DatePickerTrigger aria-label="Always six weeks">
 				Pick a date
 			</DatePickerTrigger>
 			<DatePickerContent />

@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { accordionIconClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"button">, "type"> & {
 	/** Names the root when this part sits outside it. */
@@ -30,9 +31,6 @@ const {
 		{...rest}
 	>
 		<slot />
-		<Icon
-			name="caret-down"
-			class="size-4 shrink-0 text-muted-foreground transition-transform group-data-open/accordion:rotate-180 motion-reduce:transition-none"
-		/>
+		<Icon name="caret-down" class={accordionIconClass} />
 	</button>
 </ui-accordion-trigger>

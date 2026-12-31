@@ -10,7 +10,9 @@ search: Sidebar Toggle Button
 
 <Install item="panel-button" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
@@ -19,6 +21,22 @@ import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
 ```astro
 <PanelButton side="right" aria-label="Toggle details" />
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { PanelButton } from "@/components/ui/panel-button";
+```
+
+```tsx
+<PanelButton side="right" aria-label="Toggle details" />
+```
+
+</For>
 
 ## Anatomy
 
@@ -48,7 +66,7 @@ The button does not open anything by itself. Show and hide your panel on click, 
 
 ## Styling
 
-Pass `class` to add or override classes. The state attributes are the same as on a button.
+Pass <ClassName /> to add or override classes. The state attributes are the same as on a button.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-disabled", "the button or link", "While it is disabled."],

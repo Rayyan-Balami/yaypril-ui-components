@@ -10,7 +10,9 @@ search: Accordion (Collapse)
 
 <Install item="accordion" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Accordion from "@/components/ui/accordion/Accordion.astro";
@@ -33,12 +35,43 @@ import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
 
 When an item is in `defaultValue`, also set `defaultOpen` on its panel. The server then renders it open.
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+```
+
+```tsx
+<Accordion defaultValue={["shipping"]}>
+  <AccordionItem value="shipping">
+    <AccordionHeader>
+      <AccordionTrigger>Shipping</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>Orders leave within two days.</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+`defaultValue` is a list, also when one item is open at a time.
+
+</For>
+
 ## Anatomy
 
 ```txt
 Accordion                 holds the open values
 └─ AccordionItem          one section, named by its value
-   ├─ AccordionHeader     the heading, h3 unless you set as
+   ├─ AccordionHeader     the heading, h3 by default       
    │  └─ AccordionTrigger the button, with its caret
    └─ AccordionPanel      the content
 ```
@@ -47,7 +80,16 @@ Accordion                 holds the open values
 
 ### Multiple
 
+<For not="react">
+
 With `multiple` several items stay open. Separate the values in `defaultValue` with commas.
+
+</For>
+<For framework="react">
+
+With `multiple` several items stay open.
+
+</For>
 
 <Demo name="accordion/Multiple" />
 
@@ -71,7 +113,16 @@ With `hiddenUntilFound` the browser can search closed panels. A match opens its 
 
 ### Following changes
 
+<For not="react">
+
 Listen for `valuechange` to know which items are open.
+
+</For>
+<For framework="react">
+
+`onValueChange` gives the items that are open.
+
+</For>
 
 <Demo name="accordion/Events" />
 
@@ -79,11 +130,24 @@ Listen for `valuechange` to know which items are open.
 
 Pick the heading that fits your page outline.
 
+<For not="react">
+
 ```astro
 <AccordionHeader as="h2">
   <AccordionTrigger>Profile</AccordionTrigger>
 </AccordionHeader>
 ```
+
+</For>
+<For framework="react">
+
+```tsx
+<AccordionHeader render={<h2 />}>
+  <AccordionTrigger>Profile</AccordionTrigger>
+</AccordionHeader>
+```
+
+</For>
 
 ## API reference
 
@@ -91,7 +155,7 @@ Pick the heading that fits your page outline.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "item, header, trigger, panel", "While the item is open."],
@@ -112,6 +176,8 @@ The panel also has `--accordion-panel-height`, which the height animation uses.
 
 Each trigger is a button inside a heading, so screen reader users can jump between sections by heading. Arrow keys do not move between triggers.
 
+<For framework="astro">
+
 ## Events
 
 Call `preventDefault()` on `valuechange` or `openchange` to refuse the change.
@@ -121,6 +187,8 @@ Call `preventDefault()` on `valuechange` or `openchange` to refuse the change.
   ["openchange", "value, reason", "On an item, before it opens or closes."],
   ["openchangecomplete", "value", "On an item, once it has finished opening or closing."],
 ]} />
+
+</For>
 
 ## Dependencies
 

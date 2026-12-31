@@ -10,7 +10,9 @@ search: Form Label
 
 <Install item="label" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Input from "@/components/ui/input/Input.astro";
@@ -22,20 +24,46 @@ import Label from "@/components/ui/label/Label.astro";
 <Input id="name" name="name" />
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+```
+
+```tsx
+<Label htmlFor="name">Display name</Label>
+<Input id="name" name="name" />
+```
+
+</For>
+
 ## Anatomy
 
 Label is one part. It can name native controls and custom ones such as a switch or a radio group. Inside a `Field`, use `FieldLabel`, which also links the description and errors.
 
 ```txt
-Label
-└─ <ui-label>    your classes and attributes land here
+Label    your classes and attributes land here
 ```
 
 ## Examples
 
 ### Other controls
 
+<For not="react">
+
 Point `for` at the control's id, or wrap the control in the label.
+
+</For>
+<For framework="react">
+
+Point `htmlFor` at the control's id, or wrap the control in the label.
+
+</For>
 
 <Demo name="label/Controls" />
 
@@ -51,7 +79,7 @@ A label dims when a `peer` checkbox or switch before it is disabled.
 
 ## Styling
 
-Pass `class` to add or override classes. The label has `data-slot="label"`. A control's own hover styles do not follow this element's hover.
+Pass <ClassName /> to add or override classes. The label has `data-slot="label"`. A control's own hover styles do not follow this element's hover.
 
 ## Keyboard and accessibility
 

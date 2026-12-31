@@ -119,7 +119,7 @@ const [start, length] = vertical
 					index={index}
 					aria-label={labels[index]}
 					data-disabled={disabled || undefined}
-					style={`position:absolute;${vertical ? "left" : "top"}:50%;translate:${vertical ? "-50% 0" : "0 -50%"};${start}:calc(${at(each)} * (100% - 1rem))`}
+					style={`position:absolute;${vertical ? "left" : "top"}:50%;translate:${vertical ? "-50% 0" : "0 -50%"};${start}:calc(${at(each)} * (100% - 1.5rem))`}
 					class={sliderThumbClass}
 				></ui-slider-thumb>
 			))}

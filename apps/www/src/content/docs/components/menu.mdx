@@ -10,7 +10,9 @@ search: Dropdown Menu and Context Menu
 
 <Install item="menu" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Menu from "@/components/ui/menu/Menu.astro";
@@ -31,6 +33,8 @@ import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 
 Each item needs a `value` that is unique in the menu.
 
+</For>
+
 ## Anatomy
 
 ```txt
@@ -39,7 +43,6 @@ Menu                          holds the open state
 ├─ MenuContextTrigger         area that opens it on right-click
 └─ MenuContent                the popup
    ├─ MenuArrow               with slot="arrow"
-   ├─ MenuViewport            wraps the content when it presents as a sheet
    ├─ MenuGroup
    │  ├─ MenuGroupLabel
    │  └─ MenuItem
@@ -137,6 +140,8 @@ This menu leaves the page usable by default, so an outside press closes it and s
   ["Shift+F10", "Opens a context menu from its focused area."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Call `preventDefault()` on `openchange` to refuse it, or on `select` to keep the menu open.
@@ -149,6 +154,8 @@ Call `preventDefault()` on `openchange` to refuse it, or on `select` to keep the
   ["checkedchange", "value, reason", "A checkbox item toggles. Listen on the item."],
   ["valuechange", "value, reason", "The radio choice changes. Listen on the radio group."],
 ]} />
+
+</For>
 
 ## Dependencies
 

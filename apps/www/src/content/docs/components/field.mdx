@@ -10,7 +10,9 @@ search: Form Field with Label and Error
 
 <Install item="field" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Field from "@/components/ui/field/Field.astro";
@@ -28,6 +30,33 @@ import Input from "@/components/ui/input/Input.astro";
   <FieldError />
 </Field>
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Field name="username">
+  <FieldLabel>Username</FieldLabel>
+  <Input required />
+  <FieldDescription>This is your public name.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+</For>
 
 ## Anatomy
 
@@ -59,11 +88,13 @@ Native rules such as `required` and `type` work as usual. Errors show after a su
 
 ### Errors from your code
 
-Set `invalid` for an error your app decides, such as one from a server. Give that error `match="true"`.
+Set `invalid` for an error your app decides, such as one from a server. Give that error `match`, so it shows whatever the browser thinks.
 
 <Demo name="field/Invalid" />
 
-In React, `FieldError` also takes the list of errors that a form library or a schema gives you. It shows each message once, several as a list, and nothing when there are none.
+<For framework="react">
+
+`FieldError` also takes the list of errors that a form library or a schema gives you. It shows each message once, several as a list, and nothing when there are none.
 
 ```tsx
 <Field invalid={errors.length > 0}>
@@ -72,6 +103,8 @@ In React, `FieldError` also takes the list of errors that a form library or a sc
   <FieldError errors={errors} />
 </Field>
 ```
+
+</For>
 
 ### Field set
 
@@ -109,7 +142,7 @@ A disabled field or field set disables its controls and leaves them out of the f
 
 ## Styling
 
-Pass `class` to any part. Every part of a field gets the same state attributes, so a label can change with its control.
+Pass <ClassName /> to any part. Every part of a field gets the same state attributes, so a label can change with its control.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-orientation", "field", "Always: vertical, horizontal or responsive."],

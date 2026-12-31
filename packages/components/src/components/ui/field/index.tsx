@@ -15,7 +15,9 @@ import { cn } from "@/lib/ui/utils";
 import {
   type FieldOrientation,
   fieldCardClass,
+  fieldLegendClass,
   fieldOrientationClass,
+  fieldSeparatorClass,
 } from "./variants";
 
 /** A control with its label, description and error, which it ties together. */
@@ -152,10 +154,7 @@ function FieldLegend({
     <FieldLegendPrimitive
       {...props}
       data-variant={variant}
-      className={cn(
-        "mb-3 text-base font-medium data-[variant=label]:mb-1.5 data-[variant=label]:text-sm",
-        className,
-      )}
+      className={cn(fieldLegendClass, className)}
     />
   );
 }
@@ -169,10 +168,7 @@ function FieldSeparator({
   return (
     <div
       data-slot="field-separator"
-      className={cn(
-        "flex items-center gap-3 text-xs text-muted-foreground",
-        className,
-      )}
+      className={cn(fieldSeparatorClass, className)}
       {...props}
     >
       <Separator className="flex-1" />

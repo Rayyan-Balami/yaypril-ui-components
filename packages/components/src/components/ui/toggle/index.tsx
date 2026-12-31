@@ -1,6 +1,5 @@
 import {
   ToggleGroup as ToggleGroupPrimitive,
-  ToggleIcon as ToggleIconPrimitive,
   Toggle as TogglePrimitive,
 } from "@ui-sdk/react/toggle";
 import type { ComponentProps } from "react";
@@ -36,16 +35,6 @@ function Toggle({
   );
 }
 
-/** The icon of a toggle, hidden from screen readers. `mirror` flips it in right-to-left text. */
-function ToggleIcon({
-  className,
-  ...props
-}: ComponentProps<typeof ToggleIconPrimitive> & { className?: string }) {
-  return (
-    <ToggleIconPrimitive {...props} className={cn("contents", className)} />
-  );
-}
-
 /** Toggles that share one value, which is always an array, and one look. */
 function ToggleGroup({
   variant = "default",
@@ -77,4 +66,4 @@ function ToggleGroup({
   );
 }
 
-export { Toggle, ToggleGroup, ToggleIcon, toggleVariants };
+export { Toggle, ToggleGroup, toggleVariants };

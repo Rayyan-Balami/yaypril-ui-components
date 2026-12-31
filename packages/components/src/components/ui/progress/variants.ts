@@ -12,7 +12,7 @@ export const progressValueClass =
 
 /** The rail. */
 export const progressTrackClass =
-  "relative block h-1.5 w-full overflow-hidden rounded-full bg-muted";
+  "relative block h-1.5 w-full overflow-hidden rounded-full bg-secondary";
 
 /** What fills the rail. While the end is not known, a part of it moves along. */
 export const progressIndicatorClass = cn(

@@ -14,5 +14,5 @@ export const CLI = "yaypril@latest";
 /** Where the project lives on GitHub. The command ships on its own, so it has its own links.mjs. */
 const REPO_NAME = "Rayyan-Balami/yaypril-ui-components";
 export const REPO = `https://github.com/${REPO_NAME}`;
-/** The registry's files as raw JSON, for agents. */
-export const RAW_REGISTRY = `https://raw.githubusercontent.com/${REPO_NAME}/main/registry`;
+/** The repository's files as plain text, for agents. */
+export const RAW = `https://raw.githubusercontent.com/${REPO_NAME}/main`;

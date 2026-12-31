@@ -4,7 +4,7 @@ import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
 
 type Props = ComponentProps<typeof CopyButton>;
 
-const { label = "Copy code", ...rest } = Astro.props;
+const { label = "Copy code", variant = "ghost-strong", ...rest } = Astro.props;
 ---
 
-<CopyButton {...rest} label={label} />
+<CopyButton {...rest} label={label} variant={variant} />

@@ -18,10 +18,7 @@ const older = [
 ] as const;
 ---
 
-<div
-	class="flex w-full max-w-sm flex-col items-start gap-4"
-	data-demo="timeline-feed"
->
+<div class="flex max-w-sm flex-col items-start gap-4" data-demo="timeline-feed">
 	<Timeline feed aria-label="Team updates">
 		{shown.map(([author, date, time, text]) => (
 			<TimelineItem>

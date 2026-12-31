@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { sidebarProviderClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Open when the page loads, on a wide screen. Defaults to true. On a small one it starts closed. */
@@ -28,11 +29,7 @@ const {
 	default-open={open === undefined ? String(defaultOpen) : undefined}
 	open={open === undefined ? undefined : String(open)}
 	data-shortcut={shortcut || undefined}
-	class={cn(
-		"group/sidebar-wrapper relative flex min-h-svh w-full overflow-x-clip bg-background has-data-[variant=inset]:bg-sidebar",
-		"[--sidebar-width:16rem] [--sidebar-width-icon:3rem] [--sidebar-width-mobile:min(18rem,85vw)]",
-		className,
-	)}
+	class={cn(sidebarProviderClass, className)}
 	{...rest}
 >
 	<slot />

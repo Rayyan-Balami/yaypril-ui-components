@@ -66,26 +66,32 @@ const written =
 	data-slot="code-block-content"
 	collapsible={collapsible || undefined}
 	data-collapsible={collapsible || undefined}
+	data-wrap={wrap || undefined}
 	dir="ltr"
 	style={lineNumbers ? `--code-line: ${startLine - 1}` : undefined}
 	class={cn(
 		"block overflow-auto outline-none scrollbar-thin",
-		"[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:overflow-visible! [&_pre]:bg-transparent! [&_pre]:py-3.5 [&_pre]:font-mono [&_pre]:text-[0.8125rem] [&_pre]:leading-[1.65] in-data-[size=sm]:[&_pre]:py-2.5 in-data-[size=sm]:[&_pre]:text-xs",
+		"[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:overflow-visible! [&_pre]:bg-transparent! [&_pre]:py-4 [&_pre]:font-mono [&_pre]:text-[length:inherit] [&_pre]:leading-relaxed group-data-[size=sm]/code-block:[&_pre]:py-3",
+		// A header or footer has room of its own.
+		"group-has-data-[slot=code-block-header]/code-block:[&_pre]:pt-2! group-has-data-[slot=code-block-footer]/code-block:[&_pre]:pb-2!",
 		"[&_code]:grid [&_code]:bg-transparent [&_code]:p-0 [&_span]:font-mono dark:[&_span]:text-(--shiki-dark)!",
-		"[&_code>*]:relative [&_code>*]:min-h-[1lh] [&_code>*]:px-4",
+		"[&_code>*]:relative [&_code>*]:min-h-[1lh] [&_code>*]:px-4 group-data-[size=sm]/code-block:[&_code>*]:px-3",
 		// Keeps a long line clear of floating actions.
-		"group-has-[>[data-slot=code-block-actions]]/code-block:[&_code>*]:pe-14",
-		"[&_[data-variant=highlighted]]:bg-muted [&_[data-variant=highlighted]]:shadow-[inset_2px_0_0_var(--muted-foreground)]",
+		"group-has-[>[data-slot=code-block-actions]]/code-block:[&_code>*]:pe-12",
+		"[&_[data-variant=highlighted]]:bg-foreground/5",
 		// The + and - say what a line is without relying on its colour.
-		"[&_[data-variant=added]]:bg-emerald-500/12 [&_[data-variant=added]]:after:content-['+'] [&_[data-variant=removed]]:bg-destructive/12 [&_[data-variant=removed]]:after:content-['-'] [&_code>*]:after:absolute [&_code>*]:after:start-1.5",
+		"[&_[data-variant=added]]:bg-emerald-500/12 [&_[data-variant=added]]:after:content-['+'] [&_[data-variant=removed]]:bg-destructive/12 [&_[data-variant=removed]]:after:content-['-'] [&_[data-variant=removed]]:after:text-destructive [&_code>*]:after:absolute [&_code>*]:after:start-1",
+		// Room for the + and -, which numbers have already.
+		!lineNumbers &&
+			"[&_code:has([data-variant=added],[data-variant=removed])>*]:ps-6",
 		lineNumbers &&
-			"[&_pre]:[counter-reset:line_var(--code-line)] [&_code>*]:ps-14 [&_code>*]:after:start-11.5 [&_code>*]:[counter-increment:line] [&_code>*]:before:absolute [&_code>*]:before:start-0 [&_code>*]:before:w-10 [&_code>*]:before:select-none [&_code>*]:before:text-end [&_code>*]:before:text-muted-foreground [&_code>*]:before:content-[counter(line)]",
-		// On the code: the highlighter sets its own wrapping on the pre, which lets a long link widen it.
-		wrap && "[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_code]:wrap-anywhere",
+			"[&_pre]:[counter-reset:line_var(--code-line)] [&_code>*]:ps-13 [&_code>*]:[counter-increment:line] [&_code>*]:before:absolute [&_code>*]:before:start-4 [&_code>*]:before:min-w-6 [&_code>*]:before:select-none [&_code>*]:before:text-end [&_code>*]:before:text-muted-foreground [&_code>*]:before:content-[counter(line)]",
+		// From the attribute, so a button can turn it on and off.
+		"data-wrap:[&_pre]:w-full data-wrap:[&_pre]:whitespace-pre-wrap data-wrap:[&_code]:wrap-anywhere",
 		"scroll-fade-xy",
 		// Collapsed code fades at the bottom however little is hidden.
 		collapsible &&
-			"max-h-64 overflow-x-auto overflow-y-hidden in-data-expanded:max-h-none in-data-expanded:overflow-y-auto [animation-range:0_1px,calc(100%-1px)_100%,0_6rem,calc(100%-6rem)_100%]! not-supports-[animation-timeline:scroll()]:not-in-data-expanded:[--scroll-fade-end:2.5rem]",
+			"max-h-64 overflow-x-auto overflow-y-hidden group-data-expanded/code-block:max-h-none group-data-expanded/code-block:overflow-y-auto [animation-range:0_1px,calc(100%-1px)_100%,0_6rem,calc(100%-6rem)_100%]! not-supports-[animation-timeline:scroll()]:not-group-data-expanded/code-block:[--scroll-fade-end:2.5rem]",
 		className,
 	)}
 	{...rest}
@@ -96,7 +102,6 @@ const written =
 		<Code
 			code={code.trimEnd()}
 			lang={lang}
-			wrap={wrap}
 			transformers={[lines]}
 			themes={{ light: "github-light", dark: "github-dark" }}
 		/>

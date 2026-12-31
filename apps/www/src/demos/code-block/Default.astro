@@ -1,27 +1,70 @@
 ---
+import Button from "@/components/ui/button/Button.astro";
 import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
 import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
 import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
-import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
-import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
 import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
 import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 
-const code = Array.from(
-	{ length: 30 },
-	(_, i) => `export const step${i + 1} = ${i + 1};`,
-).join("\n");
+const code = `import type { APIRoute } from "astro";
+
+export const GET: APIRoute = async ({ url }) => {
+  const query = url.searchParams.get("q") ?? "";
+
+  const answer = await fetch("https://api.example.com/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, limit: 10 }),
+  });
+
+  return Response.json(await answer.json());
+};`;
 ---
 
-<CodeBlock class="w-full max-w-xl">
+<CodeBlock class="w-full max-w-lg" data-demo="code-block">
 	<CodeBlockHeader>
-		<CodeBlockTitle><Icon name="file" slot="icon" />steps.ts</CodeBlockTitle>
+		<CodeBlockTitle>
+			<Icon name="file" slot="icon" />src/pages/search.ts
+		</CodeBlockTitle>
 		<CodeBlockActions>
+			<Button
+				variant="ghost-strong"
+				size="icon-xs"
+				aria-label="Wrap lines"
+				aria-pressed="false"
+				data-wrap-lines
+			>
+				<Icon name="text-wrap" />
+			</Button>
+			<Button
+				variant="ghost-strong"
+				size="icon-xs"
+				aria-label="Download"
+				href={`data:text/plain;charset=utf-8,${encodeURIComponent(code)}`}
+				download="search.ts"
+			>
+				<Icon name="download" />
+			</Button>
 			<CodeBlockCopyButton value={code} />
 		</CodeBlockActions>
 	</CodeBlockHeader>
-	<CodeBlockContent code={code} lang="ts" lineNumbers collapsible />
-	<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+	<CodeBlockContent
+		code={code}
+		lang="ts"
+		lineNumbers
+		highlight={[6, 7, 8, 9, 10]}
+	/>
 </CodeBlock>
+
+<script>
+for (const block of document.querySelectorAll('[data-demo="code-block"]')) {
+	const button = block.querySelector("button[data-wrap-lines]");
+	const content = block.querySelector("[data-slot=code-block-content]");
+	button?.addEventListener("click", () => {
+		const wrap = content?.toggleAttribute("data-wrap");
+		button.setAttribute("aria-pressed", String(wrap));
+	});
+}
+</script>

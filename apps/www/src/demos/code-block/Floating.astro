@@ -4,12 +4,15 @@ import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro"
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
 import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
 
-const code = `const greeting = "Hello";\nconsole.log(greeting);`;
+const output = `$ npx yaypril add dialog
+  added    src/components/ui/dialog/Dialog.astro
+  added    src/components/ui/dialog/DialogContent.astro
+  kept     src/lib/ui/utils.ts`;
 ---
 
-<CodeBlock class="w-full max-w-xl">
-	<CodeBlockContent code={code} lang="ts" />
+<CodeBlock class="w-full max-w-md">
+	<CodeBlockContent code={output} lang="text" />
 	<CodeBlockActions>
-		<CodeBlockCopyButton value={code} />
+		<CodeBlockCopyButton value={output} />
 	</CodeBlockActions>
 </CodeBlock>

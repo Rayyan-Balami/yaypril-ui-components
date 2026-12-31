@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import type { PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { tooltipContentClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the trigger the hint opens on. Defaults to "top". */
@@ -45,13 +46,7 @@ const {
 	side={side}
 	align={align}
 	side-offset={sideOffset}
-	class={cn(
-		"w-max max-w-64 rounded-md px-3 py-1.5 text-xs",
-		"origin-(--transform-origin) pointer-events-none",
-		"data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
-		"transition-[opacity,scale] data-instant:transition-none motion-reduce:transition-none",
-		className,
-	)}
+	class={cn(tooltipContentClass, className)}
 	align-offset={alignOffset}
 	collision-padding={collisionPadding}
 	arrow-padding={arrowPadding}

@@ -17,17 +17,18 @@ export const sliderControlClass = cn(
 
 /** The rail. */
 export const sliderTrackClass = cn(
-  "relative block h-1.5 w-full rounded-full bg-muted",
+  "relative block h-1.5 w-full rounded-full bg-secondary",
   "data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-1.5 data-[orientation=vertical]:self-stretch",
 );
 
 /** The part of the rail up to the thumb, or between two. */
 export const sliderIndicatorClass = "block rounded-full bg-primary";
 
-/** What is dragged. */
+/** What is dragged: a pill along the rail. */
 export const sliderThumbClass = cn(
-  "block size-4 rounded-full border border-primary bg-background shadow-xs",
+  "block h-4 w-6 rounded-full border-0 bg-white ring-1 ring-border-strong",
+  "[[data-orientation=vertical]>&]:h-6 [[data-orientation=vertical]>&]:w-4",
   "transition-shadow motion-reduce:transition-none",
-  "not-data-disabled:hover:ring-4 not-data-disabled:hover:ring-ring/20 data-dragging:ring-4 data-dragging:ring-ring/20",
+  "not-data-disabled:hover:ring-4 not-data-disabled:hover:ring-ring/30 data-dragging:ring-4 data-dragging:ring-ring/30",
   "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid data-disabled:opacity-100",
 );

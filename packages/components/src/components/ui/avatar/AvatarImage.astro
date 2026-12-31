@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { avatarImageClass } from "./variants";
 
 type Props = HTMLAttributes<"img"> & {
 	/** The person's name, or "" when their name is already written next to the avatar. */
@@ -13,6 +14,6 @@ const { alt, class: className, ...rest } = Astro.props;
 <img
 	data-slot="avatar-image"
 	alt={alt}
-	class={cn("aspect-square size-full rounded-full object-cover", className)}
+	class={cn(avatarImageClass, className)}
 	{...rest}
 >

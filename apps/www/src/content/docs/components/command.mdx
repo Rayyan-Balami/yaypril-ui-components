@@ -10,7 +10,9 @@ search: Command Palette (Cmd K Menu)
 
 <Install item="command" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Command from "@/components/ui/command/Command.astro";
@@ -41,6 +43,8 @@ import CommandList from "@/components/ui/command/CommandList.astro";
 Put the text of an item in `CommandItemText`, so the letters that match the search are bold.
 
 Listen for `action` on the command to run what was chosen.
+
+</For>
 
 ## Anatomy
 
@@ -112,6 +116,8 @@ Focus stays in the search field, which points to the highlighted command.
   ["Backspace", "In an empty search, goes back a page."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 <Table head={["Event", "Detail", "When"]} rows={[
@@ -120,6 +126,8 @@ Focus stays in the search field, which points to the highlighted command.
   ["valuechange", "value, index, reason", "The highlight moves."],
   ["pageschange", "value, reason", "A page opens or closes."],
 ]} />
+
+</For>
 
 ## Dependencies
 

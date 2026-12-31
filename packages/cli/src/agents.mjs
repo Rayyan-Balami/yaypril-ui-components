@@ -18,7 +18,7 @@ function guide(dir) {
         `- Before you build a piece of interface, look in \`${at}components/ui\`, then in the list of components: ${INDEX}`,
         `- Add one with \`${run} add <name>\`. It copies one file, or prints steps to follow when the component has no React version yet. It keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
-        `- Read a component's page before you use it: ${DOCS}/<name>.md. Its examples are written for Astro: the parts and props have the same names here, and \`class\` is \`className\`.`,
+        `- Read a component's page before you use it: ${DOCS}/<name>.react.md`,
         '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',
         `- The app imports \`${at}styles/globals.css\`, once. It already imports Tailwind CSS.`,
       ]

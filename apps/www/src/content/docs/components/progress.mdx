@@ -10,7 +10,9 @@ search: Progress Bar
 
 <Install item="progress" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Progress from "@/components/ui/progress/Progress.astro";
@@ -24,6 +26,29 @@ import ProgressValue from "@/components/ui/progress/ProgressValue.astro";
   <ProgressValue />
 </Progress>
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Progress,
+  ProgressLabel,
+  ProgressValue,
+} from "@/components/ui/progress";
+```
+
+```tsx
+<Progress value={60}>
+  <ProgressLabel>Uploading photos</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
+</For>
 
 ## Anatomy
 
@@ -49,7 +74,16 @@ Leave out `value` while you do not know how far the task is. With reduced motion
 
 ### Changing the value
 
+<For not="react">
+
 Set `value` on the element. With `max` it counts in your own units.
+
+</For>
+<For framework="react">
+
+Pass another `value`. With `max` it counts in your own units.
+
+</For>
 
 <Demo name="progress/Live" />
 
@@ -59,7 +93,7 @@ Set `value` on the element. With `max` it counts in your own units.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-progressing", "every part", "While the task is under way."],

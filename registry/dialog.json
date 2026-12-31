@@ -5,6 +5,7 @@
   "registryDependencies": [
     "button",
     "icon",
+    "popup",
     "theme",
     "utils"
   ],
@@ -43,7 +44,7 @@
     },
     {
       "path": "components/ui/dialog/DialogShortcut.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keys that press the trigger, like \"mod+k\". */\n\tshortcut?: string;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-shortcut\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"text-xs tracking-widest text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-shortcut>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { popupShortcutClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keys that press the trigger, like \"mod+k\". */\n\tshortcut?: string;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-shortcut\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(popupShortcutClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-shortcut>\n"
     },
     {
       "path": "components/ui/dialog/DialogTitle.astro",
@@ -63,7 +64,7 @@
     },
     {
       "path": "components/ui/dialog/variants.ts",
-      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Open and close motion of the dialog panel. web.css draws and places it. */\nexport const dialogContentClass = cn(\n  \"rounded-lg wrap-break-word data-[presentation=sheet]:rounded-b-none origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0\",\n  \"transition-[opacity,scale] motion-reduce:transition-none\",\n);\n\n/** Blur and fade of the dim layer under `DialogContent`. */\nexport const dialogBackdropClass = cn(\n  \"bg-black/50 backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0\",\n  \"transition-opacity motion-reduce:transition-none\",\n);\n"
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Open and close motion of the dialog panel. web.css draws and places it. */\nexport const dialogContentClass = cn(\n  \"rounded-xl wrap-break-word data-[presentation=sheet]:rounded-b-none origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0\",\n  \"transition-[opacity,scale] motion-reduce:transition-none\",\n);\n\n/** Blur and fade of the dim layer under `DialogContent`. */\nexport const dialogBackdropClass = cn(\n  \"bg-black/50 backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0\",\n  \"transition-opacity motion-reduce:transition-none\",\n);\n"
     }
   ]
 }

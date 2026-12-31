@@ -10,7 +10,9 @@ search: Pagination
 
 <Install item="pagination" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Pagination from "@/components/ui/pagination/Pagination.astro";
@@ -19,6 +21,24 @@ import Pagination from "@/components/ui/pagination/Pagination.astro";
 ```astro
 <Pagination page={2} pageCount={9} getHref={(page) => `/blog/${page}`} />
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Pagination } from "@/components/ui/pagination";
+```
+
+```tsx
+<Pagination page={2} pageCount={9} getHref={(page) => `/blog/${page}`} />
+```
+
+`getHref` is a function, so with Next.js the file that passes it starts with `"use client"`.
+
+</For>
 
 ## Anatomy
 
@@ -56,7 +76,16 @@ Pass `total` and `pageSize` in place of `pageCount`. `siblings` sets how many pa
 
 ### Reacting to changes
 
+<For not="react">
+
 Without `getHref` the pages are buttons. Listen for `pagechange` to load the page.
+
+</For>
+<For framework="react">
+
+Without `getHref` the pages are buttons. `onPageChange` gives the page to load.
+
+</For>
 
 <Demo name="pagination/Event" />
 
@@ -66,7 +95,7 @@ Without `getHref` the pages are buttons. Listen for `pagechange` to load the pag
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-current", "link", "On the page that is open."],
@@ -77,6 +106,8 @@ Pass `class` to any part. These attributes reflect state:
 
 It is a navigation landmark named "Pagination". Change the name with `aria-label` when a page has two. The open page is announced as the current one, and gaps are hidden from screen readers. Previous and Next keep their names on a small screen, where only their icons show.
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-pagination` element. Call `preventDefault()` to stay on the page.
@@ -84,6 +115,8 @@ Listen on the `ui-pagination` element. Call `preventDefault()` to stay on the pa
 <Table head={["Event", "Detail", "When"]} rows={[
   ["pagechange", "value, reason", "The page is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

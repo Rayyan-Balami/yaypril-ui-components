@@ -31,7 +31,7 @@ export type ListItemVariant = "default" | "destructive";
 // The highlight fill shows where the keyboard is, so the SDK's ring on top of it is turned off.
 // A row is as tall on a touch screen as anywhere else: the SDK makes it taller there.
 const listItemBase =
-  "min-h-8 cursor-pointer rounded-sm py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "min-h-8 cursor-pointer rounded-md py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",
@@ -44,7 +44,7 @@ const listItemVariant: Record<ListItemVariant, string> = {
  * to be set on the link itself, or it keeps the plain link underline and corners.
  */
 export const listLinkClass =
-  "[&>a]:min-h-8 [&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-sm [&>a]:text-inherit [&>a]:no-underline [&>a]:[corner-shape:inherit]";
+  "[&>a]:min-h-8 [&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-md [&>a]:text-inherit [&>a]:no-underline";
 
 /** Shared row chrome for Select, Combobox, Menu and Command items. */
 export function listItemVariants(
@@ -64,6 +64,10 @@ export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
 /** Shared label chrome for list groups. */
 export const listGroupLabelClass =
   "px-2 py-1.5 text-xs font-medium text-muted-foreground select-none";
+
+/** What a list says when nothing matches. */
+export const listEmptyClass =
+  "hidden px-2.5 py-6 text-center text-sm text-muted-foreground data-empty:block";
 
 /**
  * The line that says what a list is doing: a spinner while it loads, then its own text. With no
@@ -86,6 +90,10 @@ export const popupClass = [
   "data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
   "transition-[opacity,scale] motion-reduce:transition-none",
 ].join(" ");
+
+/** The keys that do the same as the button or row they stand in. */
+export const popupShortcutClass =
+  "text-xs tracking-widest text-muted-foreground";
 
 /**
  * Diamond that points a popup at its trigger. UI-SDK places it along the edge; this puts it on the

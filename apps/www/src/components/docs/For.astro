@@ -1,0 +1,13 @@
+---
+import { type FrameworkId, idsFor } from "../../lib/frameworks";
+
+type Props = {
+	/** The one framework that sees what is in it. */
+	framework?: FrameworkId;
+	/** Or the one that does not. */
+	not?: FrameworkId;
+};
+---
+
+{/* A part of a page. The class styles it as if it was not wrapped. */}
+<div data-for={idsFor(Astro.props)} class="prose contents"><slot /></div>

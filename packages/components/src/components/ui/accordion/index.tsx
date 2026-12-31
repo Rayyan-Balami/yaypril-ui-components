@@ -8,6 +8,7 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
+import { accordionIconClass, accordionPanelClass } from "./variants";
 
 /** Sections that open and close. `value` and `defaultValue` are arrays, also with one item open. */
 function Accordion({
@@ -44,10 +45,7 @@ function AccordionTrigger({
       className={cn("group/accordion", className)}
     >
       {children}
-      <Icon
-        name="caret-down"
-        className="size-4 shrink-0 text-muted-foreground transition-transform group-data-open/accordion:rotate-180 motion-reduce:transition-none"
-      />
+      <Icon name="caret-down" className={accordionIconClass} />
     </AccordionTriggerPrimitive>
   );
 }
@@ -64,12 +62,7 @@ function AccordionPanel({
   return (
     <AccordionPanelPrimitive
       {...props}
-      className={cn(
-        "overflow-hidden pb-0",
-        "h-(--accordion-panel-height) data-starting-style:h-0 data-ending-style:h-0",
-        "transition-[height] motion-reduce:transition-none",
-        className,
-      )}
+      className={cn(accordionPanelClass, className)}
     >
       <div className="pb-4 [&_p:not(:last-child)]:mb-4">{children}</div>
     </AccordionPanelPrimitive>

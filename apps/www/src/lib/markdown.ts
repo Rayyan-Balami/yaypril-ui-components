@@ -1,13 +1,33 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
-import { demoSource } from "./demos";
-import { frameworkOf, ported, portedNames, prompt } from "./frameworks";
-import type { Page } from "./nav";
+import { demoSource, reactDemo } from "./demos";
+import {
+  type FrameworkId,
+  frameworkOf,
+  idsFor,
+  ported,
+  prompt,
+} from "./frameworks";
+import { isComponent, type Page } from "./nav";
 import { note, parts } from "./props";
-import { chain, item, needs, packages, reactReady, sdk } from "./registry";
+import {
+  chain,
+  hasFiles,
+  item,
+  type Kit,
+  needs,
+  packages,
+  reactReady,
+  sdk,
+} from "./registry";
 import { CLI, SITE_URL } from "./site";
 
+/** The kits a page is written out for. A component has a page of its own for React. */
+export const markdownKits = (page: Page): Kit[] =>
+  isComponent(page) ? ["astro", "react"] : ["astro"];
+
 /** Where a page's Markdown lives. */
-export const markdownHref = (page: Page) => `/docs/${page.id}.md`;
+export const markdownHref = (page: Page, kit: Kit = "astro") =>
+  `/docs/${page.id}${kit === "react" ? ".react" : ""}.md`;
 
 const fence = (lang: string, code: string) =>
   `\`\`\`${lang}\n${code.trimEnd()}\n\`\`\``;
@@ -27,8 +47,16 @@ function list(tag: string, name: string) {
 const attribute = (tag: string, name: string) =>
   tag.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
 
-const writers: Record<string, (tag: string) => string> = {
-  Demo: (tag) => fence("astro", demoSource(attribute(tag, "name"))),
+const writers: Record<string, (tag: string, kit: Kit) => string> = {
+  Demo(tag, kit) {
+    const name = attribute(tag, "name");
+    if (kit === "astro") return fence("astro", demoSource(name));
+    const react = reactDemo(name);
+    if (react?.source) return fence("tsx", react.source);
+    return react
+      ? `No React code yet: this example also uses ${react.missing?.join(", ")}, which has no React version.`
+      : `Written for Astro, as this component has no React version yet:\n\n${fence("astro", demoSource(name))}`;
+  },
   PackageCommand(tag) {
     const run = attribute(tag, "run");
     const uiSdk = attribute(tag, "uiSdk");
@@ -40,21 +68,21 @@ const writers: Record<string, (tag: string) => string> = {
       "md",
       prompt(attribute(tag, "item"), frameworkOf(attribute(tag, "framework"))),
     ),
-  Install(tag) {
+  Install(tag, kit) {
     const name = attribute(tag, "item");
-    const files = chain(name).flatMap((n) => item(n).files);
-    const ready = reactReady.some((each) => each.name === name);
-    const others = ready ? ported.filter(({ id }) => id !== "react") : ported;
-    const [example] = others;
+    const command = fence("bash", `npx ${CLI} add ${name}`);
+    if (!hasFiles(name, kit))
+      return `There is no React version yet. This command prints the steps for a coding agent:\n\n${command}`;
+    const files = chain(name, kit).flatMap((n) => item(n, kit).files);
+    const others = ported.map(
+      ({ id, label }) =>
+        `[${label}](${new URL(`/docs/prompts/${id}/${name}.md`, SITE_URL)})`,
+    );
     return [
-      "In Astro:",
-      fence("bash", `npx ${CLI} add ${name}`),
-      `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
-      ready
-        ? `In React the same command copies one file, \`components/ui/${name}.tsx\`.`
-        : "",
-      `For ${portedNames("conjunction", others)}, run the same command in the project. It prints the steps for a coding agent. For ${example.label}, they are:`,
-      fence("md", prompt(name, example)),
+      command,
+      `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}. They need these packages: ${packages(name, kit).join(", ")}.`,
+      kit === "astro" &&
+        `This page is for Astro. [The same page for React](${new URL(`/docs/components/${name}.react.md`, SITE_URL)}). In other frameworks the command prints the steps for a coding agent: ${others.join(", ")}.`,
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -67,8 +95,10 @@ const writers: Record<string, (tag: string) => string> = {
       )
       .join("\n"),
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),
-  PropsTable(tag) {
-    const found = parts(attribute(tag, "component"));
+  ClassName: (_, kit) => (kit === "react" ? "`className`" : "`class`"),
+  PropsTable(tag, kit) {
+    const name = attribute(tag, "component");
+    const found = parts(name, hasFiles(name, kit) ? kit : "astro");
     const sections = found.map((part) =>
       [
         `### ${part.name}`,
@@ -90,16 +120,25 @@ const writers: Record<string, (tag: string) => string> = {
     );
     return [note(found), ...sections].filter(Boolean).join("\n\n");
   },
-  Dependencies(tag) {
+  Dependencies(tag, kit) {
     const name = attribute(tag, "item");
-    return `Builds on: ${needs(name).join(", ")}.\n\nPackages: ${packages(name).join(", ")}.`;
+    const files = hasFiles(name, kit) ? kit : "astro";
+    return `Builds on: ${needs(name, files).join(", ")}.\n\nPackages: ${packages(name, files).join(", ")}.`;
   },
 };
 
 /** The page as Markdown, with each docs component written out. */
-export function markdown(page: Page) {
+export function markdown(page: Page, kit: Kit = "astro") {
+  const all = !isComponent(page);
   // Code is left as written: only the tags in the prose stand for something.
   const body = (page.body ?? "")
+    .replace(/<For ([^>]*)>\n([\s\S]*?)<\/For>\n/g, (_, tag, text) => {
+      const ids = idsFor({
+        framework: attribute(tag, "framework") as FrameworkId,
+        not: attribute(tag, "not") as FrameworkId,
+      });
+      return all || ids.split(" ").includes(kit) ? `${text.trim()}\n` : "";
+    })
     .split(/(```[\s\S]*?```|`[^`\n]*`)/)
     .map((chunk, i) =>
       i % 2
@@ -108,9 +147,10 @@ export function markdown(page: Page) {
             const write = writers[name];
             if (!write)
               throw new Error(`No Markdown for <${name}> in ${page.id}`);
-            return write(tag);
+            return write(tag, kit);
           }),
     )
-    .join("");
+    .join("")
+    .replace(/\n{3,}/g, "\n\n");
   return `# ${page.data.title}\n\n${page.data.description}\n\n${body.trim()}\n`;
 }

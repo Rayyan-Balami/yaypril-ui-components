@@ -32,6 +32,7 @@
       "description": "A window that asks people to confirm something before it happens, and waits for an answer.",
       "registryDependencies": [
         "button",
+        "popup",
         "theme",
         "utils"
       ],
@@ -180,6 +181,7 @@
       "registryDependencies": [
         "button",
         "copy-button",
+        "icon",
         "theme",
         "utils"
       ],
@@ -260,7 +262,6 @@
       "registryDependencies": [
         "button",
         "calendar",
-        "combobox",
         "field",
         "icon",
         "input-group",
@@ -281,6 +282,7 @@
       "registryDependencies": [
         "button",
         "icon",
+        "popup",
         "theme",
         "utils"
       ],

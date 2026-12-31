@@ -10,7 +10,9 @@ search: Toggle Switch
 
 <Install item="switch" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Label from "@/components/ui/label/Label.astro";
@@ -23,6 +25,8 @@ import Switch from "@/components/ui/switch/Switch.astro";
   Email notifications
 </Label>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -89,6 +93,8 @@ It is announced as a switch. Name it with a label or `aria-label`.
   ["Tab", "Moves to the next control."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-switch` element. Call `preventDefault()` to refuse the change.
@@ -96,6 +102,8 @@ Listen on the `ui-switch` element. Call `preventDefault()` to refuse the change.
 <Table head={["Event", "Detail", "When"]} rows={[
   ["checkedchange", "value, reason", "The switch is about to turn on or off."],
 ]} />
+
+</For>
 
 ## Dependencies
 

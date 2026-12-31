@@ -65,10 +65,10 @@ type Props = HTMLAttributes<"div"> & {
 	defaultOpen?: boolean;
 	/** "sheet" slides it up from the bottom of the screen, and "auto" does that on small touch screens. */
 	presentation?: "popover" | "sheet" | "auto";
-	/** Show the days of the neighbouring months at the edges. */
-	showOutsideDays?: boolean | string | number;
+	/** Shows the days of the months before and after at the edges. Defaults to true. */
+	showOutsideDays?: boolean;
 	/** Close the popup once a date, a range's end or a preset is picked. */
-	closeOnSelect?: boolean | string | number;
+	closeOnSelect?: boolean;
 	/** Let Escape, an outside press or a swipe close the popup. Defaults to true. */
 	dismissible?: boolean;
 	/** Logs every state change with its reason to the console, in development builds. */
@@ -96,7 +96,7 @@ const {
 	allowUnavailable,
 	open,
 	defaultOpen,
-	showOutsideDays,
+	showOutsideDays = true,
 	closeOnSelect,
 	dismissible,
 	...rest
@@ -111,7 +111,7 @@ const {
 	end-name={endName}
 	disabled={disabled || undefined}
 	required={required || undefined}
-	class={cn("flex flex-col gap-2", className)}
+	class={cn("flex w-full flex-col gap-2", className)}
 	default-month={defaultMonth}
 	read-only={readOnly || undefined}
 	page-by={pageBy}
@@ -125,7 +125,7 @@ const {
 	allow-unavailable={allowUnavailable === false ? "false" : allowUnavailable}
 	open={open === false ? "false" : open}
 	default-open={defaultOpen === false ? "false" : defaultOpen}
-	show-outside-days={showOutsideDays === false ? "false" : showOutsideDays}
+	show-outside-days={showOutsideDays ? true : "false"}
 	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
 	dismissible={dismissible === false ? "false" : dismissible}
 	{...rest}

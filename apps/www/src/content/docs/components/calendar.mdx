@@ -10,7 +10,9 @@ search: Calendar
 
 <Install item="calendar" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Calendar from "@/components/ui/calendar/Calendar.astro";
@@ -20,22 +22,39 @@ import Calendar from "@/components/ui/calendar/Calendar.astro";
 <Calendar defaultValue="2026-10-16" />
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar";
+```
+
+```tsx
+<Calendar defaultValue="2026-10-16" />
+```
+
+</For>
+
 ## Anatomy
 
-`Calendar` writes its parts by itself. Pass children to lay them out yourself. For a field that opens a calendar, use [Date Picker](/docs/components/date-picker).
+Dates are text such as `"2026-10-16"`, with no time and no time zone. `Calendar` writes its parts by itself. Pass children to lay them out yourself. [Date picker](/docs/components/date-picker) shows this calendar in a popup, for a field in a form.
 
 ```txt
-Calendar                     holds the dates and the month
-├─ CalendarPrevious
-├─ CalendarHeading           names the month
-├─ CalendarMonthSelect       chooses the month
-├─ CalendarYearSelect        chooses the year
-├─ CalendarNext
-└─ CalendarGrid              one month
-   ├─ CalendarWeekdays
-   │  └─ CalendarWeekday     in a <template>
-   └─ CalendarWeeks
-      └─ CalendarDay         in a <template>
+Calendar                        holds the dates and the month
+└─ CalendarBody                 the header and the months
+   ├─ CalendarPrevious
+   ├─ CalendarHeading           names the month
+   ├─ CalendarMonthSelect       chooses the month
+   ├─ CalendarYearSelect        chooses the year
+   ├─ CalendarNext
+   └─ CalendarGrid              one month
+      ├─ CalendarWeekdays
+      │  └─ CalendarWeekday
+      └─ CalendarWeeks
+         └─ CalendarDay
 ```
 
 ## Examples
@@ -68,7 +87,16 @@ They are under each other on a small screen. `pageBy="page"` turns both at once.
 
 ### Reacting to changes
 
+<For not="react">
+
 Listen for `valuechange`.
+
+</For>
+<For framework="react">
+
+`onValueChange` gives the chosen date.
+
+</For>
 
 <Demo name="calendar/Event" />
 
@@ -78,7 +106,7 @@ Listen for `valuechange`.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-selected", "day", "On each chosen day."],
@@ -102,14 +130,18 @@ Every grid is named by its month, and a change of month is announced.
   ["Escape", "Drops a range that is being picked."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
-Listen on the `ui-calendar` element. Dates are text such as `"2026-10-16"`, with no time and no time zone.
+Listen on the `ui-calendar` element.
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The chosen date is about to change. Call preventDefault() to refuse it."],
   ["monthchange", "value, reason", "The month shown is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

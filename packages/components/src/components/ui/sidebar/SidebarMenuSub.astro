@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { sidebarMenuSubClass } from "./variants";
 
 type Props = HTMLAttributes<"ul">;
 
@@ -12,10 +13,7 @@ const { class: className, ...rest } = Astro.props;
 	<ul
 		data-slot="sidebar-menu-sub"
 		data-sidebar="menu-sub"
-		class={cn(
-			"mx-3.5 flex min-w-0 translate-x-px rtl:-translate-x-px list-none flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
-			className,
-		)}
+		class={cn(sidebarMenuSubClass, className)}
 		{...rest}
 	>
 		<slot />

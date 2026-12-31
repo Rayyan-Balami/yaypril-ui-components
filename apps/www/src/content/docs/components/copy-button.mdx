@@ -10,7 +10,9 @@ search: Copy to Clipboard Button
 
 <Install item="copy-button" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
@@ -19,6 +21,8 @@ import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
 ```astro
 <CopyButton value="pnpm add @ui-sdk/web" label="Copy command" />
 ```
+
+</For>
 
 ## Anatomy
 
@@ -66,6 +70,8 @@ Your content replaces both icons, so add them back and switch them with `in-data
 
 The `label` prop is the accessible name. Without it the button is named by its text, or "Copy" when it has none. After a copy, screen readers hear "Copied". The browser only allows copying on a secure page. If it refuses, the button does not change.
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-copy-button` element around the button. The event does not bubble.
@@ -73,6 +79,8 @@ Listen on the `yp-copy-button` element around the button. The event does not bub
 <Table head={["Event", "Detail", "When"]} rows={[
   ["copy", "value", "The text is on the clipboard."],
 ]} />
+
+</For>
 
 ## Dependencies
 

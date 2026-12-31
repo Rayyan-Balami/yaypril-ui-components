@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { inputGroupControlClass } from "@/components/ui/input-group/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"input">, "size"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Holds the end of a range. Without it, the input holds the start, or the date. */
+	end?: boolean;
+};
+
+const { class: className, for: htmlFor, end = false, ...rest } = Astro.props;
+---
+
+<ui-date-picker-input for={htmlFor} end={end || undefined} class="contents">
+	<input class={cn(inputGroupControlClass, className)} {...rest}>
+</ui-date-picker-input>

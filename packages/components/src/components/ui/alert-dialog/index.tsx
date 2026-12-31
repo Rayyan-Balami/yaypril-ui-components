@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertDialog,
   AlertDialogBackdrop as AlertDialogBackdropPrimitive,
@@ -10,6 +12,7 @@ import {
 } from "@ui-sdk/react/alert-dialog";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
+import { popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
   type AlertDialogSize,
@@ -157,7 +160,7 @@ function AlertDialogShortcut({
   return (
     <AlertDialogShortcutPrimitive
       {...props}
-      className={cn("text-xs tracking-widest text-muted-foreground", className)}
+      className={cn(popupShortcutClass, className)}
     />
   );
 }

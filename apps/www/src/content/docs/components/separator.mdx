@@ -10,7 +10,9 @@ search: Divider Line (Separator)
 
 <Install item="separator" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Separator from "@/components/ui/separator/Separator.astro";
@@ -21,13 +23,29 @@ import Separator from "@/components/ui/separator/Separator.astro";
 <Separator orientation="vertical" />
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+```
+
+```tsx
+<Separator />
+<Separator orientation="vertical" />
+```
+
+</For>
+
 ## Anatomy
 
-Separator is one part: a `ui-separator` element that carries the role and orientation.
+Separator is one part, which carries the role and orientation.
 
 ```txt
-Separator
-└─ <ui-separator>    your classes and attributes land here
+Separator    your classes and attributes land here
 ```
 
 ## Examples

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { avatarFallbackClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Milliseconds to wait before showing the fallback, so a fast image does not flash initials. */
@@ -24,11 +25,7 @@ const {
 	data-slot={asChild ? undefined : "avatar-fallback"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground",
-		"text-sm group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-[0.625rem]",
-		className,
-	)}
+	class={cn(avatarFallbackClass, className)}
 	{...rest}
 >
 	<slot />

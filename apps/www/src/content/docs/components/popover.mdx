@@ -10,7 +10,9 @@ search: Popover
 
 <Install item="popover" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Popover from "@/components/ui/popover/Popover.astro";
@@ -29,6 +31,8 @@ import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
   </PopoverContent>
 </Popover>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -111,6 +115,8 @@ The panel is a dialog. `PopoverTitle` names it. Without a title, the trigger nam
   ["Escape", "Closes it and returns focus to the trigger."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-popover` element. Call `preventDefault()` on `openchange` to refuse it.
@@ -120,6 +126,8 @@ Listen on the `ui-popover` element. Call `preventDefault()` on `openchange` to r
   ["openchangecomplete", "value", "It has finished opening or closing."],
   ["dismissattempt", "reason", "A dismissal was refused."],
 ]} />
+
+</For>
 
 ## Dependencies
 

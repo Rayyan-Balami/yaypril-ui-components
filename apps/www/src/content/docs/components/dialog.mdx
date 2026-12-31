@@ -10,7 +10,9 @@ search: Dialog (Modal, Popup)
 
 <Install item="dialog" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Dialog from "@/components/ui/dialog/Dialog.astro";
@@ -33,6 +35,8 @@ import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
   </DialogContent>
 </Dialog>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -133,6 +137,8 @@ The content is named by `DialogTitle` and described by `DialogDescription`, so g
   ["The trigger's shortcut", "Opens the dialog."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-dialog` element. Call `preventDefault()` on `openchange` to refuse it.
@@ -144,6 +150,8 @@ Listen on the `ui-dialog` element. Call `preventDefault()` on `openchange` to re
 ]} />
 
 The element's `api` has `open`, `close`, `toggle` and `isOpen`.
+
+</For>
 
 ## Dependencies
 

@@ -1,12 +1,28 @@
 ---
 import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+const command = "npx yaypril add code-block";
 ---
 
-<div class="flex w-full max-w-xl flex-col gap-4">
+<div class="flex w-full max-w-md flex-col gap-4">
 	{(["default", "sm"] as const).map((size) => (
 		<CodeBlock size={size}>
-			<CodeBlockContent code={`const size = "${size}";`} lang="ts" />
+			<CodeBlockHeader>
+				<CodeBlockTitle>
+					<Icon name="terminal" slot="icon" />
+					Terminal
+				</CodeBlockTitle>
+				<CodeBlockActions>
+					<CodeBlockCopyButton value={command} />
+				</CodeBlockActions>
+			</CodeBlockHeader>
+			<CodeBlockContent code={command} lang="bash" />
 		</CodeBlock>
 	))}
 </div>

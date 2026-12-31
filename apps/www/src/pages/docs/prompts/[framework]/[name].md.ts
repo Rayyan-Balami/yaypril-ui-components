@@ -1,11 +1,16 @@
-/** Each component's prompt on its own, which `yaypril add` fetches outside Astro. */
+/** Each component's prompt on its own, which `yaypril add` fetches where it has no files to copy. */
 import type { APIRoute } from "astro";
-import { type Framework, ported, prompt } from "../../../../lib/frameworks";
+import {
+  type Framework,
+  ported,
+  prompt,
+  react,
+} from "../../../../lib/frameworks";
 import { componentPages } from "../../../../lib/nav";
 
 export async function getStaticPaths() {
   const pages = await componentPages();
-  return ported.flatMap((framework) =>
+  return [react, ...ported].flatMap((framework) =>
     pages.map(({ id }) => {
       const name = id.replace("components/", "");
       return {

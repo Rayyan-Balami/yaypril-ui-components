@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { drawerBarClass, drawerGripClass } from "./variants";
+import { drawerHandleBarClass, drawerHandleClass } from "./variants";
 
 type Props = HTMLAttributes<"button"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,18 +21,9 @@ const {
 	<button
 		type="button"
 		aria-label={ariaLabel}
-		class={cn(
-			drawerGripClass,
-			"group cursor-pointer rounded-md outline-none",
-			className,
-		)}
+		class={cn(drawerHandleClass, className)}
 		{...rest}
 	>
-		<span
-			class={cn(
-				drawerBarClass,
-				"transition-colors group-hover:bg-muted-foreground group-focus-visible:bg-foreground motion-reduce:transition-none",
-			)}
-		></span>
+		<span class={drawerHandleBarClass}></span>
 	</button>
 </ui-drawer-handle>

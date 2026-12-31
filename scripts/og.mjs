@@ -162,7 +162,7 @@ async function photograph(path) {
     const stage = page.locator("[data-slot=tabs-panel] > div").first();
     // Over the rest of the page, which stays as it is. A popup needs the room below its trigger.
     await stage.evaluate((el, top) => {
-      el.style.cssText = `position:fixed;inset:0;z-index:40;border:0;border-radius:0;padding:24px;background:#fff;${top ? "align-content:start" : ""}`;
+      el.style.cssText = `position:fixed;inset:0;z-index:40;border:0;border-radius:0;padding:24px;background:#fefefe;${top ? "align-content:start" : ""}`;
     }, action && !alone);
     if (action) {
       await stage.locator("button, input").first()[action]();
@@ -253,7 +253,7 @@ const style = `<style>
   .code pre { padding: 18px 24px; font: 400 18px/1.65 Mono; tab-size: 2; letter-spacing: 0; color: #e1e4e8 }
   .code pre span { color: var(--shiki-dark) !important }
   .result { right: 44px; bottom: 60px; min-width: 420px; min-height: 230px; padding: 32px;
-    display: grid; place-items: center; color: #171717; background: #fff }
+    display: grid; place-items: center; color: #171717; background: #fefefe }
   /* Runs off the bottom edge. */
   .result:has(.cut) { top: 116px; bottom: -20px; place-items: start center }
   .result:has(.rests) { bottom: 0; padding-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0 }

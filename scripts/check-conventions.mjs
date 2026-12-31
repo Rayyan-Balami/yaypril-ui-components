@@ -2,7 +2,7 @@
  * Checks the kit's components against CONVENTIONS.md. Run by `pnpm check`.
  * Every rule here is one written in CONVENTIONS.md; a failure names the file, the line and the rule.
  */
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -46,8 +46,6 @@ function tagEnd(text, start) {
 }
 
 const SIZES = new Set(["xs", "sm", "default", "lg"]);
-/** The SDK for React adds these itself, or has them inside another part. */
-const NOT_IN_REACT = new Set(["DrawerViewport"]);
 const DASHES = /[\u2013\u2014]/;
 
 const folders = readdirSync(UI).filter((name) =>
@@ -75,9 +73,18 @@ for (const folder of folders) {
     const text = readFileSync(path, "utf8");
     for (const name of files.filter((each) => each.endsWith(".astro"))) {
       const part = name.replace(".astro", "");
-      if (NOT_IN_REACT.has(part)) continue;
       if (!new RegExp(`\\b${part}\\b`).test(text))
         report(path, -1, text, `React: ${part} is missing`);
+      // Written twice, the two would drift apart.
+      const astro = readFileSync(join(dir, name), "utf8");
+      for (const [classes] of text.matchAll(/"[^"\n]{45,}"/g))
+        if (astro.includes(classes) && /[a-z]-[\w[(]/.test(classes))
+          report(
+            path,
+            text.indexOf(classes),
+            text,
+            `React: put the classes ${name} has too in variants.ts`,
+          );
     }
   }
 
@@ -447,25 +454,48 @@ for (const folder of folders)
       `Docs: "${folder}" has no docs page`,
     );
 // The usage is what people paste first, so it has to work as it is.
-for (const [name, text] of pages) {
-  const usage = text.split("## Usage in Astro\n")[1]?.split("\n## ")[0] ?? "";
-  const imported = new Set(
-    [...usage.matchAll(/^import (\w+) from/gm)].map(([, part]) => part),
-  );
-  for (const [, tag] of usage.matchAll(/<([A-Z]\w*)/g))
-    if (!imported.has(tag))
-      report(
-        join(PAGES, `${name}.mdx`),
-        -1,
-        "",
-        `Docs: the usage does not import ${tag}`,
-      );
-}
+const inReact = (name) => existsSync(join(UI, name, "index.tsx"));
+for (const [name, text] of pages)
+  for (const framework of ["astro", ...(inReact(name) ? ["react"] : [])]) {
+    const page = join(PAGES, `${name}.mdx`);
+    const usage = text
+      .split(`<For framework="${framework}">\n\n## Usage\n`)[1]
+      ?.split("\n</For>")[0];
+    if (!usage) {
+      report(page, -1, "", `Docs: no usage for ${framework}`);
+      continue;
+    }
+    const imported = new Set(
+      [...usage.matchAll(/^import (?:\{([^}]+)\}|(\w+)) from/gm)].flatMap(
+        ([, names = "", part]) => [
+          part,
+          ...names.split(",").map((each) => each.trim()),
+        ],
+      ),
+    );
+    for (const [, tag] of usage.matchAll(/<([A-Z]\w*)/g))
+      if (!imported.has(tag))
+        report(
+          page,
+          -1,
+          "",
+          `Docs: the usage for ${framework} does not import ${tag}`,
+        );
+  }
 const shown = [...pages.values()].join("\n");
 for (const path of walk(join(WWW, "demos"))) {
-  const name = relative(join(WWW, "demos"), path).replace(".astro", "");
+  const name = relative(join(WWW, "demos"), path).replace(/\.\w+$/, "");
   if (!shown.includes(`<Demo name="${name}" />`))
     report(path, -1, "", "Docs: no page shows this demo");
+  // The same example in React, once all it uses is ready there.
+  if (!path.endsWith(".astro") || !inReact(name.split("/")[0])) continue;
+  const text = readFileSync(path, "utf8");
+  const uses = [...text.matchAll(/"@\/components\/ui\/([\w-]+)\//g)];
+  if (
+    uses.every(([, each]) => inReact(each)) &&
+    !existsSync(path.replace(/astro$/, "tsx"))
+  )
+    report(path, -1, text, "Docs: this demo has no React version beside it");
 }
 
 if (problems.length) {

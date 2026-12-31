@@ -6,6 +6,7 @@ import Toaster from "@/components/ui/toast/Toaster.astro";
 import Footer from "../components/site/Footer.astro";
 import Head from "../components/site/Head.astro";
 import Header from "../components/site/Header.astro";
+import { astro } from "../lib/frameworks";
 import { NAME } from "../lib/site";
 
 type Props = {
@@ -24,7 +25,7 @@ const { title, description, noindex, schema, image } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-framework={astro.id}>
 	<Head
 		title={`${title} · ${NAME}`}
 		description={description}

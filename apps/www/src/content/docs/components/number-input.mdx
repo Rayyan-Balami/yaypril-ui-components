@@ -10,7 +10,9 @@ search: Number Input with Plus and Minus Buttons
 
 <Install item="number-input" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import NumberInput from "@/components/ui/number-input/NumberInput.astro";
@@ -29,6 +31,8 @@ import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrem
   </NumberInputGroup>
 </NumberInput>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -110,6 +114,8 @@ Typed text becomes a number on Enter or when you leave the field. Holding a butt
   ["Enter", "Accepts what was typed."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-number-input` element. Call `preventDefault()` on `valuechange` to refuse it.
@@ -120,6 +126,8 @@ Listen on the `ui-number-input` element. Call `preventDefault()` on `valuechange
 ]} />
 
 The element's `api` has `getValue`, `setValue`, `increment`, `decrement` and `focus`.
+
+</For>
 
 ## Dependencies
 

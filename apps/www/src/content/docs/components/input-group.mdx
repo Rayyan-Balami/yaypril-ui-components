@@ -10,7 +10,9 @@ search: Input Group with Icon and Button
 
 <Install item="input-group" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import InputGroup from "@/components/ui/input-group/InputGroup.astro";
@@ -27,6 +29,8 @@ import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
   </InputGroupAddon>
 </InputGroup>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -103,6 +107,8 @@ Pressing the text of the group focuses its control. The text is not part of the 
   ["Escape", "Empties a filled input when the group has a clear button."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-input` or `ui-textarea` element around the control. The event does not bubble.
@@ -110,6 +116,8 @@ Listen on the `ui-input` or `ui-textarea` element around the control. The event 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The text is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

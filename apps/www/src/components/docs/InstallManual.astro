@@ -1,0 +1,97 @@
+---
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+import { source } from "../../lib/frameworks";
+import { chain, type Kit, packages } from "../../lib/registry";
+import CodeSnippet from "./CodeSnippet.astro";
+import PackageCommand from "./PackageCommand.astro";
+
+type Props = {
+	/** Registry item name. */
+	item: string;
+	/** The framework whose files to copy. */
+	kit: Kit;
+};
+const { item: name, kit } = Astro.props;
+const inReact = kit === "react";
+const alias = `{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}`;
+const styles = 'import "@/styles/globals.css";';
+const steps = [
+	["tailwind", "Set up Tailwind, if the project does not have it."],
+	["packages", "Install the packages."],
+	["alias", "Point @/* at src/ in tsconfig.json."],
+	["files", "Copy these files into src/."],
+	[
+		"styles",
+		inReact
+			? "Import the styles once, in app/layout.tsx or src/main.tsx."
+			: "Import the styles once, in your layout.",
+	],
+] as const;
+const link = "text-sm underline underline-offset-4";
+---
+
+<Timeline aria-label="Manual installation" class="mt-4">
+	{steps.map(([step, title], index) => (
+		<TimelineItem>
+			<TimelineMarker>{index + 1}</TimelineMarker>
+			<TimelineConnector />
+			<TimelineTitle>{title}</TimelineTitle>
+			<div class="mt-3 flex min-w-0 flex-col gap-3">
+				{step === "tailwind" &&
+					(inReact ? (
+						<a
+							class={link}
+							href="https://tailwindcss.com/docs/installation/framework-guides"
+						>
+							Tailwind's guide for your framework
+						</a>
+					) : (
+						<PackageCommand bin="astro" run="add tailwind" />
+					))}
+				{step === "packages" && (
+					<PackageCommand add={packages(name, kit).join(" ")} />
+				)}
+				{step === "alias" && <CodeSnippet code={alias} lang="json" />}
+				{step === "alias" && inReact && (
+					<p class="text-sm text-muted-foreground">
+						Without a src folder, use <code class="docs-chip">./*</code>. Vite
+						needs the alias in{" "}
+						<a
+							class="underline underline-offset-4"
+							href="/docs/react#the-alias"
+						>
+							a second file
+						</a>
+						.
+					</p>
+				)}
+				{step === "files" && (
+					<div
+						class="flex min-w-0 flex-col gap-3"
+						data-files={chain(name, kit)
+							.map((each) => `${kit}/${each}`)
+							.join(" ")}
+					>
+						<a class={link} href={source(name, kit)}>
+							See the files on GitHub
+						</a>
+					</div>
+				)}
+				{step === "styles" && (
+					<CodeSnippet
+						code={inReact ? styles : `---\n${styles}\n---`}
+						lang={inReact ? "tsx" : "astro"}
+					/>
+				)}
+			</div>
+		</TimelineItem>
+	))}
+</Timeline>

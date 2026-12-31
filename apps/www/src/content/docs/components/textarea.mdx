@@ -10,7 +10,9 @@ search: Textarea with Auto Resize
 
 <Install item="textarea" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Textarea from "@/components/ui/textarea/Textarea.astro";
@@ -19,6 +21,8 @@ import Textarea from "@/components/ui/textarea/Textarea.astro";
 ```astro
 <Textarea name="message" aria-label="Message" placeholder="Type your message" />
 ```
+
+</For>
 
 ## Anatomy
 
@@ -78,6 +82,8 @@ Name it with a `FieldLabel`, a `Label` or `aria-label`.
   ["Command or Control and Enter", "Submits with the mod+enter shortcut."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-textarea` element around the textarea. Call `preventDefault()` to refuse the change.
@@ -85,6 +91,8 @@ Listen on the `ui-textarea` element around the textarea. Call `preventDefault()`
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The text is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

@@ -10,7 +10,9 @@ search: Lightbox Image Gallery
 
 <Install item="lightbox" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
@@ -27,6 +29,8 @@ import Image from "@/components/ui/image/Image.astro";
 ```
 
 `Lightbox` adds no box of its own. Every `LightboxTrigger` inside it joins one group, in page order. For a row of pictures of one height that scrolls sideways, as in the examples, give `Lightbox` a flex row and each picture a height.
+
+</For>
 
 ## Anatomy
 
@@ -118,6 +122,8 @@ A trigger is named by its image's alt text or by `aria-label`. The dialog takes 
 
 With a pointer or touch, swipe to move, pinch or double click to zoom, and drag to pan. A plain wheel or two-finger swipe changes the item.
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-lightbox` element. Call `preventDefault()` to refuse a change.
@@ -128,6 +134,8 @@ Listen on the `yp-lightbox` element. Call `preventDefault()` to refuse a change.
 ]} />
 
 The element's `api` has `close`, `next`, `previous` and `goTo(index)`.
+
+</For>
 
 ## Dependencies
 

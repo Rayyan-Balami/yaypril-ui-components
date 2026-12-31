@@ -54,11 +54,11 @@ const on = checked ?? defaultChecked;
 	data-disabled={disabled || undefined}
 	read-only={readOnly || undefined}
 	class={cn(
-		"group/switch inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0 data-[size=sm]:h-5 data-[size=sm]:w-8",
+		"group/switch inline-flex h-4.5 w-8 shrink-0 cursor-pointer items-center rounded-full border border-input bg-secondary p-0 data-[size=sm]:h-3.5 data-[size=sm]:w-6",
 		inLabelClass,
 		hitAreaClass,
 		// --switch-travel is how far the thumb moves.
-		"[--control-size:1.5rem] [--switch-travel:19px] data-[size=sm]:[--control-size:1.25rem] data-[size=sm]:[--switch-travel:15px]",
+		"[--control-size:1.125rem] [--switch-travel:15px] data-[size=sm]:[--control-size:0.875rem] data-[size=sm]:[--switch-travel:11px]",
 		"transition-[background-color,border-color] motion-reduce:transition-none",
 		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus-visible:hover:border-border-hover",
 		// Keyboard focus reads as on a field: a stronger border, no outline. A click leaves no mark.

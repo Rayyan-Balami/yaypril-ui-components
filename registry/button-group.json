@@ -21,7 +21,7 @@
     },
     {
       "path": "components/ui/button-group/ButtonGroupText.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-button-group-text\n\tdata-slot=\"button-group-text\"\n\tclass={cn(\n\t\t\"inline-flex items-center gap-2 rounded-md border border-input bg-muted px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-button-group-text>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-button-group-text\n\tdata-slot=\"button-group-text\"\n\tclass={cn(\n\t\t\"inline-flex items-center gap-2 rounded-lg border border-input bg-muted px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-button-group-text>\n"
     },
     {
       "path": "components/ui/button-group/button-group.ts",

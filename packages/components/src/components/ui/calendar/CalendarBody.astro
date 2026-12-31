@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import CalendarGrid from "./CalendarGrid.astro";
+import CalendarHeading from "./CalendarHeading.astro";
+import CalendarMonthSelect from "./CalendarMonthSelect.astro";
+import CalendarNext from "./CalendarNext.astro";
+import CalendarPrevious from "./CalendarPrevious.astro";
+import CalendarYearSelect from "./CalendarYearSelect.astro";
+import {
+	type CalendarCaptionVariant,
+	calendarBodyClass,
+	calendarHeaderClass,
+	calendarMonthsClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
+	captionLayout?: CalendarCaptionVariant;
+	/** How many months it draws. Give the root the same number. Defaults to 1. */
+	months?: number;
+};
+
+const {
+	captionLayout = "label",
+	months = 1,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+{/* All of a calendar but its root, so a DatePicker shows the same one. */}
+<div
+	data-slot="calendar-body"
+	class={cn(calendarBodyClass, className)}
+	{...rest}
+>
+	<div class={calendarHeaderClass}>
+		<CalendarPrevious />
+		<CalendarHeading
+			class={captionLayout === "dropdown" ? "sr-only" : undefined}
+		/>
+		{captionLayout === "dropdown" && (
+			<div class="flex items-center gap-1">
+				<CalendarMonthSelect />
+				<CalendarYearSelect />
+			</div>
+		)}
+		<CalendarNext />
+	</div>
+	<div class={calendarMonthsClass}>
+		{Array.from({ length: months }, (_, offset) => (
+			<CalendarGrid offset={offset} />
+		))}
+	</div>
+</div>

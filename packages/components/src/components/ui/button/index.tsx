@@ -5,6 +5,8 @@ import { cn } from "@/lib/ui/utils";
 import {
   type ButtonSize,
   type ButtonVariant,
+  buttonContentClass,
+  buttonSpinnerClass,
   buttonVariants,
 } from "./variants";
 
@@ -21,10 +23,8 @@ type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
 function ButtonContent({ children }: { children: ReactNode }) {
   return (
     <>
-      <span className="inline-flex grow items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
-        {children}
-      </span>
-      <span className="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
+      <span className={buttonContentClass}>{children}</span>
+      <span className={buttonSpinnerClass}>
         <Icon
           name="spinner"
           className="animate-spin motion-reduce:animate-none"

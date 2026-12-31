@@ -13,7 +13,7 @@ const look = `
   .search-row { padding: 0 0.375rem 0 0; border-bottom: 1px solid var(--border-color) }
   input.search { height: 2.25rem; padding: 0 0.75rem; outline: none }
   input.search::-webkit-search-cancel-button { display: none }
-  .emoji, button.emoji { border-radius: calc(var(--radius) * 0.6) }
+  .emoji, button.emoji { border-radius: calc(var(--radius) * 0.8) }
   .nav { padding: 0.375rem }
   .nav-button[aria-selected="true"] .nav-emoji { background: var(--button-active-background) }
   .category { padding: 0.5rem 0.75rem 0.25rem; font-weight: 500 }

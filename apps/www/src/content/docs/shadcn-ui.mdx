@@ -24,7 +24,7 @@ Both put the source of a component in your project, where you can change it. If 
   ["In other frameworks", "A prompt for Vue, Angular, Svelte and Solid", "Not from the project itself"],
   ["Behaviour from", "UI SDK, in beta", "Base UI, Radix, React Aria or UI SDK"],
   ["Styling", "Tailwind CSS 4", "Tailwind CSS"],
-  ["Not in the other", "QR code, barcode, lightbox, heatmap, timeline", "Charts, data table, carousel"],
+  ["Not in the other", "Date picker, emoji picker, QR code, barcode, lightbox, heatmap, timeline", "Charts, data table, carousel"],
 ]} />
 
 This was checked in December 2026. If something has changed, [tell us](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).
@@ -45,15 +45,17 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 - **Icons go by name.** Write `<Icon name="check" />`, not an import from an icon library. To change the icon library you edit one file, and the names stay.
 - **`render`, not `asChild`, in React.** Write `<Button render={<a href="/home" />}>Home</Button>`. The Base UI and UI SDK versions of shadcn/ui do the same. In Astro, Button takes an `href`.
 - **Parts have the names of UI SDK.** Most are the same. shadcn/ui keeps its own names in its UI SDK version too: `AccordionPanel` is `AccordionContent` there, `TabsTab` is `TabsTrigger`, and `DialogBackdrop` is `DialogOverlay`. `Menu` is `DropdownMenu` there, and `OtpInput` is `InputOTP`.
+- **One component for each job.** [Drawer](/docs/components/drawer) opens from any side, so there is no Sheet. [Message](/docs/components/message) has the bubble in it, so there is no Bubble.
+- **Corners are a little rounder.** `--radius` is `0.8rem`, and `0.625rem` there. The classes are the same, but an alert and a code block are as round as a card.
 - **Focus is a stronger border,** not a ring around the control.
 
 ### Sizes
 
-- **Small controls are larger,** so they are easier to press: the `xs` button is 28 pixels high and Switch is 24.
+- **The smallest button is larger,** so it is easier to press: `xs` is 28 pixels high.
 - **A large button has 16 pixel text,** as a large field has. Fields come in the same four sizes as buttons.
 - **Textarea starts taller,** and grows with its text only when you set `autoResize`.
 - **Forms and accordions are closer together.** That spacing comes from UI SDK.
-- **A row in a command list is taller,** and a badge has small round corners, not a full pill.
+- **A row in a command list is taller.**
 - **A table cell wraps** its text, so a long one does not push the table wide.
 
 ### Accordion
@@ -82,6 +84,11 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - It is built on UI SDK, not React DayPicker, so the props differ. A date is text, such as `"2026-10-16"`.
 
+### Date Picker
+
+- It is a component, where shadcn/ui has a recipe made of Calendar, Popover and Button. A date can also be typed.
+- The calendar in the popup is [Calendar](/docs/components/calendar) itself, so a change to one is in both.
+
 ### Dialog
 
 - You place `DialogBackdrop` yourself, so you can leave it out or style it.
@@ -100,6 +107,7 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 ### Slider
 
+- The thumb is a pill along the line, not a small circle.
 - Each thumb of a range has a name for screen readers, which you set with `thumbLabels`.
 
 ### Toggle

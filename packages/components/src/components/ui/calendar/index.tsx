@@ -19,6 +19,7 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
   type CalendarCaptionVariant,
+  calendarBodyClass,
   calendarClass,
   calendarDayClass,
   calendarGridClass,
@@ -27,23 +28,23 @@ import {
   calendarMonthsClass,
   calendarRowsClass,
   calendarSelectClass,
+  calendarSelectIconClass,
   calendarWeekdayClass,
   calendarWeeksClass,
 } from "./variants";
 
 /** A month to pick a date from, or several dates or a range with `mode`. Pass children to lay it out yourself. */
 function Calendar({
-  captionLayout = "label",
+  captionLayout,
   months = 1,
   className,
   children,
   ...props
-}: ComponentProps<typeof CalendarPrimitive> & {
-  className?: string;
-  children?: ReactNode;
-  /** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
-  captionLayout?: CalendarCaptionVariant;
-}) {
+}: ComponentProps<typeof CalendarPrimitive> &
+  Pick<ComponentProps<typeof CalendarBody>, "captionLayout"> & {
+    className?: string;
+    children?: ReactNode;
+  }) {
   return (
     <CalendarPrimitive
       showOutsideDays
@@ -52,29 +53,50 @@ function Calendar({
       className={cn(calendarClass, className)}
     >
       {children ?? (
-        <>
-          <div className={calendarHeaderClass}>
-            <CalendarPrevious />
-            <CalendarHeading
-              className={captionLayout === "dropdown" ? "sr-only" : undefined}
-            />
-            {captionLayout === "dropdown" && (
-              <div className="flex items-center gap-1">
-                <CalendarMonthSelect />
-                <CalendarYearSelect />
-              </div>
-            )}
-            <CalendarNext />
-          </div>
-          <div className={calendarMonthsClass}>
-            {Array.from({ length: months }, (_, offset) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: a month is known by its place.
-              <CalendarGrid key={offset} offset={offset} />
-            ))}
-          </div>
-        </>
+        <CalendarBody captionLayout={captionLayout} months={months} />
       )}
     </CalendarPrimitive>
+  );
+}
+
+/** All of a calendar but its root, so a date picker shows the same one. */
+function CalendarBody({
+  captionLayout = "label",
+  months = 1,
+  className,
+  ...props
+}: ComponentProps<"div"> & {
+  /** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
+  captionLayout?: CalendarCaptionVariant;
+  /** How many months it draws. Give the root the same number. Defaults to 1. */
+  months?: number;
+}) {
+  return (
+    <div
+      data-slot="calendar-body"
+      className={cn(calendarBodyClass, className)}
+      {...props}
+    >
+      <div className={calendarHeaderClass}>
+        <CalendarPrevious />
+        <CalendarHeading
+          className={captionLayout === "dropdown" ? "sr-only" : undefined}
+        />
+        {captionLayout === "dropdown" && (
+          <div className="flex items-center gap-1">
+            <CalendarMonthSelect />
+            <CalendarYearSelect />
+          </div>
+        )}
+        <CalendarNext />
+      </div>
+      <div className={calendarMonthsClass}>
+        {Array.from({ length: months }, (_, offset) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a month is known by its place.
+          <CalendarGrid key={offset} offset={offset} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -151,10 +173,7 @@ function CalendarMonthSelect({
         {...props}
         className={cn(calendarSelectClass, className)}
       />
-      <Icon
-        name="caret-down"
-        className="pointer-events-none absolute end-1.5 size-4 text-muted-foreground"
-      />
+      <Icon name="caret-down" className={calendarSelectIconClass} />
     </span>
   );
 }
@@ -173,10 +192,7 @@ function CalendarYearSelect({
         {...props}
         className={cn(calendarSelectClass, className)}
       />
-      <Icon
-        name="caret-down"
-        className="pointer-events-none absolute end-1.5 size-4 text-muted-foreground"
-      />
+      <Icon name="caret-down" className={calendarSelectIconClass} />
     </span>
   );
 }
@@ -262,6 +278,7 @@ function CalendarDay({
 
 export {
   Calendar,
+  CalendarBody,
   CalendarDay,
   CalendarGrid,
   CalendarHeading,

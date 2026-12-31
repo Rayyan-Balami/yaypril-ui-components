@@ -1,12 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import {
-	listPanelClass,
-	listScrollerClass,
-	type PopupSide,
-	popupClass,
-} from "@/lib/ui/popup";
+import { listScrollerClass, type PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { menuContentClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the submenu trigger the menu opens on. Defaults to "right". */
@@ -54,14 +50,7 @@ const {
 	side={side}
 	align={align}
 	side-offset={sideOffset}
-	class={cn(
-		"z-50 flex origin-(--transform-origin) rounded-md flex-col overflow-hidden has-[>ui-menu-arrow]:overflow-visible",
-		popupClass,
-		listPanelClass,
-		// After listPanelClass, or its anchor width would replace this.
-		"min-w-48",
-		className,
-	)}
+	class={cn(menuContentClass, className)}
 	align-offset={alignOffset}
 	collision-padding={collisionPadding}
 	arrow-padding={arrowPadding}

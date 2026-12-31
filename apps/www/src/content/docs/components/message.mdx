@@ -10,7 +10,9 @@ search: Message (Chat Bubble)
 
 <Install item="message" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Message from "@/components/ui/message/Message.astro";
@@ -36,6 +38,8 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 ```
 
 A message has one bubble. With nothing else in it, it needs no `MessageContent`.
+
+</For>
 
 ## Anatomy
 
@@ -160,6 +164,8 @@ Color and side do not say who is speaking to someone who cannot see them, so nam
 
 A reaction is read as its emoji and its count. Links, buttons, reactions and actions are reached with Tab.
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-message` element. Call `preventDefault()` to refuse the reaction.
@@ -171,6 +177,8 @@ Listen on the `yp-message` element. Call `preventDefault()` to refuse the reacti
 The element's `api.react(emoji)` does the same as a press. Without a `MessageReactionPicker` both can only change a reaction that is there.
 
 When someone else reacts, call `api.setReaction(emoji, count)` with how many people gave it now. It fires no event, and 0 takes the reaction away.
+
+</For>
 
 ## Dependencies
 

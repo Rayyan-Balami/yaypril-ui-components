@@ -10,7 +10,9 @@ search: Text Input with Clear Button
 
 <Install item="input" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Input from "@/components/ui/input/Input.astro";
@@ -20,15 +22,33 @@ import Input from "@/components/ui/input/Input.astro";
 <Input type="email" name="email" aria-label="Email" placeholder="you@example.com" />
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Input
+  type="email"
+  name="email"
+  aria-label="Email"
+  placeholder="you@example.com"
+/>
+```
+
+</For>
+
 ## Anatomy
 
 Name every input with a `FieldLabel`, a `Label` or `aria-label`.
 
 ```txt
-Input
-└─ <ui-input>    behaviour and events
-   └─ <input>    your classes and attributes land here
-
+Input            the native input, with your classes and attributes
 InputClear       a button that empties the input, inside an InputGroup
 ```
 
@@ -60,7 +80,16 @@ Put `InputClear` in an input group. It shows only while there is text, and retur
 
 ### Filtering input
 
+<For not="react">
+
 Call `preventDefault()` on `valuechange` to reject a change. The old text comes back.
+
+</For>
+<For framework="react">
+
+Call `details.cancel()` in `onValueChange` to reject a change. The old text stays.
+
+</For>
 
 <Demo name="input/Filter" />
 
@@ -70,7 +99,7 @@ Call `preventDefault()` on `valuechange` to reject a change. The old text comes 
 
 ## Styling
 
-`class` goes on the native input. These attributes reflect its state:
+<ClassName /> goes on the native input. These attributes reflect its state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-filled", "input", "While it holds any text."],
@@ -89,6 +118,8 @@ The input is native, so typing, selection and autocomplete behave as usual.
   ["Tab", "Moves to the next control."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-input` element around the input. The event does not bubble. Native `input` and `change` events work too.
@@ -96,6 +127,8 @@ Listen on the `ui-input` element around the input. The event does not bubble. Na
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The text is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

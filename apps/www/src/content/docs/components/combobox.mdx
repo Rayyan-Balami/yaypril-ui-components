@@ -10,7 +10,9 @@ search: Combobox (Autocomplete, Multi Select)
 
 <Install item="combobox" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Combobox from "@/components/ui/combobox/Combobox.astro";
@@ -38,6 +40,8 @@ import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
 
 The value is always an item from the list. The text you type only filters it.
 
+</For>
+
 ## Anatomy
 
 ```txt
@@ -53,7 +57,6 @@ Combobox                     holds the value, the search text and the open state
 │  └─ ComboboxChipsOverflow  counts the chips that do not fit
 └─ ComboboxContent           the popup
    ├─ ComboboxArrow
-   ├─ ComboboxViewport       wraps the content when it presents as a sheet
    ├─ ComboboxInput          search field, when it lives in the popup
    ├─ ComboboxStatus         loading and result messages
    └─ ComboboxList
@@ -228,6 +231,8 @@ The input is a combobox and the list is a listbox. Focus stays in the input whil
   ["Arrow left and right", "Moves between chips."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-combobox` element. Events do not bubble. Call `preventDefault()` on a change event to refuse it.
@@ -242,6 +247,8 @@ Listen on the `ui-combobox` element. Events do not bubble. Call `preventDefault(
   ["loadmore", "none", "The last item is reached."],
   ["dismissattempt", "reason", "A close was refused because dismissible is false."],
 ]} />
+
+</For>
 
 ## Dependencies
 

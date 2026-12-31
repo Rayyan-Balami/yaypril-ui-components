@@ -5,86 +5,106 @@ import TableCell from "@/components/ui/table/TableCell.astro";
 import TableHead from "@/components/ui/table/TableHead.astro";
 import TableHeader from "@/components/ui/table/TableHeader.astro";
 import TableRow from "@/components/ui/table/TableRow.astro";
+import { idsFor } from "../../lib/frameworks";
 import { note, parts } from "../../lib/props";
+import { hasFiles } from "../../lib/registry";
 
 type Props = {
 	/** Component folder name. */
 	component: string;
 };
-const found = parts(Astro.props.component);
-const shared = note(found);
+const { component } = Astro.props;
+const hasDefaults = ({ props }: ReturnType<typeof parts>[number]) =>
+	props.some((prop) => prop.default);
+const ready = hasFiles(component, "react");
+const sets = [
+	{
+		ids: idsFor(ready ? { not: "react" } : {}),
+		found: parts(component),
+		prefix: "",
+	},
+	...(ready
+		? [{ ids: "react", found: parts(component, "react"), prefix: "react-" }]
+		: []),
+];
 ---
 
-{shared && (
-	<p class="docs-block text-sm text-muted-foreground">
-		{shared
-			.split("`")
-			.map((text, i) =>
-				i % 2 ? <span class="font-mono text-xs">{text}</span> : text,
-			)}
-	</p>
-)}
-{found.map((part) => (
-	<section class="docs-block">
-		<h3
-			id={part.name.toLowerCase()}
-			class="scroll-mt-20 font-mono text-sm font-semibold"
-		>
-			{part.name}
-		</h3>
-		{part.inherits.length > 0 && (
-			<p class="mt-1 text-sm text-muted-foreground">
-				Also accepts{" "}
-				<span class="font-mono text-xs">{part.inherits.join(", ")}</span>.
+{sets.map(({ ids, found, prefix }) => (
+	<div data-for={ids} class="prose contents">
+		{note(found) && (
+			<p class="docs-block text-sm text-muted-foreground">
+				{note(found)
+					.split("`")
+					.map((text, i) =>
+						i % 2 ? <span class="font-mono text-xs">{text}</span> : text,
+					)}
 			</p>
 		)}
-		{part.props.length > 0 && (
-			<div class="docs-table docs-props mt-4">
-				<Table>
-					<TableHeader>
-						<TableRow>
-							<TableHead>Prop</TableHead>
-							<TableHead>Type</TableHead>
-							<TableHead>Default</TableHead>
-						</TableRow>
-					</TableHeader>
-					<TableBody>
-						{part.props.map((prop) => (
-							<TableRow>
-								<TableCell class="font-mono text-xs whitespace-nowrap">
-									<code class="docs-chip">{prop.name}</code>
-									{prop.required && (
-										<span class="text-destructive" title="Required">
-											*
-										</span>
-									)}
-								</TableCell>
-								<TableCell>
-									<code class="docs-chip">{prop.type}</code>
-									{prop.description && (
-										<p class="mt-1.5">
-											{prop.description
-												.split("`")
-												.map((text, i) =>
-													i % 2 ? (
-														<span class="font-mono text-xs">{text}</span>
-													) : (
-														text
-													),
+		{found.map((part) => (
+			<section class="docs-block">
+				<h3
+					id={`${prefix}${part.name.toLowerCase()}`}
+					class="scroll-mt-20 font-mono text-sm font-semibold"
+				>
+					{part.name}
+				</h3>
+				{part.inherits.length > 0 && (
+					<p class="mt-1 text-sm text-muted-foreground">
+						Also accepts{" "}
+						<span class="font-mono text-xs">{part.inherits.join(", ")}</span>.
+					</p>
+				)}
+				{part.props.length > 0 && (
+					<div class="docs-table docs-props mt-4">
+						<Table>
+							<TableHeader>
+								<TableRow>
+									<TableHead>Prop</TableHead>
+									<TableHead>Type</TableHead>
+									{hasDefaults(part) && <TableHead>Default</TableHead>}
+								</TableRow>
+							</TableHeader>
+							<TableBody>
+								{part.props.map((prop) => (
+									<TableRow>
+										<TableCell class="font-mono text-xs whitespace-nowrap">
+											<code class="docs-chip">{prop.name}</code>
+											{prop.required && (
+												<span class="text-destructive" title="Required">
+													*
+												</span>
+											)}
+										</TableCell>
+										<TableCell>
+											<code class="docs-chip">{prop.type}</code>
+											{prop.description && (
+												<p class="mt-1.5">
+													{prop.description
+														.split("`")
+														.map((text, i) =>
+															i % 2 ? (
+																<span class="font-mono text-xs">{text}</span>
+															) : (
+																text
+															),
+														)}
+												</p>
+											)}
+										</TableCell>
+										{hasDefaults(part) && (
+											<TableCell class="font-mono text-xs">
+												{prop.default && (
+													<code class="docs-chip">{prop.default}</code>
 												)}
-										</p>
-									)}
-								</TableCell>
-								<TableCell class="font-mono text-xs">
-									{prop.default && (
-										<code class="docs-chip">{prop.default}</code>
-									)}
-								</TableCell>
-							</TableRow>
-						))}
-					</TableBody>
-				</Table>
-			</div>
-		)}
-	</section>
+											</TableCell>
+										)}
+									</TableRow>
+								))}
+							</TableBody>
+						</Table>
+					</div>
+				)}
+			</section>
+		))}
+	</div>
 ))}

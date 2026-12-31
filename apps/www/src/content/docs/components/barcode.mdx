@@ -10,7 +10,9 @@ search: Barcode Generator (Code 128, EAN, UPC)
 
 <Install item="barcode" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Barcode from "@/components/ui/barcode/Barcode.astro";
@@ -21,6 +23,8 @@ import Barcode from "@/components/ui/barcode/Barcode.astro";
 ```
 
 The bars are drawn when the page is built or served, so they need no script to show.
+
+</For>
 
 ## Anatomy
 

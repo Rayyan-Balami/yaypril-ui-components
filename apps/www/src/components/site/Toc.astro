@@ -67,8 +67,12 @@ const shown = Astro.props.headings.filter(
 <script>
 const list = document.querySelector<HTMLElement>("[data-toc-list]");
 if (list) {
-	const links = [...list.querySelectorAll("a")];
-	const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+	const all = [...list.querySelectorAll("a")];
+	const target = (a: HTMLAnchorElement) =>
+		document.getElementById(a.hash.slice(1));
+	// The headings of the chosen framework.
+	let links = all;
+	let targets: (HTMLElement | null)[] = [];
 	const paths = list.querySelectorAll("path");
 	const marker = list.querySelector<HTMLElement>("[data-toc-marker]");
 	const hover = list.querySelector<HTMLElement>("[data-toc-hover]");
@@ -142,9 +146,18 @@ if (list) {
 	list.addEventListener("pointerleave", leave);
 	list.addEventListener("focusout", leave);
 
+	const choose = () => {
+		for (const a of all) a.hidden = !target(a)?.checkVisibility();
+		links = all.filter((a) => !a.hidden);
+		targets = links.map(target);
+		update();
+		draw();
+	};
+
 	new ResizeObserver(draw).observe(list);
 	addEventListener("scroll", update, { passive: true });
 	addEventListener("resize", update);
-	update();
+	document.addEventListener("frameworkchange", choose);
+	choose();
 }
 </script>

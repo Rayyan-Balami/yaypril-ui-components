@@ -10,7 +10,9 @@ search: Range Slider
 
 <Install item="slider" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Slider from "@/components/ui/slider/Slider.astro";
@@ -19,6 +21,22 @@ import Slider from "@/components/ui/slider/Slider.astro";
 ```astro
 <Slider defaultValue={50} aria-label="Volume" />
 ```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider";
+```
+
+```tsx
+<Slider defaultValue={50} aria-label="Volume" />
+```
+
+</For>
 
 ## Anatomy
 
@@ -55,7 +73,16 @@ It is as high as what it is in, and at least 160 pixels.
 
 ### Saving the value
 
+<For not="react">
+
 `valuecommit` runs once, when the thumb is let go. `valuechange` runs on every step.
+
+</For>
+<For framework="react">
+
+`onValueCommit` runs once, when the thumb is let go. `onValueChange` runs on every step.
+
+</For>
 
 <Demo name="slider/Event" />
 
@@ -65,7 +92,7 @@ It is as high as what it is in, and at least 160 pixels.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-orientation", "every part", "Always: horizontal or vertical."],
@@ -75,7 +102,7 @@ Pass `class` to any part. These attributes reflect state:
 
 ## Keyboard and accessibility
 
-Each thumb is a native range input, so phones and screen readers can move it. Name a slider with a `FieldLabel` or `aria-label`.
+Each thumb is a native range input, so phones and screen readers can move it. Name a slider with a `FieldLabel` or `aria-label`. With `name`, the value is sent with the form.
 
 <Table head={["Key", "What it does"]} rows={[
   ["Arrow keys", "Move the thumb by one step."],
@@ -84,14 +111,18 @@ Each thumb is a native range input, so phones and screen readers can move it. Na
   ["Tab", "Moves to the next thumb or control."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
-Listen on the `ui-slider` element. With `name`, the value is sent with the form.
+Listen on the `ui-slider` element.
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, thumb, reason", "The value is about to change. Call preventDefault() to refuse it."],
   ["valuecommit", "value, reason", "A drag or a key press that changed the value has ended."],
 ]} />
+
+</For>
 
 ## Dependencies
 

@@ -8,6 +8,7 @@ import {
 import type { ComponentProps } from "react";
 import { popupArrowClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { tooltipContentClass } from "./variants";
 
 /** A hint about a control. It opens at once: `delay` makes it wait. */
 function Tooltip(props: ComponentProps<typeof TooltipPrimitive>) {
@@ -24,13 +25,7 @@ function TooltipContent({
       side="top"
       align="center"
       {...props}
-      className={cn(
-        "w-max max-w-64 rounded-md px-3 py-1.5 text-xs",
-        "origin-(--transform-origin) pointer-events-none",
-        "data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
-        "transition-[opacity,scale] data-instant:transition-none motion-reduce:transition-none",
-        className,
-      )}
+      className={cn(tooltipContentClass, className)}
     />
   );
 }

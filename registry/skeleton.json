@@ -13,11 +13,15 @@
   "files": [
     {
       "path": "components/ui/skeleton/Skeleton.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Give it a size with `class`. Screen readers skip it: say that the region is busy on its container. */}\n<yp-skeleton\n\tdata-slot=\"skeleton\"\n\taria-hidden=\"true\"\n\tclass={cn(\n\t\t\"block animate-pulse rounded-md bg-muted motion-reduce:animate-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-skeleton>\n\n<script>\nimport \"./skeleton\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { skeletonClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Give it a size with `class`. Screen readers skip it: say that the region is busy on its container. */}\n<yp-skeleton\n\tdata-slot=\"skeleton\"\n\taria-hidden=\"true\"\n\tclass={cn(skeletonClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-skeleton>\n\n<script>\nimport \"./skeleton\";\n</script>\n"
     },
     {
       "path": "components/ui/skeleton/skeleton.ts",
       "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** A placeholder shaped like the content that is loading. */\nconst skeleton = definePrimitive({\n  name: \"skeleton\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(skeleton, {\n  root: \"yp-skeleton\",\n});\n"
+    },
+    {
+      "path": "components/ui/skeleton/variants.ts",
+      "content": "/** Classes for Skeleton. */\nexport const skeletonClass =\n  \"block animate-pulse rounded-md bg-secondary motion-reduce:animate-none\";\n"
     }
   ]
 }

@@ -33,14 +33,16 @@ const {
 		type="button"
 		data-selected={defaultSelected || undefined}
 		class={cn(
-			"m-0 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent px-2 text-sm font-medium text-muted-foreground",
+			"m-0 inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent px-2 text-sm font-medium text-muted-foreground",
 			"transition-[color,border-color] motion-reduce:transition-none hover:text-foreground data-selected:text-foreground",
 			"outline-none focus-visible:border-border-strong",
 			// The sliding indicator needs the script, so until then the tab carries the fill.
-			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:bg-card",
-			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:bg-muted",
+			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:bg-card dark:in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:bg-secondary-strong",
+			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:bg-accent",
 			// With the list's padding and border, as tall as a button.
 			"group-data-[variant=default]/tabs-list:h-7",
+			// With no bar around it, a tab is as tall and as round as a button.
+			"group-data-[variant=ghost]/tabs-list:rounded-lg",
 			"group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:px-0",
 			// In a column the text lines up, with room for the line at the end.
 			"[[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:justify-start [[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:pe-3",

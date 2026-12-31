@@ -7,22 +7,44 @@ import SelectItemIndicator from "@/components/ui/select/SelectItemIndicator.astr
 import SelectItemText from "@/components/ui/select/SelectItemText.astro";
 import SelectList from "@/components/ui/select/SelectList.astro";
 import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
-import SelectValue from "@/components/ui/select/SelectValue.astro";
-import SelectValueIcon from "@/components/ui/select/SelectValueIcon.astro";
 import { listItemVariants } from "@/lib/ui/popup";
-import { astro, frameworks } from "../../lib/frameworks";
+import { astro, frameworks, guideHref } from "../../lib/frameworks";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+// The guide of a framework is about that one, whatever was chosen before.
+const guide = frameworks.find((each) => guideHref(each) === path);
 ---
 
-{/* Install.astro listens to it. */}
-<Select defaultValue={astro.id} data-framework>
-	<SelectTrigger aria-label="Framework">
-		<span class="flex min-w-0 items-center gap-2">
-			<SelectValueIcon />
-			<SelectValue />
-		</span>
+{/* Before anything below is drawn, so nobody sees another framework first. */}
+<script
+	is:inline
+	data-guide={guide?.id}
+	data-ids={frameworks.map(({ id }) => id)}
+>
+(() => {
+	const { guide, ids } = document.currentScript.dataset;
+	if (guide) localStorage.setItem("framework", guide);
+	const saved = localStorage.getItem("framework");
+	if (ids.split(",").includes(saved))
+		document.documentElement.dataset.framework = saved;
+})();
+</script>
+<Select
+	defaultValue={astro.id}
+	class="w-auto shrink-0"
+	data-framework-select
+	data-guide={guide?.id}
+>
+	<SelectTrigger aria-label="Framework" size="sm" variant="ghost">
+		{frameworks.map(({ id, label }) => (
+			<span data-for={id} class="flex items-center gap-2">
+				<FrameworkLogo id={id} />
+				<span class="max-md:sr-only">{label}</span>
+			</span>
+		))}
 	</SelectTrigger>
-	<SelectContent>
+	<SelectContent align="end">
 		<SelectList>
 			{frameworks.map(({ id, label }) => (
 				<SelectItem value={id} label={label} asChild>
@@ -38,3 +60,24 @@ import FrameworkLogo from "../logos/FrameworkLogo.astro";
 		</SelectList>
 	</SelectContent>
 </Select>
+
+<script>
+// What is marked with data-for is shown or hidden by the stylesheet, from the attribute on <html>.
+const select = document.querySelector<HTMLElement & { value: string | null }>(
+	"[data-framework-select]",
+);
+const root = document.documentElement;
+customElements.whenDefined("ui-select").then(() => {
+	if (select) select.value = root.dataset.framework ?? null;
+});
+select?.addEventListener("valuechange", (event) => {
+	const { value } = (event as CustomEvent<{ value: string }>).detail;
+	if (value === root.dataset.framework) return;
+	localStorage.setItem("framework", value);
+	if (select.dataset.guide) location.assign(`/docs/${value}`);
+	else {
+		root.dataset.framework = value;
+		document.dispatchEvent(new Event("frameworkchange"));
+	}
+});
+</script>

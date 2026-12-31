@@ -10,7 +10,9 @@ search: OTP Input for Verification Codes
 
 <Install item="otp-input" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import OtpInput from "@/components/ui/otp-input/OtpInput.astro";
@@ -34,6 +36,8 @@ import OtpInputSlot from "@/components/ui/otp-input/OtpInputSlot.astro";
   </OtpInputGroup>
 </OtpInput>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -106,6 +110,8 @@ Screen readers find one input with the whole code, and skip the slots. Phones of
   ["The paste shortcut", "Fills the slots from a copied code."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-otp-input` element. Call `preventDefault()` on `valuechange` to refuse it.
@@ -116,6 +122,8 @@ Listen on the `ui-otp-input` element. Call `preventDefault()` on `valuechange` t
 ]} />
 
 The element's `api` has `getValue`, `setValue`, `clear` and `focus`.
+
+</For>
 
 ## Dependencies
 

@@ -11,7 +11,7 @@ import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
 import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
 import Field from "@/components/ui/field/Field.astro";
 import FieldLabel from "@/components/ui/field/FieldLabel.astro";
-import Textarea from "@/components/ui/textarea/Textarea.astro";
+import Input from "@/components/ui/input/Input.astro";
 ---
 
 <div data-demo="drawer-not-dismissible" class="contents">
@@ -28,7 +28,7 @@ import Textarea from "@/components/ui/textarea/Textarea.astro";
 			</DrawerHeader>
 			<Field>
 				<FieldLabel>Post</FieldLabel>
-				<Textarea name="drawer-post" />
+				<Input name="drawer-post" />
 			</Field>
 			<DrawerFooter>
 				<DrawerClose variant="default">Publish</DrawerClose>

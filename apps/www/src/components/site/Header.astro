@@ -9,6 +9,7 @@ import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
 import { REPO } from "../../lib/site";
 import { SOON } from "../../lib/soon";
+import FrameworkSelect from "../docs/FrameworkSelect.astro";
 import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
@@ -94,6 +95,7 @@ const links: {
 			))}
 		</nav>
 		<div class="ms-auto flex items-center gap-2 sm:gap-4">
+			{path.startsWith("/docs") && <FrameworkSelect />}
 			<Search />
 			<div class="flex gap-2">
 				<Button href={REPO} variant="ghost" size="icon-sm" aria-label="GitHub">

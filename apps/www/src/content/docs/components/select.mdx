@@ -10,7 +10,9 @@ search: Select Dropdown and Multi Select
 
 <Install item="select" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Select from "@/components/ui/select/Select.astro";
@@ -34,6 +36,8 @@ import SelectValue from "@/components/ui/select/SelectValue.astro";
   </SelectContent>
 </Select>
 ```
+
+</For>
 
 ## Anatomy
 
@@ -59,7 +63,6 @@ Select                    holds the value and the open state
    │  │     └─ SelectItemIndicator
    │  ├─ SelectSeparator
    │  └─ SelectScrollDownArrow
-   ├─ SelectViewport      wraps the content when it presents as a sheet
    └─ SelectArrow         points at the trigger
 ```
 
@@ -174,6 +177,8 @@ The trigger is a combobox and the list is a listbox. Name the trigger with a `Fi
   ["Letters", "Jumps to the next item starting with them, even while closed."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-select` element. Call `preventDefault()` on a change event to refuse it.
@@ -186,6 +191,8 @@ Listen on the `ui-select` element. Call `preventDefault()` on a change event to 
   ["highlight", "value, index", "The highlight moves."],
   ["loadmore", "none", "The last item is reached."],
 ]} />
+
+</For>
 
 ## Dependencies
 

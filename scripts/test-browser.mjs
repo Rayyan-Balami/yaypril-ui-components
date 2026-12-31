@@ -154,11 +154,24 @@ test("theme toggle: a click goes to the next theme and remembers it", async () =
 test("code block: Show more is a disclosure", async () => {
   const { page, demos, done } = await open("code-block");
   const block = demos
-    .locator("yp-code-block")
+    .locator("yp-code-block:visible")
     .filter({ has: page.locator("yp-code-block-expand") })
     .first();
   await block.scrollIntoViewIfNeeded();
   await checkPattern(block.locator("yp-code-block-expand"), "disclosure");
+  await done();
+});
+
+test("code block: a button in the header wraps the lines", async () => {
+  const { demos, done } = await open("code-block");
+  const content = demos.locator("yp-code-block-content").first();
+  const hidden = () =>
+    content.evaluate((el) => el.scrollWidth - el.clientWidth);
+  const wrap = demos.getByRole("button", { name: "Wrap lines" });
+  assert.ok((await hidden()) > 0);
+  await wrap.click();
+  assert.equal(await wrap.getAttribute("aria-pressed"), "true");
+  assert.equal(await hidden(), 0);
   await done();
 });
 
@@ -838,7 +851,9 @@ test("sidebar: on a small screen it comes over the page, or pushes it aside", as
 test("lists: a row is as tall on a phone as on a computer", async () => {
   const heights = async (name, options) => {
     const { page, demos, done } = await open(name, options);
-    const triggers = demos.locator("[aria-haspopup]:visible");
+    const triggers = demos
+      .locator('[aria-haspopup], [role="combobox"]')
+      .filter({ visible: true });
     const rows = page
       .locator('[role="menuitem"], [role="option"]')
       .filter({ visible: true });
@@ -1440,30 +1455,42 @@ test("docs: the Manual tab loads the files when it is opened", async () => {
   await done();
 });
 
-test("docs: the chosen framework is shown and remembered", async () => {
+test("docs: the page follows the framework chosen in the header", async () => {
   const { page, done } = await open("button");
-  const install = page.locator("[data-install]");
-  const shown = install.locator("[data-for]:not([hidden])");
-  assert.equal(await shown.getAttribute("data-for"), "astro");
-  // The select sits beside the tabs, or above them on a phone: never on top.
-  for (const width of [1280, 390]) {
-    await page.setViewportSize({ width, height: 800 });
-    const list = await install.getByRole("tablist").first().boundingBox();
-    const select = await install.getByRole("combobox").boundingBox();
-    assert.ok(
-      select.x >= list.x + list.width || select.y + select.height <= list.y,
-      `the framework select covers the tabs at ${width}px`,
-    );
-    const block = await install.boundingBox();
-    assert.ok(
-      select.x + select.width <= block.x + block.width + 1,
-      `the framework select sticks out at ${width}px`,
-    );
-  }
-  await install.getByRole("combobox", { name: "Framework" }).click();
-  await page.getByRole("option", { name: "Vue" }).click();
-  assert.equal(await shown.getAttribute("data-for"), "vue");
-  const text = await shown.textContent();
+  const install = page.locator("[data-install] > :visible");
+  const demo = page.locator("[data-demo-tabs]").first();
+  const usage = page.getByRole("heading", { name: "Usage" });
+  const choose = async (name) => {
+    await page
+      .getByRole("banner")
+      .getByRole("combobox", { name: "Framework" })
+      .click();
+    await page.getByRole("option", { name }).click();
+  };
+  assert.equal(await install.getAttribute("data-for"), "astro");
+
+  // React has files, code and props of its own.
+  await demo.getByRole("tab", { name: "Code" }).click();
+  await demo.getByText("Button.astro").waitFor();
+  await choose("React");
+  assert.equal(await install.getAttribute("data-for"), "react");
+  await demo.getByText("export function").waitFor();
+  assert.equal(await demo.getByText("Button.astro").isVisible(), false);
+  await install.getByRole("tab", { name: "Manual" }).click();
+  await install.getByText("components/ui/button.tsx").waitFor();
+  assert.equal(await usage.count(), 1);
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  assert.equal(await toc.getByRole("link", { name: "Usage" }).count(), 1);
+  assert.equal(await toc.getByRole("link", { name: "Events" }).count(), 0);
+
+  // The others have a prompt, and an example without code goes back to its preview.
+  await choose("Vue");
+  assert.equal(await install.getAttribute("data-for"), "vue");
+  assert.equal(await install.getByRole("tab").count(), 0);
+  assert.equal(await demo.getByRole("tab").count(), 0);
+  await demo.getByRole("button", { name: "Save changes" }).waitFor();
+  assert.equal(await usage.count(), 0);
+  const text = await install.textContent();
   assert.match(text, /@ui-sdk\/vue/);
   // The docs it links to are pages this build has.
   const links = text.match(new RegExp(`${SITE_URL}[^\\s)]+`, "g"));
@@ -1471,16 +1498,86 @@ test("docs: the chosen framework is shown and remembered", async () => {
   for (const link of links)
     assert.ok(existsSync(join(SITE, new URL(link).pathname)), link);
   // Its panel was hidden when the page loaded: Show more must still find what is cut off.
-  const box = shown.locator("yp-code-block-content").first();
+  const box = install.locator("yp-code-block-content").first();
   const cut = await box.evaluate((el) => el.clientHeight);
-  await shown.getByRole("button", { name: "Show more" }).click();
+  await install.getByRole("button", { name: "Show more" }).click();
   await page.waitForFunction(
     ([el, was]) => el.clientHeight > was,
     [await box.elementHandle(), cut],
   );
+
+  // It is remembered, and the guide of a framework chooses that one.
   await page.goto(`${ORIGIN}/docs/components/lightbox`);
-  assert.equal(await shown.getAttribute("data-for"), "vue");
-  await install.getByText("Vue", { exact: true }).first().waitFor();
+  assert.equal(await install.getAttribute("data-for"), "vue");
+  await page.goto(`${ORIGIN}/docs/react`);
+  await choose("Svelte");
+  await page.waitForURL("**/docs/svelte");
+  await page.goto(`${ORIGIN}/docs/components/lightbox`);
+  assert.equal(await install.getAttribute("data-for"), "svelte");
+  await done();
+});
+
+test("button: an icon alone is in the middle", async () => {
+  const { page, done } = await open("button");
+  const off = await page
+    .getByRole("button", { name: "Add", exact: true })
+    .evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const outer = button.getBoundingClientRect();
+        const inner = button.querySelector("svg").getBoundingClientRect();
+        return Math.abs(
+          outer.left + outer.width / 2 - inner.left - inner.width / 2,
+        );
+      }),
+    );
+  assert.ok(off.length && off.every((each) => each < 1), off.join());
+  await done();
+});
+
+test("date-picker: it is as wide as its field, also beside a clear button", async () => {
+  const { page, done } = await open("date-picker");
+  const wrong = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-demo-tabs] ui-date-picker")]
+      .filter((el) => el.checkVisibility())
+      .flatMap((el) => {
+        const box = el.getBoundingClientRect();
+        const field = el.closest("ui-field")?.getBoundingClientRect();
+        const buttons = [
+          ...el.querySelectorAll(
+            "ui-date-picker-trigger > button, ui-date-picker-clear > button",
+          ),
+        ].filter((button) => button.checkVisibility());
+        const end = Math.max(
+          ...buttons.map((button) => button.getBoundingClientRect().right),
+        );
+        const fits =
+          end <= box.right + 1 &&
+          (!field || Math.abs(field.width - box.width) < 1);
+        return fits ? [] : [el.textContent?.trim().slice(0, 40)];
+      }),
+  );
+  assert.deepEqual(wrong, []);
+  await done();
+});
+
+test("date-picker: a date can be typed, and far years come from a list", async () => {
+  const { page, demos, done } = await open("date-picker");
+  const popup = page.locator("ui-date-picker-content[data-open]");
+  const value = (picker) => picker.evaluate((el) => el.value);
+  const input = demos.locator("ui-date-picker-input input");
+  await input.fill("7/4/2027");
+  await input.press("Enter");
+  const typed = demos
+    .locator("ui-date-picker")
+    .filter({ has: page.locator("ui-date-picker-input") });
+  assert.equal(await value(typed), "2027-07-04");
+  await input.press("Alt+ArrowDown");
+  assert.equal(await popup.locator("[data-selected]").innerText(), "4");
+  await page.keyboard.press("Escape");
+
+  await demos.getByRole("button", { name: /^Date of birth/ }).click();
+  await popup.getByLabel("Year").selectOption("1980");
+  await popup.getByRole("grid", { name: "June 1980" }).waitFor();
   await done();
 });
 

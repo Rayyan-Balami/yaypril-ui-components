@@ -4,5 +4,5 @@ export type EmptyMediaVariant = "default" | "icon";
 /** The media above an empty state's title. */
 export const emptyMediaClass: Record<EmptyMediaVariant, string> = {
   default: "",
-  icon: "size-10 rounded-md bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6",
+  icon: "size-10 rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6",
 };

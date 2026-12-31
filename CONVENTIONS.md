@@ -2,7 +2,7 @@
 
 Every component in `packages/components/src/components/ui` follows these rules, so that each one reads, installs and behaves like the others. When a component needs an exception, its code says why in a comment.
 
-`pnpm check` enforces every rule a script can test (`scripts/check-conventions.mjs`): file names, UI-SDK imports, the name of each custom primitive, prop docs, `{...rest}` order, `-trigger` button parts, icon use, `variants.ts` exports, import paths, doc comments on exports, and `<style>` scoping. The rest is for review.
+`pnpm check` enforces every rule a script can test (`scripts/check-conventions.mjs`): file names, UI-SDK imports, the name of each custom primitive, prop docs, `{...rest}` order, `-trigger` button parts, icon use, `variants.ts` exports, styling written twice, import paths, doc comments on exports, and `<style>` scoping. The rest is for review.
 
 ## One way only
 
@@ -15,7 +15,7 @@ The kit is still changing fast and each user owns their copy, so nothing is kept
 3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, QrCode, Barcode, Message, Sidebar, EmojiPicker, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
 4. Style the native control or the UI-SDK part. Put classes on the inner `button` or `input` when the part wraps one.
 5. Compose the exact parts in the UI-SDK docs. Field is `Field`, `FieldLabel`, the control, `FieldDescription` and `FieldError`. Related fields go in `FieldSet`, `FieldLegend`, and `FieldGroup`. Checkbox, Switch and Radio are the control only; wrap them in a label at the call site. Group labels are their own parts: `SelectGroupLabel`, `ComboboxGroupLabel`, `MenuGroupLabel`.
-6. Put each UI-SDK part at the call site: `DialogBackdrop` beside `DialogContent`, `SelectValue` inside `SelectTrigger`, `SelectList` inside `SelectContent`, `AccordionHeader` around `AccordionTrigger`, `TabsTab` and `TabsPanel`, `TooltipTrigger` and `TooltipContent`. `DatePickerContent` holds the calendar markup the date-picker docs write out. A trigger wraps a native `button` or link, including `TooltipTrigger`. `Toaster` keeps the region template baked in.
+6. Put each UI-SDK part at the call site: `DialogBackdrop` beside `DialogContent`, `SelectValue` inside `SelectTrigger`, `SelectList` inside `SelectContent`, `AccordionHeader` around `AccordionTrigger`, `TabsTab` and `TabsPanel`, `TooltipTrigger` and `TooltipContent`. `DatePickerContent` holds a `CalendarBody`, so Calendar and DatePicker are one calendar. A trigger wraps a native `button` or link, including `TooltipTrigger`. `Toaster` keeps the region template baked in.
 7. There are no Astro islands. Behaviour comes from custom elements.
 
 ## Files
@@ -117,12 +117,13 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - Import `@ui-sdk/core/layer.css` before Tailwind, and `@ui-sdk/core/web.css` in `layer(components)` after it. Start from the SDK look and animations; add CSS only for what they do not cover. `theme.css` maps the `--ui-*` variables to the kit tokens.
 - Tailwind classes in the markup. A `<style>` block only when the CSS needs maths that would be unreadable as classes. Scope it with `:where([data-slot="<name>"])` so it adds no specificity.
 - Every icon is `<Icon name="…">` from `@/components/ui/icon/Icon.astro`. No inline `<svg>`, no shapes drawn with CSS, no text symbols (✓, ×). `QrCode` and `Barcode` are the exception: their `<svg>` draws a value, not an icon. A new icon is added to `icon/registry.ts` (Remix Icon: `-line` style, `-fill` for the carets, or where it has none that fits, a component in `icon/svg` built on `Svg`) under a name of our own, and used by that name. `icon/index.tsx` gives React the same drawing from `@remixicon/react` under the same name. Swapping the drawing behind a name never touches a component. Size and colour come from classes. What holds an icon sizes it with `[&_svg:not([class*='size-'])]:size-4`, as shadcn does, so an icon with a size of its own keeps it. Alone it is 1rem.
-- Popups, dialogs and their backdrops take their surface from `web.css`. A container is one step rounder than what it holds: `rounded-lg` for one that holds buttons and fields (Card, Dialog, Drawer, Popover, Toast), `rounded-md` for buttons, fields and lists of rows (Menu, Select), and `rounded-sm` for the rows. Rounded corners are squircles; add `corner-round` to opt one element out.
+- Popups, dialogs and their backdrops take their surface from `web.css`. Corners are those of shadcn/ui as its docs show it (the Nova style), class for class: `rounded-lg` for buttons, fields and popups (the `xs` size is a step less, as theirs of that height is), `rounded-md` for the rows in a list, `rounded-xl` for Card, Dialog and Drawer, and `rounded-4xl` for a Badge. Two things differ: `--radius` is `0.8rem`, a little more than theirs, and every box on the page is `rounded-xl` like Card (Alert, CodeBlock, BrowserFrame, QrCode, Barcode). Corners are plain round ones: smoother corners are a snippet in `installation.mdx`, for users who want them.
 - Motion is Tailwind's: `transition-*` alone is 150ms, and only what needs longer says so (`duration-300`). It honours `prefers-reduced-motion` in CSS.
 - Text is `text-sm`, and the theme gives UI-SDK the same size through `--ui-font-size`. Sizes, icon sizes and spacing we choose ourselves are those of shadcn/ui, whose UI SDK version (`registry/bases/ui-sdk` in its repository) is the one to compare with; spacing that comes from UI-SDK stays. Use the scale, not a size in pixels.
 - A field has 16px text on a touch screen (`pointer-coarse:text-base`), or an iPhone zooms in on it.
-- The theme has every token of shadcn/ui under the same name, and few of its own. What one component needs is a variable of that component with a default: `var(--heatmap,var(--foreground))`.
-- `variants.ts` holds styling only:
+- `bg-muted` is for quiet surfaces: a code block, the bar of tabs, a key. What answers the pointer or shows a state is `bg-accent`, and a track or placeholder is `bg-secondary`, as both must be seen on any surface.
+- The theme has every token of shadcn/ui under the same name, and few of its own, which come last under a comment. What one component needs is a variable of that component with a default: `var(--heatmap,var(--foreground))`.
+- `variants.ts` holds styling only. Styling that the Astro and the React version both use is written there once, so the two cannot drift apart:
   - `<name>Variants(options)`: builds classes from options.
   - `<name>Class`: a fixed class string, or a map of them keyed by size or variant.
   - Types: `<Name>Size`, `<Name>Variant`, `<Name>Align`, `<Name>Orientation`.
@@ -138,8 +139,8 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - A part with no behaviour is a plain element typed `ComponentProps<"div">`, with the same `data-slot` as in Astro and no primitive.
 - `{...props}` goes last on a plain element and first on a component, as `{...rest}` does in Astro.
 - Icons are `<Icon name="…">` from `@/components/ui/icon`.
-- A file starts with `"use client"` only when it needs it: it uses a hook, or it passes a function to a part of the SDK, as Calendar does. A server page cannot do either.
-- Every part of the Astro version is in `index.tsx`, under the same name. One that React has no use for is listed in `NOT_IN_REACT` in `scripts/check-conventions.mjs`.
+- A file starts with `"use client"` only when it needs it: it uses a hook, it passes a function to a part of the SDK, as Calendar does, or it gives a part another component of the kit to `render`, as DrawerTrigger does with Button. A server page cannot do the first two, and in the third what is in the part would be lost.
+- Every part of the Astro version is in `index.tsx`, under the same name.
 - Everything is where a shadcn/ui project has it: `components/ui/<name>.tsx`, `lib/utils.ts` and `hooks/<name>.ts`.
 - What is not as in shadcn/ui is there because UI SDK does it so or because it is better, stays small, and is written in `apps/www/src/content/docs/shadcn-ui.mdx`. The part `yaypril init` adds to `AGENTS.md` links to that page and repeats only what matters in every file.
 - A user gets files that belong to their framework only. A React file does not mention Astro, `yp-*` or `@ui-sdk/web`, an Astro file has no React in it, and neither names a file the user does not get. What only the docs site draws, such as the logos of frameworks, lives in `apps/www`.
@@ -157,5 +158,6 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
 - A page follows the order of `button.mdx`. A section with nothing to say is left out.
 - A demo named `Mobile<…>` is shown in a frame as narrow as a phone.
-- A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute.
+- A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute. The demo of a component that is ready for React has a React version beside it, `<Name>.tsx`, whose code the docs show. `pnpm check` asks for it as soon as everything the demo uses is ready.
+- The header holds the framework. What only some frameworks see is wrapped in `<For framework="react">` or `<For not="react">`, and `<ClassName />` writes `class` or `className`. Every component page has a `## Usage` for Astro, and one for React when it is ready.
 - The browser tests run against these pages, so a first demo that a test names keeps what the test reads.

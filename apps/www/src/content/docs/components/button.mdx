@@ -10,7 +10,9 @@ search: Button with Loading State
 
 <Install item="button" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Button from "@/components/ui/button/Button.astro";
@@ -20,7 +22,25 @@ import Button from "@/components/ui/button/Button.astro";
 <Button variant="outline" size="sm">Save</Button>
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+```tsx
+<Button variant="outline" size="sm">Save</Button>
+```
+
+</For>
+
 ## Anatomy
+
+<For not="react">
 
 Button is one part. It renders a native `button`, or a link when you pass `href`, inside a `ui-button` element that adds the behaviour.
 
@@ -31,6 +51,19 @@ Button
       ├─ your content       hidden while pending
       └─ spinner            shown while pending
 ```
+
+</For>
+<For framework="react">
+
+Button is one part. It renders a native `button`, or the element you pass to `render`.
+
+```txt
+Button            your classes and attributes land here
+├─ your content   hidden while pending
+└─ spinner        shown while pending
+```
+
+</For>
 
 ## Examples
 
@@ -50,7 +83,16 @@ The icon sizes are square. Give a button that holds only an icon an `aria-label`
 
 ### Pending
 
+<For not="react">
+
 Hand a promise to `event.detail.waitUntil()` in an `action` listener. The button shows a spinner, keeps focus, and ignores further presses until the promise settles.
+
+</For>
+<For framework="react">
+
+Return a promise from `onClick`. The button shows a spinner, keeps focus, and ignores further presses until the promise settles.
+
+</For>
 
 <Demo name="button/Pending" />
 
@@ -62,7 +104,16 @@ A disabled button normally leaves the tab order. Set `focusableWhenDisabled` whe
 
 ### Link
 
+<For not="react">
+
 With `href` it renders a real link that looks like a button.
+
+</For>
+<For framework="react">
+
+Pass a link to `render`, and it looks like a button.
+
+</For>
 
 <Demo name="button/Link" />
 
@@ -70,11 +121,20 @@ With `href` it renders a real link that looks like a button.
 
 <PropsTable component="button" />
 
+<For not="react">
+
 `buttonVariants({ variant, size, class })` from `@/components/ui/button/variants` returns the same classes, to style another element like a button.
+
+</For>
+<For framework="react">
+
+`buttonVariants({ variant, size, className })` from the same file returns the same classes, to style another element like a button.
+
+</For>
 
 ## Styling
 
-Pass `class` to add or override classes. These attributes reflect the button's state:
+Pass <ClassName /> to add or override classes. These attributes reflect the button's state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-pending", "the button or link", "While the action's promise is running."],
@@ -92,11 +152,15 @@ Pass `class` to add or override classes. These attributes reflect the button's s
 
 While an action is pending, screen readers hear "Loading" after one second. Change the message with `pendingAnnouncement`, or pass an empty string to stay silent.
 
+<For framework="astro">
+
 ## Events
 
 <Table head={["Event", "Detail", "When"]} rows={[
   ["action", "waitUntil(promise)", "The button is pressed. Listen on the button or its ui-button."],
 ]} />
+
+</For>
 
 ## Dependencies
 

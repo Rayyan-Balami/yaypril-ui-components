@@ -17,11 +17,11 @@ const { class: className, followHover, asChild, ...rest } = Astro.props;
 <ui-tabs-indicator
 	data-slot={asChild ? undefined : "tabs-indicator"}
 	class={cn(
-		"absolute top-(--active-tab-top) left-(--active-tab-left) -z-10 h-(--active-tab-height) w-(--active-tab-width) rounded-sm bg-card",
+		"absolute top-(--active-tab-top) left-(--active-tab-left) -z-10 h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-card dark:group-data-[variant=default]/tabs-list:bg-secondary-strong",
 		"shadow-[0_0_0_1px_var(--border)]",
 		"not-data-visible:opacity-0",
 		// A border sits inside the box: a shadow ring would be cut off where the list has no padding.
-		"group-data-[variant=ghost]/tabs-list:border group-data-[variant=ghost]/tabs-list:border-border group-data-[variant=ghost]/tabs-list:bg-muted group-data-[variant=ghost]/tabs-list:shadow-none",
+		"group-data-[variant=ghost]/tabs-list:rounded-lg group-data-[variant=ghost]/tabs-list:border group-data-[variant=ghost]/tabs-list:border-border group-data-[variant=ghost]/tabs-list:bg-accent group-data-[variant=ghost]/tabs-list:shadow-none",
 		"group-data-[variant=line]/tabs-list:top-[calc(var(--active-tab-top)+var(--active-tab-height)-2px)] group-data-[variant=line]/tabs-list:h-0.5 group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:bg-foreground group-data-[variant=line]/tabs-list:shadow-none",
 		// In a column the line is beside the tab, on the side of the panel.
 		"[[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:top-(--active-tab-top) [[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:left-[calc(var(--active-tab-left)+var(--active-tab-width)-2px)] [[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:h-(--active-tab-height) [[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:w-0.5 rtl:[[data-slot=tabs][data-orientation=vertical]>[data-slot=tabs-list]_&]:group-data-[variant=line]/tabs-list:left-(--active-tab-left)",

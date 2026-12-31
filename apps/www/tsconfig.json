@@ -13,6 +13,8 @@
     }
   ],
   "compilerOptions": {
+    // The examples for React.
+    "jsx": "react-jsx",
     "paths": {
       "@/*": ["../../packages/components/src/*"],
       // Their entry file expects a type error that .astro support has fixed, so it is skipped.

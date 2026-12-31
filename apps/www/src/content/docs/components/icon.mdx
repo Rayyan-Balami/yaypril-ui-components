@@ -10,7 +10,9 @@ search: SVG Icon
 
 <Install item="icon" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Icon from "@/components/ui/icon/Icon.astro";
@@ -21,9 +23,35 @@ import Icon from "@/components/ui/icon/Icon.astro";
 <Icon name="lock" aria-label="Private" />
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Icon } from "@/components/ui/icon";
+```
+
+```tsx
+<Icon name="search" />
+<Icon name="lock" aria-label="Private" />
+```
+
+</For>
+
 ## Anatomy
 
+<For not="react">
+
 Icon is one part: an inline `svg`. The names live in `registry.ts` next to it.
+
+</For>
+<For framework="react">
+
+Icon is one part: an inline `svg`. The names are the `icons` list in `components/ui/icon.tsx`.
+
+</For>
 
 ```txt
 Icon
@@ -36,7 +64,16 @@ Icon
 
 <Demo name="icon/All" />
 
+<For not="react">
+
 To add one, import its SVG in `registry.ts` and give it a plain name in `icons`. For an SVG of your own, of any size, add a component to `svg/` that draws it inside `Svg`, so it takes the same props as every other icon.
+
+</For>
+<For framework="react">
+
+To add one, import it in `components/ui/icon.tsx` and give it a plain name in `icons`. It can come from Remix Icon or be a component of your own that draws an `svg`.
+
+</For>
 
 ### Sizes and colours
 
@@ -62,7 +99,7 @@ Name the button, not the icon. `data-icon` marks which side of the text the icon
 
 ## Styling
 
-Pass `class` to set the size and colour.
+Pass <ClassName /> to set the size and colour.
 
 ## Keyboard and accessibility
 

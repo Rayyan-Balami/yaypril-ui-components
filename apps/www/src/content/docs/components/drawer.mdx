@@ -10,7 +10,9 @@ search: Drawer (Bottom Sheet, Side Panel)
 
 <Install item="drawer" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Drawer from "@/components/ui/drawer/Drawer.astro";
@@ -42,6 +44,46 @@ import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
 </Drawer>
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerGrip,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger>Filters</DrawerTrigger>
+  <DrawerBackdrop />
+  <DrawerContent>
+    <DrawerGrip />
+    <DrawerHeader>
+      <DrawerTitle>Filters</DrawerTitle>
+      <DrawerDescription>Narrow down the results.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose>Done</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -50,15 +92,14 @@ Drawer                    holds the open state and the snap point
 │  └─ DrawerShortcut      shows the trigger's keys
 ├─ DrawerOutlet           optional, follows the drawer as it opens
 ├─ DrawerBackdrop         dims the page
-└─ DrawerViewport         optional, the layer the panel sits in
-   └─ DrawerContent       the panel
-      ├─ DrawerHandle     a button that moves it between snap points
-      ├─ DrawerGrip       a bar to show it drags, when it has no snap points
-      ├─ DrawerHeader     groups the title and description
-      │  ├─ DrawerTitle
-      │  └─ DrawerDescription
-      ├─ DrawerFooter     holds the buttons
-      └─ DrawerClose      closes it
+└─ DrawerContent          the panel
+   ├─ DrawerHandle        a button that moves it between snap points
+   ├─ DrawerGrip          a bar to show it drags, when it has no snap points
+   ├─ DrawerHeader        groups the title and description
+   │  ├─ DrawerTitle
+   │  └─ DrawerDescription
+   ├─ DrawerFooter        holds the buttons
+   └─ DrawerClose         closes it
 ```
 
 For a question in the middle of the screen, use [Dialog](/docs/components/dialog). To make that a sheet only on phones, give it `presentation="auto"`. For a panel that is part of the page, use [Sidebar](/docs/components/sidebar).
@@ -103,19 +144,46 @@ A drawer opened inside another stacks on top of it, and the one beneath steps ba
 
 ### Saving before it closes
 
+<For not="react">
+
 `action` on `DrawerClose` keeps the drawer open until the promise you give `waitUntil` is done, with a spinner in the button. `keepMounted` keeps what was typed.
+
+</For>
+<For framework="react">
+
+Return a promise from `action` on `DrawerClose`. The drawer stays open until it is done, with a spinner in the button. `keepMounted` keeps what was typed.
+
+</For>
 
 <Demo name="drawer/Action" />
 
 ### Action sheet
 
+<For not="react">
+
 `api.open()` resolves when the drawer closes, with the `value` of the button that closed it.
+
+</For>
+<For framework="react">
+
+`onOpenChange` gets `returnValue`, the `value` of the button that closed the drawer.
+
+</For>
 
 <Demo name="drawer/ActionSheet" />
 
 ### Not dismissible
 
+<For not="react">
+
 With `dismissible={false}`, only the buttons close it. Listen for `dismissattempt` to answer a refused try.
+
+</For>
+<For framework="react">
+
+With `dismissible={false}`, only the buttons close it. Use `onDismissAttempt` to answer a refused try.
+
+</For>
 
 <Demo name="drawer/NotDismissible" />
 
@@ -131,13 +199,13 @@ With `dismissible={false}`, only the buttons close it. Listen for `dismissattemp
 
 ## Styling
 
-Pass `class` to any part. Leave the panel's `translate` and the backdrop's opacity alone: the drawer moves them. These attributes reflect state:
+Pass <ClassName /> to any part. Leave the panel's `translate` and the backdrop's opacity alone: the drawer moves them. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
-  ["data-open", "trigger, backdrop, viewport, content, outlet", "While the drawer is open."],
-  ["data-closed", "trigger, backdrop, viewport, content, outlet", "While it is closed, including while it animates out."],
+  ["data-open", "trigger, backdrop, content, outlet", "While the drawer is open."],
+  ["data-closed", "trigger, backdrop, content, outlet", "While it is closed, including while it animates out."],
   ["data-variant", "content", "Always: default or floating."],
-  ["data-side", "viewport, content", "Always: top, right, bottom or left."],
+  ["data-side", "content", "Always: top, right, bottom or left."],
   ["data-snap-point", "content, handle", "The snap point it rests on, as you wrote it."],
   ["data-expanded", "content, handle", "While it rests at its largest snap point."],
   ["data-interactive", "backdrop, content", "While the page behind is usable."],
@@ -169,6 +237,8 @@ The content is named by `DrawerTitle` and described by `DrawerDescription`, so g
   ["The trigger's shortcut", "Opens the drawer."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-drawer` element. Call `preventDefault()` on `openchange` or `snappointchange` to refuse it.
@@ -182,6 +252,8 @@ Listen on the `ui-drawer` element. Call `preventDefault()` on `openchange` or `s
 ]} />
 
 The element's `api` has `open`, `close`, `toggle`, `isOpen`, `getSnapPoint` and `setSnapPoint`.
+
+</For>
 
 ## Dependencies
 

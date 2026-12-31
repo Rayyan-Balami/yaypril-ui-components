@@ -12,14 +12,15 @@ import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import { astro, frameworks, prompt } from "../../lib/frameworks";
+import { hasFiles } from "../../lib/registry";
 import { CLI } from "../../lib/site";
 import ExampleCard from "../examples/ExampleCard.astro";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
 /** What each look takes out of the theme and puts in. The example is styled by the lines it shows. */
 const looks = [
-	{ name: "Rounder", out: ["--radius: 1rem;"], in: ["--radius: 2rem;"] },
-	{ name: "Sharper", out: ["--radius: 1rem;"], in: ["--radius: 0rem;"] },
+	{ name: "Rounder", out: ["--radius: 0.8rem;"], in: ["--radius: 1.25rem;"] },
+	{ name: "Sharper", out: ["--radius: 0.8rem;"], in: ["--radius: 0rem;"] },
 	{
 		name: "Bluer",
 		out: [],
@@ -28,11 +29,11 @@ const looks = [
 ];
 
 const ways = frameworks.map((framework) => {
-	const isAstro = framework.id === astro.id;
+	const command = hasFiles("button", framework.id);
 	return {
 		...framework,
-		isAstro,
-		text: isAstro
+		command,
+		text: command
 			? `npx ${CLI} init\nnpx ${CLI} add button`
 			: prompt("button", framework),
 	};
@@ -98,14 +99,14 @@ const keys = [
 
 		<ExampleCard
 			title="Bring your framework"
-			description="A command for Astro, a prompt for the rest."
+			description="A command for Astro and React, a prompt for the rest."
 		>
 			<Tabs defaultValue={astro.id} class="w-full">
 				<TabsList aria-label="Framework">
-					{ways.map(({ id, label, isAstro }) => (
+					{ways.map(({ id, label }) => (
 						<TabsTab
 							value={id}
-							defaultSelected={isAstro}
+							defaultSelected={id === astro.id}
 							aria-label={label}
 							title={label}
 						>
@@ -114,11 +115,11 @@ const keys = [
 					))}
 					<TabsIndicator />
 				</TabsList>
-				{ways.map(({ id, label, isAstro, text }) => (
-					<TabsPanel value={id} defaultSelected={isAstro}>
+				{ways.map(({ id, label, command, text }) => (
+					<TabsPanel value={id} defaultSelected={id === astro.id}>
 						<CodeBlock>
 							<CodeBlockContent
-								lang={isAstro ? "bash" : "md"}
+								lang={command ? "bash" : "md"}
 								code={text}
 								wrap
 								class="h-32"
@@ -129,7 +130,7 @@ const keys = [
 							<CopyButton value={text} variant="outline" size="sm">
 								<Icon name="copy" class="in-data-copied:hidden" />
 								<Icon name="check" class="hidden in-data-copied:block" />
-								{isAstro ? "Copy commands" : "Copy prompt"}
+								{command ? "Copy commands" : "Copy prompt"}
 							</CopyButton>
 						</div>
 					</TabsPanel>

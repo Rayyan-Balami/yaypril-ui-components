@@ -1,34 +1,30 @@
 ---
-import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
-import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
-import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
-import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
-import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
-import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import { demo, PHONE_DEMOS } from "../../lib/demos";
+import CodeSnippet from "./CodeSnippet.astro";
 
 type Props = {
 	/** Which file in src/demos to show, such as "button/Variants". */
 	name: string;
 };
 const { name } = Astro.props;
-const { Example, source } = await demo(name);
+const { Example, source, react } = await demo(name);
 ---
 
-<Tabs defaultValue="preview" class="w-full">
-	<TabsList aria-label="Example">
+<Tabs defaultValue="preview" class="w-full" data-demo-tabs>
+	{/* Without code to show there is nothing to choose. */}
+	<TabsList aria-label="Example" data-for={react ? "astro react" : "astro"}>
 		<TabsTab value="preview" defaultSelected>Preview</TabsTab>
 		<TabsTab value="code">Code</TabsTab>
 		<TabsIndicator />
 	</TabsList>
 	<TabsPanel value="preview" defaultSelected>
 		<div
-			class="flex min-h-56 flex-wrap content-center items-center justify-center gap-3 rounded-lg border bg-card p-8"
+			class="flex min-h-56 flex-wrap content-center items-center justify-center gap-3 rounded-xl border bg-background p-4 sm:p-8"
 			data-pagefind-ignore
 		>
 			{PHONE_DEMOS.includes(name) ? (
@@ -36,7 +32,7 @@ const { Example, source } = await demo(name);
 					src={`/docs/files/frame/${name}/`}
 					title={`${name.replace("/", ", ").replace(/([a-z])([A-Z])/g, "$1 $2")}, on a phone`}
 					loading="lazy"
-					class="h-128 w-80 max-w-full rounded-lg border"
+					class="h-128 w-80 max-w-full rounded-xl border"
 				></iframe>
 			) : (
 				<Example />
@@ -44,12 +40,42 @@ const { Example, source } = await demo(name);
 		</div>
 	</TabsPanel>
 	<TabsPanel value="code">
-		<CodeBlock>
-			<CodeBlockContent code={source} lineNumbers collapsible />
-			<CodeBlockActions>
-				<CodeBlockCopyButton value={source} />
-			</CodeBlockActions>
-			<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
-		</CodeBlock>
+		<div data-for="astro">
+			<CodeSnippet code={source} lang="astro" long />
+		</div>
+		{react && (
+			<div data-for="react">
+				{react.source ? (
+					<CodeSnippet code={react.source} lang="tsx" long />
+				) : (
+					<p class="text-sm text-muted-foreground">
+						No React code yet. This example also uses{" "}
+						{react.missing?.map((other, i) => (
+							<>
+								{i > 0 && ", "}
+								<a
+									class="underline underline-offset-4"
+									href={`/docs/components/${other}`}
+								>
+									{other}
+								</a>
+							</>
+						))}
+						, which has no React version yet.
+					</p>
+				)}
+			</div>
+		)}
 	</TabsPanel>
 </Tabs>
+
+<script>
+// A framework without code has no tabs to go back with, so it gets the preview.
+document.addEventListener("frameworkchange", () => {
+	for (const tabs of document.querySelectorAll("[data-demo-tabs]")) {
+		const list = tabs.querySelector<HTMLElement>("[role=tablist]");
+		if (list?.checkVisibility()) continue;
+		tabs.querySelector<HTMLElement>("[role=tab]")?.click();
+	}
+});
+</script>

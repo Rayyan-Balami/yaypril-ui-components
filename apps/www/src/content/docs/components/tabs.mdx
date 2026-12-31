@@ -10,7 +10,9 @@ search: Tabs
 
 <Install item="tabs" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Tabs from "@/components/ui/tabs/Tabs.astro";
@@ -33,6 +35,8 @@ import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 ```
 
 Set `defaultSelected` on the tab and the panel named in `defaultValue`, so they show before the script runs.
+
+</For>
 
 ## Anatomy
 
@@ -128,6 +132,8 @@ The list is a tablist and each panel is named by its tab. Name the list with `ar
   ["Enter or Space", "Selects the focused tab with manual activation."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-tabs` element. The event does not bubble. Call `preventDefault()` to keep the current tab. To select a tab from a script, call `api.select(value)` on the same element.
@@ -135,6 +141,8 @@ Listen on the `ui-tabs` element. The event does not bubble. Call `preventDefault
 <Table head={["Event", "Detail", "When"]} rows={[
   ["valuechange", "value, reason", "The selected tab is about to change."],
 ]} />
+
+</For>
 
 ## Dependencies
 

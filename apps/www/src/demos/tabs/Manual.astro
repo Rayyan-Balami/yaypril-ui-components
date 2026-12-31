@@ -6,12 +6,7 @@ import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 ---
 
-<Tabs
-	defaultValue="summary"
-	activation="manual"
-	loop={false}
-	class="w-full max-w-sm"
->
+<Tabs defaultValue="summary" activation="manual" loop={false} class="w-fit">
 	<TabsList aria-label="Report">
 		<TabsTab value="summary" defaultSelected>Summary</TabsTab>
 		<TabsTab value="traffic">Traffic</TabsTab>

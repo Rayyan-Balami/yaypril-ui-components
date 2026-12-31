@@ -1,6 +1,6 @@
 /** The frameworks a component can be added to, and what an agent is told for each. */
-import { chain, item, needs, sdk } from "./registry";
-import { CLI, NAME, RAW_REGISTRY, REPO, SITE_URL } from "./site";
+import { chain, hasFiles, item, type Kit, needs, sdk } from "./registry";
+import { CLI, NAME, RAW, REPO, SITE_URL } from "./site";
 
 export type FrameworkId =
   "angular" | "astro" | "react" | "solid" | "svelte" | "vue";
@@ -9,13 +9,14 @@ export type FrameworkId =
 export type Framework = { id: FrameworkId; label: string; helpers?: string };
 
 export const astro: Framework = { id: "astro", label: "Astro" };
-/** The ones an agent rebuilds a component for. */
+/** It has files for the components that are ready, and a prompt for the others. */
+export const react: Framework = {
+  id: "react",
+  label: "React",
+  helpers: "Base UI, Radix, React Aria, Ark UI or Headless UI",
+};
+/** The ones an agent rebuilds every component for. */
 export const ported: Framework[] = [
-  {
-    id: "react",
-    label: "React",
-    helpers: "Base UI, Radix, React Aria, Ark UI or Headless UI",
-  },
   { id: "vue", label: "Vue", helpers: "Reka UI, Ark UI or Headless UI" },
   {
     id: "angular",
@@ -25,13 +26,24 @@ export const ported: Framework[] = [
   { id: "svelte", label: "Svelte", helpers: "Bits UI, Melt UI or Ark UI" },
   { id: "solid", label: "Solid", helpers: "Kobalte, Corvu or Ark UI" },
 ];
-export const frameworks = [astro, ...ported];
+export const frameworks = [astro, react, ...ported];
 
-/** Their names in a sentence: "React, Vue and Svelte". */
-export const portedNames = (
-  type: "conjunction" | "disjunction",
-  which = ported,
-) => new Intl.ListFormat("en-GB", { type }).format(which.map((f) => f.label));
+/** The ids `data-for` lists, for what only some frameworks see: one of them, or all but one. */
+export const idsFor = ({
+  framework,
+  not,
+}: {
+  framework?: FrameworkId;
+  not?: FrameworkId;
+}) =>
+  frameworks
+    .map(({ id }) => id)
+    .filter((id) => (framework ? id === framework : id !== not))
+    .join(" ");
+
+/** Their names in a sentence: "Vue, Angular and Svelte". */
+export const portedNames = (type: "conjunction" | "disjunction") =>
+  new Intl.ListFormat("en-GB", { type }).format(ported.map((f) => f.label));
 
 /** A framework by its id. */
 export function frameworkOf(id: string): Framework {
@@ -44,15 +56,17 @@ export function frameworkOf(id: string): Framework {
 export const guideHref = ({ id }: Framework) => `/docs/${id}`;
 
 /** A component's registry file on GitHub, for people. The prompts link to the raw one. */
-export const source = (name: string) =>
-  `${REPO}/blob/main/registry/${name}.json`;
+export const source = (name: string, kit: Kit) =>
+  `${REPO}/blob/main/${folder(kit)}/${name}.json`;
+/** Where the registry keeps the files of a framework. */
+const folder = (kit: Kit) => (kit === "react" ? "registry/react" : "registry");
 
 /** A component's docs page. With .md after it, the same page as Markdown. */
 const docs = (name: string) =>
   new URL(`/docs/components/${name}`, SITE_URL).href;
 
-const bullets = (names: string[]) =>
-  names.map((name) => `- ${RAW_REGISTRY}/${name}.json`).join("\n");
+const bullets = (names: string[], kit: Kit) =>
+  names.map((name) => `- ${RAW}/${folder(kit)}/${name}.json`).join("\n");
 const steps = (lines: (string | false)[]) =>
   lines
     .filter(Boolean)
@@ -68,30 +82,43 @@ export function prompt(
   name: string,
   { id, label, helpers }: Framework,
 ): string {
-  const builtOn = needs(name);
+  // Without files of its own, a framework gets the Astro ones to work from.
+  const kit = hasFiles(name, id) ? id : "astro";
+  const native = kit === id;
+  const builtOn = needs(name, kit);
   const reading = `Read the docs and the source before you write anything.
 
 Docs, with examples, props, keyboard support and events. If they do not open, work from the source:
-- ${docs(name)}.md (Markdown, best for you to read)
+- ${docs(name)}${kit === "react" ? ".react" : ""}.md (Markdown, best for you to read)
 - ${docs(name)} (the same page, with live examples)
 
 Source. Each file is JSON with a "files" list of paths and contents:
-${bullets([name])}`;
+${bullets([name], kit)}`;
   const shared = builtOn.length
-    ? `\n\nIt builds on these. Read them too, and reuse what the project already has:\n${bullets(builtOn)}`
+    ? `\n\nIt builds on these. Read them too, and reuse what the project already has:\n${bullets(builtOn, kit)}`
     : "";
-  if (id === astro.id)
-    return `Add the ${NAME} "${name}" component to this Astro project.
+  if (native) {
+    // A React project does not always have a src folder.
+    const [has, into, where] =
+      kit === "astro"
+        ? ["src/styles/globals.css", "src/", "in the layout"]
+        : [
+            "styles/theme.css (in src/, if the project has that folder)",
+            "src/, or into the project folder if there is no src/,",
+            "where the app imports its CSS now, such as app/layout.tsx or src/main.tsx",
+          ];
+    return `Add the ${NAME} "${name}" component to this ${label} project.
 
 ${reading}${shared}
 
 ${steps([
-  `If src/styles/globals.css is missing, run: npx ${CLI} init. Then run: npx ${CLI} add ${name}`,
-  'If the command cannot run, copy every file above into src/ at its "path", and install the packages listed under "dependencies" at those versions.',
-  'Import "@/styles/globals.css" once, in the layout. It already imports Tailwind, so remove any second Tailwind import.',
+  `If ${has} is missing, run: npx ${CLI} init. Then run: npx ${CLI} add ${name}`,
+  `If the command cannot run, copy every file above into ${into} at its "path", and install the packages listed under "dependencies" at those versions.`,
+  `Import "@/styles/globals.css" once, ${where}. It already imports Tailwind, so remove any second Tailwind import.`,
   "Keep files I have changed. Ask before overwriting one.",
   "Run the project's type check, then show me a short usage example.",
 ])}`;
+  }
 
   const code = chain(name)
     .flatMap((each) => item(each).files)

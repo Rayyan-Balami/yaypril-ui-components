@@ -39,7 +39,9 @@ import { cn } from "@/lib/ui/utils";
 import {
   type SidebarMenuButtonSize,
   type SidebarVariant,
+  sidebarClass,
   sidebarContainerClass,
+  sidebarContentClass,
   sidebarDrawerVariants,
   sidebarGroupActionClass,
   sidebarGroupLabelClass,
@@ -49,7 +51,9 @@ import {
   sidebarMenuBadgeClass,
   sidebarMenuButtonVariants,
   sidebarMenuSubButtonClass,
+  sidebarMenuSubClass,
   sidebarPanelClass,
+  sidebarProviderClass,
   sidebarRailClass,
 } from "./variants";
 
@@ -218,11 +222,7 @@ function SidebarProvider({
           data-open-mobile={(isMobile && openMobile) || undefined}
           data-pushed={pushed || undefined}
           data-moves={moves || undefined}
-          className={cn(
-            "group/sidebar-wrapper relative flex min-h-svh w-full overflow-x-clip bg-background has-data-[variant=inset]:bg-sidebar",
-            "[--sidebar-width:16rem] [--sidebar-width-icon:3rem] [--sidebar-width-mobile:min(18rem,85vw)]",
-            className,
-          )}
+          className={cn(sidebarProviderClass, className)}
           {...mergeProps(back || {}, props)}
         />
       </PushedContext.Provider>
@@ -268,10 +268,7 @@ function Sidebar({
         data-side={side}
         role="group"
         aria-label={ariaLabel}
-        className={cn(
-          "sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col self-start bg-sidebar text-sidebar-foreground",
-          className,
-        )}
+        className={cn(sidebarClass, className)}
         {...props}
       >
         {children}
@@ -438,10 +435,7 @@ function SidebarContent({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-content"
       data-sidebar="content"
-      className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain scroll-fade-y scrollbar-thin group-data-[collapsible=icon]:[scrollbar-width:none]",
-        className,
-      )}
+      className={cn(sidebarContentClass, className)}
       {...props}
     />
   );
@@ -678,10 +672,7 @@ function SidebarMenuSub({ className, ...props }: ComponentProps<"ul">) {
     <ul
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
-      className={cn(
-        "mx-3.5 flex min-w-0 translate-x-px rtl:-translate-x-px list-none flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
-        className,
-      )}
+      className={cn(sidebarMenuSubClass, className)}
       {...props}
     />
   );

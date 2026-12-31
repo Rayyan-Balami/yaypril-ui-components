@@ -10,7 +10,9 @@ search: Tooltip
 
 <Install item="tooltip" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
@@ -29,6 +31,32 @@ import Button from "@/components/ui/button/Button.astro";
 ```
 
 `TooltipTrigger` wraps your own button or link.
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+```
+
+```tsx
+<Tooltip>
+  <TooltipTrigger render={<Button variant="secondary">Copy link</Button>} />
+  <TooltipContent>Copy the link to this page</TooltipContent>
+</Tooltip>
+```
+
+Pass your own button or link to `render`.
+
+</For>
 
 ## Anatomy
 
@@ -80,7 +108,7 @@ A disabled button cannot take focus, so use `aria-disabled` when the tooltip exp
 
 ## Styling
 
-Pass `class` to any part. The content has `data-slot="tooltip-content"` and these attributes:
+Pass <ClassName /> to any part. The content has `data-slot="tooltip-content"` and these attributes:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "content, arrow", "While the hint is open."],
@@ -101,6 +129,8 @@ The tooltip names or describes its control. It never takes focus, so do not put 
   ["Enter or Space", "Presses the control and hides the hint. On a toggleable one, shows and hides it."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `ui-tooltip` element. Call `preventDefault()` on `openchange` to refuse it.
@@ -109,6 +139,8 @@ Listen on the `ui-tooltip` element. Call `preventDefault()` on `openchange` to r
   ["openchange", "value, reason", "The tooltip is about to open or close."],
   ["openchangecomplete", "value", "It has finished opening or closing."],
 ]} />
+
+</For>
 
 ## Dependencies
 

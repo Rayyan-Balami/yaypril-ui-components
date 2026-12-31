@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { fieldLegendClass } from "./variants";
 
 type Props = HTMLAttributes<"legend"> & {
 	/** "label" is as small as a FieldLabel, for a set inside another. Defaults to "legend". */
@@ -22,10 +23,7 @@ const {
 	<legend
 		data-slot="field-legend"
 		data-variant={variant}
-		class={cn(
-			"mb-3 text-base font-medium data-[variant=label]:mb-1.5 data-[variant=label]:text-sm",
-			className,
-		)}
+		class={cn(fieldLegendClass, className)}
 		{...rest}
 	>
 		<slot />

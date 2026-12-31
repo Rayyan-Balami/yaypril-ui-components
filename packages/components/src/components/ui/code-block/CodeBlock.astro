@@ -22,7 +22,7 @@ const {
 	data-variant={variant}
 	data-size={size}
 	class={cn(
-		"group/code-block relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-card-foreground text-sm data-[variant=destructive]:border-destructive/50",
+		"group/code-block relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-muted text-foreground text-sm data-[size=sm]:text-xs data-[variant=destructive]:border-destructive/20 data-[variant=destructive]:bg-destructive/10 data-[variant=destructive]:text-destructive",
 		// The frame shows the focus of the code inside it, whose scroll fade would eat a ring of its own.
 		"has-[[data-slot=code-block-content]:focus-visible]:border-border-strong",
 		className,

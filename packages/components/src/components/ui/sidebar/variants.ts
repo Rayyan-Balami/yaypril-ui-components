@@ -58,7 +58,7 @@ export const sidebarInnerClass =
 /** The page beside it, which "inset" makes a card. */
 export const sidebarInsetClass = cn(
   "relative flex min-w-0 flex-1 flex-col bg-background transition-opacity duration-250 motion-reduce:transition-none",
-  "md:group-has-data-[variant=inset]/sidebar-wrapper:m-2 md:group-has-data-[variant=inset]/sidebar-wrapper:rounded-lg md:group-has-data-[variant=inset]/sidebar-wrapper:shadow-sm",
+  "md:group-has-data-[variant=inset]/sidebar-wrapper:m-2 md:group-has-data-[variant=inset]/sidebar-wrapper:rounded-xl md:group-has-data-[variant=inset]/sidebar-wrapper:shadow-sm",
   // The open sidebar has a gap of its own on that side.
   "md:group-has-[[data-variant=inset][data-side=left][data-state=expanded]]/sidebar-wrapper:ms-0 md:group-has-[[data-variant=inset][data-side=right][data-state=expanded]]/sidebar-wrapper:me-0",
   // Pushed, it keeps its width and goes over the edge.
@@ -154,3 +154,19 @@ export const sidebarMenuSubButtonClass = cn(
   hover,
   ring,
 );
+
+/** Classes for Sidebar. */
+export const sidebarClass =
+  "sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col self-start bg-sidebar text-sidebar-foreground";
+
+/** Classes for SidebarContent. */
+export const sidebarContentClass =
+  "flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain scroll-fade-y scrollbar-thin group-data-[collapsible=icon]:[scrollbar-width:none]";
+
+/** Classes for SidebarMenuSub. */
+export const sidebarMenuSubClass =
+  "mx-3.5 flex min-w-0 translate-x-px rtl:-translate-x-px list-none flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden";
+
+/** Classes for SidebarProvider. */
+export const sidebarProviderClass =
+  "group/sidebar-wrapper relative flex min-h-svh w-full overflow-x-clip bg-background has-data-[variant=inset]:bg-sidebar [--sidebar-width:16rem] [--sidebar-width-icon:3rem] [--sidebar-width-mobile:min(18rem,85vw)]";

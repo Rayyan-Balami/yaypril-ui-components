@@ -10,7 +10,9 @@ search: Emoji Picker (Reactions)
 
 <Install item="emoji-picker" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import EmojiPicker from "@/components/ui/emoji-picker/EmojiPicker.astro";
@@ -29,6 +31,8 @@ document
 ```
 
 It is [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element), a web component that works in every framework, in the look of the kit. It remembers your skin tone and shows the emoji you use most. The emoji and their names come from your own site, not from another server. All of it is loaded the first time a picker is seen, so a closed one costs nothing.
+
+</For>
 
 ## Examples
 
@@ -71,6 +75,8 @@ Every emoji and skin tone has a name, which screen readers say and the search lo
   ["Escape", "Closes the skin tones."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-emoji-picker` element.
@@ -81,6 +87,8 @@ Listen on the `yp-emoji-picker` element.
 ]} />
 
 The element's `api.focus()` moves the focus to the search field.
+
+</For>
 
 ## Dependencies
 

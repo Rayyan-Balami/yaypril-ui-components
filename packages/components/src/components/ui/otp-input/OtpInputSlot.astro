@@ -19,7 +19,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 	data-slot={asChild ? undefined : "otp-input-slot"}
 	as-child={asChild || undefined}
 	class={cn(
-		"size-(--otp-slot) border-input bg-card text-[length:inherit] font-medium first:rounded-s-md last:rounded-e-md",
+		"size-(--otp-slot) border-input bg-card text-[length:inherit] font-medium first:rounded-s-lg last:rounded-e-lg",
 		"transition-colors motion-reduce:transition-none",
 		"data-active:border-border-strong data-active:outline-none",
 		"group-not-has-[input:disabled,input:focus-visible,[aria-invalid=true],input:user-invalid]/otp:group-hover/otp:border-border-hover",

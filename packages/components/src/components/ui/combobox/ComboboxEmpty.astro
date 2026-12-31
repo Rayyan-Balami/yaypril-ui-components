@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { listEmptyClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
@@ -21,10 +22,7 @@ const {
 	data-slot={asChild ? undefined : "combobox-empty"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"hidden px-2.5 py-6 text-center text-sm text-muted-foreground data-empty:block",
-		className,
-	)}
+	class={cn(listEmptyClass, className)}
 	{...rest}
 >
 	<slot>No results found.</slot>

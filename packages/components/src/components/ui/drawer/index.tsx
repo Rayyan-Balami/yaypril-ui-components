@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Drawer,
   DrawerBackdrop as DrawerBackdropPrimitive,
@@ -12,6 +14,7 @@ import {
 } from "@ui-sdk/react/drawer";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
+import { popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
   type DrawerVariant,
@@ -19,6 +22,9 @@ import {
   drawerBarClass,
   drawerContentVariants,
   drawerGripClass,
+  drawerHandleBarClass,
+  drawerHandleClass,
+  drawerHeaderClass,
 } from "./variants";
 
 /** The button that opens the drawer. */
@@ -79,18 +85,9 @@ function DrawerHandle({
     <DrawerHandlePrimitive
       aria-label="Resize"
       {...props}
-      className={cn(
-        drawerGripClass,
-        "group cursor-pointer rounded-md outline-none",
-        className,
-      )}
+      className={cn(drawerHandleClass, className)}
     >
-      <span
-        className={cn(
-          drawerBarClass,
-          "transition-colors group-hover:bg-muted-foreground group-focus-visible:bg-foreground motion-reduce:transition-none",
-        )}
-      />
+      <span className={drawerHandleBarClass} />
     </DrawerHandlePrimitive>
   );
 }
@@ -117,10 +114,7 @@ function DrawerHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-header"
-      className={cn(
-        "flex flex-col gap-2 text-start *:data-[slot=drawer-description]:m-0",
-        className,
-      )}
+      className={cn(drawerHeaderClass, className)}
       {...props}
     />
   );
@@ -173,7 +167,7 @@ function DrawerShortcut({
   return (
     <DrawerShortcutPrimitive
       {...props}
-      className={cn("text-xs tracking-widest text-muted-foreground", className)}
+      className={cn(popupShortcutClass, className)}
     />
   );
 }

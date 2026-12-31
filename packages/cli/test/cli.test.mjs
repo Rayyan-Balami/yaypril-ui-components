@@ -39,14 +39,14 @@ test("an item brings everything it depends on, dependencies first", async () => 
   const names = (await collect(registry, ["date-picker"])).map((i) => i.name);
   assert.equal(names.at(-1), "date-picker");
   for (const needed of [
-    "combobox",
+    "calendar",
     "button",
     "popup",
     "use-breakpoint",
     "theme",
   ])
     assert.ok(names.includes(needed), needed);
-  assert.ok(names.indexOf("popup") < names.indexOf("combobox"));
+  assert.ok(names.indexOf("button") < names.indexOf("calendar"));
   assert.equal(new Set(names).size, names.length);
 });
 

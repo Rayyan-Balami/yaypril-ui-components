@@ -2,8 +2,10 @@
 import { getCollection, render } from "astro:content";
 import Button from "@/components/ui/button/Button.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
+import ClassName from "../../components/docs/ClassName.astro";
 import Demo from "../../components/docs/Demo.astro";
 import Dependencies from "../../components/docs/Dependencies.astro";
+import For from "../../components/docs/For.astro";
 import Install from "../../components/docs/Install.astro";
 import PackageCommand from "../../components/docs/PackageCommand.astro";
 import PageActions from "../../components/docs/PageActions.astro";
@@ -22,6 +24,7 @@ import {
 	navigation,
 	type Page,
 } from "../../lib/nav";
+import { hasFiles } from "../../lib/registry";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("docs");
@@ -49,7 +52,9 @@ const parents = [
 // Search results have room for more than the line under the title.
 const description =
 	[
-		`${line} Free Astro code, and AI prompts for React, Vue, Angular and Svelte.`,
+		hasFiles(page.id.replace("components/", ""), "react")
+			? `${line} Free Astro and React code, and AI prompts for Vue, Angular and Svelte.`
+			: `${line} Free Astro code, and AI prompts for React, Vue, Angular and Svelte.`,
 		`${line} For Astro, React, Vue, Angular and Svelte.`,
 	].find((text) => component && text.length <= 160) ?? line;
 // The trail above the title, for search results.
@@ -66,8 +71,10 @@ const schema = {
 	})),
 };
 const components = {
+	ClassName,
 	Demo,
 	Dependencies,
+	For,
 	Install,
 	PackageCommand,
 	Prompt,

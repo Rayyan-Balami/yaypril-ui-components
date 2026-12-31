@@ -10,7 +10,9 @@ search: Sidebar (App Sidebar, Push Drawer)
 
 <Install item="sidebar" />
 
-## Usage in Astro
+<For framework="astro">
+
+## Usage
 
 ```ts
 import Sidebar from "@/components/ui/sidebar/Sidebar.astro";
@@ -50,7 +52,66 @@ import SidebarTrigger from "@/components/ui/sidebar/SidebarTrigger.astro";
 </SidebarProvider>
 ```
 
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+```
+
+```tsx
+<SidebarProvider>
+  <Sidebar>
+    <SidebarHeader />
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton render={<a href="/" />} isActive>
+              Home
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter />
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+    <main>{children}</main>
+  </SidebarInset>
+</SidebarProvider>
+```
+
+</For>
+
+<For not="react">
+
 Put it in the layout of your app, around everything. The parts, props and classes are those of [shadcn/ui](https://ui.shadcn.com/docs/components/sidebar), so its examples carry over, with two differences. Where one has `asChild` for a link, pass `href`. The size `"md"` of `SidebarMenuSubButton` is `"default"` here, as in every other component.
+
+</For>
+<For framework="react">
+
+Put it in the layout of your app, around everything. The parts, props and classes are those of [shadcn/ui](https://ui.shadcn.com/docs/components/sidebar), so its examples carry over, with two differences. Where one has `asChild`, pass the link to `render`. The size `"md"` of `SidebarMenuSubButton` is `"default"` here, as in every other component.
+
+</For>
 
 ## Anatomy
 
@@ -150,6 +211,8 @@ A menu inside a row opens and closes with [Collapsible](/docs/components/collaps
 
 Give `SidebarProvider` a `cookie`, and it saves there whether it is open, and opens the same way next time. A page made on the server can read it too, so its HTML is right already:
 
+<For not="react">
+
 ```astro
 <SidebarProvider
   cookie="sidebar_state"
@@ -157,23 +220,45 @@ Give `SidebarProvider` a `cookie`, and it saves there whether it is open, and op
 >
 ```
 
+</For>
+<For framework="react">
+
+```tsx
+import { cookies } from "next/headers";
+
+const saved = (await cookies()).get("sidebar_state")?.value;
+
+<SidebarProvider cookie="sidebar_state" defaultOpen={saved !== "false"}>
+```
+
+</For>
+
+<For framework="astro">
+
 ## From a script
 
-The `api` of the `yp-sidebar` element is what `useSidebar` is in React: `state`, `isOpen`, `setOpen`, `isOpenMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+The `api` of the `yp-sidebar` element has `state`, `isOpen`, `setOpen`, `isOpenMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
 
 ```ts
 document.querySelector("yp-sidebar")?.api.toggleSidebar();
 ```
 
-In React, call `useSidebar` in any component inside `SidebarProvider`. It returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
+</For>
+<For framework="react">
+
+## useSidebar
+
+Call it in any component inside `SidebarProvider`. It returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`.
 
 ```tsx
 const { state, toggleSidebar } = useSidebar();
 ```
 
+</For>
+
 ## Styling
 
-Pass `class` to any part. Set the widths on `SidebarProvider`, as in `class="[--sidebar-width:20rem]"`. The colors are the `--sidebar` tokens of the theme.
+Pass <ClassName /> to any part. Set the widths on `SidebarProvider`, with a class such as `[--sidebar-width:20rem]`. The colors are the `--sidebar` tokens of the theme.
 
 <Table head={["Variable", "What it holds"]} rows={[
   ["--sidebar-width", "Its width when open. Defaults to 16rem."],
@@ -202,6 +287,8 @@ The trigger says whether the sidebar is open with `aria-expanded`. Put a `<nav>`
   ["Escape", "On a phone, closes it."],
 ]} />
 
+<For framework="astro">
+
 ## Events
 
 Listen on the `yp-sidebar` element. Call `preventDefault()` to refuse the change.
@@ -210,6 +297,8 @@ Listen on the `yp-sidebar` element. Call `preventDefault()` to refuse the change
   ["openchange", "value, reason", "It is about to open or close on a wide screen."],
   ["openmobilechange", "value, reason", "It is about to open or close on a phone."],
 ]} />
+
+</For>
 
 ## Dependencies
 

@@ -41,7 +41,7 @@
     },
     {
       "path": "components/ui/table/TableRow.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors hover:bg-muted/50 data-selected:bg-muted motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors hover:bg-accent/50 data-selected:bg-accent motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
     },
     {
       "path": "components/ui/table/table.ts",

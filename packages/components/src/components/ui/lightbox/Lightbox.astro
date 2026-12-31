@@ -140,7 +140,7 @@ const chrome = cn(
 				data-slot="lightbox-toolbar"
 				class={cn(
 					chrome,
-					"bottom-5 end-5 flex flex-col rounded-md bg-card p-1",
+					"bottom-5 end-5 flex flex-col rounded-xl bg-card p-1",
 				)}
 			>
 				<yp-lightbox-fit-trigger class="contents">
@@ -149,7 +149,7 @@ const chrome = cn(
 						variant="ghost"
 						size="icon-sm"
 						aria-label="Fit to screen"
-						class="rounded-sm"
+						class="rounded-lg"
 					>
 						<Icon name="fit-screen" />
 					</Button>
@@ -160,7 +160,7 @@ const chrome = cn(
 						variant="ghost"
 						size="icon-sm"
 						aria-label="Zoom in"
-						class="rounded-sm"
+						class="rounded-lg"
 					>
 						<Icon name="zoom-in" />
 					</Button>
@@ -171,7 +171,7 @@ const chrome = cn(
 						variant="ghost"
 						size="icon-sm"
 						aria-label="Zoom out"
-						class="rounded-sm"
+						class="rounded-lg"
 					>
 						<Icon name="zoom-out" />
 					</Button>
@@ -208,7 +208,7 @@ const chrome = cn(
 						data-slot="lightbox-count"
 						class={cn(
 							chrome,
-							"start-5 top-5 inline-flex h-9 items-center [&[hidden]]:hidden rounded-md bg-card px-4 text-sm tabular-nums text-card-foreground",
+							"start-5 top-5 inline-flex h-9 items-center [&[hidden]]:hidden rounded-lg bg-card px-4 text-sm tabular-nums text-card-foreground",
 						)}
 					></yp-lightbox-count>
 				)
@@ -229,7 +229,7 @@ const chrome = cn(
 					data-slot="lightbox-nav"
 					class={cn(
 						chrome,
-						"end-5 top-1/2 flex -translate-y-1/2 flex-col rounded-md bg-card p-1",
+						"end-5 top-1/2 flex -translate-y-1/2 flex-col rounded-xl bg-card p-1",
 					)}
 				>
 					<yp-lightbox-prev-trigger class="contents">
@@ -238,7 +238,7 @@ const chrome = cn(
 							variant="ghost"
 							size="icon-sm"
 							aria-label="Previous"
-							class="rounded-sm"
+							class="rounded-lg"
 						>
 							<Icon name="caret-up" />
 						</Button>
@@ -249,7 +249,7 @@ const chrome = cn(
 							variant="ghost"
 							size="icon-sm"
 							aria-label="Next"
-							class="rounded-sm"
+							class="rounded-lg"
 						>
 							<Icon name="caret-down" />
 						</Button>
