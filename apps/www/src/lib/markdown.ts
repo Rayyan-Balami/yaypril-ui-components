@@ -49,7 +49,7 @@ const writers: Record<string, (tag: string) => string> = {
       "In Astro:",
       fence("bash", `npx ${CLI} add ${name}`),
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.`,
-      `For ${portedNames("conjunction")}, hand a coding agent this, with the framework's name in place of ${example.label}:`,
+      `For ${portedNames("conjunction")}, run the same command in the project. It prints the steps for a coding agent. For ${example.label}, they are:`,
       fence("md", prompt(name, example)),
     ].join("\n\n");
   },

@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-/** yaypril: copy the theme into any project, and components into an Astro one. */
+/** yaypril: set a project up with the theme, and add components to it. */
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { addAgents } from "./agents.mjs";
+import { changes, lines } from "./diff.mjs";
 import { DEFAULT_REGISTRY, DOCS } from "./links.mjs";
+import { pick } from "./pick.mjs";
 import {
   addAlias,
   addTailwind,
@@ -10,18 +13,29 @@ import {
   hasAlias,
   hasTailwind,
   install,
+  packageManager,
   readProject,
+  runner,
 } from "./project.mjs";
-import { collect, index, packagesOf, write } from "./registry.mjs";
+import { copyText, prompts, promptUrl } from "./prompt.mjs";
+import { collect, index, only, packagesOf, write } from "./registry.mjs";
+import { addStarter, isEmpty, STARTER } from "./starter.mjs";
 
 const HELP = `yaypril: add UI components to your project
 
-  yaypril init              copy the theme, and in Astro set up Tailwind and the @/ alias
-  yaypril add <name...>     copy components and what they depend on into src/ (Astro)
-  yaypril list              every component
-  yaypril view <name>       a component's files, without writing anything
+  init              set the project up, once: theme, Tailwind, the @/ alias and AGENTS.md,
+                    and a first page when the project is still empty
+  add [name...]     add components; with no name, choose from a list
+                      Astro: copies the files and installs the packages they need
+                      React, Vue, Angular, Svelte, Solid: copies a prompt for your
+                      coding agent, or prints it when the agent runs this itself
+  diff [name...]    compare your copy with the latest; with no name, list what differs
+  list              every component
+  view <name...>    print a component's files, without writing anything
 
-  --overwrite                 replace your copy of the components you name
+  --overwrite                 add: replace your copy of the components you name
+  --no-agents                 init: leave AGENTS.md alone
+  --no-starter                init: do not make a first page
   --registry <url or folder>  read components from somewhere else
   --help, --version`;
 
@@ -48,18 +62,81 @@ function copy(project, { items, packages }, overwrite = []) {
   install(project, packages);
 }
 
+function tellAgents(project, astro) {
+  const done = addAgents(project, { astro });
+  if (done === "kept")
+    console.warn(
+      "Note: AGENTS.md has only one of the two yaypril markers, so it was left alone.",
+    );
+  else if (done) console.log(`  ${done.padEnd(8)} AGENTS.md`);
+}
+
+/** The components of a registry, without the helpers they share. */
+const components = async (registry) =>
+  (await index(registry)).filter((item) => item.description);
+
+/** Which of the project's files are not the latest ones, or with names, what differs in them. */
+async function compare(project, registry, names) {
+  if (!readProject(project).astro) {
+    if (names.some((name) => name !== "theme"))
+      throw new Error(
+        "Your agent rebuilt the components for this framework, so there is no copy to compare. For the theme: yaypril diff theme",
+      );
+    names = ["theme"];
+  }
+  const all = (await index(registry)).map((item) => item.name);
+  // Asked by name first, so a wrong one is named before anything is printed.
+  if (names.length) await collect(registry, names);
+  const items = await only(registry, names.length ? names : all);
+  const found = items
+    .map((item) => ({ name: item.name, files: changes(item, project) }))
+    .filter(({ files }) => files);
+  for (const name of names)
+    if (!found.some((item) => item.name === name))
+      console.log(`${name} is not in this project.`);
+  const differing = found.filter(({ files }) => files.length);
+  if (!names.length) {
+    for (const { name, files } of differing)
+      console.log(
+        `${name.padEnd(16)}${files.map(({ path }) => path.split("/").at(-1)).join(", ")}`,
+      );
+    console.log(
+      !found.length
+        ? "None of the components are in this project."
+        : differing.length
+          ? `\nTo see the lines: ${runner(project)} yaypril@latest diff ${differing[0].name}`
+          : "Everything is the same as the latest.",
+    );
+    return;
+  }
+  for (const { name, files } of found) {
+    if (!files.length) console.log(`${name} is the same as the latest.`);
+    for (const { path, mine, latest } of files) {
+      console.log(`\nsrc/${path}${mine ? "" : " (you do not have this file)"}`);
+      if (mine) console.log(lines(mine, latest).join("\n"));
+    }
+  }
+  if (differing.length)
+    console.log(
+      "\n- is only in your copy, + only in the latest. Your own edits show as - too.",
+    );
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
+    allowNegative: true,
     options: {
       overwrite: { type: "boolean", default: false },
+      agents: { type: "boolean", default: true },
+      starter: { type: "boolean", default: true },
       registry: { type: "string", default: DEFAULT_REGISTRY },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
     },
   });
   const [command, ...names] = positionals;
-  const { overwrite, registry } = values;
+  const { overwrite, agents, starter, registry } = values;
   const project = process.cwd();
 
   if (values.version) {
@@ -69,12 +146,8 @@ async function main() {
   if (values.help || !command) return console.log(HELP);
 
   if (command === "list") {
-    for (const item of await index(registry))
-      console.log(
-        item.description
-          ? `${item.name.padEnd(16)}${item.description}`
-          : item.name,
-      );
+    for (const { name, description } of await components(registry))
+      console.log(`${name.padEnd(16)}${description}`);
     return;
   }
   if (command === "view") {
@@ -93,38 +166,87 @@ async function main() {
     }
     return;
   }
+  if (command === "diff") return compare(project, registry, names);
   if (command === "init") {
     if (!readProject(project).astro) {
       copy(project, await fetchItems(registry, ["theme"]));
+      if (agents) tellAgents(project, false);
       console.log(`
 Done. Import src/styles/globals.css once, in place of any other Tailwind import.
 Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation
 
-To add a component, give your coding agent the prompt on its page: ${DOCS}`);
+To add a component: ${runner(project)} yaypril@latest add button
+It gives you a prompt for your coding agent, or the agent can run it itself.`);
       return;
     }
     assertInstalled(project);
     // Read the registry first, so a failure there leaves the project as it was.
-    const wanted = await fetchItems(registry, ["theme", "utils"]);
+    const empty = starter && isEmpty(project);
+    const wanted = await fetchItems(registry, [
+      "theme",
+      "utils",
+      ...(empty ? STARTER : []),
+    ]);
     addTailwind(project);
     const todo = addAlias(project);
     // Never overwrites: a theme you have edited stays yours.
     copy(project, wanted);
-    console.log(`
+    if (empty) {
+      addStarter(project);
+      console.log(
+        "  added    src/layouts/Layout.astro\n  updated  src/pages/index.astro",
+      );
+    }
+    if (agents) tellAgents(project, true);
+    const manager = packageManager(project);
+    console.log(
+      empty
+        ? `
+Done. To see your first page: ${manager === "pnpm" || manager === "yarn" ? manager : `${manager} run`} dev`
+        : `
 Done. Import the styles once, in your layout:
 
   import "@/styles/globals.css";
 
-It already imports Tailwind and the fonts. Change them in src/styles/theme.css.${todo ? `\n\n${todo}` : ""}`);
+It already imports Tailwind and the fonts.`,
+    );
+    console.log(`To add components: ${runner(project)} yaypril@latest add`);
+    if (todo) console.log(`\n${todo}`);
     return;
   }
   if (command === "add") {
-    if (!names.length) throw new Error("Which component? yaypril add button");
-    if (!readProject(project).astro)
+    const { astro, framework } = readProject(project);
+    if (!framework)
       throw new Error(
-        `No astro in package.json. In React, Vue, Angular, Svelte or Solid, give your coding agent the prompt on the component's page: ${DOCS}`,
+        `No framework we know in package.json. The components are for Astro, React, Vue, Angular, Svelte and Solid: ${DOCS}`,
       );
+    if (!names.length) {
+      // A script or an agent has no keyboard to choose with.
+      if (!process.stdin.isTTY || !process.stdout.isTTY)
+        throw new Error("Which component? yaypril add button");
+      names.push(...(await pick(await components(registry))));
+      if (!names.length) return console.log("Nothing was added.");
+    }
     const wanted = await fetchItems(registry, names);
+    if (!astro) {
+      const helper = wanted.items.find(
+        (item) => names.includes(item.name) && !item.description,
+      );
+      if (helper)
+        throw new Error(
+          `${helper.name} is not a component. The theme comes with "yaypril init".`,
+        );
+      const text = await prompts(names, framework.id);
+      // An agent that runs this reads what is printed. A person has somewhere to paste it.
+      if (process.stdout.isTTY && copyText(text))
+        console.log(`Copied a prompt that adds ${names.join(", ")} to this ${framework.label} project.
+Paste it into your coding agent, such as Claude Code, Cursor or Codex.
+
+If you are the agent, follow the steps here:
+${names.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
+      else console.log(text);
+      return;
+    }
     copy(project, wanted, overwrite ? names : []);
     if (!hasTailwind(project) || !hasAlias(project))
       console.warn(

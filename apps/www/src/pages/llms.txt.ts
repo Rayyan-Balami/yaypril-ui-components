@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 import { portedNames } from "../lib/frameworks";
 import { markdownHref } from "../lib/markdown";
 import { navigation } from "../lib/nav";
-import { NAME } from "../lib/site";
+import { CLI, NAME } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const groups = (await navigation()).map(({ name, pages }) =>
@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
   return new Response(
     `# ${NAME}
 
-> Free, accessible UI components that you copy into your project and own. Astro projects add them with a command, as .astro files. For ${portedNames("conjunction")}, each component page has a prompt that a coding agent follows to rebuild it. Styled with Tailwind CSS 4. MIT license.
+> Free, accessible UI components that you copy into your project and own. To add one, run "npx ${CLI} add <name>" in the project. In Astro it copies the .astro files. In ${portedNames("conjunction")} it prints the steps for you to rebuild it. Styled with Tailwind CSS 4. MIT license.
 
 ${groups.join("\n\n")}
 `,

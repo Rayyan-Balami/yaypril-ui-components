@@ -42,6 +42,7 @@ const OPENED = {
 const SAMPLES = {
   "/": "lightbox",
   "/docs/": "date-picker",
+  "/docs/commands/": "menu",
   "/docs/components/": "command",
   "/docs/faq/": "accordion",
   "/docs/installation/": "card",

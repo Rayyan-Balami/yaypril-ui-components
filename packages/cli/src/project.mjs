@@ -33,14 +33,27 @@ function readJson(file) {
   }
 }
 
-/** What the project has installed, and whether it is an Astro project. */
+/** What gives a framework away in package.json. React is last: other projects can have it too. */
+const FRAMEWORKS = [
+  { id: "astro", label: "Astro", packages: ["astro"] },
+  { id: "angular", label: "Angular", packages: ["@angular/core"] },
+  { id: "svelte", label: "Svelte", packages: ["svelte"] },
+  { id: "solid", label: "Solid", packages: ["solid-js"] },
+  { id: "vue", label: "Vue", packages: ["vue", "nuxt"] },
+  { id: "react", label: "React", packages: ["react", "next"] },
+];
+
+/** What the project has installed, and its framework if it is one of ours. */
 export function readProject(dir) {
   const file = join(dir, "package.json");
   if (!existsSync(file))
     throw new Error("No package.json here. Run this in your app's folder.");
   const { dependencies, devDependencies } = readJson(file);
   const installed = { ...dependencies, ...devDependencies };
-  return { installed, astro: Boolean(installed.astro) };
+  const framework = FRAMEWORKS.find(({ packages }) =>
+    packages.some((name) => installed[name]),
+  );
+  return { installed, framework, astro: framework?.id === "astro" };
 }
 
 /** Fail unless the project's packages are installed, so Astro's own command can run. */
@@ -71,6 +84,11 @@ export function packageManager(dir) {
   const agent = process.env.npm_config_user_agent?.split("/")[0];
   return MANAGERS.has(agent) ? agent : "npm";
 }
+
+const RUNNERS = { pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx" };
+
+/** How the project's package manager runs a command that is not installed. */
+export const runner = (dir) => RUNNERS[packageManager(dir)] ?? "npx";
 
 function run(dir, command, args, { quiet = false } = {}) {
   // Package managers are .cmd files on Windows, which need a shell, and a shell reads ^.

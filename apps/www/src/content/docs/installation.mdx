@@ -10,12 +10,12 @@ order: 2
 
 Each guide starts from an empty project and ends with something on the screen.
 
-- [Astro](/docs/astro): one command adds a component.
-- [React](/docs/react), with Vite or Next.js: a prompt for your coding agent.
-- [Vue](/docs/vue), with Vite or Nuxt: a prompt for your coding agent.
-- [Angular](/docs/angular): a prompt for your coding agent.
-- [Svelte](/docs/svelte), with SvelteKit or Vite: a prompt for your coding agent.
-- [Solid](/docs/solid): a prompt for your coding agent.
+- [Astro](/docs/astro): one command copies the component's files.
+- [React](/docs/react), with Vite or Next.js: the command gives your coding agent a prompt.
+- [Vue](/docs/vue), with Vite or Nuxt: the same.
+- [Angular](/docs/angular): the same.
+- [Svelte](/docs/svelte), with SvelteKit or Vite: the same.
+- [Solid](/docs/solid): the same.
 
 ## What you need
 
@@ -23,15 +23,15 @@ Each guide starts from an empty project and ends with something on the screen.
 - [Tailwind CSS 4](https://tailwindcss.com). In Astro, our command sets it up for you.
 - Outside Astro, a coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
 
-## What the command does
+## Set up
 
 Every guide runs this once, in the project folder:
 
 <PackageCommand run="init" />
 
-It copies the theme into `src/styles` and installs the fonts and styles it needs. In Astro it also adds Tailwind, and points `@/*` at `src/`. In a monorepo, run it in the app's folder: sharing one copy from a separate UI package is not supported yet.
+It copies the theme and installs what it needs. In Astro it also sets up Tailwind, and gives an empty project its first page. A file you have changed is never replaced. [Commands](/docs/commands) lists everything it does.
 
-A file you have changed is never replaced, so it is safe to run again.
+In a monorepo, run it in the app's folder: sharing one copy from a separate UI package is not supported yet.
 
 ## If it does not look right
 

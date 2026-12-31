@@ -25,19 +25,38 @@ Run this once, in the project folder:
 
 <PackageCommand run="init" />
 
-It adds Tailwind if you do not have it, points `@/*` at `src/`, and copies the theme into `src/styles`.
+It copies the theme, sets up Tailwind and the `@/` alias, and makes a first page. [See everything it does](/docs/commands#init).
+
+Run `npm run dev` and open the address it prints. You should see a button in the middle of the page, and one in the corner that switches between light, dark and your system's theme.
+
+If your project already has pages, they are left as they are. [Add the styles to your layout](#in-a-project-you-already-have) yourself.
 
 ## Add components
 
-Name one or several. [See them all](/docs/components).
+Name one or several, or none to choose from a list. [See them all](/docs/components).
 
-<PackageCommand run="add button theme-toggle" />
+<PackageCommand run="add card tabs" />
 
-They go into `src/components/ui`, with what they build on and the packages they need.
+They go into `src/components/ui`, with what they build on and the packages they need. Then import each part from its own file:
 
-## Make a layout
+```astro
+---
+import Card from "@/components/ui/card/Card.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+---
 
-Create `src/layouts/Layout.astro`. It imports the styles once, for every page:
+<Card>
+  <CardContent>Hello</CardContent>
+</Card>
+```
+
+## Make it yours
+
+Colours, corners and motion are in `src/styles/theme.css`. The theme uses Geist, and JetBrains Mono for code. To use other fonts, change the two imports at the top of that file, then `--ui-font-sans` and `--ui-font-mono`.
+
+## In a project you already have
+
+Import the styles once, in the layout your pages share. This is the one `init` makes for an empty project, in `src/layouts/Layout.astro`. For the theme toggle in it, run `add theme-toggle`:
 
 ```astro
 ---
@@ -57,7 +76,7 @@ const { title } = Astro.props;
     <ThemeToggleScript />
   </head>
   <body>
-    <ThemeToggle />
+    <ThemeToggle class="fixed end-4 top-4" />
     <slot />
   </body>
 </html>
@@ -65,9 +84,7 @@ const { title } = Astro.props;
 
 `globals.css` already imports Tailwind, so do not import it a second time.
 
-## Use them
-
-Replace `src/pages/index.astro`:
+A page that uses it, `src/pages/index.astro`:
 
 ```astro
 ---
@@ -76,20 +93,18 @@ import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout title="Home">
-  <Button>Save</Button>
+  <main class="grid min-h-dvh place-items-center">
+    <Button>Save</Button>
+  </main>
 </Layout>
 ```
 
-Run `npm run dev` and open the address it prints. You should see the button, and a menu that switches between light and dark.
-
-## Make it yours
-
-Colours, corners and motion are in `src/styles/theme.css`. The theme uses Geist, and JetBrains Mono for code. To use other fonts, change the two imports at the top of that file, then `--ui-font-sans` and `--ui-font-mono`.
-
 ## Update a component
 
-Run `add` again. A file you have changed is kept. Pass `--overwrite` to replace your copy of the components you name:
+See what is different in the latest one, and take over what you want:
+
+<PackageCommand run="diff button" />
+
+If you have not changed your copy, replace it. What it builds on, such as your theme, is left alone:
 
 <PackageCommand run="add button --overwrite" />
-
-What they build on, such as your theme, is left alone.

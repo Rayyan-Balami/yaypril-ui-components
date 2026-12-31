@@ -5,14 +5,21 @@ Copies [yaypril/ui](https://github.com/Rayyan-Balami/yaypril-ui-components) comp
 ```
 npx yaypril@latest init
 npx yaypril@latest add button
-npx yaypril@latest list
 ```
 
-`add` is for Astro. In React, Vue, Angular, Svelte or Solid, `init` copies the theme, and every component page in the docs has a prompt for your coding agent.
+It reads your framework from `package.json`: Astro, React, Vue, Angular, Svelte or Solid.
+
+- `init` sets the project up, once: the theme, and a part in `AGENTS.md` for your coding agent. In Astro also Tailwind, the `@/` alias, and a first page if the project is empty.
+- `add [name...]` adds components. With no name, you choose from a list.
+  - In Astro it copies the files into `src/` and installs the packages they need.
+  - Elsewhere it copies a prompt for your coding agent, or prints it when the agent runs the command itself.
+- `diff [name...]` compares your copy with the latest, in Astro. With no name, it lists what differs.
+- `list` lists every component.
+- `view <name...>` prints a component's files, without writing anything.
+
+A file you have changed is kept, unless you name its component with `add --overwrite`. [Every option](https://ui.yaypril.com/docs/commands) is in the docs.
 
 Run it in your app's folder, also in a monorepo. Sharing one copy from a separate UI package is not supported yet.
-
-`--overwrite` replaces your copy of the components you name, and nothing they build on. `view <name>` prints a component without writing anything.
 
 ## License
 

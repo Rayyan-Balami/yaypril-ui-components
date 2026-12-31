@@ -31,6 +31,10 @@ export async function index(registry) {
   return (await load(registry, "index.json")).items;
 }
 
+/** The named items on their own, without what they build on. */
+export const only = (registry, names) =>
+  Promise.all(names.map((name) => load(registry, `${name}.json`)));
+
 /** The named items and everything they depend on, each once, dependencies first. */
 export async function collect(registry, names) {
   const known = new Set((await index(registry)).map((item) => item.name));

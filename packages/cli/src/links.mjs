@@ -3,5 +3,9 @@
 /** Where components come from unless --registry says otherwise. */
 export const DEFAULT_REGISTRY =
   "https://raw.githubusercontent.com/Rayyan-Balami/yaypril-ui-components/main/registry";
-/** Every component has a page here, with a prompt for the frameworks "add" does not cover. */
+/** Every component has a page here. */
 export const DOCS = "https://ui.yaypril.com/docs/components";
+/** The same prompts on their own, as `<framework>/<component>.md`. */
+export const PROMPTS = "https://ui.yaypril.com/docs/prompts";
+/** Every page of the docs, as a list for coding agents. */
+export const INDEX = "https://ui.yaypril.com/llms.txt";

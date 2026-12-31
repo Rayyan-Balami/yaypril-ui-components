@@ -1444,7 +1444,7 @@ test("docs: the chosen framework is shown and remembered", async () => {
   for (const link of links)
     assert.ok(existsSync(join(SITE, new URL(link).pathname)), link);
   // Its panel was hidden when the page loaded: Show more must still find what is cut off.
-  const box = shown.locator("yp-code-block-content");
+  const box = shown.locator("yp-code-block-content").first();
   const cut = await box.evaluate((el) => el.clientHeight);
   await shown.getByRole("button", { name: "Show more" }).click();
   await page.waitForFunction(

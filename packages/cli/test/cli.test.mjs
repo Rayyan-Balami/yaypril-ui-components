@@ -1,10 +1,21 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
+import { addAgents } from "../src/agents.mjs";
+import { changes, lines } from "../src/diff.mjs";
+import { matching, start, step, view } from "../src/pick.mjs";
 import {
   addAlias,
   assertInstalled,
@@ -12,7 +23,9 @@ import {
   packageManager,
   readProject,
 } from "../src/project.mjs";
+import { prompts } from "../src/prompt.mjs";
 import { collect, packagesOf, write } from "../src/registry.mjs";
+import { addStarter, FILES, isEmpty } from "../src/starter.mjs";
 
 const registry = fileURLToPath(new URL("../../../registry", import.meta.url));
 const CLI = fileURLToPath(new URL("../src/cli.mjs", import.meta.url));
@@ -83,7 +96,7 @@ test("the alias is added, and a tsconfig with comments is left alone", () => {
   assert.equal(readFileSync(file, "utf8"), "{ // mine\n }");
 });
 
-test("without Astro, init copies the theme and add points to the prompt", async () => {
+test("without a framework, init copies the theme and add says what is missing", async () => {
   const dir = temp();
   assert.throws(() => readProject(dir), /No package\.json/);
   // Already has the packages, so nothing is installed.
@@ -98,10 +111,156 @@ test("without Astro, init copies the theme and add points to the prompt", async 
   assert.equal(init.status, 0, init.stderr);
   assert.ok(existsSync(join(dir, "src/styles/globals.css")));
   assert.ok(!existsSync(join(dir, "tsconfig.json")));
+  assert.match(init.stdout, /added +AGENTS\.md/);
+  const agents = readFileSync(join(dir, "AGENTS.md"), "utf8");
+  assert.doesNotMatch(agents, /\.astro/);
   const add = run("add", "button");
   assert.equal(add.status, 1);
-  assert.match(add.stderr, /the prompt on the component's page/);
+  assert.match(add.stderr, /No framework we know/);
   assert.ok(!existsSync(join(dir, "src/components")));
+});
+
+test("the framework is read from package.json", () => {
+  const dir = temp();
+  const of = (dependencies) => {
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+    return readProject(dir).framework?.id;
+  };
+  assert.equal(of({ next: "16.0.0", react: "19.0.0" }), "react");
+  assert.equal(of({ nuxt: "4.0.0" }), "vue");
+  assert.equal(of({ "@angular/core": "21.0.0" }), "angular");
+  assert.equal(of({ "@sveltejs/kit": "2.0.0", svelte: "5.0.0" }), "svelte");
+  assert.equal(of({ "solid-js": "2.0.0" }), "solid");
+  // Astro with React in it is still an Astro project.
+  assert.equal(of({ astro: "7.0.0", react: "19.0.0" }), "astro");
+  assert.equal(of({ express: "5.0.0" }), undefined);
+});
+
+test("prompts come from the docs, one after another", async () => {
+  const server = createServer(({ url }, response) => {
+    response.statusCode = url.includes("nope") ? 404 : 200;
+    response.end(`Prompt ${url}\n`);
+  });
+  await new Promise((resolve) => server.listen(0, resolve));
+  const base = `http://localhost:${server.address().port}`;
+  try {
+    assert.equal(
+      await prompts(["button", "card"], "react", base),
+      "Prompt /react/button.md\n\n---\n\nPrompt /react/card.md",
+    );
+    await assert.rejects(prompts(["nope"], "react", base), /also on .*nope/);
+  } finally {
+    server.close();
+  }
+});
+
+test("--no-agents leaves AGENTS.md alone", async () => {
+  const dir = temp();
+  const dependencies = packagesOf(await collect(registry, ["theme"]));
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+  const { status, stderr } = spawnSync(
+    process.execPath,
+    [CLI, "init", "--no-agents", "--registry", registry],
+    { cwd: dir, encoding: "utf8" },
+  );
+  assert.equal(status, 0, stderr);
+  assert.ok(!existsSync(join(dir, "AGENTS.md")));
+});
+
+test("only our part of AGENTS.md is ever changed", () => {
+  const dir = temp();
+  const file = join(dir, "AGENTS.md");
+  const read = () => readFileSync(file, "utf8");
+  writeFileSync(join(dir, "pnpm-lock.yaml"), "");
+  writeFileSync(file, "# Mine\n");
+  assert.equal(addAgents(dir, { astro: true }), "updated");
+  const first = read();
+  assert.ok(first.startsWith("# Mine\n\n<!-- yaypril:start -->"));
+  assert.match(first, /pnpm dlx yaypril@latest add/);
+  assert.equal(addAgents(dir, { astro: true }), null);
+
+  // An old guide is replaced where it stands, and what is around it stays.
+  writeFileSync(
+    file,
+    `${first.replace("## UI components", "## Old")}\n## More of mine\n`,
+  );
+  assert.equal(addAgents(dir, { astro: true }), "updated");
+  assert.equal(read(), `${first}\n## More of mine\n`);
+
+  const broken = "# Mine\n<!-- yaypril:start -->\n";
+  writeFileSync(file, broken);
+  assert.equal(addAgents(dir, { astro: true }), "kept");
+  assert.equal(read(), broken);
+});
+
+test("a first page is made only in an empty project", () => {
+  const dir = temp();
+  const page = join(dir, "src/pages/index.astro");
+  assert.equal(isEmpty(dir), false);
+  mkdirSync(join(dir, "src/pages"), { recursive: true });
+  writeFileSync(page, "---\n---\n<body>\n\t<h1>Mine</h1>\n</body>\n");
+  assert.equal(isEmpty(dir), false);
+  writeFileSync(page, "---\n---\n<body>\n\t<h1>Astro</h1>\n</body>\n");
+  assert.equal(isEmpty(dir), true);
+  addStarter(dir);
+  assert.equal(readFileSync(page, "utf8"), FILES["src/pages/index.astro"]);
+  assert.equal(isEmpty(dir), false);
+});
+
+test("the first page is the one in the docs", () => {
+  const guide = readFileSync(
+    new URL("../../../apps/www/src/content/docs/astro.mdx", import.meta.url),
+    "utf8",
+  );
+  for (const [path, text] of Object.entries(FILES))
+    assert.ok(guide.includes(text), path);
+});
+
+test("diff finds what differs, and in which direction", () => {
+  const dir = temp();
+  const latest = item("a.txt", "1\n2\n3\n4\n5\n6\n7\nnew\n");
+  assert.equal(changes(latest, dir), null);
+  write([item("a.txt", "1\n2\n3\n4\n5\n6\n7\nmine\n")], dir);
+  const [file] = changes(latest, dir);
+  assert.deepEqual(
+    lines(file.mine, file.latest).map(stripVTControlCharacters),
+    ["  ...", "  5", "  6", "  7", "- mine", "+ new", "  "],
+  );
+  // Line ends are not an edit.
+  writeFileSync(
+    join(dir, "src/a.txt"),
+    latest.files[0].content.replaceAll("\n", "\r\n"),
+  );
+  assert.deepEqual(changes(latest, dir), []);
+});
+
+test("components are chosen from the list with the keyboard", () => {
+  const items = ["badge", "button", "card"].map((name) => ({
+    name,
+    title: name,
+    description: "Text ".repeat(40),
+  }));
+  const press = (...keys) =>
+    keys.reduce(
+      (state, key) =>
+        step(state, key.length > 1 ? { name: key } : { sequence: key }),
+      start(items),
+    );
+  assert.deepEqual(press("down", "return").result, ["button"]);
+  assert.deepEqual(press("up", "return").result, ["card"]);
+  assert.deepEqual(press("space", "down", "down", "space", "return").result, [
+    "badge",
+    "card",
+  ]);
+  assert.deepEqual(press("space", "space", "escape").result, []);
+  const searched = press("b", "u");
+  assert.deepEqual(
+    matching(searched).map(({ name }) => name),
+    ["button"],
+  );
+  assert.equal(press("z", "return").result, undefined);
+  for (const line of view(searched, 40))
+    assert.ok(stripVTControlCharacters(line).length < 40, line);
 });
 
 test("overwriting one item leaves what it builds on alone", () => {

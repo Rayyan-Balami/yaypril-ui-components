@@ -3,12 +3,12 @@ title: Questions
 description: Short answers about yaypril/ui. What it costs, where it works, what the AI prompts do and how updates work.
 search: "UI Components FAQ: Price, Frameworks and AI Prompts"
 group: Getting started
-order: 3
+order: 4
 ---
 
 ## What is yaypril/ui?
 
-yaypril/ui is a free set of accessible UI components that you copy into your project and own. Astro projects add them with a command. React, Vue, Angular, Svelte and Solid projects add them with a prompt for a coding agent.
+yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro it copies the files. In React, Vue, Angular, Svelte and Solid it gives your coding agent a prompt to rebuild them.
 
 ## Is it free?
 
@@ -16,7 +16,7 @@ Yes. It is open source under the MIT license, for personal and commercial work.
 
 ## Does it work with Next.js or Nuxt?
 
-Yes, with a prompt. Your coding agent rebuilds the component as React code for [Next.js](/docs/react#nextjs) or as Vue code for [Nuxt](/docs/vue#nuxt). There is no command that installs ready React or Vue files.
+Yes, with a prompt. Your coding agent rebuilds the component as React code for [Next.js](/docs/react#nextjs) or as Vue code for [Nuxt](/docs/vue#nuxt). The [`add`](/docs/commands#add) command gives you the prompt. It does not copy ready React or Vue files.
 
 ## Do I need Astro?
 
@@ -44,7 +44,7 @@ Keyboard support, focus handling and screen reader names come from UI SDK, or fr
 
 ## How do I update a component?
 
-In Astro, run the `add` command again with `--overwrite`. It replaces your copy, so commit your own changes first. In other frameworks, give your agent the prompt again.
+In Astro, [`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first. In other frameworks, run `add` again and give your agent the new prompt.
 
 ## Is it ready for production?
 

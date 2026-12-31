@@ -1,0 +1,65 @@
+/** Telling a coding agent, in the project's AGENTS.md, how to work with the components. */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { DOCS, INDEX } from "./links.mjs";
+import { runner } from "./project.mjs";
+
+const START = "<!-- yaypril:start -->";
+const END = "<!-- yaypril:end -->";
+
+/** What an agent should know. Links rather than copies, so it does not go out of date. */
+function guide(dir, astro) {
+  const run = `${runner(dir)} yaypril@latest`;
+  const lines = astro
+    ? [
+        "The components in `src/components/ui` were copied in, so they are this project's own code.",
+        "",
+        `- Before you build a piece of interface, look in \`src/components/ui\`, then in the list of components: ${INDEX}`,
+        `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
+        `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
+        `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+        '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
+        "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
+      ]
+    : [
+        "This project has the yaypril/ui theme. Its components are rebuilt here as this framework's own code.",
+        "",
+        `- Before you build a piece of interface, look at the components this project has, then in the list: ${INDEX}`,
+        `- To add one, run \`${run} add <name>\` and follow the steps it prints.`,
+        `- Read a component's page before you use it: ${DOCS}/<name>.md`,
+        "- `src/styles/globals.css` is imported once. It already imports Tailwind CSS.",
+      ];
+  return [
+    START,
+    "## UI components: yaypril/ui",
+    "",
+    ...lines,
+    "- Use the theme's colours, such as `bg-card`, `text-muted-foreground` and `border-border`, not fixed ones. They are in `src/styles/theme.css`, and change with the class `dark` on the `html` element.",
+    END,
+  ].join("\n");
+}
+
+/**
+ * Add the guide to AGENTS.md, or bring the one there up to date. Only what is between the two
+ * markers is ever touched. Returns what was done, or null when nothing had to be.
+ */
+export function addAgents(dir, { astro }) {
+  const file = join(dir, "AGENTS.md");
+  const text = guide(dir, astro);
+  if (!existsSync(file)) {
+    writeFileSync(file, `${text}\n`);
+    return "added";
+  }
+  const current = readFileSync(file, "utf8");
+  const start = current.indexOf(START);
+  const end = current.indexOf(END, start);
+  // One marker without the other: there is no telling where the guide stops.
+  if (start === -1 ? current.includes(END) : end === -1) return "kept";
+  const next =
+    start === -1
+      ? `${current.trimEnd()}\n\n${text}\n`.trimStart()
+      : current.slice(0, start) + text + current.slice(end + END.length);
+  if (next === current) return null;
+  writeFileSync(file, next);
+  return "updated";
+}

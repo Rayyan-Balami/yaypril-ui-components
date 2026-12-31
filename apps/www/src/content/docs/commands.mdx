@@ -1,0 +1,91 @@
+---
+title: Commands
+description: What each yaypril command does, which files it changes, and what it leaves alone.
+search: "yaypril CLI Commands: init, add, diff, list and view"
+group: Getting started
+order: 3
+---
+
+Run them in your project's folder. There is nothing to install first.
+
+<PackageCommand run="init" />
+
+<Table head={["Command", "What it does", "Changes your files"]} rows={[
+  ["init", "Sets the project up. You run it once.", "Yes"],
+  ["add button", "Adds a component. In Astro it copies the files. Elsewhere it gives a prompt.", "In Astro"],
+  ["add", "The same, for components you choose from a list.", "In Astro"],
+  ["diff", "Lists which of your components differ from the latest.", "No"],
+  ["diff button", "Shows the lines that differ.", "No"],
+  ["list", "Lists every component.", "No"],
+  ["view button", "Prints a component's files.", "No"]
+]} />
+
+Every command works in [Astro](/docs/astro), [React](/docs/react), [Vue](/docs/vue), [Angular](/docs/angular), [Svelte](/docs/svelte) and [Solid](/docs/solid) projects, but `add` and `diff` do less outside Astro. The framework is read from your `package.json`.
+
+## init
+
+In every project, it:
+
+- copies the theme into `src/styles`
+- installs the fonts and packages the theme needs
+- adds a short part to `AGENTS.md`, [for your coding agent](#for-your-coding-agent)
+
+In Astro, it also:
+
+- sets up Tailwind CSS, if you do not have it
+- points `@/*` at `src/` in `tsconfig.json`
+- makes a layout and a first page, with a button and a theme toggle
+
+It makes the first page only in an empty project: one with no `src/layouts` folder, and the page Astro's `minimal` template starts with. A page you have changed is left alone.
+
+A file you have changed is never replaced, so it is safe to run again.
+
+### For your coding agent
+
+The part in `AGENTS.md` tells your agent where the components are, how to add one, which page to read first, and to use the theme's colours. Run `init` again to bring it up to date. Only what is between the two `yaypril` markers is changed.
+
+Claude Code reads `CLAUDE.md`. To give it the same part, add the line `@AGENTS.md` to that file.
+
+## add
+
+<PackageCommand run="add button card" />
+
+Name one or several. With no name, it shows a list: type to search, press Space to choose, and Enter to add.
+
+### In Astro
+
+It copies three things into your project:
+
+1. The components you name, into `src/components/ui`.
+2. What they are built on, such as the icons and the theme.
+3. The npm packages they need, with the package manager you use. Ones you already have stay at your version.
+
+A file you have changed is kept. `--overwrite` replaces your copy of the components you name, but not what they are built on.
+
+### In React, Vue, Angular, Svelte and Solid
+
+The components are written in Astro, so your coding agent rebuilds them for your framework. `add` gives it a prompt with the steps, and changes no files itself:
+
+- **When you run it,** the prompt is copied. Paste it into your agent.
+- **When your agent runs it,** the prompt is printed, and the agent starts from there. You can ask it to "run `npx yaypril@latest add dialog` and follow the steps".
+
+## diff
+
+<PackageCommand run="diff button" />
+
+It compares your copy in an Astro project. In other frameworks your agent rebuilt the components, so only `diff theme` works there.
+
+A line with `-` is only in your copy. A line with `+` is only in the latest. Your own edits show as `-` too, because it compares two files and cannot know who changed what.
+
+To update a component you have edited, copy over the lines you want, or ask your coding agent to. If you have not edited it, `add button --overwrite` is quicker.
+
+## Options
+
+<Table head={["Option", "Used with", "What it does"]} rows={[
+  ["--overwrite", "add, in Astro", "Replaces your copy of the components you name."],
+  ["--no-starter", "init", "Does not make a first page."],
+  ["--no-agents", "init", "Leaves AGENTS.md alone."],
+  ["--registry", "all", "Reads components from another URL or folder."],
+  ["--help", "", "Shows the commands."],
+  ["--version", "", "Shows the version."]
+]} />
