@@ -18,7 +18,7 @@ export function ButtonGroupSeparatorDemo() {
             size="icon"
             aria-label="More ways to save"
           >
-            <Icon name="caret-down" />
+            <Icon name="chevron-down" />
           </MenuTrigger>
           <MenuContent align="end">
             <MenuItem value="draft">Save as draft</MenuItem>

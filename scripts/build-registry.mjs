@@ -249,8 +249,8 @@ function firstFunction(path, name) {
 
 /** What gives away that a file was written for the other framework. */
 const FOREIGN = {
-  astro: /\.tsx\b|\bclassName=|@ui-sdk\/react|@remixicon\/react|from "react"/,
-  react: /\bastro\b|\byp-|<\/?ui-[a-z]|@ui-sdk\/web|\bclass=\{/i,
+  astro: /\.tsx\b|\bclassName=|@ui-sdk\/react|iconaut-react|from "react"/,
+  react: /\bastro\b|\byp-|<\/?ui-[a-z]|@ui-sdk\/web|iconaut-astro|\bclass=\{/i,
 };
 /** A user gets files native to their framework, which name no file that they do not have. */
 function checkNative(framework, set) {

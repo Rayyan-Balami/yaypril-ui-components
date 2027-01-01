@@ -1,6 +1,6 @@
 import {
   AccordionHeader as AccordionHeaderPrimitive,
-  AccordionItem as AccordionItemPrimitive,
+  AccordionItem,
   AccordionPanel as AccordionPanelPrimitive,
   Accordion as AccordionPrimitive,
   AccordionTrigger as AccordionTriggerPrimitive,
@@ -11,7 +11,6 @@ import { cn } from "@/lib/ui/utils";
 import {
   accordionClass,
   accordionIconClass,
-  accordionItemClass,
   accordionPanelClass,
   accordionTriggerClass,
 } from "./variants";
@@ -51,7 +50,7 @@ function AccordionTrigger({
       className={cn(accordionTriggerClass, className)}
     >
       {children}
-      <Icon name="caret-down" className={accordionIconClass} />
+      <Icon name="chevron-down" className={accordionIconClass} />
     </AccordionTriggerPrimitive>
   );
 }
@@ -72,19 +71,6 @@ function AccordionPanel({
     >
       <div className="pb-4 [&_p:not(:last-child)]:mb-4">{children}</div>
     </AccordionPanelPrimitive>
-  );
-}
-
-/** One header and its panel. */
-function AccordionItem({
-  className,
-  ...props
-}: ComponentProps<typeof AccordionItemPrimitive> & { className?: string }) {
-  return (
-    <AccordionItemPrimitive
-      {...props}
-      className={cn(accordionItemClass, className)}
-    />
   );
 }
 

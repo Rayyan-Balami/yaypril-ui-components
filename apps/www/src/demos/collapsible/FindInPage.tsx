@@ -10,7 +10,7 @@ export function CollapsibleFindInPageDemo() {
     <Collapsible className="flex w-full max-w-xs flex-col">
       <CollapsibleTrigger variant="outline" className="justify-between">
         Show the small print
-        <Icon name="caret-down" className="text-muted-foreground" />
+        <Icon name="chevron-down" className="text-muted-foreground" />
       </CollapsibleTrigger>
       <CollapsiblePanel hiddenUntilFound>
         <p className="mt-2 px-4 text-sm text-muted-foreground">

@@ -42,7 +42,7 @@ import {
   menuItemIndicatorClass,
   menuScrollerClass,
   menuShortcutClass,
-  menuSubCaretClass,
+  menuSubChevronClass,
   menuSubTriggerClass,
 } from "./variants";
 
@@ -261,7 +261,7 @@ function MenuSubTrigger({
       className={cn(listItemVariants(), menuSubTriggerClass, className)}
     >
       {children}
-      <Icon name="caret-right" className={menuSubCaretClass} />
+      <Icon name="chevron-right" className={menuSubChevronClass} />
     </MenuSubTriggerPrimitive>
   );
 }

@@ -128,7 +128,7 @@ function CalendarPrevious({
       {...props}
       className={cn(calendarStepClass, className)}
     >
-      {children ?? <Icon name="caret-left" className="rtl:-scale-x-100" />}
+      {children ?? <Icon name="chevron-left" className="rtl:-scale-x-100" />}
     </CalendarPreviousPrimitive>
   );
 }
@@ -148,7 +148,7 @@ function CalendarNext({
       {...props}
       className={cn(calendarStepClass, className)}
     >
-      {children ?? <Icon name="caret-right" className="rtl:-scale-x-100" />}
+      {children ?? <Icon name="chevron-right" className="rtl:-scale-x-100" />}
     </CalendarNextPrimitive>
   );
 }
@@ -167,7 +167,7 @@ function CalendarMonthSelect({
         {...props}
         className={cn(calendarSelectClass, className)}
       />
-      <Icon name="caret-down" className={calendarSelectIconClass} />
+      <Icon name="chevron-down" className={calendarSelectIconClass} />
     </span>
   );
 }
@@ -186,7 +186,7 @@ function CalendarYearSelect({
         {...props}
         className={cn(calendarSelectClass, className)}
       />
-      <Icon name="caret-down" className={calendarSelectIconClass} />
+      <Icon name="chevron-down" className={calendarSelectIconClass} />
     </span>
   );
 }

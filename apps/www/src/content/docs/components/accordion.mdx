@@ -72,7 +72,7 @@ import {
 Accordion                 holds the open values
 └─ AccordionItem          one section, named by its value
    ├─ AccordionHeader     the heading, h3 by default       
-   │  └─ AccordionTrigger the button, with its caret
+   │  └─ AccordionTrigger the button, with its chevron
    └─ AccordionPanel      the content
 ```
 
@@ -166,6 +166,8 @@ Pass <ClassName /> to any part. These attributes reflect state:
 ]} />
 
 The panel also has `--accordion-panel-height`, which the height animation uses.
+
+For lines between the items, pass `divide-y border-y` to `Accordion`.
 
 ## Keyboard and accessibility
 

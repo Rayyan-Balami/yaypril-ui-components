@@ -239,7 +239,7 @@ function Lightbox({
                     className="rounded-lg"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
-                    <Icon name="caret-up" />
+                    <Icon name="chevron-up" />
                   </Part.PrevTrigger>
                   <Part.NextTrigger
                     data-part="next-trigger"
@@ -247,7 +247,7 @@ function Lightbox({
                     className="rounded-lg"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
-                    <Icon name="caret-down" />
+                    <Icon name="chevron-down" />
                   </Part.NextTrigger>
                 </Part.Nav>
               ) : (
@@ -258,7 +258,7 @@ function Lightbox({
                     className={lightboxPrevTriggerClass}
                     render={<Button variant="card" size="icon" />}
                   >
-                    <Icon name="caret-left" />
+                    <Icon name="chevron-left" />
                   </Part.PrevTrigger>
                   <Part.NextTrigger
                     data-part="next-trigger"
@@ -266,7 +266,7 @@ function Lightbox({
                     className={lightboxNextTriggerClass}
                     render={<Button variant="card" size="icon" />}
                   >
-                    <Icon name="caret-right" />
+                    <Icon name="chevron-right" />
                   </Part.NextTrigger>
                 </>
               )}

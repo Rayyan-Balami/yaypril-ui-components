@@ -22,7 +22,6 @@ export function ComboboxSizesDemo() {
               <ComboboxList>
                 <ComboboxItem value="free">Free</ComboboxItem>
                 <ComboboxItem value="pro">Pro</ComboboxItem>
-                <ComboboxItem value="team">Team</ComboboxItem>
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
@@ -35,7 +34,6 @@ export function ComboboxSizesDemo() {
               <ComboboxList>
                 <ComboboxItem value="free">Free</ComboboxItem>
                 <ComboboxItem value="pro">Pro</ComboboxItem>
-                <ComboboxItem value="team">Team</ComboboxItem>
               </ComboboxList>
             </ComboboxContent>
           </Combobox>

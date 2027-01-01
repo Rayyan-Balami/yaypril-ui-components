@@ -11,7 +11,7 @@ export function ButtonWithIconDemo() {
       </Button>
       <Button variant="outline">
         Next
-        <Icon name="caret-right" data-icon="inline-end" />
+        <Icon name="chevron-right" data-icon="inline-end" />
       </Button>
     </>
   );

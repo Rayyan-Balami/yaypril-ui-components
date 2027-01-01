@@ -9,7 +9,9 @@ const names = Object.keys(icons) as IconName[];
 	{names.map((name) => (
 		<li class="flex flex-col items-center gap-2 rounded-md border p-3">
 			<Icon name={name} class="size-5" />
-			<span class="font-mono text-xs text-muted-foreground">{name}</span>
+			<span class="font-mono text-center text-xs text-muted-foreground">
+				{name}
+			</span>
 		</li>
 	))}
 </ul>

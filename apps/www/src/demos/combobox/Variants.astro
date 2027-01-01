@@ -6,18 +6,7 @@ import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
 import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
 import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
 
-const variants = [
-	"default",
-	"brand",
-	"secondary",
-	"secondary-outline",
-	"outline",
-	"card",
-	"link",
-	"ghost",
-	"ghost-strong",
-	"destructive",
-] as const;
+const variants = ["default", "brand", "secondary", "outline", "ghost"] as const;
 ---
 
 {variants.map((variant) => (
@@ -30,7 +19,6 @@ const variants = [
 			<ComboboxList>
 				<ComboboxItem value="free">Free</ComboboxItem>
 				<ComboboxItem value="pro">Pro</ComboboxItem>
-				<ComboboxItem value="team">Team</ComboboxItem>
 			</ComboboxList>
 		</ComboboxContent>
 	</Combobox>

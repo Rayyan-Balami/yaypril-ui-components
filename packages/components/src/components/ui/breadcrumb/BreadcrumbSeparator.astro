@@ -16,6 +16,6 @@ const { class: className, ...rest } = Astro.props;
 		class={cn(breadcrumbSeparatorClass, className)}
 		{...rest}
 	>
-		<slot><Icon name="caret-right" class="rtl:-scale-x-100" /></slot>
+		<slot><Icon name="chevron-right" class="rtl:-scale-x-100" /></slot>
 	</yp-breadcrumb-separator>
 </li>

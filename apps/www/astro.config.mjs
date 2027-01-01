@@ -40,5 +40,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss(), watchKit],
+    // The React demos are shown as code here, never run, so there is no React to prepare.
+    optimizeDeps: { exclude: ["react"] },
   },
 });

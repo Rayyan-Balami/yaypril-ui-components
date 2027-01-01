@@ -88,7 +88,7 @@ function BreadcrumbSeparator({
       className={cn(breadcrumbSeparatorClass, className)}
       {...props}
     >
-      {children ?? <Icon name="caret-right" className="rtl:-scale-x-100" />}
+      {children ?? <Icon name="chevron-right" className="rtl:-scale-x-100" />}
     </li>
   );
 }

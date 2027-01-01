@@ -191,7 +191,7 @@ function ComboboxTrigger({
                 {label || children}
               </span>
               <Icon
-                name="caret-down"
+                name="chevron-down"
                 className="text-muted-foreground"
                 data-icon="inline-end"
               />

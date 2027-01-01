@@ -384,7 +384,7 @@
         "utils"
       ],
       "dependencies": {
-        "remixicon": "^4.9.1"
+        "iconaut-astro": "^2.8.0"
       }
     },
     {

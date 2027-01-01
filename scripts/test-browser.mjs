@@ -1678,7 +1678,7 @@ test("menu: a sheet is no wider than a drawer, and a submenu in it has a way bac
   await back.click();
   const inbox = page.getByRole("menuitem", { name: "Inbox" });
   await inbox.waitFor();
-  const [caret, text] = await back.evaluate((e) => {
+  const [chevron, text] = await back.evaluate((e) => {
     const range = document.createRange();
     range.selectNodeContents(
       [...e.childNodes].find((n) => n.nodeType === 3 && n.data.trim()),
@@ -1687,7 +1687,7 @@ test("menu: a sheet is no wider than a drawer, and a submenu in it has a way bac
       (n) => n.getBoundingClientRect().x,
     );
   });
-  assert.ok(caret < text);
+  assert.ok(chevron < text);
   const sub = page.getByRole("menu").last();
   assert.equal(
     await sub.evaluate((e) => getComputedStyle(e).borderTopWidth),

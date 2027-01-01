@@ -1,26 +1,26 @@
 ---
-import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
 import { type IconName, icons } from "./registry";
-import Svg from "./svg/Svg.astro";
 
-type Props = HTMLAttributes<"svg"> & {
+type Props = Omit<HTMLAttributes<"svg">, "width" | "height"> & {
 	/** Which icon to draw, by its name in registry.ts. */
 	name: IconName;
 	/** What a screen reader says. Leave it out for decorative icons, which are hidden from screen readers. */
 	"aria-label"?: string;
 };
 
-const { name, ...rest } = Astro.props;
-// The library gives text, an SVG of your own is a component.
-const Drawing = icons[name] as string | AstroComponentFactory;
+const { name, class: className, ...rest } = Astro.props;
+const Drawing = icons[name];
+const label = rest["aria-label"];
+
+// A size of your own replaces this one, and so does what holds the icon. It looks for "size-", so it is not size-4.
 ---
 
-{typeof Drawing === "string" ? (
-	<Svg {...rest} viewBox="0 0 24 24">
-		{/* Only what is inside the library's own <svg> tag. */}
-		<Fragment set:html={Drawing.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")} />
-	</Svg>
-) : (
-	<Drawing {...rest} />
-)}
+<Drawing
+	{...rest}
+	size={16}
+	role={label ? "img" : undefined}
+	aria-hidden={label ? undefined : "true"}
+	class={cn("h-4 w-4 shrink-0", className)}
+/>

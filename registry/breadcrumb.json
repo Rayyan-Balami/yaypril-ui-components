@@ -38,7 +38,7 @@
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbSeparator.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbSeparatorClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* An arrow, unless something else is put inside. Screen readers skip it. */}\n<li class=\"flex\" role=\"presentation\" aria-hidden=\"true\">\n\t<yp-breadcrumb-separator\n\t\tdata-slot=\"breadcrumb-separator\"\n\t\tclass={cn(breadcrumbSeparatorClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot><Icon name=\"caret-right\" class=\"rtl:-scale-x-100\" /></slot>\n\t</yp-breadcrumb-separator>\n</li>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbSeparatorClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* An arrow, unless something else is put inside. Screen readers skip it. */}\n<li class=\"flex\" role=\"presentation\" aria-hidden=\"true\">\n\t<yp-breadcrumb-separator\n\t\tdata-slot=\"breadcrumb-separator\"\n\t\tclass={cn(breadcrumbSeparatorClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot><Icon name=\"chevron-right\" class=\"rtl:-scale-x-100\" /></slot>\n\t</yp-breadcrumb-separator>\n</li>\n"
     },
     {
       "path": "components/ui/breadcrumb/breadcrumb.ts",

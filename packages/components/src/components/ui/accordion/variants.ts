@@ -2,10 +2,7 @@ import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** Classes for Accordion. */
-export const accordionClass = "w-full border-t border-border";
-
-/** Classes for AccordionItem. */
-export const accordionItemClass = "border-b border-border";
+export const accordionClass = "w-full";
 
 /** Classes for AccordionTrigger. */
 export const accordionTriggerClass = cn(
@@ -18,6 +15,6 @@ export const accordionTriggerClass = cn(
 export const accordionPanelClass =
   "overflow-hidden text-sm/normal text-muted-foreground [--panel-height:var(--accordion-panel-height)] h-(--panel-height) motion-safe:data-open:animate-panel-open motion-safe:data-closed:animate-panel-close";
 
-/** The caret of AccordionTrigger, which turns while the item is open. */
+/** The chevron of AccordionTrigger, which turns while the item is open. */
 export const accordionIconClass =
   "size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-data-open/accordion:rotate-180 motion-reduce:transition-none";

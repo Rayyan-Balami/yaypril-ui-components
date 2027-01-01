@@ -115,7 +115,7 @@ function SelectTrigger({
     >
       {children}
       <Icon
-        name="caret-down"
+        name="chevron-down"
         className="text-muted-foreground"
         data-icon="inline-end"
       />
@@ -380,7 +380,7 @@ function SelectScrollUpArrow({
       {...props}
       className={cn(selectScrollArrowClass, className)}
     >
-      {children ?? <Icon name="caret-up" />}
+      {children ?? <Icon name="chevron-up" />}
     </SelectScrollUpArrowPrimitive>
   );
 }
@@ -399,7 +399,7 @@ function SelectScrollDownArrow({
       {...props}
       className={cn(selectScrollArrowClass, className)}
     >
-      {children ?? <Icon name="caret-down" />}
+      {children ?? <Icon name="chevron-down" />}
     </SelectScrollDownArrowPrimitive>
   );
 }

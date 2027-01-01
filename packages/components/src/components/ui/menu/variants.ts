@@ -31,11 +31,11 @@ export const menuDotClass = "mx-[4.5px] size-1.75";
 /** The keys of an item, at its end. */
 export const menuShortcutClass = "ms-auto";
 
-/** An item that opens a submenu. In a sheet it is then the way back, with the caret before it. */
+/** An item that opens a submenu. In a sheet it is then the way back, with the chevron before it. */
 export const menuSubTriggerClass = cn(
   "w-full justify-between whitespace-nowrap not-in-data-[presentation=sheet]:data-open:bg-accent",
   "in-data-[presentation=sheet]:data-open:justify-start in-data-[presentation=sheet]:data-open:font-medium in-data-[presentation=sheet]:data-open:*:last:order-first in-data-[presentation=sheet]:data-open:*:last:-scale-x-100 rtl:in-data-[presentation=sheet]:data-open:*:last:scale-x-100",
 );
 
-/** The caret of an item that opens a submenu. */
-export const menuSubCaretClass = "text-muted-foreground rtl:-scale-x-100";
+/** The chevron of an item that opens a submenu. */
+export const menuSubChevronClass = "text-muted-foreground rtl:-scale-x-100";

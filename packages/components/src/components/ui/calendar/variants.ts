@@ -62,6 +62,6 @@ export const calendarDayClass = cn(
   "data-disabled:pointer-events-none data-disabled:text-muted-foreground data-disabled:opacity-40 data-unavailable:pointer-events-none data-unavailable:text-muted-foreground data-unavailable:opacity-40",
 );
 
-/** The caret over the native select. */
+/** The chevron over the native select. */
 export const calendarSelectIconClass =
   "pointer-events-none absolute end-1.5 size-4 text-muted-foreground";

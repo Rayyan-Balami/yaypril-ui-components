@@ -11,7 +11,7 @@ export function IconAllDemo() {
           className="flex flex-col items-center gap-2 rounded-md border p-3"
         >
           <Icon name={name} className="size-5" />
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="font-mono text-center text-xs text-muted-foreground">
             {name}
           </span>
         </li>

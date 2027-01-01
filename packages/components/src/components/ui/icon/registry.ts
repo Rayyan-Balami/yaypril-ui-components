@@ -1,126 +1,119 @@
+import ArrowLeft from "iconaut-astro/arrow-left";
+import ArrowRight from "iconaut-astro/arrow-right";
+import Bell from "iconaut-astro/bell";
+import Bold from "iconaut-astro/bold";
+import Box from "iconaut-astro/box";
+import Calendar from "iconaut-astro/calendar";
+import Check from "iconaut-astro/check";
+import ChevronsLeft from "iconaut-astro/chevron-double-left";
+import ChevronsRight from "iconaut-astro/chevron-double-right";
+import ChevronDown from "iconaut-astro/chevron-down";
+import ChevronLeft from "iconaut-astro/chevron-left";
+import ChevronRight from "iconaut-astro/chevron-right";
+import ChevronUp from "iconaut-astro/chevron-up";
+import ChevronsUpDown from "iconaut-astro/chevrons-up-down";
+import Dot from "iconaut-astro/circle-solid";
+import Claude from "iconaut-astro/claude";
+import Close from "iconaut-astro/close";
+import Copy from "iconaut-astro/copy";
+import Monitor from "iconaut-astro/desktop";
+import Download from "iconaut-astro/download";
+import Eye from "iconaut-astro/eye";
+import EyeOff from "iconaut-astro/eye-off";
+import File from "iconaut-astro/file";
+import FileText from "iconaut-astro/file-text";
+import Github from "iconaut-astro/github-solid";
+import Info from "iconaut-astro/info-circle";
+import Italic from "iconaut-astro/italic";
+import Spinner from "iconaut-astro/loader";
+import Lock from "iconaut-astro/lock";
+import Markdown from "iconaut-astro/markdown";
+import FitScreen from "iconaut-astro/maximize";
+import Minus from "iconaut-astro/minus";
+import Moon from "iconaut-astro/moon";
+import DotsThree from "iconaut-astro/more-horizontal";
+import ArrowsHorizontal from "iconaut-astro/move-horizontal";
+import Chatgpt from "iconaut-astro/openai";
+import Plus from "iconaut-astro/plus";
+import Refresh from "iconaut-astro/refresh";
+import Search from "iconaut-astro/search";
+import Share from "iconaut-astro/share";
+import Shield from "iconaut-astro/shield";
+import PanelLeft from "iconaut-astro/sidebar";
+import PanelRight from "iconaut-astro/sidebar-right";
+import Terminal from "iconaut-astro/square-terminal";
+import Sun from "iconaut-astro/sun";
+import Trash from "iconaut-astro/trash-can";
+import Warning from "iconaut-astro/triangle-alert";
+import Underline from "iconaut-astro/underline";
+import User from "iconaut-astro/user";
+import Volume from "iconaut-astro/volume";
+import VolumeOff from "iconaut-astro/volume-mute";
+import TextWrap from "iconaut-astro/wrap-text";
+import ZoomIn from "iconaut-astro/zoom-in";
+import ZoomOut from "iconaut-astro/zoom-out";
+import Emoji from "./svg/Emoji.astro";
+
 /**
- * Semantic icon registry.
- * Only this file talks to the icon library (Remix Icon, remixicon.com).
- * Swap imports here to change libraries later. For an SVG of your own, add a component to svg/, built on Svg.
+ * Friendly name to drawing. The only place that knows the icon library (Iconaut, iconaut.design): add an icon, or swap
+ * one, here. An SVG of your own is a component in svg/.
  */
-
-import caretDown from "remixicon/icons/Arrows/arrow-down-s-fill.svg?raw";
-import chevronsLeft from "remixicon/icons/Arrows/arrow-left-double-line.svg?raw";
-import arrowLeft from "remixicon/icons/Arrows/arrow-left-line.svg?raw";
-import caretLeft from "remixicon/icons/Arrows/arrow-left-s-fill.svg?raw";
-import chevronLeft from "remixicon/icons/Arrows/arrow-left-s-line.svg?raw";
-import chevronsRight from "remixicon/icons/Arrows/arrow-right-double-line.svg?raw";
-import arrowRight from "remixicon/icons/Arrows/arrow-right-line.svg?raw";
-import caretRight from "remixicon/icons/Arrows/arrow-right-s-fill.svg?raw";
-import chevronRight from "remixicon/icons/Arrows/arrow-right-s-line.svg?raw";
-import caretUp from "remixicon/icons/Arrows/arrow-up-s-fill.svg?raw";
-import arrowsHorizontal from "remixicon/icons/Arrows/expand-horizontal-s-line.svg?raw";
-import chevronsUpDown from "remixicon/icons/Arrows/expand-up-down-line.svg?raw";
-import calendar from "remixicon/icons/Business/calendar-line.svg?raw";
-import dot from "remixicon/icons/Design/circle-fill.svg?raw";
-import panelLeft from "remixicon/icons/Design/layout-left-2-line.svg?raw";
-import panelRight from "remixicon/icons/Design/layout-right-2-line.svg?raw";
-import terminal from "remixicon/icons/Development/terminal-box-line.svg?raw";
-import monitor from "remixicon/icons/Device/computer-line.svg?raw";
-import copy from "remixicon/icons/Document/file-copy-line.svg?raw";
-import file from "remixicon/icons/Document/file-line.svg?raw";
-import fileText from "remixicon/icons/Document/file-text-line.svg?raw";
-import markdown from "remixicon/icons/Document/markdown-line.svg?raw";
-import bold from "remixicon/icons/Editor/bold.svg?raw";
-import italic from "remixicon/icons/Editor/italic.svg?raw";
-import textWrap from "remixicon/icons/Editor/text-wrap.svg?raw";
-import underline from "remixicon/icons/Editor/underline.svg?raw";
-import claude from "remixicon/icons/Logos/claude-line.svg?raw";
-import github from "remixicon/icons/Logos/github-fill.svg?raw";
-import chatgpt from "remixicon/icons/Logos/openai-line.svg?raw";
-import fitScreen from "remixicon/icons/Media/fullscreen-line.svg?raw";
-import bell from "remixicon/icons/Media/notification-3-line.svg?raw";
-import volumeOff from "remixicon/icons/Media/volume-mute-line.svg?raw";
-import volume from "remixicon/icons/Media/volume-up-line.svg?raw";
-import box from "remixicon/icons/Others/box-3-line.svg?raw";
-import plus from "remixicon/icons/System/add-line.svg?raw";
-import warning from "remixicon/icons/System/alert-line.svg?raw";
-import check from "remixicon/icons/System/check-line.svg?raw";
-import close from "remixicon/icons/System/close-line.svg?raw";
-import trash from "remixicon/icons/System/delete-bin-line.svg?raw";
-import download from "remixicon/icons/System/download-line.svg?raw";
-import eye from "remixicon/icons/System/eye-line.svg?raw";
-import eyeOff from "remixicon/icons/System/eye-off-line.svg?raw";
-import info from "remixicon/icons/System/information-line.svg?raw";
-import circleNotch from "remixicon/icons/System/loader-4-line.svg?raw";
-import lock from "remixicon/icons/System/lock-line.svg?raw";
-import dotsThree from "remixicon/icons/System/more-line.svg?raw";
-import refresh from "remixicon/icons/System/refresh-line.svg?raw";
-import search from "remixicon/icons/System/search-line.svg?raw";
-import share from "remixicon/icons/System/share-2-line.svg?raw";
-import shield from "remixicon/icons/System/shield-line.svg?raw";
-import minus from "remixicon/icons/System/subtract-line.svg?raw";
-import zoomIn from "remixicon/icons/System/zoom-in-line.svg?raw";
-import zoomOut from "remixicon/icons/System/zoom-out-line.svg?raw";
-import emoji from "remixicon/icons/User & Faces/emotion-line.svg?raw";
-import user from "remixicon/icons/User & Faces/user-line.svg?raw";
-import moon from "remixicon/icons/Weather/moon-line.svg?raw";
-import sun from "remixicon/icons/Weather/sun-line.svg?raw";
-
-/** Friendly name → a raw 24 × 24 SVG, or a component from svg/. Add new icons here with plain names. */
 export const icons = {
-  "arrow-left": arrowLeft,
-  "arrow-right": arrowRight,
-  "arrows-horizontal": arrowsHorizontal,
-  bell,
-  bold,
-  calendar,
-  "caret-down": caretDown,
-  "caret-left": caretLeft,
-  "caret-right": caretRight,
-  "caret-up": caretUp,
-  check,
-  copy,
-  "chevron-left": chevronLeft,
-  "chevron-right": chevronRight,
-  "chevrons-left": chevronsLeft,
-  "chevrons-right": chevronsRight,
-  "chevrons-up-down": chevronsUpDown,
-  chatgpt,
-  claude,
-  close,
-  dot,
-  download,
-  emoji,
-  eye,
-  "eye-off": eyeOff,
-  file,
-  "file-text": fileText,
-  box,
-  github,
-  "dots-three": dotsThree,
-  "fit-screen": fitScreen,
-  info,
-  italic,
-  markdown,
-  lock,
-  minus,
-  monitor,
-  moon,
-  plus,
-  refresh,
-  search,
-  share,
-  shield,
-  "panel-left": panelLeft,
-  "panel-right": panelRight,
-  spinner: circleNotch,
-  sun,
-  volume,
-  "volume-off": volumeOff,
-  "text-wrap": textWrap,
-  terminal,
-  trash,
-  underline,
-  user,
-  warning,
-  "zoom-in": zoomIn,
-  "zoom-out": zoomOut,
+  "arrow-left": ArrowLeft,
+  "arrow-right": ArrowRight,
+  "arrows-horizontal": ArrowsHorizontal,
+  bell: Bell,
+  bold: Bold,
+  box: Box,
+  calendar: Calendar,
+  chatgpt: Chatgpt,
+  check: Check,
+  "chevron-down": ChevronDown,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
+  "chevron-up": ChevronUp,
+  "chevrons-left": ChevronsLeft,
+  "chevrons-right": ChevronsRight,
+  "chevrons-up-down": ChevronsUpDown,
+  claude: Claude,
+  close: Close,
+  copy: Copy,
+  dot: Dot,
+  "dots-three": DotsThree,
+  download: Download,
+  emoji: Emoji,
+  eye: Eye,
+  "eye-off": EyeOff,
+  file: File,
+  "file-text": FileText,
+  "fit-screen": FitScreen,
+  github: Github,
+  info: Info,
+  italic: Italic,
+  lock: Lock,
+  markdown: Markdown,
+  minus: Minus,
+  monitor: Monitor,
+  moon: Moon,
+  "panel-left": PanelLeft,
+  "panel-right": PanelRight,
+  plus: Plus,
+  refresh: Refresh,
+  search: Search,
+  share: Share,
+  shield: Shield,
+  spinner: Spinner,
+  sun: Sun,
+  terminal: Terminal,
+  "text-wrap": TextWrap,
+  trash: Trash,
+  underline: Underline,
+  user: User,
+  volume: Volume,
+  "volume-off": VolumeOff,
+  warning: Warning,
+  "zoom-in": ZoomIn,
+  "zoom-out": ZoomOut,
 } as const;
 
 /** Every name you can pass to <Icon name>. */
