@@ -330,7 +330,7 @@
         "utils"
       ],
       "dependencies": {
-        "iconaut-react": "^2.8.0"
+        "@remixicon/react": "^4.9.0"
       }
     },
     {

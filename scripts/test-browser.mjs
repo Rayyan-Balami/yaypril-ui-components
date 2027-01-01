@@ -2251,6 +2251,40 @@ test("docs: the sidebar stays where it was across pages", async () => {
   await done();
 });
 
+test("avatar: no broken image shows before its script runs", async () => {
+  const page = await browser.newPage();
+  await page.route(`${ORIGIN}/**`, serve);
+  await page.route(`${ORIGIN}/**/*.js`, (route) => route.abort());
+  await page.goto(`${ORIGIN}/docs/components/avatar`);
+  const image = page.locator("article ui-avatar > img").first();
+  assert.equal(
+    await image.evaluate((img) => getComputedStyle(img).opacity),
+    "0",
+  );
+  await page.close();
+});
+
+test("docs: the icon of the tab changes nothing but its eyes", async () => {
+  const { page, done } = await open("button", {
+    reducedMotion: "no-preference",
+  });
+  await page.waitForFunction(() =>
+    document.querySelector("link[rel=icon]").href.startsWith("data:"),
+  );
+  const [still, alive] = await page.evaluate(async () => {
+    const { href } = document.querySelector("link[rel=icon]");
+    const shapes = async (url) => {
+      const source = await (await fetch(url)).text();
+      const svg = new DOMParser().parseFromString(source, "image/svg+xml");
+      svg.querySelector("path").remove();
+      return svg.documentElement.innerHTML;
+    };
+    return Promise.all(["/favicon.svg", href].map(shapes));
+  });
+  assert.equal(alive, still);
+  await done();
+});
+
 test("table: only an overflowing one takes focus", async () => {
   const { demos, done } = await open("table");
   const scroller = demos.locator("yp-table-scroller").first();

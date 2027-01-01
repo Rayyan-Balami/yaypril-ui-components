@@ -59,12 +59,12 @@ The names are the `icons` list in `components/ui/icon.tsx`.
 
 <For not="react">
 
-To add one, import it in `registry.ts` and give it a plain name in `icons`. It can come from [Iconaut](https://www.iconaut.design) or be a component of your own in `svg/`, like `Emoji.astro`.
+To add one, import its SVG in `registry.ts` and give it a plain name in `icons`. For an SVG of your own, of any size, add a component to `svg/` that draws it inside `Svg`, so it takes the same props as every other icon.
 
 </For>
 <For framework="react">
 
-To add one, import it in `components/ui/icon.tsx` and give it a plain name in `icons`. It can come from [Iconaut](https://www.iconaut.design) or be a component of your own that draws an `svg`, like `Emoji`.
+To add one, import it in `components/ui/icon.tsx` and give it a plain name in `icons`. It can come from Remix Icon or be a component of your own that draws an `svg`.
 
 </For>
 

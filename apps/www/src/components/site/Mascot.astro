@@ -2,7 +2,7 @@
 /**
  * The logo, alive, for where the logo goes. It looks at the pointer or around, blinks, changes its
  * mood, and does a trick when clicked, or by itself now and then. It can also be picked up, which it
- * does not like, and thrown. The icon of the tab does the same.
+ * does not like, and thrown. The icon of the tab only changes its eyes, in tab.ts.
  * Without scripting it is logo.svg. For someone who wants less motion it only smiles.
  *
  * From a script: `document.querySelector("yp-mascot")?.play("ufo")`.
@@ -104,4 +104,5 @@ const { class: className, ...rest } = Astro.props;
 
 <script>
 import "./mascot";
+import "./tab";
 </script>

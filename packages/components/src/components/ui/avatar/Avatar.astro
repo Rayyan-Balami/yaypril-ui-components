@@ -19,8 +19,8 @@ const { size = "default", class: className, ...rest } = Astro.props;
 	class={cn(
 		avatarClass,
 		avatarSizeClass[size],
-		// Until the script runs, an image and its fallback would sit side by side.
-		"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden",
+		// Until the script runs, an image and its fallback would sit side by side, and a broken image would show as one.
+		"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden [@media(scripting:enabled)]:[&:not(:defined)>img]:opacity-0",
 		className,
 	)}
 	{...rest}

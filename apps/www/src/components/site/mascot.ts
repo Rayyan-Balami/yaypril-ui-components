@@ -22,7 +22,7 @@ const mood = (width: number, left: number[], right = left) => [
   ...right,
   width,
 ];
-/** The left eye, the right eye, and how thick they are. The same as in favicon.svg. */
+/** The left eye, the right eye, and how thick they are. */
 const MOODS = {
   own: mood(2.6, line(1, 2.15)),
   ahead: mood(2.6, line(0, 2.15)),
@@ -36,10 +36,16 @@ const MOODS = {
   scared: mood(2.6, line(-1.7, 1.2), line(1.7, 1.2)),
   angry: mood(2.6, line(1.7, 1.2), line(-1.7, 1.2)),
 };
-type Mood = keyof typeof MOODS;
+export type Mood = keyof typeof MOODS;
 /** One eye as a path, `x` being its middle. */
 const path = (eye: number[], x: number) =>
   `M${[0, 2, 4, 6, 8].map((i) => `${eye[i] + x} ${eye[i + 1] + 9.75}`).join("L")}`;
+/** Both eyes, and how thick they are. */
+const draw = (eyes: number[]) => ({
+  d: path(eyes, 9.2) + path(eyes.slice(10), 18.8),
+  width: eyes[20],
+});
+export const eyesOf = (mood: Mood) => draw(MOODS[mood]);
 
 /** What it looks like while it stands there. Mostly like the logo. */
 const IDLE: Mood[] = ["own", "own", "own", "slash", "wink", "chill", "happy"];
@@ -72,12 +78,8 @@ const PATIENCE = [6, 9] as const;
 const THROW = 2600;
 /** Out of the window from its edge, with all of it. */
 const OUT = 36;
-/** Seconds between two pictures in the tab, which are only drawn while something moves. */
-const TAB = 0.1;
 /** Milliseconds between two frames while it only looks around, which does not need them all. */
 const CALM = 30;
-/** Seconds it goes on in the tab after someone left it. Then a forgotten tab costs nothing. */
-const AWAY = 60;
 /** Seconds the pointer has to be still before it looks around by itself. */
 const BORED = 3;
 /** Seconds a blink takes, and between two. */
@@ -88,8 +90,9 @@ const FAR = 240;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
-const random = (min: number, max: number) => min + Math.random() * (max - min);
-const pick = <T>(from: readonly T[]) =>
+export const random = (min: number, max: number) =>
+  min + Math.random() * (max - min);
+export const pick = <T>(from: readonly T[]) =>
   from[Math.floor(Math.random() * from.length)];
 /** The time in so many seconds. */
 const after = (seconds: number) => performance.now() + seconds * 1000;
@@ -232,17 +235,6 @@ const STANDING = {
 type Trick = "slide" | "rocket" | "ufo" | "fall" | "flip" | "hide" | "hop";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const dark = matchMedia("(prefers-color-scheme: dark)");
-const serializer = new XMLSerializer();
-
-type Parts = Record<string, SVGElement>;
-const partsOf = (root: Element): Parts =>
-  Object.fromEntries(
-    [...root.querySelectorAll<SVGElement>("[data-part]")].map((part) => [
-      part.dataset.part,
-      part,
-    ]),
-  );
 
 /** Leaves what is already so, or the browser would work it out again for nothing. */
 const set = (part: SVGElement, name: string, value: string | number) => {
@@ -278,13 +270,11 @@ export class Mascot extends HTMLElement {
   #stop?: AbortController;
 
   #button = this.querySelector("button") as HTMLButtonElement;
-  #svg = this.querySelector("svg") as SVGElement;
-  #parts = partsOf(this);
-  /** A copy of it for the tab, outside the page. */
-  #copy = this.#svg.cloneNode(true) as SVGElement;
-  #copied = partsOf(this.#copy);
-  #icon = document.querySelector<HTMLLinkElement>(
-    "link[rel=icon][type='image/svg+xml']",
+  #parts: Record<string, SVGElement> = Object.fromEntries(
+    [...this.querySelectorAll<SVGElement>("[data-part]")].map((part) => [
+      part.dataset.part,
+      part,
+    ]),
   );
   #pose = { ...STANDING };
   /** The eyes follow the pose, the head follows the eyes, and one mood turns into the next. */
@@ -296,9 +286,8 @@ export class Mascot extends HTMLElement {
   #blink = 0;
   #pointer = { x: 0, y: 0, moved: Number.NEGATIVE_INFINITY };
   #busy = false;
-  /** Whether it moves, and whether the tab should show that. */
+  /** Whether it moves. */
   #moves = true;
-  #shows = true;
   /** When it has something to do again. It sleeps until then, or until it is woken. */
   #until = 0;
   #wake = () => {};
@@ -309,31 +298,16 @@ export class Mascot extends HTMLElement {
     this.#wake();
   }
 
-  constructor() {
-    super();
-    for (const name of ["beam", "ufo", "dust", "flame"])
-      this.#copied[name].remove();
-  }
-
   connectedCallback() {
     this.#stop = new AbortController();
     const { signal } = this.#stop;
 
     let last = 0;
-    let shown = 0;
-    let showing = false;
     const frame = (now: number) => {
       const seconds = last ? clamp((now - last) / 1000, 0, 0.1) : 0;
       last = now;
       this.#life?.next(seconds);
       this.#draw(seconds);
-      shown += seconds;
-      // At once when it is over, so it ends as it should. Ticks may come a little early.
-      if (this.#shows ? shown > TAB * 0.9 : showing) {
-        showing = this.#shows;
-        shown = 0;
-        this.#showInTab();
-      }
     };
     const sleeps = () => {
       const asleep =
@@ -369,32 +343,7 @@ export class Mascot extends HTMLElement {
     this.#listen(signal);
     this.#start();
 
-    // While another tab is open, its icon is all there is to see. The page gets no frames then,
-    // and its timers are slow, but a worker's are not.
-    let worker: Worker | undefined;
-    const stop = () => {
-      worker?.terminate();
-      worker = undefined;
-    };
-    const leave = () => {
-      stop();
-      last = 0;
-      if (!document.hidden) return this.#wake();
-      if (calm.matches) return;
-      const end = after(AWAY);
-      worker = new Worker(
-        `data:text/javascript,setInterval(() => postMessage(0), ${TAB * 1000})`,
-      );
-      worker.onmessage = () => {
-        if (!sleeps()) frame(performance.now());
-        else if (performance.now() > end) stop();
-      };
-    };
-    document.addEventListener("visibilitychange", leave, { signal });
-    signal.addEventListener("abort", () => {
-      clearTimeout(timer);
-      stop();
-    });
+    signal.addEventListener("abort", () => clearTimeout(timer));
   }
 
   disconnectedCallback() {
@@ -512,31 +461,6 @@ export class Mascot extends HTMLElement {
     return this.#button.getBoundingClientRect();
   }
 
-  /**
-   * Not every browser plays an animated icon, so it is drawn there frame by frame. It feels and
-   * turns as on the page, but never leaves its place, so the tab always has its icon.
-   */
-  #showInTab() {
-    if (!this.#icon) return;
-    // Smaller while it is turned, and still in the middle, so its corners stay in the picture.
-    const turn = radians(this.#pose.turn);
-    const scale = 1 / (Math.abs(Math.sin(turn)) + Math.abs(Math.cos(turn)));
-    const spare = 14 * (1 - scale);
-    this.#place(this.#copied, {
-      ...this.#pose,
-      x: spare * Math.sin(turn),
-      lift: spare * Math.cos(turn),
-      headX: 0,
-      headLift: 0,
-      boardLift: 0,
-      scale,
-    });
-    // It has no page to take its colours from there.
-    this.#copy.style.color = dark.matches ? "#fff" : "#171717";
-    const source = serializer.serializeToString(this.#copy);
-    this.#icon.href = `data:image/svg+xml,${encodeURIComponent(source)}`;
-  }
-
   /** Each trick in turn, so another click shows another. */
   #another() {
     const tricks = Object.keys(this.#tricks) as Trick[];
@@ -548,8 +472,10 @@ export class Mascot extends HTMLElement {
     return trick === "fall" ? this.#another() : trick;
   }
 
-  /** Puts the parts where they are in this pose, with the eyes as they are now. */
-  #place({ body, head, board, eyes }: Parts, pose: typeof STANDING) {
+  /** Puts the parts where they are in its pose, with the eyes as they are now. */
+  #place() {
+    const { body, head, board, eyes } = this.#parts;
+    const pose = this.#pose;
     const { scale, squash, lean } = pose;
     const { x, y } = this.#head;
     const look = this.#look;
@@ -569,8 +495,9 @@ export class Mascot extends HTMLElement {
       "transform",
       `translate(0 ${-pose.boardLift}) rotate(${lean * 0.5 + pose.boardTurn} 14 24.5)`,
     );
-    set(eyes, "d", path(this.#eyes, 9.2) + path(this.#eyes.slice(10), 18.8));
-    set(eyes, "stroke-width", `${this.#eyes[20]}`);
+    const { d, width } = draw(this.#eyes);
+    set(eyes, "d", d);
+    set(eyes, "stroke-width", width);
     set(
       eyes,
       "transform",
@@ -600,12 +527,10 @@ export class Mascot extends HTMLElement {
     const blinks = blink >= 0 && blink < 1 && !calm.matches;
     if (blink >= 1) this.#blink = after(OPEN);
     this.#open = blinks ? 1 - 0.9 * arc(blink) : 1;
-    this.#place(this.#parts, pose);
+    this.#place();
 
     const looks = Math.hypot(pose.lookX - head.x, pose.lookY - head.y) > 0.05;
     this.#moves = this.#busy || changes || blinks || looks;
-    // The tab does not follow the pointer, which would redraw it all the time.
-    this.#shows = this.#busy || changes || blinks || (looks && this.#bored);
   }
 
   #stay(pose: Partial<typeof STANDING> = {}) {

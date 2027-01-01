@@ -5,6 +5,7 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@remixicon/react": "^4.9.0",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26",
@@ -12,8 +13,7 @@
     "clsx": "^2.1.1",
     "emoji-picker-element": "^1.30.2",
     "emoji-picker-element-data": "^1.9.0",
-    "iconaut-astro": "^2.8.0",
-    "iconaut-react": "^2.8.0",
+    "remixicon": "^4.9.1",
     "shiki": "^4.6.1",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",

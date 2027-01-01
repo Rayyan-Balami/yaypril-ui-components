@@ -150,7 +150,7 @@ for (const path of walk(UI)) {
 
   // ---------- Styling: icons only through <Icon>. A code draws its value, which is not an icon
   if (!["icon", "qr-code", "barcode"].includes(folder))
-    for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]|"iconaut-(?:react|astro)\b/g))
+    for (const m of text.matchAll(/<svg\b|[✓✔✕✖×]|"@remixicon\/react"/g))
       report(path, m.index, text, "Styling: draw icons with <Icon name=…>");
 
   // ---------- Styling: what holds an icon gives it a size only when it has none of its own

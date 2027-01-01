@@ -87,6 +87,6 @@ The yaypril name, logo and mascot are not covered by that license. Please give y
 
 - `apps/www/src/assets/logo.svg`
 - `apps/www/public/favicon.svg` and `favicon.ico`
-- `apps/www/src/components/site/Mascot.astro`, `mascot.ts` and `sounds.ts`
+- `apps/www/src/components/site/Mascot.astro`, `mascot.ts`, `tab.ts` and `sounds.ts`
 
 </details>

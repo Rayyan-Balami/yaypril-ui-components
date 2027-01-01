@@ -168,6 +168,11 @@ export function hush() {
   jet(0);
 }
 
+// The mascot stands still while its page is hidden, so nothing else would end them.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) hush();
+});
+
 let engine:
   | {
       sources: AudioScheduledSourceNode[];

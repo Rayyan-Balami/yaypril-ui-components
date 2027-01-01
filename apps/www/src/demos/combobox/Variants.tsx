@@ -7,7 +7,18 @@ import {
   ComboboxTrigger,
 } from "@/components/ui/combobox";
 
-const variants = ["default", "brand", "secondary", "outline", "ghost"] as const;
+const variants = [
+  "default",
+  "brand",
+  "secondary",
+  "secondary-outline",
+  "outline",
+  "card",
+  "link",
+  "ghost",
+  "ghost-strong",
+  "destructive",
+] as const;
 
 export function ComboboxVariantsDemo() {
   return (
@@ -23,6 +34,7 @@ export function ComboboxVariantsDemo() {
               <ComboboxList>
                 <ComboboxItem value="free">Free</ComboboxItem>
                 <ComboboxItem value="pro">Pro</ComboboxItem>
+                <ComboboxItem value="team">Team</ComboboxItem>
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
