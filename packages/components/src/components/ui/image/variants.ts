@@ -2,6 +2,9 @@
 export const imageClass =
   "opacity-0 transition-opacity duration-300 data-[loading-status=loaded]:opacity-100 noscript:opacity-100 motion-reduce:transition-none";
 
+/** With `priority` it paints as soon as it arrives, without waiting for a script. Only a broken one is hidden. */
+export const imagePriorityClass = "data-[loading-status=error]:opacity-0";
+
 /** The box around an image with a placeholder or a fallback. It takes your classes, and the image fills it. */
 export const imageFrameClass =
   "group/image relative block w-full overflow-hidden object-cover";

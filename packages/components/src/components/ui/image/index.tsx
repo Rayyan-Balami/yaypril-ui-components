@@ -17,6 +17,7 @@ import {
   imageFallbackClass,
   imageFrameClass,
   imageFramedClass,
+  imagePriorityClass,
   imageSkeletonClass,
 } from "./variants";
 
@@ -32,6 +33,8 @@ type ImageProps = Omit<ComponentProps<"img">, "placeholder"> &
     placeholder?: "skeleton" | (string & {});
     /** What shows in the place of a broken image, such as an `Icon`. */
     fallback?: ReactNode;
+    /** For the picture at the top of a page: it loads first and shows as it arrives, with no fade. */
+    priority?: boolean;
     /** Another image component to draw it with, such as the one of Next.js. */
     render?: RenderProp;
   };
@@ -42,11 +45,12 @@ function read({ complete, naturalWidth }: HTMLImageElement) {
   return naturalWidth ? "loaded" : "error";
 }
 
-/** An image that fades in once it has loaded. A broken one never shows: there is no broken-image icon. */
+/** An image that fades in once it has loaded, unless it has `priority`. A broken one never shows: there is no broken-image icon. */
 function Image({
   className,
   placeholder,
   fallback,
+  priority,
   render,
   onLoad,
   onError,
@@ -68,7 +72,11 @@ function Image({
     {
       "data-slot": "image",
       "data-loading-status": status,
-      className: cn(imageClass, framed ? imageFramedClass : className),
+      className: cn(
+        priority ? imagePriorityClass : imageClass,
+        framed ? imageFramedClass : className,
+      ),
+      ...(priority && { loading: "eager", fetchPriority: "high" }),
       // These also run when src changes later, so a broken new image is hidden.
       onLoad: (event: SyntheticEvent<HTMLImageElement>) => {
         setStatus(read(event.currentTarget));

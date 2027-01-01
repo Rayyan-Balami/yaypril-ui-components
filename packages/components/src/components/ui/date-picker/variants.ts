@@ -29,9 +29,12 @@ export const datePickerPresetClass = cn(
   "font-normal data-selected:border-secondary data-selected:bg-secondary sm:justify-start",
 );
 
-/** The quick options. */
+/** The quick options: a column of buttons, or a select on a narrow screen. */
 export const datePickerPresetsClass =
-  "flex flex-wrap gap-1 sm:h-full sm:flex-col sm:flex-nowrap";
+  "flex items-center gap-1 sm:h-full sm:flex-col sm:items-stretch";
+
+/** The select. */
+export const datePickerPresetsSelectClass = "min-w-0 flex-1 sm:hidden";
 
 /** The option that removes the date, at the end of the column. */
 export const datePickerPresetsClearClass = cn(

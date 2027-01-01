@@ -233,6 +233,73 @@ test("a React project's alias says where the files go, and its own styles are ke
   assert.ok(!existsSync(join(dir, "app/components/ui/alert.tsx")));
 });
 
+test("in a monorepo, the package that apps share gets the components", async () => {
+  const root = temp();
+  const put = (path, value) => {
+    mkdirSync(join(root, path, ".."), { recursive: true });
+    writeFileSync(join(root, path), JSON.stringify(value));
+  };
+  const needed = packagesOf(await collect(join(registry, "react"), ["button"]));
+  put("package.json", { workspaces: ["apps/*", "packages/*"] });
+  put("packages/ui/package.json", {
+    exports: { "./*": "./src/*.tsx" },
+    peerDependencies: { react: "19.0.0" },
+    devDependencies: Object.fromEntries(
+      Object.keys(needed).map((name) => [name, "catalog:"]),
+    ),
+  });
+  put("apps/web/package.json", { dependencies: { react: "19.0.0" } });
+  put("tsconfig.json", {
+    compilerOptions: { paths: { "@/*": ["./packages/ui/src/*"] } },
+  });
+  put("apps/web/tsconfig.json", { extends: "../../tsconfig.json" });
+  mkdirSync(join(root, "packages/ui/src"));
+  const run = (...args) =>
+    spawnSync(process.execPath, [CLI, ...args, "--registry", registry], {
+      cwd: root,
+      encoding: "utf8",
+    });
+  const add = run("add", "button", "--cwd", "apps/web");
+  assert.equal(add.status, 0, add.stderr);
+  assert.equal(add.stderr, "");
+  assert.match(add.stdout, /The components are in \.\.\/\.\.\/packages\/ui/);
+  const read = (path) =>
+    readFileSync(join(root, "packages/ui/src", path), "utf8");
+  // An app does not know the alias of a package, and does not read its classes.
+  assert.match(read("components/ui/button.tsx"), /"\.\.\/\.\.\/lib\/utils"/);
+  assert.doesNotMatch(read("components/ui/button.tsx"), /"@\//);
+  assert.match(read("styles/globals.css"), /@source "\.\.\/"/);
+  assert.match(
+    run("diff", "button", "-c", "packages/ui").stdout,
+    /is the same/,
+  );
+  assert.match(run("add", "button").stderr, /top of a monorepo/);
+});
+
+test("imports start as the project's own do", async () => {
+  const dir = temp();
+  const dependencies = {
+    react: "19.0.0",
+    ...packagesOf(await collect(join(registry, "react"), ["button"])),
+  };
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ dependencies }));
+  // As React Router has it.
+  writeFileSync(
+    join(dir, "tsconfig.json"),
+    '{ "compilerOptions": { "paths": { "~/*": ["./app/*"] } } }',
+  );
+  const add = spawnSync(
+    process.execPath,
+    [CLI, "add", "button", "--registry", registry],
+    { cwd: dir, encoding: "utf8" },
+  );
+  assert.match(add.stdout, /import "~\/styles\/globals\.css"/);
+  assert.match(
+    readFileSync(join(dir, "app/components/ui/button.tsx"), "utf8"),
+    /from "~\/lib\/utils"/,
+  );
+});
+
 test("the framework is read from package.json", () => {
   const dir = temp();
   const of = (dependencies) => {

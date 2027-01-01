@@ -16,11 +16,13 @@
     "check:registry": "node scripts/build-registry.mjs --check",
     "og": "pnpm build && node scripts/og.mjs",
     "test": "pnpm --filter yaypril test",
-    "test:browser": "pnpm build && node --test scripts/test-browser.mjs"
+    "test:browser": "pnpm build && node --test \"scripts/browser/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@tailwindcss/vite": "4.3.5",
     "playwright": "1.66.1",
-    "shiki": "4.6.1"
+    "shiki": "4.8.3",
+    "vite": "8.4.2"
   }
 }

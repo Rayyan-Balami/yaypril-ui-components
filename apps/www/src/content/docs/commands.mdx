@@ -65,6 +65,12 @@ In a React project that uses shadcn/ui, it runs [shadcn's own command](/docs/sha
 
 In Vue, Angular, Svelte and Solid, `add` changes no files. It copies a prompt for your coding agent, which rebuilds the component for your framework. An agent that runs the command itself gets the prompt directly.
 
+## Monorepos
+
+Run the command in an app, or name it from the top with `--cwd apps/web`. When the alias of the app points at a package the apps share, the components go in that package.
+
+A package with `exports` in its `package.json` gets relative imports, so every app can use the files. An app then imports them by the name of the package, as its `exports` say.
+
 ## diff
 
 <PackageCommand run="diff button" />
@@ -80,6 +86,7 @@ To update a component you have edited, copy over the lines you want, or ask your
   ["-o, --overwrite", "add", "Replaces your copy of the components you name, without asking."],
   ["--no-starter", "init", "Does not make a first page."],
   ["--no-agents", "init", "Leaves AGENTS.md alone."],
+  ["-c, --cwd", "all", "Works in another folder, such as one app of a monorepo."],
   ["--registry", "all", "Reads components from another URL or folder."],
   ["--help", "", "Shows the commands."],
   ["--version", "", "Shows the version."]

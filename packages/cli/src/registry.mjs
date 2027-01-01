@@ -1,6 +1,6 @@
 /** Reading the registry and writing its files into a project. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, join, posix, resolve, sep } from "node:path";
 
 const NAME = /^[a-z0-9-]+$/;
 const PACKAGE = /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/;
@@ -63,6 +63,31 @@ export async function collect(registry, names) {
   };
   for (const name of names) await visit(name);
   return [...items.values()];
+}
+
+/**
+ * The items with their imports as the project writes them: after its own prefix, or relative when it
+ * has none. Then apps share the files, and Tailwind has to be told to read them.
+ */
+export function fit(items, prefix) {
+  if (prefix === "@/") return items;
+  const importOf = (from, to) => {
+    if (prefix) return prefix + to;
+    const path = posix.relative(posix.dirname(from), to);
+    return path.startsWith(".") ? path : `./${path}`;
+  };
+  return items.map((item) => ({
+    ...item,
+    files: item.files.map(({ path, content }) => ({
+      path,
+      content:
+        content.replace(
+          /(\b(?:from|import)\s*\(?\s*["'])@\/([^"']+)/g,
+          (_, start, to) => start + importOf(path, to),
+        ) +
+        (!prefix && path === "styles/globals.css" ? '@source "../";\n' : ""),
+    })),
+  }));
 }
 
 /** The packages the items need, as name to version. */

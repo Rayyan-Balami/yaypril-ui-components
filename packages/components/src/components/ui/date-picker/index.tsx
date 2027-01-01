@@ -15,6 +15,7 @@ import {
   createContext,
   type ReactNode,
   useContext,
+  useRef,
   useSyncExternalStore,
 } from "react";
 import {
@@ -34,6 +35,14 @@ import {
   inputGroupControlClass,
   inputGroupIconButtonClass,
 } from "@/components/ui/input-group/variants";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectList,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useBreakpoint } from "@/hooks/react/use-breakpoint";
 import { cn } from "@/lib/ui/utils";
 import { datePresets, dateText, presetDates } from "./dates";
@@ -46,14 +55,16 @@ import {
   datePickerPresetClass,
   datePickerPresetsClass,
   datePickerPresetsClearClass,
+  datePickerPresetsSelectClass,
 } from "./variants";
 
 /** What the parts need to know of the picker they are in. */
 const PickerContext = createContext<{
+  value: string;
   text: string;
   range: boolean;
   months: number;
-}>({ text: "", range: false, months: 1 });
+}>({ value: "", text: "", range: false, months: 1 });
 
 const never = () => () => {};
 
@@ -84,6 +95,7 @@ function DatePicker({
       {({ value, mode }) => (
         <PickerContext
           value={{
+            value: [value ?? []].flat().join(),
             text: dateText(value, props.locale ?? language),
             range: mode === "range",
             months,
@@ -239,26 +251,57 @@ function DatePickerContent({
   );
 }
 
-/** Quick options, counted from today: days, or spans in a range. */
+/** Quick options, counted from today: days, or spans in a range. On a narrow screen they are a select. */
 function DatePickerPresets({
   className,
   ...props
 }: Omit<ComponentProps<"div">, "children">) {
-  const { range } = useContext(PickerContext);
+  const { value, range } = useContext(PickerContext);
+  const buttons = useRef(new Map<string, HTMLButtonElement | null>());
+  const presets = datePresets[range ? "range" : "single"].map(([id, label]) => {
+    const dates = presetDates(id);
+    return { id, label, value: range ? dates : dates[0] };
+  });
   return (
     <div
       data-slot="date-picker-presets"
       className={cn(datePickerPresetsClass, className)}
       {...props}
     >
-      {datePresets[range ? "range" : "single"].map(([id, label]) => {
-        const dates = presetDates(id);
-        return (
-          <DatePickerPreset key={id} value={range ? dates : dates[0]}>
-            {label}
-          </DatePickerPreset>
-        );
-      })}
+      <Select
+        placeholder="Quick dates"
+        value={presets.find((each) => String(each.value) === value)?.id ?? null}
+        onValueChange={(id) => buttons.current.get(id ?? "")?.click()}
+      >
+        <SelectTrigger
+          size="sm"
+          aria-label="Quick dates"
+          className={datePickerPresetsSelectClass}
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectList>
+            {presets.map(({ id, label }) => (
+              <SelectItem key={id} value={id}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectList>
+        </SelectContent>
+      </Select>
+      {presets.map(({ id, label, value }) => (
+        <DatePickerPreset
+          key={id}
+          ref={(button: HTMLButtonElement | null) => {
+            buttons.current.set(id, button);
+          }}
+          value={value}
+          className="max-sm:hidden"
+        >
+          {label}
+        </DatePickerPreset>
+      ))}
       <DatePickerClear className={datePickerPresetsClearClass}>
         Clear
       </DatePickerClear>

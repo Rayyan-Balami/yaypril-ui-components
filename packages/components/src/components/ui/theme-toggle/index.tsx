@@ -12,7 +12,12 @@ const themes: Theme[] = ["system", "dark", "light"];
 
 /** Chooses a theme, and remembers it. `ThemeToggleScript` applies it. */
 function setTheme(theme: Theme) {
-  localStorage.setItem("theme", theme);
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // Blocked: the choice is not remembered.
+  }
   dispatchEvent(new Event("theme-change"));
 }
 

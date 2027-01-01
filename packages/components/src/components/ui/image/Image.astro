@@ -13,6 +13,7 @@ import {
 	imageFallbackClass,
 	imageFrameClass,
 	imageFramedClass,
+	imagePriorityClass,
 	imageSkeletonClass,
 } from "./variants";
 
@@ -24,9 +25,18 @@ type Props = Omit<HTMLAttributes<"img">, "src"> &
 		alt: string;
 		/** What shows while it loads: "skeleton", "blur" for an imported image, or the URL of a tiny picture to blur. */
 		placeholder?: "skeleton" | "blur" | (string & {});
+		/** For the picture at the top of a page: it loads first and shows as it arrives, with no fade. */
+		priority?: boolean;
 	};
 
-const { src, alt, placeholder, class: className, ...rest } = Astro.props;
+const {
+	src,
+	alt,
+	placeholder,
+	priority,
+	class: className,
+	...rest
+} = Astro.props;
 const imported = typeof src !== "string";
 if (placeholder === "blur" && !imported)
 	throw new Error(
@@ -54,10 +64,14 @@ const tiny =
 	)}
 	<Img
 		{...rest}
+		{...priority && ({ loading: "eager", fetchpriority: "high" } as const)}
 		data-slot="image"
 		src={src as string}
 		alt={alt}
-		class={cn(imageClass, framed ? imageFramedClass : className)}
+		class={cn(
+			priority ? imagePriorityClass : imageClass,
+			framed ? imageFramedClass : className,
+		)}
 	/>
 	{hasFallback && (
 		<span data-slot="image-fallback" class={imageFallbackClass}>

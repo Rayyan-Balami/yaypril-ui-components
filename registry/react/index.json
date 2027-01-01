@@ -166,7 +166,7 @@
       ],
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26",
-        "shiki": "^4.6.1"
+        "shiki": "^4.8.3"
       }
     },
     {
@@ -234,6 +234,7 @@
       "registryDependencies": [
         "calendar",
         "icon",
+        "select",
         "theme",
         "use-breakpoint",
         "utils"

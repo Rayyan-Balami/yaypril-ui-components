@@ -10,7 +10,9 @@ const END = "<!-- yaypril:end -->";
 /** What an agent should know. Links rather than copies, so it does not go out of date. */
 function guide(dir) {
   const run = `${runner(dir)} yaypril@latest`;
-  const { astro, react, at } = readProject(dir);
+  const { astro, react, at, prefix } = readProject(dir);
+  // In a package that apps share, an import starts with its name.
+  const start = prefix ?? "<this package>/";
   const lines = react
     ? [
         `The components in \`${at}components/ui\` were copied in, so they are this project's own code. They are used like shadcn/ui, and are built on UI SDK (\`@ui-sdk/react\`).`,
@@ -19,7 +21,7 @@ function guide(dir) {
         `- Add one with \`${run} add <name>\`. It copies one file, and keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
         `- Read a component's page before you use it: ${DOCS}/<name>.md`,
-        '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',
+        `- Import from the component's file: \`import { Button } from "${start}components/ui/button"\`.`,
         `- The app imports \`${at}styles/globals.css\`, once. It already imports Tailwind CSS.`,
       ]
     : astro
@@ -30,8 +32,8 @@ function guide(dir) {
           `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
           `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
           `- Read a component's page before you use it: ${DOCS}/<name>.astro.md. What is not as in shadcn/ui: ${DIFFERENCES}`,
-          '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
-          "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
+          `- Import each part from its own file: \`import Button from "${start}components/ui/button/Button.astro"\`.`,
+          `- The layout imports \`${start}styles/globals.css\`, once. It already imports Tailwind CSS.`,
         ]
       : [
           "This project has the yaypril/ui theme. Its components are rebuilt here as this framework's own code.",
@@ -47,7 +49,7 @@ function guide(dir) {
         "",
         `Three things are not as in shadcn/ui wherever you write code. Read the rest before you use a component the way you know it from there: ${DIFFERENCES}`,
         "",
-        '- Icons are `<Icon name="check" />` from `@/components/ui/icon`, not imports from an icon library. Add a missing one to the list in that file.',
+        `- Icons are \`<Icon name="check" />\` from \`${start}components/ui/icon\`, not imports from an icon library. Add a missing one to the list in that file.`,
         '- There is no `asChild`. Pass the element to `render`: `<Button render={<a href="/home" />}>Home</Button>`.',
         '- A button in a form does not submit it unless it says `type="submit"`.',
       ]

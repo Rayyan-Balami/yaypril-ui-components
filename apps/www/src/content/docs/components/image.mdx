@@ -46,6 +46,25 @@ Set an aspect ratio and `object-cover` to crop. Add `loading="lazy"` for images 
 
 <Demo name="image/AspectRatio" />
 
+### Priority
+
+An image waits for its script before it shows, so that it can fade in. For the picture at the top of a page, set `priority`: it loads first and shows as it arrives, with no fade.
+
+<For framework="astro">
+
+```astro
+<Image src="/hero.webp" alt="A mountain lake" width="1200" height="800" priority />
+```
+
+</For>
+<For framework="react">
+
+```tsx
+<Image src="/hero.webp" alt="A mountain lake" width={1200} height={800} priority />
+```
+
+</For>
+
 ### Placeholder
 
 <For not="react">

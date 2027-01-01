@@ -276,6 +276,7 @@
         "icon",
         "input-group",
         "popup",
+        "select",
         "theme",
         "use-breakpoint",
         "utils"

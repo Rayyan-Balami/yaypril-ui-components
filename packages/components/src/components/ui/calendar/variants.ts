@@ -25,7 +25,8 @@ export const calendarStepClass = cn(
 export const calendarHeadingClass = "flex-1 text-center text-sm font-medium";
 
 /** The months side by side, or under each other on a small screen. */
-export const calendarMonthsClass = "flex flex-col gap-4 sm:flex-row";
+export const calendarMonthsClass =
+  "flex flex-col gap-4 sm:flex-row sm:items-start";
 
 /** The native select of the month or the year, drawn as a small button. */
 export const calendarSelectClass = cn(
@@ -40,12 +41,12 @@ export const calendarGridClass =
 /** Rows of days or of weekday names. The SDK lays them out with flex, which loses the blank cells before the 1st. */
 export const calendarRowsClass = "table-row-group [&>:not(template)]:table-row";
 
-/** The weeks. A range is a band between its first and last day, round at the ends of each week. */
+/** The weeks. A range is a band between its first and last day, round at the ends of each week and month. */
 export const calendarWeeksClass = cn(
   calendarRowsClass,
   "[&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end]))]:rounded-none [&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end]))]:bg-accent [&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end]))]:text-secondary-foreground [&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end]))]:shadow-none",
-  "[&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end])):first-child]:rounded-s-md [&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end])):last-child]:rounded-e-md",
-  "[&_[data-range-start]+:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end]))]:rounded-s-md [&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end])):has(+[data-range-end])]:rounded-e-md",
+  "[&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end])):is(:first-child,[data-range-start]+*,:empty+*)]:rounded-s-md",
+  "[&_:is([data-range-middle],[data-preview]:not([data-range-start],[data-range-end])):is(:last-child,:has(+[data-range-end],+:empty))]:rounded-e-md",
 );
 
 /** The name of a weekday, above its column. */

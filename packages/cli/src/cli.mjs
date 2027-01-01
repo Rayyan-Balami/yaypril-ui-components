@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** yaypril: set a project up with the theme, and add components to it. */
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { addAgents } from "./agents.mjs";
 import { changes, lines } from "./diff.mjs";
@@ -13,15 +13,17 @@ import {
   assertInstalled,
   hasAlias,
   hasTailwind,
+  home,
   install,
   isShadcn,
+  isWorkspace,
   packageManager,
   readProject,
   runner,
   shadcn,
 } from "./project.mjs";
 import { copyText, prompts, promptUrl } from "./prompt.mjs";
-import { collect, index, only, packagesOf, write } from "./registry.mjs";
+import { collect, fit, index, only, packagesOf, write } from "./registry.mjs";
 import { addStarter, isEmpty, STARTER } from "./starter.mjs";
 
 const HELP = `yaypril: add UI components and hooks to your project
@@ -41,6 +43,7 @@ const HELP = `yaypril: add UI components and hooks to your project
   -o, --overwrite             add: replace your copy of the components you name, without asking
   --no-agents                 init: leave AGENTS.md alone
   --no-starter                init: do not make a first page
+  -c, --cwd <folder>          work in another folder, such as one app of a monorepo
   --registry <url or folder>  read components from somewhere else
   --help, --version`;
 
@@ -57,9 +60,12 @@ const report = (at, { added, updated, kept }) => {
 };
 
 /** Everything the names need, checked, before the project is touched. */
-async function fetchItems(registry, names) {
+async function fetchItems(project, registry, names) {
   const items = await collect(registry, names);
-  return { items, packages: packagesOf(items) };
+  return {
+    items: fit(items, readProject(project).prefix),
+    packages: packagesOf(items),
+  };
 }
 
 function copy(project, { items, packages }, overwrite = []) {
@@ -94,7 +100,7 @@ const STYLES = "styles/globals.css";
 
 /** What is left to do by hand in a React project, once the files are in. */
 function reactSteps(project, { items }, { added, kept }) {
-  const { at, src, aliased, installed } = readProject(project);
+  const { at, src, aliased, installed, prefix } = readProject(project);
   if (
     kept.includes(STYLES) &&
     !readFileSync(join(src, STYLES), "utf8").includes("./theme.css")
@@ -110,11 +116,11 @@ ${items
     console.log(`
 Import the styles once, where your app imports its CSS now, in place of that file:
 
-  import "@/${STYLES}";
+  import "${prefix ?? "<this package>/"}${STYLES}";
 
 It already imports Tailwind and the fonts. Move what you still need from the old file into it, below the imports.
 Tailwind itself has to be set up in your build: https://tailwindcss.com/docs/installation`);
-  if (!aliased)
+  if (!aliased && prefix)
     console.log(`
 The components import from "@/". Add it to the "compilerOptions" of your tsconfig:
 
@@ -147,7 +153,7 @@ const reactOf = (registry) => `${registry.replace(/\/$/, "")}/react`;
 
 /** Which of the project's files are not the latest ones, or with names, what differs in them. */
 async function compare(project, registry, names) {
-  const { astro, react, at, src } = readProject(project);
+  const { astro, react, at, src, prefix } = readProject(project);
   if (react) registry = reactOf(registry);
   if (react && isShadcn(project)) {
     if (!names.length) throw new Error("Which component? yaypril diff button");
@@ -164,7 +170,7 @@ async function compare(project, registry, names) {
   const all = (await index(registry)).map((item) => item.name);
   // Asked by name first, so a wrong one is named before anything is printed.
   if (names.length) await collect(registry, names);
-  const items = await only(registry, names.length ? names : all);
+  const items = fit(await only(registry, names.length ? names : all), prefix);
   const found = items
     .map((item) => ({ name: item.name, files: changes(item, src) }))
     .filter(({ files }) => files);
@@ -210,6 +216,7 @@ async function main() {
       overwrite: { type: "boolean", short: "o" },
       agents: { type: "boolean", default: true },
       starter: { type: "boolean", default: true },
+      cwd: { type: "string", short: "c", default: "." },
       registry: { type: "string", default: DEFAULT_REGISTRY },
       help: { type: "boolean", short: "h" },
       version: { type: "boolean", short: "v" },
@@ -217,13 +224,17 @@ async function main() {
   });
   const [command, ...names] = positionals;
   const { all, overwrite, agents, starter, registry } = values;
-  const project = process.cwd();
+  const here = resolve(values.cwd);
 
   if (values.version) {
     const pkg = new URL("../package.json", import.meta.url);
     return console.log(JSON.parse(readFileSync(pkg, "utf8")).version);
   }
   if (values.help || !command) return console.log(HELP);
+
+  const project = home(here);
+  if (project !== here)
+    console.log(`The components are in ${relative(here, project)}.\n`);
 
   if (command === "list") {
     for (const { name, description } of await components(registry))
@@ -261,7 +272,10 @@ async function main() {
 To add a component: ${runner(project)} yaypril@latest add button`,
       );
     if (react) {
-      const wanted = await fetchItems(reactOf(registry), ["theme", "utils"]);
+      const wanted = await fetchItems(project, reactOf(registry), [
+        "theme",
+        "utils",
+      ]);
       const result = copy(project, wanted);
       if (agents) tellAgents(project);
       reactSteps(project, wanted, result);
@@ -271,7 +285,7 @@ To add a component: ${runner(project)} yaypril@latest add button`,
       return;
     }
     if (!astro) {
-      copy(project, await fetchItems(registry, ["theme"]));
+      copy(project, await fetchItems(project, registry, ["theme"]));
       if (agents) tellAgents(project);
       console.log(`
 Done. Import src/styles/globals.css once, in place of any other Tailwind import.
@@ -284,13 +298,15 @@ It gives you a prompt for your coding agent, or the agent can run it itself.`);
     assertInstalled(project);
     // Read the registry first, so a failure there leaves the project as it was.
     const empty = starter && isEmpty(project);
-    const wanted = await fetchItems(registry, [
+    const wanted = await fetchItems(project, registry, [
       "theme",
       "utils",
       ...(empty ? STARTER : []),
     ]);
-    addTailwind(project);
-    const todo = addAlias(project);
+    // A package that apps share builds nothing: its apps set that up.
+    const { prefix } = readProject(project);
+    if (prefix) addTailwind(project);
+    const todo = prefix ? addAlias(project) : null;
     // Never overwrites: a theme you have edited stays yours.
     copy(project, wanted);
     if (empty) {
@@ -308,7 +324,7 @@ Done. To see your first page: ${manager === "pnpm" || manager === "yarn" ? manag
         : `
 Done. Import the styles once, in your layout:
 
-  import "@/styles/globals.css";
+  import "${prefix ?? "<this package>/"}styles/globals.css";
 
 It already imports Tailwind and the fonts.`,
     );
@@ -318,6 +334,10 @@ It already imports Tailwind and the fonts.`,
   }
   if (command === "add") {
     const { astro, react, framework } = readProject(project);
+    if (!framework && isWorkspace(project))
+      throw new Error(
+        "This is the top of a monorepo. Name the app: yaypril add button --cwd apps/web",
+      );
     if (!framework)
       throw new Error(
         `No framework we know in package.json. The components are for React, Astro, Vue, Angular, Svelte and Solid: ${DOCS}`,
@@ -332,6 +352,7 @@ It already imports Tailwind and the fonts.`,
       if (!names.length) return console.log("Nothing was added.");
     }
     const wanted = await fetchItems(
+      project,
       react ? reactOf(registry) : registry,
       names,
     );
@@ -368,7 +389,10 @@ ${names.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
       return;
     }
     copy(project, wanted, await toReplace(project, wanted, names, overwrite));
-    if (!hasTailwind(project) || !hasAlias(project))
+    if (
+      readProject(project).prefix &&
+      (!hasTailwind(project) || !hasAlias(project))
+    )
       console.warn(
         'Note: Tailwind or the "@/*" alias is not set up here. Run "yaypril init".',
       );

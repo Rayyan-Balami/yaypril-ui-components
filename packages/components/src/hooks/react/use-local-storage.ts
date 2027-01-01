@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   parseStorage,
   readStorage,
@@ -10,7 +10,8 @@ import {
 /** State kept in one of the browser's two stores. */
 export function useStorage<T>(area: StorageArea, key: string, defaultValue: T) {
   // A default written in place, such as [], is a new one with every render.
-  const [fallback] = useState(defaultValue);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: so only another key takes another one
+  const fallback = useMemo(() => defaultValue, [key]);
   const subscribe = useCallback(
     (onChange: () => void) => watchStorage(key, onChange),
     [key],

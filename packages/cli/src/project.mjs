@@ -49,45 +49,97 @@ export function readProject(dir) {
   const file = join(dir, "package.json");
   if (!existsSync(file))
     throw new Error("No package.json here. Run this in your app's folder.");
-  const { dependencies, devDependencies } = readJson(file);
-  const installed = { ...dependencies, ...devDependencies };
+  const { dependencies, devDependencies, peerDependencies, exports } =
+    readJson(file);
+  // A package that apps share names its framework as a peer.
+  const installed = {
+    ...peerDependencies,
+    ...dependencies,
+    ...devDependencies,
+  };
   const framework = FRAMEWORKS.find(({ packages }) =>
     packages.some((name) => installed[name]),
   );
   const react = framework?.id === "react";
-  const aliased = react ? aliasFolder(dir) : null;
+  const alias = react ? aliasOf(dir) : null;
+  const folder = alias && inside(dir, alias.folder);
   // React projects differ in where their code is. The alias says, and without one there is src/.
-  const at = aliased ?? (react && !existsSync(join(dir, "src")) ? "" : "src/");
+  const at = folder ?? (react && !existsSync(join(dir, "src")) ? "" : "src/");
   return {
     installed,
     framework,
     astro: framework?.id === "astro",
     react,
     at,
-    aliased: aliased !== null,
+    aliased: folder !== null,
+    // What its imports start with. Apps do not know the alias of a package they share, which has
+    // `exports`, so there they are relative.
+    prefix: exports ? null : (folder !== null && alias?.prefix) || "@/",
     src: resolve(dir, at),
   };
 }
 
-/** The folder `@/*` points at in a React project, as "src/", or "" for the project's own. */
-function aliasFolder(dir) {
+/** `to` as a folder of `dir`, like "src/", or "" for `dir` itself. Null when it is outside. */
+function inside(dir, to) {
+  const folder = relative(dir, to).split(sep).join("/");
+  if (folder.startsWith("..")) return null;
+  return folder && `${folder}/`;
+}
+
+/** The alias of a React project, and the folder it points at: "@/", or "~/" as React Router has it. */
+function aliasOf(dir) {
   // Vite keeps the alias in tsconfig.app.json.
   for (const name of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
     const file = join(dir, name);
     if (!existsSync(file)) continue;
-    const options = parseLoose(readFileSync(file, "utf8"))?.compilerOptions;
-    const target = [options?.paths?.["@/*"] ?? []].flat()[0];
-    if (!target?.endsWith("*")) continue;
-    const folder = relative(
-      dir,
-      resolve(dir, options.baseUrl ?? ".", target.slice(0, -1)),
-    );
-    // Another package's folder is not ours to write in.
-    if (folder.startsWith("..")) continue;
-    return folder ? `${folder.split(sep).join("/")}/` : "";
+    const { paths, from } = pathsOf(file);
+    for (const prefix of ["@/", "~/"]) {
+      const target = [paths?.[`${prefix}*`] ?? []].flat()[0];
+      if (target?.endsWith("*"))
+        return { prefix, folder: resolve(from, target.slice(0, -1)) };
+    }
   }
   return null;
 }
+
+/** The `paths` of a config, its own or inherited, and the folder they are read from. */
+function pathsOf(file) {
+  const { extends: parents, compilerOptions } =
+    parseLoose(readFileSync(file, "utf8")) ?? {};
+  const dir = dirname(file);
+  const { paths, baseUrl } = compilerOptions ?? {};
+  if (paths) return { paths, from: resolve(dir, baseUrl ?? ".") };
+  // The last one wins.
+  for (const name of [parents ?? []].flat().reverse()) {
+    const parent = extended(name, dir);
+    const found = parent ? pathsOf(parent) : {};
+    if (found.paths) return found;
+  }
+  return {};
+}
+
+/** The local file that `extends` names, or null for one in a package. */
+function extended(name, dir) {
+  if (!name.startsWith(".")) return null;
+  const base = resolve(dir, name);
+  const file = existsSync(base) ? base : `${base}.json`;
+  return existsSync(file) ? file : null;
+}
+
+/** The project that keeps the components of `dir`: itself, or the package its alias points at. */
+export function home(dir) {
+  const alias = aliasOf(dir);
+  if (!alias || inside(dir, alias.folder) !== null) return dir;
+  // The top of a monorepo is not a package of it.
+  for (const at of upwards(alias.folder))
+    if (existsSync(join(at, "package.json"))) return isWorkspace(at) ? dir : at;
+  return dir;
+}
+
+/** Whether `dir` is the top of a monorepo. */
+export const isWorkspace = (dir) =>
+  existsSync(join(dir, "pnpm-workspace.yaml")) ||
+  Boolean(readJson(join(dir, "package.json")).workspaces);
 
 /** Fail unless the project's packages are installed, so Astro's own command can run. */
 export function assertInstalled(dir) {
@@ -161,7 +213,8 @@ export function shadcn(dir, names, flags = []) {
 export function mismatches(installed, packages) {
   return Object.entries(packages).flatMap(([name, version]) => {
     const have = installed[name];
-    if (!have) return [];
+    // "catalog:" and "workspace:" keep the version elsewhere.
+    if (!have || have.includes(":")) return [];
     const wanted = version.replace(/^[\^~]/, "");
     const found = have.replace(/^[\^~]/, "");
     if (found === wanted) return [];
@@ -257,10 +310,8 @@ function parseLoose(text) {
 /** Whether a config this one extends from a local file sets `paths`, which ours would replace. */
 function inheritsPaths(config, dir) {
   return [config.extends ?? []].flat().some((name) => {
-    if (!name.startsWith(".")) return false;
-    const base = resolve(dir, name);
-    const file = existsSync(base) ? base : `${base}.json`;
-    if (!existsSync(file)) return false;
+    const file = extended(name, dir);
+    if (!file) return false;
     const parent = parseLoose(readFileSync(file, "utf8"));
     if (!parent) return true;
     return (

@@ -1,5 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
 import { cn } from "@/lib/ui/utils";
 import DatePickerClear from "./DatePickerClear.astro";
 import DatePickerPreset from "./DatePickerPreset.astro";
@@ -7,6 +13,7 @@ import { datePresets } from "./dates";
 import {
 	datePickerPresetsClass,
 	datePickerPresetsClearClass,
+	datePickerPresetsSelectClass,
 } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
@@ -22,8 +29,23 @@ const { mode = "single", class: className, ...rest } = Astro.props;
 	class={cn(datePickerPresetsClass, className)}
 	{...rest}
 >
+	{/* On a narrow screen, in place of the buttons. */}
+	<Select placeholder="Quick dates" class={datePickerPresetsSelectClass}>
+		<SelectTrigger size="sm" aria-label="Quick dates">
+			<SelectValue />
+		</SelectTrigger>
+		<SelectContent>
+			<SelectList>
+				{datePresets[mode].map(([id, label]) => (
+					<SelectItem value={id}>{label}</SelectItem>
+				))}
+			</SelectList>
+		</SelectContent>
+	</Select>
 	{datePresets[mode].map(([id, label]) => (
-		<DatePickerPreset data-date-preset={id}>{label}</DatePickerPreset>
+		<DatePickerPreset data-date-preset={id} class="max-sm:hidden">
+			{label}
+		</DatePickerPreset>
 	))}
 	<DatePickerClear class={datePickerPresetsClearClass}> Clear </DatePickerClear>
 </yp-date-picker-presets>
