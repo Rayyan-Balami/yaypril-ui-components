@@ -4,7 +4,7 @@ import type { I18n } from "emoji-picker-element/shared";
 import english from "emoji-picker-element-data/en/emojibase/data.json?url";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
-import { emojiPickerClass } from "./variants";
+import { emojiPickerClass, emojiPickerElementClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** The language of `dataSource`. Defaults to "en". */
@@ -30,10 +30,7 @@ const {
 <yp-emoji-picker
 	data-slot="emoji-picker"
 	data-i18n={i18n && JSON.stringify(i18n)}
-	class={cn(
-		"block h-80 w-72 max-w-full overflow-hidden bg-popover text-popover-foreground",
-		className,
-	)}
+	class={cn(emojiPickerClass, className)}
 	{...rest}
 >
 	{/* The script puts it in the page when it is first seen, so one that stays closed loads nothing. */}
@@ -42,7 +39,7 @@ const {
 			locale={locale}
 			data-source={dataSource}
 			skin-tone-emoji={skinToneEmoji}
-			class={emojiPickerClass}
+			class={emojiPickerElementClass}
 		></emoji-picker>
 		{/* Closes the skin tones. */}
 		<Icon name="chevron-right" />

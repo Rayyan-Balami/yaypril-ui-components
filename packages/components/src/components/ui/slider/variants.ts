@@ -28,7 +28,8 @@ export const sliderIndicatorClass = "block rounded-full bg-primary";
 export const sliderThumbClass = cn(
   "block h-4 w-6 rounded-full border-0 bg-white ring-1 ring-border-strong",
   "[[data-orientation=vertical]>&]:h-6 [[data-orientation=vertical]>&]:w-4",
-  "transition-shadow motion-reduce:transition-none",
-  "not-data-disabled:hover:ring-4 not-data-disabled:hover:ring-ring/30 data-dragging:ring-4 data-dragging:ring-ring/30",
+  // It gets longer while it is dragged, as that of a switch does.
+  "transition-[width,height] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+  "data-dragging:w-7 [[data-orientation=vertical]>&]:data-dragging:h-7 [[data-orientation=vertical]>&]:data-dragging:w-4",
   "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-focus-visible:outline-solid data-disabled:opacity-100",
 );

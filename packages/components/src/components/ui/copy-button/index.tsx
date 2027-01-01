@@ -12,8 +12,8 @@ type CopyButtonProps = Omit<
   ComponentProps<typeof Button>,
   "value" | "onCopy"
 > & {
-  /** The text to copy. */
-  value: string;
+  /** The text to copy, or a function that gives it when the button is pressed. */
+  value: string | (() => string);
   /** What a screen reader says before copying. Defaults to "Copy", or to what you put inside. */
   label?: string;
   /** Called with the text once it is on the clipboard. */
@@ -36,8 +36,9 @@ function CopyButton({
   useEffect(() => () => clearTimeout(timer.current), []);
 
   async function copy() {
+    const text = typeof value === "function" ? value() : value;
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(text);
     } catch {
       // The browser refused, or the page is not on https: say nothing rather than claim a copy.
       return;
@@ -45,7 +46,7 @@ function CopyButton({
     clearTimeout(timer.current);
     setCopied(true);
     announce("Copied");
-    onCopy?.(value);
+    onCopy?.(text);
     timer.current = setTimeout(() => setCopied(false), SHOWN);
   }
 

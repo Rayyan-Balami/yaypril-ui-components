@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { codeBlockFooterClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -9,10 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-code-block-footer
 	data-slot="code-block-footer"
-	class={cn(
-		"flex items-center justify-center gap-2 px-4 pb-4 text-muted-foreground group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:pb-3",
-		className,
-	)}
+	class={cn(codeBlockFooterClass, className)}
 	{...rest}
 >
 	<slot />

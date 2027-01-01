@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { codeBlockHeaderClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -9,12 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-code-block-header
 	data-slot="code-block-header"
-	class={cn(
-		"flex items-center gap-2 min-h-11 px-4 py-2.5 text-muted-foreground group-data-[size=sm]/code-block:min-h-10 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-2",
-		// Tabs are taller than a title, so they need less room under them.
-		"has-data-[slot=tabs-list]:min-h-0 has-data-[slot=tabs-list]:pb-1",
-		className,
-	)}
+	class={cn(codeBlockHeaderClass, className)}
 	{...rest}
 >
 	<slot />

@@ -53,3 +53,40 @@ export const messageActionsClass =
   "group-data-[align=end]/message:start-auto group-data-[align=end]/message:end-full max-md:group-data-[align=end]/message:end-0 pointer-coarse:group-data-[align=end]/message:end-0 " +
   // A ghost takes the whole width, so it goes on the corner.
   "group-data-[variant=ghost]/bubble:start-auto! group-data-[variant=ghost]/bubble:end-0! group-data-[variant=ghost]/bubble:top-0 group-data-[variant=ghost]/bubble:-translate-y-3/4 group-data-[variant=ghost]/bubble:p-0 group-data-[variant=ghost]/bubble:[&_button]:bg-card";
+
+/** The row: the avatar and the words, from the side it sits on. */
+export const messageClass =
+  "group/message flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse";
+
+/** Messages sent in a row. */
+export const messageGroupClass = "flex w-full min-w-0 flex-col gap-1";
+
+/** Level with the bubble, not the reactions or footer under it. Empty, it still keeps its width, so the messages of a group line up. */
+export const messageAvatarClass =
+  "flex min-w-8 shrink-0 items-end justify-center self-end group-has-[[data-slot=message-reactions][data-side=bottom]:not([hidden])]/message:mb-4 group-has-data-[slot=message-footer]/message:mb-5 group-has-[[data-slot=message-reactions][data-side=bottom]:not([hidden])]/message:group-has-data-[slot=message-footer]/message:mb-9";
+
+/** The header, the bubble and the footer. */
+export const messageContentClass =
+  "flex min-w-0 flex-1 flex-col gap-1 group-data-[align=end]/message:items-end";
+
+/** The sender. */
+export const messageHeaderClass =
+  "flex items-center gap-2 px-3 text-xs font-medium text-muted-foreground";
+
+/** The time, or buttons that always show. */
+export const messageFooterClass =
+  "flex min-h-4 items-center gap-2 px-3 text-xs font-medium text-muted-foreground";
+
+/** The reactions, which hang over the edge of the bubble. */
+export const messageReactionsClass = cn(
+  "absolute flex h-6 items-center rounded-full border bg-card px-px text-xs whitespace-nowrap text-card-foreground tabular-nums",
+  "data-[side=bottom]:-bottom-4 data-[side=top]:-top-4 data-[align=end]:end-2 data-[align=start]:start-2",
+);
+
+/** One of them, with its count. It fills while the reader is one of those who gave it. */
+export const messageReactionClass =
+  "flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-accent focus-visible:bg-accent aria-pressed:bg-brand/20";
+
+/** The popup of the reaction picker. */
+export const messagePickerClass =
+  "w-auto gap-0 overflow-hidden p-1 has-[[data-slot=message-reaction-row][hidden]]:p-0";

@@ -1,0 +1,22 @@
+/** A person's choice. "system" follows their device. */
+export type Theme = "system" | "dark" | "light";
+
+/** The script for the head of the page: it puts the theme on the html element before the page is painted, and again with every choice. */
+export const themeScript = (defaultTheme: Theme) => `(() => {
+  const root = document.documentElement;
+  // For ThemeToggle, which starts from it.
+  root.dataset.defaultTheme = "${defaultTheme}";
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const apply = () => {
+    const theme = localStorage.getItem("theme") ?? "${defaultTheme}";
+    // The choice itself, for the icon of ThemeToggle.
+    root.dataset.theme = theme;
+    root.classList.toggle("dark", theme === "dark" || (theme !== "light" && system.matches));
+  };
+  system.addEventListener("change", apply);
+  // Another tab chose a theme.
+  addEventListener("storage", apply);
+  // ThemeToggle chose one in this tab.
+  addEventListener("theme-change", apply);
+  apply();
+})();`;

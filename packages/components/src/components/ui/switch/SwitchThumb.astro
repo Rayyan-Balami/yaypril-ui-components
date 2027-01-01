@@ -25,7 +25,7 @@ const {
 	class={cn(
 		switchThumbClass,
 		// Until the script runs, only the switch itself knows it is on.
-		"in-[ui-switch:not(:defined)[data-checked]]:translate-x-(--switch-travel) in-[ui-switch:not(:defined)[data-checked]]:bg-background rtl:in-[ui-switch:not(:defined)[data-checked]]:-translate-x-(--switch-travel)",
+		"in-[ui-switch:not(:defined)[data-checked]]:translate-x-(--switch-travel) in-[ui-switch:not(:defined)[data-checked]]:bg-primary-foreground rtl:in-[ui-switch:not(:defined)[data-checked]]:-translate-x-(--switch-travel)",
 		className,
 	)}
 	{...rest}

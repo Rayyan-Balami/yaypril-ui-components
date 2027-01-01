@@ -1,5 +1,6 @@
 import { createChange, definePrimitive } from "@ui-sdk/core";
 import { createParts, wrappedButton } from "@ui-sdk/web";
+import { codeBeside, focusWhenScrolling } from "./dom";
 
 type CodeBlockOptions = {
   /** Whether a collapsible block starts open. */
@@ -8,45 +9,12 @@ type CodeBlockOptions = {
   onExpandedChange?: (expanded: boolean) => void;
 };
 
-// Only code that overflows takes focus, so the arrow keys can scroll it. A block can hold
-// several, one per tab, so this is kept on the element and not in the block's state.
-function focusWhenScrolling(el: HTMLElement) {
-  // A tabindex the page wrote is left alone.
-  if (el.hasAttribute("tabindex")) return;
-  const names = ["tabindex", "role", "aria-label"];
-  const reset = () => {
-    for (const name of names) el.removeAttribute(name);
-  };
-  const watch = new ResizeObserver(() => {
-    const scrolls =
-      el.scrollWidth > el.clientWidth + 1 ||
-      // Collapsed code hides what is below, and keys cannot scroll to it.
-      (el.scrollHeight > el.clientHeight + 1 &&
-        getComputedStyle(el).overflowY !== "hidden");
-    if (!scrolls) return reset();
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "region");
-    el.setAttribute("aria-label", "Scrollable code");
-  });
-  watch.observe(el);
-  if (el.firstElementChild) watch.observe(el.firstElementChild);
-  return () => {
-    watch.disconnect();
-    reset();
-  };
-}
-
 /** Gives a copy button without a text of its own the code beside it, so the page holds it once. */
 function fillCopyButton({ target }: MouseEvent) {
   const button = (target as Element).closest<HTMLElement & { text?: string }>(
     "yp-copy-button:not([text])",
   );
-  // With one code per tab, the closest is the one of the same tab.
-  let around = button?.parentElement;
-  while (around && !around.querySelector("yp-code-block-content pre"))
-    around = around.parentElement;
-  const code = around?.querySelector("yp-code-block-content pre");
-  if (button && code) button.text = code.textContent.trimEnd();
+  if (button) button.text = codeBeside(button);
 }
 
 /** A block of code with Expand and Collapse for `collapsible` content. */

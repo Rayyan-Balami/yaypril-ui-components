@@ -34,7 +34,32 @@ import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.as
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { ThemeToggle, ThemeToggleScript } from "@/components/ui/theme-toggle";
+```
+
+```tsx
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <ThemeToggleScript />
+  </head>
+  <body>
+    <ThemeToggle />
+  </body>
+</html>
+```
+
+Put `ThemeToggleScript` in the `head` of your root layout. It applies the theme before the page is painted. It changes the `html` element before React starts, which is why that one has `suppressHydrationWarning`. Then place the toggle anywhere.
+
+</For>
+
 ## Anatomy
+
+<For not="react">
 
 ```txt
 ThemeToggleScript        in the head, puts the dark class and data-theme on the html element
@@ -42,6 +67,17 @@ ThemeToggle
 └─ <yp-theme-toggle>
    └─ Button             monitor, moon or sun, your classes and attributes land here
 ```
+
+</For>
+
+<For framework="react">
+
+```txt
+ThemeToggleScript        in the head, puts the dark class and data-theme on the html element
+ThemeToggle              a Button with a monitor, moon or sun
+```
+
+</For>
 
 ## Examples
 
@@ -55,13 +91,23 @@ It is an outline icon button by default. Every click goes to the next theme: sys
 
 Until the first click, the page follows their device. Pass `defaultTheme` to start in one theme instead, as this site does with dark.
 
-```astro
+```tsx
 <ThemeToggleScript defaultTheme="dark" />
 ```
 
 ### Setting the theme from a script
 
+<For not="react">
+
 Call `api.setTheme` on a `yp-theme-toggle` element with "light", "dark" or "system", which follows the device again. `api.cycle` goes to the next one, as a click does.
+
+</For>
+
+<For framework="react">
+
+Call `setTheme` with "light", "dark" or "system", which follows the device again. It works anywhere, without a toggle on the page.
+
+</For>
 
 <Demo name="theme-toggle/Script" />
 

@@ -41,6 +41,33 @@ A message has one bubble. With nothing else in it, it needs no `MessageContent`.
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Message, MessageBubble, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
+```
+
+```tsx
+<Message>
+  <MessageContent>
+    <MessageHeader>Maya</MessageHeader>
+    <MessageBubble>The hut has two beds left.</MessageBubble>
+  </MessageContent>
+</Message>
+<Message align="end">
+  <MessageContent>
+    <MessageBubble>Yes, both!</MessageBubble>
+    <MessageFooter>Read 09:41</MessageFooter>
+  </MessageContent>
+</Message>
+```
+
+A message has one bubble. With nothing else in it, it needs no `MessageContent`.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -79,6 +106,8 @@ Put a `MessageReactionPicker` in `MessageActions` to let the reader react. It op
 
 <Demo name="message/Reactions" />
 
+<For not="react">
+
 To save a reaction, listen for `react`:
 
 ```ts
@@ -86,6 +115,24 @@ message.addEventListener("react", (event) => {
   const { emoji, pressed } = event.detail.value;
 });
 ```
+
+</For>
+
+<For framework="react">
+
+What is picked shows in the `MessageReactions` of the bubble, so put one in even when it starts empty. `defaultValue` has the reactions to start with. To save one, use `onValueChange`. To show those of other people as they arrive, keep them in `value`:
+
+```tsx
+<MessageReactions
+  value={reactions}
+  onValueChange={(next, { emoji, pressed }) => {
+    setReactions(next);
+    save(emoji, pressed);
+  }}
+/>
+```
+
+</For>
 
 ### Actions
 
@@ -107,13 +154,25 @@ With `multiple={false}` on `MessageReactions`, a new reaction replaces your last
 
 ### Reactions to read
 
-With `disabled` a `MessageReaction` is only shown. `side` picks the edge they hang over.
+With `disabled` a reaction is only shown. `side` picks the edge they hang over.
 
 <Demo name="message/StaticReactions" />
 
 ### Links and buttons
 
-With `href` the bubble is a link. With `as="button"` it is a button, such as a suggested reply. Neither can have reactions or actions, as a button cannot be inside another. For a link with reactions, put an `<a>` in the bubble, as [files](#pictures-and-files) do.
+<For not="react">
+
+With `href` the bubble is a link. With `as="button"` it is a button, such as a suggested reply.
+
+</For>
+
+<For framework="react">
+
+With `render={<a href="/trips" />}` the bubble is a link. With `render={<button type="button" />}` it is a button, such as a suggested reply.
+
+</For>
+
+Neither can have reactions or actions, as a button cannot be inside another. For a link with reactions, put an `<a>` in the bubble, as [files](#pictures-and-files) do.
 
 <Demo name="message/Pressable" />
 
@@ -131,7 +190,17 @@ A `Spinner` with an `aria-label` says who is typing. A message that failed says 
 
 ### Sending
 
+<For not="react">
+
 A `template` holds an empty message, and the script fills in a copy. A page with no other message needs `import "@/components/ui/message/message"` in that script, as scripts in a `template` do not run. `role="log"` has screen readers read it out.
+
+</For>
+
+<For framework="react">
+
+Render the messages from your state. `role="log"` has screen readers read each new one out.
+
+</For>
 
 <Demo name="message/Send" />
 
@@ -147,7 +216,7 @@ A `ghost` bubble has no box, which suits a long answer from an assistant. Button
 
 ## Styling
 
-A bubble is as wide as its text, up to 80% of the row. Pass `class` to `MessageBubble` to change that.
+A bubble is as wide as its text, up to 80% of the row. Pass <ClassName /> to `MessageBubble` to change that.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-align", "Message", "Always: start or end. The bubble, header and footer follow it."],

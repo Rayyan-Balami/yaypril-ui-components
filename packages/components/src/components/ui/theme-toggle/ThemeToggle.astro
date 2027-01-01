@@ -2,6 +2,7 @@
 import type { ComponentProps } from "astro/types";
 import Button from "@/components/ui/button/Button.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
+import { themeToggleIconClass } from "./variants";
 
 type Props = ComponentProps<typeof Button>;
 
@@ -15,12 +16,9 @@ const {
 
 <yp-theme-toggle data-slot="theme-toggle" class="contents">
 	<Button {...rest} variant={variant} size={size} aria-label={ariaLabel}>
-		<Icon
-			name="monitor"
-			class="in-data-[theme=dark]:hidden in-data-[theme=light]:hidden"
-		/>
-		<Icon name="moon" class="hidden in-data-[theme=dark]:block" />
-		<Icon name="sun" class="hidden in-data-[theme=light]:block" />
+		<Icon name="monitor" class={themeToggleIconClass.monitor} />
+		<Icon name="moon" class={themeToggleIconClass.moon} />
+		<Icon name="sun" class={themeToggleIconClass.sun} />
 	</Button>
 </yp-theme-toggle>
 

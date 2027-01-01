@@ -5,8 +5,8 @@ import {
   definePrimitive,
 } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
+import type { Theme } from "./script";
 
-type Theme = "system" | "dark" | "light";
 // ThemeToggleScript.astro puts it there.
 const { defaultTheme = "system" } = document.documentElement.dataset;
 

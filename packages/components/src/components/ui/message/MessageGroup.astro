@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { messageGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -9,7 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-message-group
 	data-slot="message-group"
-	class={cn("flex w-full min-w-0 flex-col gap-1", className)}
+	class={cn(messageGroupClass, className)}
 	{...rest}
 >
 	<slot />

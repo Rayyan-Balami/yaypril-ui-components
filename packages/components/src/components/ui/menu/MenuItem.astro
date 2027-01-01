@@ -44,11 +44,7 @@ const {
 	as-child={asChild || undefined}
 	disabled={disabled || undefined}
 	destructive={variant === "destructive" || undefined}
-	close-on-select={closeOnSelect === false
-		? "false"
-		: closeOnSelect
-			? ""
-			: undefined}
+	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
 	class={listItemVariants({
 		variant,
 		class: cn(listLinkClass, className),

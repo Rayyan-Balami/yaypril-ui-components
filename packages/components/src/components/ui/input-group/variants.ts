@@ -81,14 +81,6 @@ export const inputGroupAddonAlignClass: Record<InputGroupAlign, string> = {
     blockButtonNudge,
 };
 
-/** Width of a vertical separator between controls (matches icon button footprint). */
-const inputGroupSeparatorWidthClass: Record<FieldSize, string> = {
-  xs: "w-7",
-  sm: "w-7",
-  default: "w-7",
-  lg: "w-8",
-};
-
 /** Vertical rule with no label, matching `Separator orientation="vertical"`. */
 export const inputGroupSeparatorLineClass =
   "pointer-events-none mx-2 block h-full w-px shrink-0 self-stretch border-0 bg-border " +
@@ -102,7 +94,8 @@ export function inputGroupSeparatorTextVariants(
   const { size = "default" } = opts;
   return cn(
     "pointer-events-none mx-2 flex shrink-0 select-none items-center justify-center self-stretch border-x border-border text-sm text-muted-foreground",
-    inputGroupSeparatorWidthClass[size],
+    // As wide as an icon button.
+    size === "lg" ? "w-8" : "w-7",
     opts.class,
   );
 }
@@ -131,7 +124,5 @@ export function inputGroupButtonVariants(
 }
 
 /** Plain text in an addon, such as a unit. */
-export const inputGroupTextClass = cn(
-  // The same size as the text typed beside it, from the variable fields use.
-  "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none",
-);
+export const inputGroupTextClass =
+  "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none";

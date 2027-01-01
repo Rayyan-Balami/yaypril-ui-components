@@ -10,18 +10,12 @@ type Props = HTMLAttributes<"span"> & {
 	debug?: boolean;
 };
 
-const {
-	size = "default",
-	debug = false,
-	class: className,
-	...rest
-} = Astro.props;
+const { size = "default", class: className, ...rest } = Astro.props;
 ---
 
 <ui-avatar
 	data-slot="avatar"
 	data-size={size}
-	debug={debug || undefined}
 	class={cn(
 		avatarClass,
 		avatarSizeClass[size],

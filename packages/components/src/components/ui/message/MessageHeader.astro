@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { messageHeaderClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -9,10 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-message-header
 	data-slot="message-header"
-	class={cn(
-		"flex items-center gap-2 px-3 text-xs text-muted-foreground",
-		className,
-	)}
+	class={cn(messageHeaderClass, className)}
 	{...rest}
 >
 	<slot />

@@ -44,7 +44,8 @@ export const comboboxChipsOverflowClass =
   "shrink-0 whitespace-nowrap text-xs text-muted-foreground";
 
 /** Names the combobox. */
-export const comboboxLabelClass = "text-sm font-medium text-foreground";
+export const comboboxLabelClass =
+  "cursor-default text-sm font-medium text-foreground";
 
 /** An item: its text, and the check at the end. */
 export const comboboxItemClass = "justify-between gap-3";

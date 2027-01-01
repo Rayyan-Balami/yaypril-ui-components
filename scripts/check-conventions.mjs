@@ -406,8 +406,8 @@ function checkTs(path, text) {
     }
   }
 
-  // ---------- Scripts: state that styles read is an attribute, not a class
-  for (const m of text.matchAll(/classList\./g))
+  // ---------- Scripts: state that styles read is an attribute, not a class. The theme is the `dark` class.
+  for (const m of text.matchAll(/classList\.(?!toggle\("dark")/g))
     report(
       path,
       m.index,

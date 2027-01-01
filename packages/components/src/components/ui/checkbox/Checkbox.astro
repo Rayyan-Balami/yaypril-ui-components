@@ -42,19 +42,13 @@ const {
 	required,
 	...rest
 } = Astro.props;
-const checkedAttr =
-	defaultChecked === "indeterminate"
-		? "indeterminate"
-		: defaultChecked
-			? ""
-			: undefined;
 // The state as the script will write it, so the first paint is already right.
 const state = checked ?? defaultChecked;
 ---
 
 <ui-checkbox
 	data-slot="checkbox"
-	default-checked={checkedAttr}
+	default-checked={defaultChecked || undefined}
 	data-checked={state === true || undefined}
 	data-unchecked={state === false || undefined}
 	data-indeterminate={state === "indeterminate" || undefined}

@@ -1,12 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn, uid } from "@/lib/ui/utils";
-import { type HeatmapValue, heatmapHeat, heatmapLevel } from "./scale";
+import { type HeatmapValue, heatmapCells } from "./scale";
 import {
 	type HeatmapSize,
 	heatmapCellClass,
+	heatmapClass,
+	heatmapGridVariants,
 	heatmapReadoutClass,
-	heatmapSizeClass,
 } from "./variants";
 
 type Props = Omit<HTMLAttributes<"div">, "role"> & {
@@ -41,22 +42,13 @@ const {
 	...rest
 } = Astro.props;
 
-// NaN and Infinity would break the scale, so they are gaps like null.
-const cells = values.map((entry) => {
-	const cell =
-		typeof entry === "number" || entry === null ? { value: entry } : entry;
-	return Number.isFinite(cell.value) ? cell : { ...cell, value: null };
-});
-const top = max ?? Math.max(0, ...cells.map((c) => c.value ?? 0));
-const cols = Math.ceil(cells.length / rows);
-// The width is set, not left to the content, so the negative margin cannot squeeze the columns.
-const grid = cn(
-	"-m-[calc(var(--heatmap-gap)/2)] grid max-w-[calc(100%+var(--heatmap-gap))] auto-cols-[minmax(0,1fr)] grid-flow-col self-start",
-	heatmapSizeClass[size],
-	interactive &&
-		"touch-pan-y rounded-[4px] outline-offset-4 outline-ring select-none focus-visible:outline-2",
-);
-const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows:repeat(${rows},auto)`;
+const cells = heatmapCells(values, levels, max);
+const grid = {
+	"data-slot": "heatmap-grid",
+	"aria-label": ariaLabel,
+	class: heatmapGridVariants({ size, interactive }),
+	style: `width:calc(${Math.ceil(cells.length / rows)} * var(--heatmap-track));grid-template-rows:repeat(${rows},auto)`,
+};
 ---
 
 <yp-heatmap
@@ -65,63 +57,27 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 	data-size={size}
 	rows={rows}
 	interactive={interactive}
-	class={cn(
-		"relative inline-flex max-w-full flex-col gap-3 align-top",
-		className,
-	)}
+	class={cn(heatmapClass, className)}
 	{...rest}
 >
-	{interactive ? (
-		<yp-heatmap-grid
-			data-slot="heatmap-grid"
-			role="application"
-			aria-label={ariaLabel}
-			class={grid}
-			style={gridStyle}
-		>
-			{cells.map((c, index) => {
-				if (c.value === null)
-					return <yp-heatmap-gap data-slot="heatmap-gap"></yp-heatmap-gap>;
-				const level = heatmapLevel(c.value, top, levels);
-				return (
-					<yp-heatmap-cell
-						data-slot="heatmap-cell"
-						data-level={level}
-						value={index}
-						level={level}
-						label={("label" in c && c.label) || String(c.value)}
-						class={heatmapCellClass}
-						style={`--heat:${heatmapHeat(level, levels)}`}
-					></yp-heatmap-cell>
-				);
-			})}
-		</yp-heatmap-grid>
-	) : (
-		<yp-heatmap-grid
-			data-slot="heatmap-grid"
-			role="img"
-			aria-label={ariaLabel}
-			class={grid}
-			style={gridStyle}
-		>
-			{cells.map((c, index) => {
-				if (c.value === null)
-					return <yp-heatmap-gap data-slot="heatmap-gap"></yp-heatmap-gap>;
-				const level = heatmapLevel(c.value, top, levels);
-				return (
-					<yp-heatmap-cell
-						data-slot="heatmap-cell"
-						data-level={level}
-						value={index}
-						level={level}
-						title={"label" in c ? c.label : undefined}
-						class={heatmapCellClass}
-						style={`--heat:${heatmapHeat(level, levels)}`}
-					></yp-heatmap-cell>
-				);
-			})}
-		</yp-heatmap-grid>
-	)}
+	<yp-heatmap-grid role={interactive ? "application" : "img"} {...grid}>
+		{cells.map((cell, index) =>
+			cell ? (
+				<yp-heatmap-cell
+					data-slot="heatmap-cell"
+					data-level={cell.level}
+					value={index}
+					level={cell.level}
+					label={interactive ? cell.label || String(cell.value) : undefined}
+					title={interactive ? undefined : cell.label}
+					class={heatmapCellClass}
+					style={`--heat:${cell.heat}`}
+				></yp-heatmap-cell>
+			) : (
+				<yp-heatmap-gap data-slot="heatmap-gap"></yp-heatmap-gap>
+			),
+		)}
+	</yp-heatmap-grid>
 	<slot name="legend" />
 	{interactive && (
 		<>
@@ -130,11 +86,7 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 				data-slot="heatmap-readout"
 				data-state="closed"
 				aria-hidden="true"
-				class={cn(
-					heatmapReadoutClass,
-					"pointer-events-none absolute top-0 left-0 tabular-nums",
-					"opacity-0 transition-opacity motion-reduce:transition-none data-[state=open]:opacity-100",
-				)}
+				class={heatmapReadoutClass}
 			></yp-heatmap-readout>
 		</>
 	)}

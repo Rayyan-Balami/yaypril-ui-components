@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { timelineDescriptionClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -9,7 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <ui-timeline-description
 	data-slot="timeline-description"
-	class={cn("block text-muted-foreground", className)}
+	class={cn(timelineDescriptionClass, className)}
 	{...rest}
 >
 	<slot />

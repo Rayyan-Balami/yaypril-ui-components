@@ -88,6 +88,13 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - `CheckboxGroup` holds several under one value, and a `parent` checkbox turns them all on or off.
 
+### Code Block
+
+- **It colours the code itself,** with the `lang` you pass. In Astro that is done while the site is built, and in React in the browser.
+- Give `highlight`, `added` and `removed` the numbers of the lines, where you write out each `CodeBlockLine` there.
+- The copy button needs no `value`: it copies the code beside it.
+- `collapsible` with a `CodeBlockExpand` cuts long code short.
+
 ### Collapsible
 
 - The trigger already looks like a button, and takes its `variant` and `size`.
@@ -130,6 +137,12 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 - The trigger is a button already, and takes `variant` and `size`.
 - **The page stays usable while it is open.** A press outside closes it and also reaches what you pressed. There it only closes the menu, which `modal="pointer"` gives you here. Select works the same way.
 
+### Message
+
+- **The bubble is part of it.** `MessageBubble` is `Bubble` and `BubbleContent` in one.
+- **Reactions work.** `MessageReactions` counts them and lets people take theirs back, and `MessageReactionPicker` adds one. There you build both.
+- `MessageActions` shows buttons beside the bubble, and on a phone holding the bubble opens them as a menu.
+
 ### OTP Input
 
 - `pattern` takes a name: `"digits"`, `"letters"` or `"alphanumeric"`. A regular expression works too, and has to match one character, not the whole code.
@@ -162,6 +175,10 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 - The thumb is a pill along the line, not a small circle.
 - Each thumb of a range has a name for screen readers, which you set with `thumbLabels`.
 
+### Switch
+
+- The thumb is a pill, like that of the slider, and gets longer while it is pressed.
+
 ### Table
 
 - It can take focus only while it is wider than its place, so the arrow keys can scroll it.
@@ -178,7 +195,9 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 ### Toast
 
+- **The oldest toast always leaves first.** There the ones behind the third stop counting, so the newest can go before them.
 - `Toaster` takes a `side` and an `align`, so the toasts can be in any corner.
+- It is narrower, and has a border but no shadow. The icon, the title and the button take the colour of the type.
 - `progress` shows the time that is left, and a toast can have a `cancel` button beside its action.
 
 ### Toggle

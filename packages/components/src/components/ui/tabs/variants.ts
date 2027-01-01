@@ -7,15 +7,26 @@ export type TabsListVariant = "default" | "ghost" | "line";
 export const tabsClass =
   "group/tabs flex min-w-0 gap-2 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-4";
 
-/** The row of tabs. It reads its look from `data-variant`, as the tabs and the indicator in it do. */
-export const tabsListClass = cn(
-  "group/tabs-list relative isolate inline-flex w-fit max-w-full gap-1 rounded-lg border border-border bg-muted p-[3px]",
-  "scroll-fade-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-  "[[data-slot=tabs][data-orientation=vertical]>&]:flex-col",
-  // Only the segmented control has a surface.
-  "not-data-[variant=default]:rounded-none not-data-[variant=default]:border-0 not-data-[variant=default]:bg-transparent not-data-[variant=default]:p-0",
-  "data-[variant=line]:gap-4 [[data-slot=tabs][data-orientation=vertical]>&]:data-[variant=line]:gap-1",
-);
+// Only the segmented control has a surface.
+const tabsListVariant: Record<TabsListVariant, string> = {
+  default: "gap-1 rounded-lg border border-border bg-muted p-[3px]",
+  ghost: "gap-1 rounded-none border-0 bg-transparent p-0",
+  line: "gap-4 rounded-none border-0 bg-transparent p-0 [[data-slot=tabs][data-orientation=vertical]>&]:gap-1",
+};
+
+/** The row of tabs. The tabs and the indicator in it read their look from its `data-variant`. */
+export function tabsListVariants(
+  opts: { variant?: TabsListVariant; class?: string | null } = {},
+) {
+  const { variant = "default" } = opts;
+  return cn(
+    "group/tabs-list relative isolate inline-flex w-fit max-w-full",
+    "scroll-fade-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+    "[[data-slot=tabs][data-orientation=vertical]>&]:flex-col",
+    tabsListVariant[variant],
+    opts.class,
+  );
+}
 
 /** One tab. */
 export const tabsTabClass = cn(

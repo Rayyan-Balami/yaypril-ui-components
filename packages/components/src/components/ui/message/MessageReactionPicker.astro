@@ -9,6 +9,8 @@ import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
 import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
 import MessageReaction from "./MessageReaction.astro";
 import MessageReactions from "./MessageReactions.astro";
+import { MESSAGE_EMOJIS } from "./reactions";
+import { messagePickerClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** What the button is called. Defaults to "Add a reaction". */
@@ -25,7 +27,7 @@ type Props = HTMLAttributes<"div"> & {
 
 const {
 	"aria-label": ariaLabel = "Add a reaction",
-	emojis = ["👍", "❤️", "😂", "😮", "😢", "🙏"],
+	emojis = MESSAGE_EMOJIS,
 	more = true,
 	moreLabel = "More emoji",
 	picker,
@@ -47,7 +49,7 @@ const {
 		<PopoverContent
 			aria-live="off"
 			aria-label={ariaLabel}
-			class="w-auto gap-0 overflow-hidden p-1 has-[[data-slot=message-reaction-row][hidden]]:p-0"
+			class={messagePickerClass}
 		>
 			<template>
 				<yp-message-reaction-row

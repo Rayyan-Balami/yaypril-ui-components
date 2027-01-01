@@ -32,7 +32,6 @@ function BrowserFrame({
       {/* Each icon has its own size: they fill their boxes differently, so equal boxes would look unequal. */}
       <div
         data-slot="browser-frame-header"
-        data-part="header"
         aria-hidden="true"
         className={browserFrameHeaderClass}
       >

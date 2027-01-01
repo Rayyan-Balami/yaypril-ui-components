@@ -77,12 +77,6 @@ const {
 	dismissible,
 	...rest
 } = Astro.props;
-const autoHighlightAttr =
-	autoHighlight === true
-		? ""
-		: autoHighlight === false
-			? undefined
-			: autoHighlight;
 ---
 
 <ui-combobox
@@ -91,7 +85,7 @@ const autoHighlightAttr =
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	auto-highlight={autoHighlightAttr}
+	auto-highlight={autoHighlight || undefined}
 	multiple={multiple || undefined}
 	class={cn(comboboxClass, className)}
 	default-query={defaultQuery}

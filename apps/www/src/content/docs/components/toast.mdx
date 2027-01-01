@@ -69,19 +69,20 @@ toast({ title: "Event created", description: "Sunday at 9:00 AM" });
 ```txt
 Toaster
 └─ Toast
-   ├─ type icon
-   ├─ ToastTitle
-   ├─ ToastDescription
-   ├─ ToastClose
-   ├─ ToastAction
-   └─ ToastProgress      with progress
+   └─ ToastContent
+      ├─ type icon
+      ├─ ToastTitle
+      ├─ ToastDescription
+      ├─ ToastAction
+      ├─ ToastClose
+      └─ ToastProgress   with progress
 ```
 
 ## Examples
 
 ### Types
 
-The type sets the icon. An `error` is announced at once, the others politely.
+The type sets the icon and the colour. An `error` is announced at once, the others politely.
 
 <Demo name="toast/Types" />
 
@@ -102,7 +103,7 @@ An `action` adds a button that runs and then closes the toast. Keep important ac
 Set these on the `Toaster`. `progress` shows the time left on each toast.
 
 ```tsx
-<Toaster side="top" align="center" maxVisible={3} progress />
+<Toaster side="top" align="center" progress />
 ```
 
 ## API reference

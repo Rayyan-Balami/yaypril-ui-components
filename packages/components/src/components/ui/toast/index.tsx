@@ -2,13 +2,13 @@
 
 import {
   createToaster,
-  ToastAction,
+  ToastAction as ToastActionPrimitive,
   ToastClose as ToastClosePrimitive,
   ToastDescription as ToastDescriptionPrimitive,
   Toast as ToastPrimitive,
   ToastProgress as ToastProgressPrimitive,
   ToastRegion as ToastRegionPrimitive,
-  ToastTitle,
+  ToastTitle as ToastTitlePrimitive,
   toast,
 } from "@ui-sdk/react/toast";
 import type { ComponentProps, ReactNode } from "react";
@@ -19,39 +19,48 @@ import {
   toastActionClass,
   toastCancelClass,
   toastClass,
+  toastCloseClass,
+  toastContentClass,
+  toastDescriptionClass,
   toastIconClass,
   toastProgressClass,
   toastRegionClass,
+  toastTextClass,
+  toastTitleClass,
 } from "./variants";
 
 /** Where toasts appear. Put one in your layout, then call `toast` from anywhere. */
 function Toaster({
   progress = false,
+  maxVisible = 8,
   className,
   ...props
 }: Omit<ComponentProps<typeof ToastRegionPrimitive>, "children"> & {
   className?: string;
   /** Shows a bar counting down the time left on each toast. Defaults to false. */
   progress?: boolean;
+  /** Most toasts at once. Three show, and hover or focus shows the rest. Older ones wait, with their time stopped. Defaults to 8. */
+  maxVisible?: number;
 }) {
   return (
     <ToastRegionPrimitive
       side="bottom"
       align="end"
+      maxVisible={maxVisible}
       aria-label="Notifications"
       {...props}
       className={cn(toastRegionClass, className)}
     >
-      {({ type, cancel }) => {
-        const icon = toastIcons[type];
-        return (
-          <Toast>
+      {({ type, cancel }) => (
+        <Toast>
+          <ToastContent>
             <span aria-hidden="true" className={toastIconClass}>
-              <Icon name={icon.name} className={icon.class} />
+              <Icon key={type} name={toastIcons[type]} />
             </span>
-            <ToastTitle />
-            <ToastDescription />
-            <ToastClose />
+            <div className={toastTextClass}>
+              <ToastTitle />
+              <ToastDescription />
+            </div>
             {cancel && (
               <ToastClose
                 action={cancel.onCancel}
@@ -61,11 +70,12 @@ function Toaster({
                 {cancel.label}
               </ToastClose>
             )}
-            <ToastAction className={toastActionClass} />
+            <ToastAction />
+            <ToastClose />
             {progress && <ToastProgress />}
-          </Toast>
-        );
-      }}
+          </ToastContent>
+        </Toast>
+      )}
     </ToastRegionPrimitive>
   );
 }
@@ -78,6 +88,30 @@ function Toast({
   return <ToastPrimitive {...props} className={cn(toastClass, className)} />;
 }
 
+/** What is in a toast. It fades while the toast is behind another. */
+function ToastContent({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="toast-content"
+      className={cn(toastContentClass, className)}
+      {...props}
+    />
+  );
+}
+
+/** What happened, in the colour of the type. */
+function ToastTitle({
+  className,
+  ...props
+}: ComponentProps<typeof ToastTitlePrimitive> & { className?: string }) {
+  return (
+    <ToastTitlePrimitive
+      {...props}
+      className={cn(toastTitleClass, className)}
+    />
+  );
+}
+
 /** More detail, under the title. */
 function ToastDescription({
   className,
@@ -86,18 +120,39 @@ function ToastDescription({
   return (
     <ToastDescriptionPrimitive
       {...props}
-      className={cn("text-sm", className)}
+      className={cn(toastDescriptionClass, className)}
+    />
+  );
+}
+
+/** Does something about it, then closes the toast. */
+function ToastAction({
+  className,
+  ...props
+}: ComponentProps<typeof ToastActionPrimitive> & { className?: string }) {
+  return (
+    <ToastActionPrimitive
+      {...props}
+      className={cn(toastActionClass, className)}
     />
   );
 }
 
 /** Dismisses the toast. */
 function ToastClose({
+  className,
   children,
   ...props
-}: ComponentProps<typeof ToastClosePrimitive> & { children?: ReactNode }) {
+}: ComponentProps<typeof ToastClosePrimitive> & {
+  className?: string;
+  children?: ReactNode;
+}) {
   return (
-    <ToastClosePrimitive aria-label="Dismiss notification" {...props}>
+    <ToastClosePrimitive
+      aria-label="Dismiss notification"
+      {...props}
+      className={cn(toastCloseClass, className)}
+    >
       {children ?? <Icon name="close" />}
     </ToastClosePrimitive>
   );
@@ -121,6 +176,7 @@ export {
   Toast,
   ToastAction,
   ToastClose,
+  ToastContent,
   ToastDescription,
   Toaster,
   ToastProgress,

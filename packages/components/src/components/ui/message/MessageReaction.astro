@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { messageReactionClass } from "./variants";
 
 type Props = HTMLAttributes<"button"> & {
 	/** The emoji. */
@@ -33,10 +34,7 @@ const {
 		type="button"
 		data-slot="message-reaction"
 		aria-pressed={String(pressed) as "true" | "false"}
-		class={cn(
-			"flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-accent focus-visible:bg-accent aria-pressed:bg-brand/20",
-			className,
-		)}
+		class={cn(messageReactionClass, className)}
 		{...rest}
 	>
 		<span data-part="emoji">{emoji}</span>

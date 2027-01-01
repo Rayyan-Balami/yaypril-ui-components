@@ -29,11 +29,29 @@ import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Heatmap, HeatmapLegend } from "@/components/ui/heatmap";
+```
+
+```tsx
+<Heatmap aria-label="Deploys per day, busiest in March" values={[0, 3, 1, null, 8]}>
+  <HeatmapLegend />
+</Heatmap>
+```
+
+`values` fills each column from the top. An entry is a number, `null` for a gap, or an object with `value` and `label`.
+
+</For>
+
 ## Anatomy
 
 ```txt
 Heatmap                  the grid and, when interactive, the readout
-└─ HeatmapLegend         goes in the legend slot
+└─ HeatmapLegend         explains the colours
 ```
 
 ## Examples
@@ -71,6 +89,12 @@ Set `--heatmap` to change the full colour, and `--heatmap-empty` for the empty o
 ### Pinned level
 
 The legend dims every other level. Hover previews a level, and a press pins it.
+
+<For framework="react">
+
+`onPinnedChange` is called with the level, or null when it is let go.
+
+</For>
 
 <Demo name="heatmap/Events" />
 

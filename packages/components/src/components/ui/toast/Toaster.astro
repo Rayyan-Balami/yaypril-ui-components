@@ -6,14 +6,15 @@ import { toastIcons } from "./icons";
 import Toast from "./Toast.astro";
 import ToastAction from "./ToastAction.astro";
 import ToastClose from "./ToastClose.astro";
+import ToastContent from "./ToastContent.astro";
 import ToastDescription from "./ToastDescription.astro";
 import ToastProgress from "./ToastProgress.astro";
 import ToastTitle from "./ToastTitle.astro";
 import {
-	toastActionClass,
 	toastCancelClass,
 	toastIconClass,
 	toastRegionClass,
+	toastTextClass,
 } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
@@ -25,7 +26,7 @@ type Props = HTMLAttributes<"div"> & {
 	"aria-label"?: string;
 	/** Classes for the toast region viewport. */
 	class?: string;
-	/** Most toasts shown at once. Older ones wait. */
+	/** Most toasts at once. Three show, and hover or focus shows the rest. Older ones wait, with their time stopped. Defaults to 8. */
 	maxVisible?: number;
 	/** Keep the stack expanded. Otherwise it expands on hover or focus. */
 	expanded?: boolean;
@@ -48,7 +49,7 @@ const {
 	align = "end",
 	"aria-label": ariaLabel = "Notifications",
 	class: className,
-	maxVisible,
+	maxVisible = 8,
 	expanded,
 	pendingAnnouncement,
 	pauseOnHover,
@@ -85,23 +86,24 @@ const icons = [
 >
 	<template>
 		<Toast>
-			<span aria-hidden="true" class={toastIconClass}>
-				{icons.map(([type, shown]) => (
-					<Icon
-						name={toastIcons[type].name}
-						class={cn(toastIcons[type].class, shown)}
-					/>
-				))}
-			</span>
-			<ToastTitle />
-			<ToastDescription />
-			<ToastClose />
-			{/* Empty and unnamed, so it shows the toast's `cancel` and hides when there is none. */}
-			<ui-toast-close class="contents">
-				<button type="button" class={toastCancelClass}></button>
-			</ui-toast-close>
-			<ToastAction class={toastActionClass} />
-			{progress && <ToastProgress />}
+			<ToastContent>
+				<span aria-hidden="true" class={toastIconClass}>
+					{icons.map(([type, shown]) => (
+						<Icon name={toastIcons[type]} class={shown} />
+					))}
+				</span>
+				<div class={toastTextClass}>
+					<ToastTitle />
+					<ToastDescription />
+				</div>
+				{/* Empty and unnamed, so it shows the toast's `cancel` and hides when there is none. */}
+				<ui-toast-close class="contents">
+					<button type="button" class={toastCancelClass}></button>
+				</ui-toast-close>
+				<ToastAction />
+				<ToastClose />
+				{progress && <ToastProgress />}
+			</ToastContent>
 		</Toast>
 	</template>
 </ui-toast-region>

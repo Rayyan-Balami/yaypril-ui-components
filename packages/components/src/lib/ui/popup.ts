@@ -15,7 +15,7 @@ export type PopupSide =
 export const listStackClass = "flex flex-col gap-px";
 
 /** Shared size for Select and Combobox lists. The popup has no padding; the list inside pads. Width follows the trigger, then the options. */
-export const listPanelClass =
+const listPanelClass =
   "max-h-[min(var(--available-height),20rem)] w-auto min-w-(--anchor-width) gap-px p-0";
 
 /** Inner scroller for a list panel. The panel keeps the border; this carries the fade. */

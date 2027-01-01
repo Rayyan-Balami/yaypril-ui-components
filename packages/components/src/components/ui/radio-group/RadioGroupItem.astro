@@ -30,13 +30,9 @@ const {
 	class={cn(radioGroupItemClass, className)}
 	{...rest}
 >
-	{asChild ? (
-		<slot />
-	) : (
-		<slot>
-			<RadioGroupItemIndicator />
-		</slot>
-	)}
+	<slot>
+		<RadioGroupItemIndicator />
+	</slot>
 </ui-radio>
 
 <script>

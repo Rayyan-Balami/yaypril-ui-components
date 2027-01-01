@@ -14,7 +14,7 @@
   "files": [
     {
       "path": "components/ui/breadcrumb/Breadcrumb.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element, and takes the attributes. */}\n<yp-breadcrumb data-slot=\"breadcrumb\" class=\"contents\">\n\t<nav\n\t\taria-label={rest[\"aria-label\"] ?? \"Breadcrumb\"}\n\t\tclass={cn(className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</nav>\n</yp-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element, and takes the attributes. */}\n<yp-breadcrumb data-slot=\"breadcrumb\" class=\"contents\">\n\t<nav\n\t\taria-label={rest[\"aria-label\"] ?? \"Breadcrumb\"}\n\t\tclass={className}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</nav>\n</yp-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbEllipsis.astro",

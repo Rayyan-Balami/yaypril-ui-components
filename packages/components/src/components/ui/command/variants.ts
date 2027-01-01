@@ -4,7 +4,7 @@ import { cn } from "@/lib/ui/utils";
 export const commandItemClass = "px-3 py-2 [&>a]:px-3 [&>a]:py-2";
 
 /** Lines what sits outside the list (the search field, the footer) up with the rows' content. */
-export const commandInsetClass = "px-4.5";
+const commandInsetClass = "px-4.5";
 
 /** The panel. */
 export const commandClass =

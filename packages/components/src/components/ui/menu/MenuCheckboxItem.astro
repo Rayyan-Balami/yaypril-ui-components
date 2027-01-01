@@ -32,15 +32,13 @@ const {
 	checked,
 	...rest
 } = Astro.props;
-const closeOnSelectAttr =
-	closeOnSelect === undefined ? undefined : closeOnSelect ? "" : "false";
 ---
 
 <ui-menu-checkbox-item
 	data-slot={asChild ? undefined : "menu-checkbox-item"}
 	default-checked={defaultChecked || undefined}
 	disabled={disabled || undefined}
-	close-on-select={closeOnSelectAttr}
+	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
 	as-child={asChild || undefined}
 	class={listItemVariants({ class: cn(listLinkClass, className) })}
 	checked={checked === false ? "false" : checked}

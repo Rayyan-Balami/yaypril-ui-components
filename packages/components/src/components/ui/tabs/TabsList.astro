@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/ui/utils";
-import { type TabsListVariant, tabsListClass } from "./variants";
+import { type TabsListVariant, tabsListVariants } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Accessible name for the tab list. */
@@ -31,7 +30,7 @@ const {
 	data-variant={variant}
 	aria-label={ariaLabel}
 	aria-labelledby={ariaLabelledby}
-	class={cn(tabsListClass, className)}
+	class={tabsListVariants({ variant, class: className })}
 	as-child={asChild || undefined}
 	{...rest}
 >

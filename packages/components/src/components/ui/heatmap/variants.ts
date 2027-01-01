@@ -1,3 +1,5 @@
+import { cn } from "@/lib/ui/utils";
+
 /** Cell size. */
 export type HeatmapSize = "sm" | "default" | "lg";
 
@@ -5,7 +7,7 @@ export type HeatmapSize = "sm" | "default" | "lg";
 // gap on every side as a margin in percent, so cells and gaps shrink together on a narrow screen.
 // Sizes are in rem, so they scale with the text size.
 /** Track, gap and inset for the grid, by size. */
-export const heatmapSizeClass: Record<HeatmapSize, string> = {
+const heatmapSizeClass: Record<HeatmapSize, string> = {
   sm: "[--heatmap-track:0.75rem] [--heatmap-gap:2px] [--heatmap-inset:8.3333%]",
   default:
     "[--heatmap-track:0.9375rem] [--heatmap-gap:3px] [--heatmap-inset:10%]",
@@ -28,4 +30,30 @@ export const heatmapCellClass =
 
 /** The hover readout: the same dark hint as a tooltip. */
 export const heatmapReadoutClass =
-  "z-50 block w-max max-w-64 rounded-md bg-foreground px-3 py-1.5 text-xs leading-snug font-normal text-background";
+  "pointer-events-none absolute top-0 left-0 z-50 block w-max max-w-64 rounded-md bg-foreground px-3 py-1.5 text-xs leading-snug font-normal text-background tabular-nums opacity-0 transition-opacity motion-reduce:transition-none data-[state=open]:opacity-100";
+
+/** The chart: the grid, and the legend under it. */
+export const heatmapClass =
+  "relative inline-flex max-w-full flex-col gap-3 align-top";
+
+/** The grid. Its width is set, not left to the content, so the negative margin cannot squeeze the columns. */
+export const heatmapGridVariants = (opts: {
+  size: HeatmapSize;
+  interactive: boolean;
+}) =>
+  cn(
+    "-m-[calc(var(--heatmap-gap)/2)] grid max-w-[calc(100%+var(--heatmap-gap))] auto-cols-[minmax(0,1fr)] grid-flow-col self-start",
+    heatmapSizeClass[opts.size],
+    opts.interactive &&
+      "touch-pan-y rounded-[4px] outline-offset-4 outline-ring select-none focus-visible:outline-2",
+  );
+
+/** The steps from empty to full. */
+export const heatmapLegendClass =
+  "inline-flex items-center text-xs text-muted-foreground";
+
+/** One of them, to press. */
+export const heatmapStepClass = cn(
+  heatmapCellClass,
+  "m-0 w-(--heatmap-cell) shrink-0 cursor-pointer p-0 outline-offset-2 outline-ring focus-visible:outline-2",
+);

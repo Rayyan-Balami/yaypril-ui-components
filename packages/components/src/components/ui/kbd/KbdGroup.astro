@@ -10,7 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 {/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}
 <yp-kbd-group class="contents">
-	<kbd class={cn(kbdGroupClass, className)} {...rest}>
+	<kbd data-slot="kbd-group" class={cn(kbdGroupClass, className)} {...rest}>
 		<slot />
 	</kbd>
 </yp-kbd-group>

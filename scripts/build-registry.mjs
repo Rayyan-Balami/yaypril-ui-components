@@ -67,7 +67,7 @@ const resolve = (path) =>
     .map((end) => path + end)
     .find((file) => owner.has(file));
 
-/** Every module a file imports: statements, side-effect imports, import() and CSS @import. */
+/** Every module a file imports: statements, side-effect imports, import(), new URL() and CSS @import. */
 function imports(text) {
   // Comments are dropped first, so an example in one is not read as an import.
   const code = text
@@ -77,6 +77,7 @@ function imports(text) {
     /^[ \t]*(?:import|export)\b(?:[^;'"]*?\bfrom)?[ \t]*["']([^"']+)["']/gm,
     /\bimport\(\s*["']([^"']+)["']\s*\)/g,
     /^[ \t]*@import\s+["']([^"']+)["']/gm,
+    /\bnew URL\(\s*["']([^"':]+)["'],\s*import\.meta\.url/g,
   ];
   return patterns.flatMap((p) => [...code.matchAll(p)].map((m) => m[1]));
 }

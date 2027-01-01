@@ -1,0 +1,16 @@
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+
+export function ThemeToggleVariantsDemo() {
+  return (
+    <>
+      <ThemeToggle
+        variant="ghost"
+        size="icon-xs"
+        aria-label="Theme, extra small"
+      />
+      <ThemeToggle variant="outline" size="icon-sm" aria-label="Theme, small" />
+      <ThemeToggle variant="secondary" aria-label="Theme, secondary" />
+      <ThemeToggle variant="default" size="icon-lg" aria-label="Theme, large" />
+    </>
+  );
+}

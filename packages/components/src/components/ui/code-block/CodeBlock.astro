@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { codeBlockClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** "destructive" marks a failed command or wrong code. Defaults to "default". */
@@ -21,12 +22,7 @@ const {
 	data-slot="code-block"
 	data-variant={variant}
 	data-size={size}
-	class={cn(
-		"group/code-block relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-muted text-foreground text-sm data-[size=sm]:text-xs data-[variant=destructive]:border-destructive/20 data-[variant=destructive]:bg-destructive/10 data-[variant=destructive]:text-destructive",
-		// The frame shows the focus of the code inside it, whose scroll fade would eat a ring of its own.
-		"has-[[data-slot=code-block-content]:focus-visible]:border-border-strong",
-		className,
-	)}
+	class={cn(codeBlockClass, className)}
 	{...rest}
 >
 	<slot />

@@ -8,6 +8,7 @@ import {
   selects,
 } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
+import { cellAt, nextCell, placeReadout } from "./grid";
 
 type HeatmapOptions = {
   /** Cells and gaps in each column. */
@@ -35,9 +36,6 @@ type HeatmapState = {
 
 type Cell = { value: number; level: number; label?: string };
 
-const clamp = (n: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, n));
-
 /** The dimming a cell or a legend step of `level` shows. */
 function dimmed({ hovered, pinned }: HeatmapState, level: number) {
   const shown = hovered ?? pinned;
@@ -45,37 +43,6 @@ function dimmed({ hovered, pinned }: HeatmapState, level: number) {
     "data-dim": shown !== null && shown !== level ? "" : undefined,
     "data-match": shown === level ? "" : undefined,
   };
-}
-
-/** The cell or gap nearest the pointer, so a finger just off the grid still reads. */
-function cellAt(grid: HTMLElement, rows: number, x: number, y: number) {
-  const box = grid.getBoundingClientRect();
-  const cols = Math.ceil(grid.children.length / rows);
-  // Columns run from the right in a right-to-left page.
-  const along = isRTL(grid) ? box.right - x : x - box.left;
-  const col = clamp(Math.floor((along / box.width) * cols), 0, cols - 1);
-  const row = clamp(
-    Math.floor(((y - box.top) / box.height) * rows),
-    0,
-    rows - 1,
-  );
-  return col * rows + row;
-}
-
-/** Centre the readout over the cell, or under it when there is no room above. */
-function place(readout: HTMLElement, cell: HTMLElement, gutter: number) {
-  const box = cell.getBoundingClientRect();
-  const origin = readout.parentElement?.getBoundingClientRect() ?? box;
-  const width = readout.offsetWidth;
-  const height = readout.offsetHeight;
-  const left = clamp(
-    box.left + box.width / 2 - width / 2,
-    8,
-    document.documentElement.clientWidth - width - 8,
-  );
-  const above = box.top - height - gutter;
-  const top = above < 8 ? box.bottom + gutter : above;
-  readout.style.transform = `translate(${Math.round(left - origin.left)}px, ${Math.round(top - origin.top)}px)`;
 }
 
 function api(context: PrimitiveContext<HeatmapOptions, HeatmapState, string>) {
@@ -115,32 +82,8 @@ function api(context: PrimitiveContext<HeatmapOptions, HeatmapState, string>) {
     /** Move the reading with a key. False when the key is not one of ours. */
     move(key: string, rtl: boolean) {
       const { active, rows } = store.get();
-      const all = cells();
-      const indexes = [...all.keys()];
-      const first = Math.min(...indexes);
-      const ahead = rtl ? -rows : rows;
-      const step = {
-        ArrowUp: -1,
-        ArrowDown: 1,
-        ArrowLeft: -ahead,
-        ArrowRight: ahead,
-      }[key];
-      let next: number;
-      if (key === "Home") next = first;
-      else if (key === "End") next = Math.max(...indexes);
-      else if (step === undefined) return false;
-      else if (active === null) next = first;
-      else {
-        // Up and down stay in their column.
-        const column = Math.floor(active / rows);
-        const inReach = (i: number) =>
-          i >= 0 &&
-          i <= Math.max(...indexes) &&
-          (Math.abs(step) > 1 || Math.floor(i / rows) === column);
-        next = active + step;
-        while (inReach(next) && !all.has(next)) next += step;
-        if (!inReach(next)) next = active;
-      }
+      const next = nextCell(key, { active, rows, rtl, cells: cells() });
+      if (next === undefined) return false;
       read(next, { speak: true });
       return true;
     },
@@ -278,7 +221,7 @@ const heatmap = definePrimitive({
           if (active !== shown)
             el.textContent = cell.getAttribute("label") ?? "";
           shown = active;
-          place(el, cell, touch ? 14 : 6);
+          placeReadout(el, cell, touch);
         });
       },
     }),

@@ -29,7 +29,7 @@ function Switch({
   );
 }
 
-/** The dot that moves along the switch. */
+/** The pill that moves along the switch. */
 function SwitchThumb({
   className,
   ...props

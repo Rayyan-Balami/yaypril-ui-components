@@ -6,8 +6,11 @@ import {
   buttonGroupTextClass,
 } from "./variants";
 
+/** Which way the buttons run. */
+type ButtonGroupOrientation = "horizontal" | "vertical";
+
 /** Square corners where two controls meet, and one border between them. */
-const joinedClass = {
+const joinedClass: Record<ButtonGroupOrientation, string> = {
   horizontal:
     "[&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:-ms-px [&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-s-none [&>:not(:last-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-e-none",
   vertical:
@@ -18,9 +21,22 @@ const joinedClass = {
 const borderClass =
   "[&>:is(.border-primary,.border-brand,.border-secondary):not(:focus-visible)]:border-transparent [&>:focus-visible]:relative [&>:focus-visible]:z-1";
 
+/** The classes of a group. */
+function buttonGroupVariants(
+  opts: { orientation?: ButtonGroupOrientation; className?: string } = {},
+) {
+  const { orientation = "horizontal" } = opts;
+  return cn(
+    buttonGroupClass,
+    joinedClass[orientation],
+    borderClass,
+    opts.className,
+  );
+}
+
 type ButtonGroupProps = ComponentProps<"div"> & {
   /** Which way the buttons run. Defaults to "horizontal". */
-  orientation?: "horizontal" | "vertical";
+  orientation?: ButtonGroupOrientation;
 };
 
 /** Buttons, text and fields joined into one control. Name it with `aria-label`. */
@@ -35,12 +51,7 @@ function ButtonGroup({
       data-slot="button-group"
       data-orientation={orientation}
       role="group"
-      className={cn(
-        buttonGroupClass,
-        joinedClass[orientation],
-        borderClass,
-        className,
-      )}
+      className={buttonGroupVariants({ orientation, className })}
       {...props}
     />
   );
@@ -69,4 +80,9 @@ function ButtonGroupText({ className, ...props }: ComponentProps<"span">) {
   );
 }
 
-export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText };
+export {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+  buttonGroupVariants,
+};

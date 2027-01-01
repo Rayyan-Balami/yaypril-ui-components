@@ -12,7 +12,7 @@ import {
   type TabsListVariant,
   tabsClass,
   tabsIndicatorClass,
-  tabsListClass,
+  tabsListVariants,
   tabsPanelClass,
   tabsTabClass,
 } from "./variants";
@@ -39,7 +39,7 @@ function TabsList({
     <TabsListPrimitive
       {...props}
       data-variant={variant}
-      className={cn(tabsListClass, className)}
+      className={cn(tabsListVariants({ variant }), className)}
     />
   );
 }
@@ -77,4 +77,12 @@ function TabsPanel({
   );
 }
 
-export { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab, TabsTabIcon };
+export {
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+  TabsTabIcon,
+  tabsListVariants,
+};

@@ -1,31 +1,12 @@
 ---
+import { type Theme, themeScript } from "./script";
+
 // Put this in <head>. It runs before the page is painted, so a dark page never flashes light.
 type Props = {
 	/** The theme until the person chooses one. */
-	defaultTheme?: "light" | "dark" | "system";
+	defaultTheme?: Theme;
 };
 const { defaultTheme = "system" } = Astro.props;
 ---
 
-<script is:inline define:vars={{ defaultTheme }}>
-(() => {
-	// For ThemeToggle, which starts from it.
-	document.documentElement.dataset.defaultTheme = defaultTheme;
-	const system = matchMedia("(prefers-color-scheme: dark)");
-	const apply = () => {
-		const theme = localStorage.getItem("theme") ?? defaultTheme;
-		// The choice itself, for the icon of ThemeToggle.
-		document.documentElement.dataset.theme = theme;
-		document.documentElement.classList.toggle(
-			"dark",
-			theme === "dark" || (theme !== "light" && system.matches),
-		);
-	};
-	system.addEventListener("change", apply);
-	// Another tab chose a theme.
-	addEventListener("storage", apply);
-	// ThemeToggle chose one in this tab.
-	addEventListener("theme-change", apply);
-	apply();
-})();
-</script>
+<script is:inline set:html={themeScript(defaultTheme)}></script>

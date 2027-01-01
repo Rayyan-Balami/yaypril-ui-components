@@ -1,7 +1,11 @@
 import { cn } from "@/lib/ui/utils";
 
+/** The box it is in, which has its size before it has loaded. */
+export const emojiPickerClass =
+  "block h-80 w-72 max-w-full overflow-hidden bg-popover text-popover-foreground";
+
 /** The variables emoji-picker-element is styled with, from the theme. */
-export const emojiPickerClass = cn(
+export const emojiPickerElementClass = cn(
   "size-full [color-scheme:inherit] [--border-size:0px] [--input-border-size:0px] [--num-columns:8]",
   "[&::part(list)]:scroll-fade-y",
   "[--background:var(--popover)] [--border-color:var(--border)] [--outline-color:var(--ring)]",

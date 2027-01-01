@@ -1,9 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import type { CodeBlockLineVariant } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** How the line is marked. Defaults to "default". */
-	variant?: "default" | "highlighted" | "added" | "removed";
+	variant?: CodeBlockLineVariant;
 };
 
 const { variant = "default", ...rest } = Astro.props;

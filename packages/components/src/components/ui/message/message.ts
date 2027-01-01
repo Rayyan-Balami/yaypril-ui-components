@@ -1,5 +1,4 @@
 import {
-  bindHold,
   definePrimitive,
   dispatch,
   elements,
@@ -13,6 +12,7 @@ import "@ui-sdk/web/popover";
 import "@/components/ui/emoji-picker/emoji-picker";
 import type { EmojiPicker } from "@/components/ui/emoji-picker/emoji-picker";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
+import { holdForActions, menuItemsOf } from "./hold";
 
 type MessageOptions = {
   /** Fired as `react` when the reader adds or takes back a reaction. Cancel it to refuse. */
@@ -45,17 +45,6 @@ const isSmall = () => {
   return small.matches;
 };
 
-/** The buttons and links in MessageActions, without those in a closed popup. */
-const buttonsIn = (actions: Element) =>
-  [...actions.querySelectorAll<HTMLElement>("button, a[href]")].filter(
-    (button) => !button.closest("[hidden]"),
-  );
-
-/** A press on the box itself, and not on a reaction, an action or what one opened. */
-const isWords = (target: EventTarget | null) =>
-  target instanceof Element &&
-  !target.closest("yp-message-reactions, yp-message-actions");
-
 /** The menu or popover a button in MessageActions opens. */
 function popupOf(button: HTMLElement, actions: Element) {
   const popup = button.closest<
@@ -77,13 +66,12 @@ function openMenu(actions: Element, buttons: HTMLElement[], box: HTMLElement) {
   const item = menu?.querySelector("ui-menu-item");
   if (!(menu && item)) return;
   item.replaceWith(
-    ...buttons.map((button, i) => {
+    ...menuItemsOf(buttons).map(({ label, icon, disabled }, i) => {
       const made = item.cloneNode() as HTMLElement;
-      const icon = button.querySelector("svg")?.cloneNode(true);
-      if (icon) made.append(icon);
-      made.append(button.ariaLabel ?? button.textContent?.trim() ?? "");
+      if (icon) made.append(icon.cloneNode(true));
+      made.append(label);
       made.setAttribute("value", String(i));
-      made.toggleAttribute("disabled", button.matches(":disabled"));
+      made.toggleAttribute("disabled", disabled);
       return made;
     }),
   );
@@ -203,56 +191,15 @@ const message = definePrimitive({
       bind: (el) => {
         const box = el.closest<HTMLElement>('[data-slot="message-bubble"]');
         if (!box) return;
-        // Set while a finger is letting go of a hold, with the button that waits for it.
-        let letGo = false;
-        let waiting: HTMLElement | undefined;
-        const stopHold = bindHold(box, {
-          keys: [],
-          // A mouse with the room for it has the buttons themselves, as in the classes.
-          onPress: ({ event, input }) => {
-            letGo = false;
-            waiting = undefined;
-            return (
-              isWords(event.target) &&
-              (isSmall() ||
-                input !== "mouse" ||
-                matchMedia("(pointer: coarse)").matches) &&
-              buttonsIn(el).length > 0
-            );
-          },
-          onHold: ({ input }) => {
-            const buttons = buttonsIn(el);
-            el.setAttribute("data-held", "");
-            // A menu of one would only be in the way.
-            if (buttons.length > 1) return openMenu(el, buttons, box);
-            const popup = popupOf(buttons[0], el);
-            if (popup) popup.api.open({ anchor: box });
-            // Browsers let a finger copy or open a tab only once it is up.
-            else if (input === "touch") waiting = buttons[0];
-            else buttons[0].click();
-          },
-          onEnd: ({ held, canceled, input }) => {
-            letGo = held && !canceled && input === "touch";
+        return holdForActions(box, el, {
+          isSmall,
+          onMenu: (buttons) => openMenu(el, buttons, box),
+          onOpen: (button) => {
+            const popup = popupOf(button, el);
+            popup?.api.open({ anchor: box });
+            return Boolean(popup);
           },
         });
-        const release = (event: TouchEvent) => {
-          if (!letGo) return;
-          letGo = false;
-          // It is not a tap: that would move the focus to a link in the bubble, and close what opened.
-          event.preventDefault();
-          const button = waiting;
-          // After the hold has dropped the click of its own press.
-          if (button) setTimeout(() => button.click());
-        };
-        box.addEventListener("touchend", release);
-        // The focus comes back to a button here when a popup closes, which only shows them to a keyboard.
-        const onKey = () => el.removeAttribute("data-held");
-        el.addEventListener("keyup", onKey);
-        return () => {
-          box.removeEventListener("touchend", release);
-          el.removeEventListener("keyup", onKey);
-          stopHold();
-        };
       },
     }),
     "reaction-picker": slot({

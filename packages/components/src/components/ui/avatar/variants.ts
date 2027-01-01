@@ -3,12 +3,12 @@ import { cn } from "@/lib/ui/utils";
 /** Diameter, text size and icon size of an avatar. */
 export type AvatarSize = "xs" | "sm" | "default" | "lg";
 
-/** The circle, by size. Text and icon sizes are set here and inherited by the fallback. */
+/** The circle, by size. The fallback inherits the text and icon sizes. */
 export const avatarSizeClass: Record<AvatarSize, string> = {
   xs: "size-5 text-[0.625rem] [&_svg:not([class*='size-'])]:size-3",
   sm: "size-6 text-xs [&_svg:not([class*='size-'])]:size-3.5",
   default: "size-8 text-sm [&_svg:not([class*='size-'])]:size-4",
-  lg: "size-10 text-base [&_svg:not([class*='size-'])]:size-5",
+  lg: "size-10 text-sm [&_svg:not([class*='size-'])]:size-5",
 };
 
 /**
@@ -24,7 +24,7 @@ export const avatarBadgeClass =
 
 /** Classes for AvatarFallback. */
 export const avatarFallbackClass =
-  "flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground text-sm group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-[0.625rem]";
+  "flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground";
 
 /** Classes for AvatarGroup. */
 export const avatarGroupClass =
@@ -36,9 +36,9 @@ export const avatarImageClass =
 
 /** Classes for AvatarGroupCount, which takes the size of the avatars beside it. */
 export const avatarGroupCountClass = cn(
-  "relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background",
+  "relative flex shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground ring-2 ring-background",
   avatarSizeClass.default,
   "group-has-[[data-size=xs]]/avatar-group:size-5 group-has-[[data-size=xs]]/avatar-group:text-[0.625rem]",
   "group-has-[[data-size=sm]]/avatar-group:size-6 group-has-[[data-size=sm]]/avatar-group:text-xs",
-  "group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-base",
+  "group-has-[[data-size=lg]]/avatar-group:size-10",
 );

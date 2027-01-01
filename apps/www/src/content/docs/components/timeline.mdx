@@ -38,6 +38,28 @@ import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Timeline, TimelineConnector, TimelineDescription, TimelineItem, TimelineMarker, TimelineTime, TimelineTitle } from "@/components/ui/timeline";
+```
+
+```tsx
+<Timeline aria-label="Activity">
+  <TimelineItem>
+    <TimelineMarker />
+    <TimelineConnector />
+    <TimelineTitle>Deployed to production</TimelineTitle>
+    <TimelineTime dateTime="2026-11-10T14:32">2:32 PM</TimelineTime>
+    <TimelineDescription>Version 2.4.1 is live.</TimelineDescription>
+  </TimelineItem>
+</Timeline>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -46,7 +68,7 @@ Timeline                     the list
    ├─ TimelineMarker         a dot, number, letter, icon or avatar
    ├─ TimelineConnector      the line to the next event
    ├─ TimelineTitle          names the event
-   ├─ TimelineTime           wraps a time element
+   ├─ TimelineTime           when it happened
    └─ TimelineDescription
 ```
 
@@ -68,7 +90,19 @@ Set `orientation="horizontal"` for a row. With `loop={false}` the arrow keys sto
 
 ### Status
 
-Give each item a `status` for a process. Tab lands on the current event first. The marker shows status only to sighted people, so say it in the text too. Call `api.focus()` on the `ui-timeline` element with an item's `value` to move focus to it.
+Give each item a `status` for a process. Tab lands on the current event first. The marker shows status only to sighted people, so say it in the text too.
+
+<For not="react">
+
+Call `api.focus()` on the `ui-timeline` element with an item's `value` to move focus to it.
+
+</For>
+
+<For framework="react">
+
+To move focus to an event, pass the `controller` from `createTimelineController`, and call its `focus` with the `value` of the item.
+
+</For>
 
 <Demo name="timeline/Status" />
 
@@ -80,7 +114,7 @@ Put a heading inside `TimelineTitle` so people can move between events by headin
 
 ### Feed
 
-Set `feed` for a long list that grows. Set the `busy` property while you add events.
+Set `feed` for a long list that grows. Set `busy` while you add events.
 
 <Demo name="timeline/Feed" />
 
@@ -90,7 +124,7 @@ Set `feed` for a long list that grows. Set the `busy` property while you add eve
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-orientation", "every part", "Always: vertical or horizontal."],
