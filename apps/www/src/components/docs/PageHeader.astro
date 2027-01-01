@@ -39,7 +39,12 @@ const { title, description, parents } = Astro.props;
 	<h1 class="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
 		{title}
 	</h1>
-	<p class="mt-4 text-lg leading-relaxed text-muted-foreground sm:col-span-2">
+	<p
+		class:list={[
+			"text-lg leading-relaxed text-muted-foreground sm:col-span-2",
+			parents ? "mt-4" : "mt-2",
+		]}
+	>
 		{description}
 	</p>
 	{Astro.slots.has("actions") && (

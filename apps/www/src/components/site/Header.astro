@@ -81,7 +81,8 @@ const links: {
 				<a
 					href={link.href}
 					aria-current={link.active ? "page" : undefined}
-					class="text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground"
+					data-label={link.label}
+					class="text-sm text-muted-foreground no-underline after:invisible after:block after:h-0 after:overflow-hidden after:font-medium after:content-[attr(data-label)/''] hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
 				>
 					{link.label}
 				</a>
