@@ -31,6 +31,25 @@ For several that belong together, use [Accordion](/docs/components/accordion).
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/ui/collapsible";
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger>Details</CollapsibleTrigger>
+  <CollapsiblePanel>Two linen shirts.</CollapsiblePanel>
+</Collapsible>
+```
+
+`open` with `onOpenChange` keeps the state in your own code. For several that belong together, use [Accordion](/docs/components/accordion).
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -39,7 +58,11 @@ Collapsible            holds the open state
 └─ CollapsiblePanel    what it shows
 ```
 
+<For not="react">
+
 With `asChild`, `CollapsibleTrigger` uses the button you put inside it.
+
+</For>
 
 ## Examples
 
@@ -55,7 +78,13 @@ With `hiddenUntilFound` the browser's search finds the text of a closed panel, a
 
 ## Styling
 
-Pass `class` to any part. To start open without a jump, give `defaultOpen` to `Collapsible` and to `CollapsiblePanel`.
+Pass <ClassName /> to any part.
+
+<For not="react">
+
+To start open without a jump, give `defaultOpen` to `Collapsible` and to `CollapsiblePanel`.
+
+</For>
 
 Put the space above the text inside the panel, such as `mt-2` on what it holds. A `gap` on `Collapsible` is not part of the movement, so it goes all at once when the panel has closed.
 

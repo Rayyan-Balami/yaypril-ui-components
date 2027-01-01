@@ -34,7 +34,7 @@ The kit is not installed as a package: the `yaypril` command copies a folder int
 
 - The registry reads what a component depends on from its imports, so there is no list to keep. Theme tokens and utilities ship with `theme`, which every component depends on.
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
-- `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common) and `popup` (the look of popups and their rows). A helper that one component needs stays in that component.
+- `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common), `popup` (the look of popups and their rows) and `control` (where a checkbox, radio or switch sits in a label, and the room around it that can be pressed). A helper that one component needs stays in that component.
 - A UI-SDK part writes only the attributes it renames or changes (`default-value={defaultValue}`, `disabled={disabled || undefined}`) and then spreads `{...rest}`, which carries the others: never `debug={debug}`. A boolean the SDK turns on by default is written as `"false"` when off: `loop={loop === false ? "false" : loop}`.
 - A hook is a helper a script calls to start something and stop it later, named `use…`. It lives in `src/hooks/ui`, and its React version, a real React hook, in `src/hooks/react`. `use-breakpoint` (`useBreakpoint("md:max-lg")`) gives scripts Tailwind's breakpoint names, read from the theme.
 - A UI-SDK component imports `@ui-sdk/web/<name>` from the root component's `<script>`. Closed popups keep `hidden` until the elements upgrade.
@@ -133,7 +133,7 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 
 `index.tsx` holds the React version of a component. It looks and behaves like the Astro one.
 
-- `pnpm registry` writes the shared styling it uses into it, from `variants.ts` files and `lib/ui`, and only that. The result is the one file React users get, `registry/react/<name>.json`. There `class` in `variants.ts` becomes `className`. `pnpm check` checks the types of the joined files, as a user would get them.
+- `pnpm registry` writes the shared styling it uses into it, from the files beside a component, such as `variants.ts`, and from `lib/ui`, and only that. The result is the one file React users get, `registry/react/<name>.json`. There `class` in `variants.ts` becomes `className`. `pnpm check` checks the types of the joined files, as a user would get them.
 - Behaviour comes from `@ui-sdk/react`, and follows it where React does things its own way: `onClick` returns the promise to wait for, and `render` makes a button a link.
 - A part of the SDK that needs nothing from us is exported as it is. One we style takes the props of the SDK's part with `className` narrowed to a string (`ComponentProps<typeof AccordionPanelPrimitive> & { className?: string }`), because `cn` drops a function without a word. The SDK's `AccordionPanelProps` has its options only, not `id` or `onClick`. Styles follow state through the `data-*` attributes.
 - A part with no behaviour is a plain element typed `ComponentProps<"div">`, with the same `data-slot` as in Astro and no primitive.

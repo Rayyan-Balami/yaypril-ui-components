@@ -1,0 +1,19 @@
+{
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "A button that copies text to the clipboard and shows that it worked.",
+  "registryDependencies": [
+    "button",
+    "icon",
+    "theme"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/copy-button.tsx",
+      "content": "\"use client\";\n\nimport { announce } from \"@ui-sdk/core\";\nimport { type ComponentProps, useEffect, useRef, useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Icon } from \"@/components/ui/icon\";\n\n/** How long the button says it has copied, in milliseconds. */\nconst SHOWN = 2000;\n\ntype CopyButtonProps = Omit<\n  ComponentProps<typeof Button>,\n  \"value\" | \"onCopy\"\n> & {\n  /** The text to copy. */\n  value: string;\n  /** What a screen reader says before copying. Defaults to \"Copy\", or to what you put inside. */\n  label?: string;\n  /** Called with the text once it is on the clipboard. */\n  onCopy?: (value: string) => void;\n};\n\n/** A button that copies `value`, and has `data-copied` for a moment after. */\nfunction CopyButton({\n  value,\n  label,\n  onCopy,\n  onClick,\n  variant = \"ghost\",\n  size = \"icon-xs\",\n  children,\n  ...props\n}: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      // The browser refused, or the page is not on https: say nothing rather than claim a copy.\n      return;\n    }\n    clearTimeout(timer.current);\n    setCopied(true);\n    announce(\"Copied\");\n    onCopy?.(value);\n    timer.current = setTimeout(() => setCopied(false), SHOWN);\n  }\n\n  return (\n    <Button\n      aria-label={label ?? (children ? undefined : \"Copy\")}\n      {...props}\n      data-copied={copied ? \"\" : undefined}\n      variant={variant}\n      size={size}\n      onClick={(event, details) => {\n        void copy();\n        return onClick?.(event, details);\n      }}\n    >\n      {children ?? (\n        <>\n          <Icon name=\"copy\" className=\"in-data-copied:hidden\" />\n          <Icon name=\"check\" className=\"hidden in-data-copied:block\" />\n        </>\n      )}\n    </Button>\n  );\n}\n\nexport { CopyButton };\n"
+    }
+  ]
+}

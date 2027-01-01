@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { kbdGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"kbd">;
 
@@ -9,13 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 {/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}
 <yp-kbd-group class="contents">
-	<kbd
-		class={cn(
-			"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal",
-			className,
-		)}
-		{...rest}
-	>
+	<kbd class={cn(kbdGroupClass, className)} {...rest}>
 		<slot />
 	</kbd>
 </yp-kbd-group>

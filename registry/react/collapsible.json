@@ -1,0 +1,19 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "A button that shows and hides a panel.",
+  "registryDependencies": [
+    "button",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/collapsible.tsx",
+      "content": "import {\n  Collapsible,\n  CollapsiblePanel as CollapsiblePanelPrimitive,\n  CollapsibleTrigger as CollapsibleTriggerPrimitive,\n} from \"@ui-sdk/react/collapsible\";\nimport type { ComponentProps } from \"react\";\nimport { type Button, buttonVariants } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\n/** The panel, which grows and shrinks with its text. */\nconst collapsiblePanelClass =\n  \"overflow-hidden h-(--collapsible-panel-height) data-starting-style:h-0 data-ending-style:h-0 transition-[height] motion-reduce:transition-none\";\n\n/** The button that shows and hides the panel. */\nfunction CollapsibleTrigger({\n  variant = \"secondary\",\n  size = \"default\",\n  className,\n  ...props\n}: ComponentProps<typeof CollapsibleTriggerPrimitive> &\n  Pick<ComponentProps<typeof Button>, \"variant\" | \"size\"> & {\n    className?: string;\n  }) {\n  return (\n    <CollapsibleTriggerPrimitive\n      {...props}\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size }), className)}\n    />\n  );\n}\n\n/** What the trigger shows and hides. With `hiddenUntilFound` the browser's search finds its text while it is closed. */\nfunction CollapsiblePanel({\n  className,\n  ...props\n}: ComponentProps<typeof CollapsiblePanelPrimitive> & { className?: string }) {\n  return (\n    <CollapsiblePanelPrimitive\n      {...props}\n      className={cn(collapsiblePanelClass, className)}\n    />\n  );\n}\n\nexport { Collapsible, CollapsiblePanel, CollapsibleTrigger };\n"
+    }
+  ]
+}

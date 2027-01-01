@@ -84,6 +84,14 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - It is built on UI SDK, not React DayPicker, so the props differ. A date is text, such as `"2026-10-16"`.
 
+### Checkbox
+
+- `CheckboxGroup` holds several under one value, and a `parent` checkbox turns them all on or off.
+
+### Collapsible
+
+- The trigger already looks like a button, and takes its `variant` and `size`.
+
 ### Date Picker
 
 - It is a component, where shadcn/ui has a recipe made of Calendar, Popover and Button. A date can also be typed.
@@ -93,6 +101,10 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - You place `DialogBackdrop` yourself, so you can leave it out or style it.
 - The close button in the corner is off until you add `showCloseButton`. There it is on.
+
+### Kbd
+
+- With `listen`, a key lights up while it is held on the keyboard.
 
 ### Pagination
 

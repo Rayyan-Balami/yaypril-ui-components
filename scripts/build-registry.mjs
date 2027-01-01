@@ -52,6 +52,7 @@ for (const { path, folder } of list("components/ui"))
 items.set("theme", walk("styles"));
 items.set("utils", ["lib/ui/utils.ts"]);
 items.set("popup", ["lib/ui/popup.ts"]);
+items.set("control", ["lib/ui/control.ts"]);
 items.set("use-breakpoint", ["hooks/ui/use-breakpoint.ts"]);
 
 const owner = new Map();
@@ -131,9 +132,9 @@ function joinImports(statements) {
 }
 
 const IMPORT = /^import\b[^;]*;\n/gm;
-/** Where what several files share is: a component's variants or encoder, or lib/ui. */
+/** Where what several files share is: the files beside a component, such as its variants, or lib/ui. */
 const SHARED =
-  /"(\.\/(?:variants|encode)|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
+  /"(\.\/[\w-]+|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
 
 /** The names an import statement brings in. */
 const namesIn = (statement) =>

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { emptyDescriptionClass } from "./variants";
 
 type Props = HTMLAttributes<"p">;
 
@@ -10,7 +11,7 @@ const { class: className, ...rest } = Astro.props;
 <yp-empty-description class="contents">
 	<p
 		data-slot="empty-description"
-		class={cn("text-sm text-muted-foreground", className)}
+		class={cn(emptyDescriptionClass, className)}
 		{...rest}
 	>
 		<slot />

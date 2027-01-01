@@ -24,13 +24,26 @@ import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/ui/copy-button";
+```
+
+```tsx
+<CopyButton value="pnpm add @ui-sdk/react" label="Copy command" />
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
 CopyButton
-└─ <yp-copy-button>     copies the text, carries data-copied
-   └─ Button            your classes and attributes land here
-      └─ copy and check icons, or your content
+└─ Button     copies the text, and says so with data-copied
+   └─ copy and check icons, or your content
 ```
 
 ## Examples
@@ -47,7 +60,13 @@ Your content replaces both icons, so add them back and switch them with `in-data
 
 <Demo name="copy-button/WithText" />
 
-### Copy event
+### When it has copied
+
+<For framework="react">
+
+`onCopy` runs once the text is on the clipboard, with that text.
+
+</For>
 
 <Demo name="copy-button/Event" />
 
@@ -58,7 +77,7 @@ Your content replaces both icons, so add them back and switch them with `in-data
 ## Styling
 
 <Table head={["Attribute", "On", "When"]} rows={[
-  ["data-copied", "yp-copy-button", "For two seconds after a copy."],
+  ["data-copied", "CopyButton", "For two seconds after a copy."],
 ]} />
 
 ## Keyboard and accessibility
@@ -68,7 +87,7 @@ Your content replaces both icons, so add them back and switch them with `in-data
   ["Tab", "Moves to the next control."],
 ]} />
 
-The `label` prop is the accessible name. Without it the button is named by its text, or "Copy" when it has none. After a copy, screen readers hear "Copied". The browser only allows copying on a secure page. If it refuses, the button does not change.
+The `label` prop is the accessible name. Without it the button is named by the text you put inside, or "Copy" when you put nothing. After a copy, screen readers hear "Copied". The browser only allows copying on a secure page. If it refuses, the button does not change.
 
 <For framework="astro">
 

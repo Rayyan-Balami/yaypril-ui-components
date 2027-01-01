@@ -166,6 +166,7 @@
       "title": "Checkbox",
       "description": "Turns an option on or off, alone or in a group with a select all box.",
       "registryDependencies": [
+        "control",
         "icon",
         "theme",
         "utils"
@@ -239,6 +240,11 @@
         "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "control",
+      "registryDependencies": [],
+      "dependencies": {}
     },
     {
       "name": "copy-button",
@@ -618,6 +624,7 @@
       "title": "Radio group",
       "description": "Radio buttons to choose one option from a set, with arrow keys and form support.",
       "registryDependencies": [
+        "control",
         "icon",
         "theme",
         "utils"
@@ -720,6 +727,7 @@
       "title": "Switch",
       "description": "A toggle switch that turns a setting on or off at once, with form support.",
       "registryDependencies": [
+        "control",
         "theme",
         "utils"
       ],

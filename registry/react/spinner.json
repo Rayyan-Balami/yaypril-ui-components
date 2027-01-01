@@ -1,0 +1,17 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "A turning loading icon for work in progress, in any size and colour.",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/spinner.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { Icon } from \"@/components/ui/icon\";\nimport { cn } from \"@/lib/utils\";\n\n/** The box of a spinner, which sets its size and colour. */\nconst spinnerClass = \"inline-flex size-4 shrink-0 text-muted-foreground\";\n\n/** The icon that turns. */\nconst spinnerIconClass = \"size-full animate-spin motion-reduce:animate-none\";\n\n/** A turning icon for work in progress. Its size and colour come from classes. */\nfunction Spinner({\n  \"aria-label\": ariaLabel = \"Loading\",\n  className,\n  ...props\n}: Omit<ComponentProps<\"span\">, \"children\"> & {\n  /** What a screen reader says. Defaults to \"Loading\". */\n  \"aria-label\"?: string;\n}) {\n  return (\n    <span\n      data-slot=\"spinner\"\n      role=\"status\"\n      className={cn(spinnerClass, className)}\n      {...props}\n    >\n      <Icon name=\"spinner\" className={spinnerIconClass} />\n      <span className=\"sr-only\">{ariaLabel}</span>\n    </span>\n  );\n}\n\nexport { Spinner };\n"
+    }
+  ]
+}

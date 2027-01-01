@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { checkboxCheckClass, checkboxMixedClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Keep the indicator in the page while unchecked, so it can animate in both states. Defaults to true in this kit. */
@@ -37,11 +38,17 @@ const {
 	<slot>
 		<Icon
 			name="check"
-			class="size-3.5 group-data-indeterminate/indicator:hidden in-[ui-checkbox:not(:defined)[data-indeterminate]]:hidden"
+			class={cn(
+				checkboxCheckClass,
+				"in-[ui-checkbox:not(:defined)[data-indeterminate]]:hidden",
+			)}
 		/>
 		<Icon
 			name="minus"
-			class="hidden size-3.5 group-data-indeterminate/indicator:block in-[ui-checkbox:not(:defined)[data-indeterminate]]:block"
+			class={cn(
+				checkboxMixedClass,
+				"in-[ui-checkbox:not(:defined)[data-indeterminate]]:block",
+			)}
 		/>
 	</slot>
 </ui-checkbox-indicator>

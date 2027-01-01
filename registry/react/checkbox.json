@@ -1,0 +1,19 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Turns an option on or off, alone or in a group with a select all box.",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "content": "import {\n  CheckboxGroup as CheckboxGroupPrimitive,\n  CheckboxIndicator as CheckboxIndicatorPrimitive,\n  Checkbox as CheckboxPrimitive,\n} from \"@ui-sdk/react/checkbox\";\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { Icon } from \"@/components/ui/icon\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * In a label, a checkbox, radio or switch takes exactly the first line, however the label is\n * aligned. The control sets `--control-size` to its own height.\n */\nconst inLabelClass =\n  \"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-var(--control-size))/2)]!\";\n\n/**\n * Room around a checkbox, radio or switch that can be pressed too. As wide as the padding of a\n * table cell. On a touch screen the SDK gives it more.\n */\nconst hitAreaClass =\n  \"relative not-pointer-coarse:after:absolute not-pointer-coarse:after:-inset-2\";\n\n/** The box. Its corners are fixed: following --radius would turn a box this small into a circle. */\nconst checkboxClass = `rounded-[4px] [--control-size:1rem] not-data-disabled:not-data-checked:not-data-indeterminate:not-aria-invalid:hover:border-border-hover ${inLabelClass} ${hitAreaClass}`;\n\n/** A group, one under the other. */\nconst checkboxGroupClass = \"flex flex-col items-start gap-3\";\n\n/** The check, hidden while the box is mixed. */\nconst checkboxCheckClass = \"size-3.5 group-data-indeterminate/indicator:hidden\";\n\n/** The line of a mixed box. */\nconst checkboxMixedClass =\n  \"hidden size-3.5 group-data-indeterminate/indicator:block\";\n\n/** Turns an option on or off. In a `CheckboxGroup` give it a `value`, or `parent` to be the one for all. */\nfunction Checkbox({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof CheckboxPrimitive> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <CheckboxPrimitive {...props} className={cn(checkboxClass, className)}>\n      {children ?? <CheckboxIndicator />}\n    </CheckboxPrimitive>\n  );\n}\n\n/** The check, or a line while the box is mixed. Pass children to draw your own. */\nfunction CheckboxIndicator({\n  keepMounted = true,\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof CheckboxIndicatorPrimitive> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <CheckboxIndicatorPrimitive\n      {...props}\n      keepMounted={keepMounted}\n      className={cn(\"group/indicator\", className)}\n    >\n      {children ?? (\n        <>\n          <Icon name=\"check\" className={checkboxCheckClass} />\n          <Icon name=\"minus\" className={checkboxMixedClass} />\n        </>\n      )}\n    </CheckboxIndicatorPrimitive>\n  );\n}\n\n/** Checkboxes that share one value, an array of the checked ones. */\nfunction CheckboxGroup<T extends string = string>({\n  className,\n  ...props\n}: ComponentProps<typeof CheckboxGroupPrimitive<T>> & { className?: string }) {\n  return (\n    <CheckboxGroupPrimitive<T>\n      {...props}\n      className={cn(checkboxGroupClass, className)}\n    />\n  );\n}\n\nexport { Checkbox, CheckboxGroup, CheckboxIndicator };\n"
+    }
+  ]
+}

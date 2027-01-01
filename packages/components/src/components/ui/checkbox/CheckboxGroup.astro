@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { checkboxGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Checked values when the page loads, comma-separated. */
@@ -39,7 +40,7 @@ const {
 	default-value={defaultValue}
 	all-values={allValues}
 	disabled={disabled || undefined}
-	class={cn("flex flex-col items-start gap-3", className)}
+	class={cn(checkboxGroupClass, className)}
 	read-only={readOnly || undefined}
 	required={required || undefined}
 	{...rest}

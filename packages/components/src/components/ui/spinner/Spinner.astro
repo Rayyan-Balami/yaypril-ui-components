@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { spinnerClass, spinnerIconClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** What a screen reader says. Defaults to "Loading". */
@@ -18,13 +19,10 @@ const {
 <yp-spinner
 	data-slot="spinner"
 	role="status"
-	class={cn("inline-flex size-4 shrink-0 text-muted-foreground", className)}
+	class={cn(spinnerClass, className)}
 	{...rest}
 >
-	<Icon
-		name="spinner"
-		class="size-full animate-spin motion-reduce:animate-none"
-	/>
+	<Icon name="spinner" class={spinnerIconClass} />
 	<span class="sr-only">{ariaLabel}</span>
 </yp-spinner>
 

@@ -29,6 +29,26 @@ import CheckboxGroup from "@/components/ui/checkbox/CheckboxGroup.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+```
+
+```tsx
+<Label className="font-normal">
+  <Checkbox name="newsletter" />
+  Send me the newsletter
+</Label>
+```
+
+`checked` with `onCheckedChange` keeps the state in your own code. It is `true`, `false` or `"indeterminate"`. A `CheckboxGroup` has `value` with `onValueChange`, an array.
+
+</For>
+
 ## Anatomy
 
 `Checkbox` adds its own `CheckboxIndicator`. Pass children to draw your own.
@@ -71,7 +91,7 @@ A checkbox needs a `name` to be sent. It sends its `value` while checked.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-checked", "checkbox, indicator", "While checked."],

@@ -13,27 +13,27 @@
   "files": [
     {
       "path": "components/ui/empty/Empty.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty\n\tdata-slot=\"empty\"\n\tclass={cn(\n\t\t\"flex w-full min-w-0 flex-col items-center justify-center gap-6 rounded-xl border border-dashed border-border p-6 md:p-12 text-center text-balance\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty>\n\n<script>\nimport \"./empty\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty data-slot=\"empty\" class={cn(emptyClass, className)} {...rest}>\n\t<slot />\n</yp-empty>\n\n<script>\nimport \"./empty\";\n</script>\n"
     },
     {
       "path": "components/ui/empty/EmptyContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-content\n\tdata-slot=\"empty-content\"\n\tclass={cn(\n\t\t\"flex max-w-sm flex-wrap items-center justify-center gap-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-content>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-content\n\tdata-slot=\"empty-content\"\n\tclass={cn(emptyContentClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-content>\n"
     },
     {
       "path": "components/ui/empty/EmptyDescription.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"empty-description\"\n\t\tclass={cn(\"text-sm text-muted-foreground\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</yp-empty-description>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyDescriptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"empty-description\"\n\t\tclass={cn(emptyDescriptionClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</yp-empty-description>\n"
     },
     {
       "path": "components/ui/empty/EmptyHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-header\n\tdata-slot=\"empty-header\"\n\tclass={cn(\"flex max-w-sm flex-col items-center gap-2\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-header>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-header\n\tdata-slot=\"empty-header\"\n\tclass={cn(emptyHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-header>\n"
     },
     {
       "path": "components/ui/empty/EmptyMedia.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-media\n\tdata-slot=\"empty-media\"\n\tdata-variant={variant}\n\tclass={cn(\n\t\t\"mb-2 flex shrink-0 items-center justify-center\",\n\t\temptyMediaClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-media>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-media\n\tdata-slot=\"empty-media\"\n\tdata-variant={variant}\n\tclass={cn(emptyMediaClass[variant], className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-media>\n"
     },
     {
       "path": "components/ui/empty/EmptyTitle.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-title\n\tdata-slot=\"empty-title\"\n\tclass={cn(\"block text-lg font-medium tracking-tight\", className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-title>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyTitleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-title\n\tdata-slot=\"empty-title\"\n\tclass={cn(emptyTitleClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-title>\n"
     },
     {
       "path": "components/ui/empty/empty.ts",
@@ -41,7 +41,7 @@
     },
     {
       "path": "components/ui/empty/variants.ts",
-      "content": "/** \"icon\" puts the media in a tile. \"default\" leaves it as it is, for an avatar or a picture. */\nexport type EmptyMediaVariant = \"default\" | \"icon\";\n\n/** The media above an empty state's title. */\nexport const emptyMediaClass: Record<EmptyMediaVariant, string> = {\n  default: \"\",\n  icon: \"size-10 rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6\",\n};\n"
+      "content": "/** \"icon\" puts the media in a tile. \"default\" leaves it as it is, for an avatar or a picture. */\nexport type EmptyMediaVariant = \"default\" | \"icon\";\n\n/** The media above an empty state's title. */\nexport const emptyMediaClass: Record<EmptyMediaVariant, string> = {\n  default: \"mb-2 flex shrink-0 items-center justify-center\",\n  icon: \"mb-2 flex shrink-0 items-center justify-center size-10 rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6\",\n};\n\n/** The box. */\nexport const emptyClass =\n  \"flex w-full min-w-0 flex-col items-center justify-center gap-6 rounded-xl border border-dashed border-border p-6 md:p-12 text-center text-balance\";\n\n/** The media, the title and the description. */\nexport const emptyHeaderClass = \"flex max-w-sm flex-col items-center gap-2\";\n\n/** The title. */\nexport const emptyTitleClass = \"block text-lg font-medium tracking-tight\";\n\n/** A line under the title. */\nexport const emptyDescriptionClass = \"text-sm text-muted-foreground\";\n\n/** The next step. */\nexport const emptyContentClass =\n  \"flex max-w-sm flex-wrap items-center justify-center gap-2\";\n"
     }
   ]
 }

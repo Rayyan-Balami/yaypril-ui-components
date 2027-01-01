@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { collapsiblePanelClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Leave it open in the page's HTML, when its Collapsible has defaultOpen. */
@@ -29,12 +30,7 @@ const {
 	keep-mounted={keepMounted === false ? "false" : keepMounted}
 	hidden-until-found={hiddenUntilFound || undefined}
 	as-child={asChild || undefined}
-	class={cn(
-		"overflow-hidden",
-		"h-(--collapsible-panel-height) data-starting-style:h-0 data-ending-style:h-0",
-		"transition-[height] motion-reduce:transition-none",
-		className,
-	)}
+	class={cn(collapsiblePanelClass, className)}
 	{...rest}
 >
 	<slot />

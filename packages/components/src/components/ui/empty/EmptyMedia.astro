@@ -14,11 +14,7 @@ const { variant = "default", class: className, ...rest } = Astro.props;
 <yp-empty-media
 	data-slot="empty-media"
 	data-variant={variant}
-	class={cn(
-		"mb-2 flex shrink-0 items-center justify-center",
-		emptyMediaClass[variant],
-		className,
-	)}
+	class={cn(emptyMediaClass[variant], className)}
 	{...rest}
 >
 	<slot />

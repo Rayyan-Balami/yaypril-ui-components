@@ -1,0 +1,11 @@
+{
+  "name": "control",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "lib/ui/control.ts",
+      "content": "/**\n * In a label, a checkbox, radio or switch takes exactly the first line, however the label is\n * aligned. The control sets `--control-size` to its own height.\n */\nexport const inLabelClass =\n  \"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-var(--control-size))/2)]!\";\n\n/**\n * Room around a checkbox, radio or switch that can be pressed too. As wide as the padding of a\n * table cell. On a touch screen the SDK gives it more.\n */\nexport const hitAreaClass =\n  \"relative not-pointer-coarse:after:absolute not-pointer-coarse:after:-inset-2\";\n"
+    }
+  ]
+}

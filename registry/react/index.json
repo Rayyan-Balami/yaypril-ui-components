@@ -142,6 +142,45 @@
       "dependencies": {}
     },
     {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "Turns an option on or off, alone or in a group with a select all box.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "description": "A button that shows and hides a panel.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "copy-button",
+      "title": "Copy button",
+      "description": "A button that copies text to the clipboard and shows that it worked.",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "drawer",
       "title": "Drawer",
       "description": "A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.",
@@ -153,6 +192,16 @@
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "description": "An empty state for a list or page with nothing in it yet, with an action to start.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "field",
@@ -201,6 +250,16 @@
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "Shows a keyboard key or a shortcut as keycaps, such as Cmd K.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "label",
@@ -304,6 +363,17 @@
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "A turning loading icon for work in progress, in any size and colour.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "theme",

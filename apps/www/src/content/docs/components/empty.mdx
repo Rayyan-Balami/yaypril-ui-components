@@ -32,6 +32,25 @@ import EmptyTitle from "@/components/ui/empty/EmptyTitle.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create a project to see it here.</EmptyDescription>
+  </EmptyHeader>
+</Empty>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -61,7 +80,7 @@ The `default` media variant leaves its content as it is. The `icon` variant, sho
 
 ## Styling
 
-Pass `class` to any part. Each part has a `data-slot`, such as `empty-title`.
+Pass <ClassName /> to any part. Each part has a `data-slot`, such as `empty-title`.
 
 ## Keyboard and accessibility
 

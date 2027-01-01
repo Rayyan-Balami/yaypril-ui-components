@@ -21,3 +21,7 @@ export function kbdVariants(
   const { size = "default" } = opts;
   return cn(base, sizes[size], opts.class);
 }
+
+/** Keys pressed together. */
+export const kbdGroupClass =
+  "inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal";
