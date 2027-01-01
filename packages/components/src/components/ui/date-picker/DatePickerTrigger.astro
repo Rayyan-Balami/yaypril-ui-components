@@ -48,6 +48,7 @@ const isIconOnly = iconSizes.includes(size as ButtonSize);
 			data-size={size}
 			class={cn(
 				buttonVariants({ variant, size: size as ButtonSize }),
+				"shrink-0 text-muted-foreground",
 				className,
 			)}
 			{...rest}

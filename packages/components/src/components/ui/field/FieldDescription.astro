@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { fieldDescriptionClass } from "./variants";
 
 type Props = HTMLAttributes<"p"> & {
 	/** Names the field when this part sits outside it. */
@@ -21,7 +22,7 @@ const {
 	data-slot={asChild ? undefined : "field-description"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("text-sm", className)}
+	class={cn(fieldDescriptionClass, className)}
 	{...rest}
 >
 	<slot />

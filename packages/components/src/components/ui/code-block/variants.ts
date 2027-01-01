@@ -46,7 +46,7 @@ export const codeBlockContentVariants = (opts: {
     "[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:overflow-visible! [&_pre]:bg-transparent! [&_pre]:py-4 [&_pre]:font-mono [&_pre]:text-[length:inherit] [&_pre]:leading-relaxed group-data-[size=sm]/code-block:[&_pre]:py-3",
     // A header or footer has room of its own.
     "group-has-data-[slot=code-block-header]/code-block:[&_pre]:pt-2! group-has-data-[slot=code-block-footer]/code-block:[&_pre]:pb-2!",
-    "[&_code]:grid [&_code]:bg-transparent [&_code]:p-0 [&_span]:font-mono dark:[&_span]:text-(--shiki-dark)!",
+    "[&_code]:grid [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[0.9em] [&_span]:font-mono dark:[&_span]:text-(--shiki-dark)!",
     "[&_code>*]:relative [&_code>*]:min-h-[1lh] [&_code>*]:px-4 group-data-[size=sm]/code-block:[&_code>*]:px-3",
     // Keeps a long line clear of floating actions.
     "group-has-[>[data-slot=code-block-actions]]/code-block:[&_code>*]:pe-12",

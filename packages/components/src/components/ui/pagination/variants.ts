@@ -9,13 +9,13 @@ export const paginationListClass =
 
 /** A page: a ghost button as wide as its number needs. The current one has a border. */
 export const paginationLinkClass = cn(
-  "min-w-9 px-2 tabular-nums",
+  "min-w-9 shrink-0 px-2 tabular-nums",
   "data-current:border-input data-current:bg-card",
 );
 
 /** Previous, Next, First and Last. Their text gives way to the icon on a small screen. */
 export const paginationStepClass =
-  "px-3 max-sm:w-9 max-sm:px-0 max-sm:[&>span]:sr-only";
+  "shrink-0 px-3 max-sm:w-9 max-sm:px-0 max-sm:[&>span]:sr-only";
 
 /** The gap between two pages that do not follow each other. */
 export const paginationEllipsisClass =

@@ -1,5 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { fieldClass } from "./variants";
 
 type Props = HTMLAttributes<"fieldset"> & {
 	/** Disables every field in the set. */
@@ -20,7 +22,7 @@ const {
 	<fieldset
 		data-slot="field-set"
 		disabled={disabled}
-		class={className}
+		class={cn(fieldClass, className)}
 		{...rest}
 	>
 		<slot />

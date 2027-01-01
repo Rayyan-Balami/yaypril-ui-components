@@ -1,8 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
+import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import MenuItemIndicator from "./MenuItemIndicator.astro";
+import { menuChoiceItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Reported when the item is chosen. Must be unique in the menu. */
@@ -32,6 +33,11 @@ const {
 	checked,
 	...rest
 } = Astro.props;
+
+const row = listItemVariants({
+	class: cn(menuChoiceItemClass, className),
+});
+const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 
 <ui-menu-checkbox-item
@@ -40,12 +46,12 @@ const {
 	disabled={disabled || undefined}
 	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
 	as-child={asChild || undefined}
-	class={listItemVariants({ class: cn(listLinkClass, className) })}
+	class={asChild ? "contents" : row}
 	checked={checked === false ? "false" : checked}
 	{...rest}
 >
-	{asChild ? (
-		<slot />
+	{child ? (
+		<Fragment set:html={child} />
 	) : (
 		<>
 			<MenuItemIndicator />

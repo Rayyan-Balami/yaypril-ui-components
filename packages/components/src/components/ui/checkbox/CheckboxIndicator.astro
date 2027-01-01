@@ -2,7 +2,11 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
-import { checkboxCheckClass, checkboxMixedClass } from "./variants";
+import {
+	checkboxCheckClass,
+	checkboxIndicatorClass,
+	checkboxMixedClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Keep the indicator in the page while unchecked, so it can animate in both states. Defaults to true in this kit. */
@@ -28,7 +32,7 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	class={cn(
-		"group/indicator",
+		checkboxIndicatorClass,
 		// Until the script runs, only the checkbox itself knows it is off.
 		"in-[ui-checkbox:not(:defined)[data-unchecked]]:invisible",
 		className,

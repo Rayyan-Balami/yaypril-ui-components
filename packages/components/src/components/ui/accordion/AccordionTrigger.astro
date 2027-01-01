@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
-import { accordionIconClass } from "./variants";
+import { accordionIconClass, accordionTriggerClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"button">, "type"> & {
 	/** Names the root when this part sits outside it. */
@@ -27,7 +27,7 @@ const {
 	<button
 		data-slot="accordion-trigger"
 		type="button"
-		class={cn("group/accordion", className)}
+		class={cn(accordionTriggerClass, className)}
 		{...rest}
 	>
 		<slot />

@@ -10,10 +10,6 @@ const Tag = "a";
 ---
 
 {/* A row in the sidebar or the menu: filled when hovered, drawn like an outline button when current. */}
-<Tag
-	href={href}
-	aria-current={current ? "page" : undefined}
-	class="rounded-md border border-transparent px-2.5 py-1.5 text-sm text-muted-foreground no-underline outline-none focus-visible:border-border-strong hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground"
->
+<Tag href={href} aria-current={current ? "page" : undefined} class="nav-link">
 	<slot />
 </Tag>

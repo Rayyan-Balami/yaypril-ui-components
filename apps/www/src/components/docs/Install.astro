@@ -6,6 +6,7 @@ import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import { frameworks } from "../../lib/frameworks";
 import { hasFiles } from "../../lib/registry";
+import CommandTabs from "./CommandTabs.astro";
 import InstallManual from "./InstallManual.astro";
 import PackageCommand from "./PackageCommand.astro";
 import Prompt from "./Prompt.astro";
@@ -32,7 +33,11 @@ const name = Astro.props.item;
 						<TabsIndicator />
 					</TabsList>
 					<TabsPanel value="command" defaultSelected>
-						<PackageCommand run={`add ${name}`} />
+						{id === "react" ? (
+							<CommandTabs item={name} />
+						) : (
+							<PackageCommand run={`add ${name}`} />
+						)}
 					</TabsPanel>
 					<TabsPanel value="prompt">
 						<Prompt item={name} framework={id} />

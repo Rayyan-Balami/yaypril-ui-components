@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { fieldGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the field when this part sits outside it. */
@@ -23,7 +24,7 @@ const {
 	data-slot={asChild ? undefined : "field-group"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("@container/field-group", className)}
+	class={cn(fieldGroupClass, className)}
 	{...rest}
 >
 	<slot />

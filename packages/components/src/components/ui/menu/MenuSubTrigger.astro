@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
-import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
+import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import { menuSubCaretClass, menuSubTriggerClass } from "./variants";
 
@@ -26,6 +26,11 @@ const {
 	focusableWhenDisabled,
 	...rest
 } = Astro.props;
+
+const row = listItemVariants({
+	class: cn(menuSubTriggerClass, className),
+});
+const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 
 <ui-menu-sub-trigger
@@ -33,14 +38,18 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	disabled={disabled || undefined}
-	class={listItemVariants({
-		class: cn(listLinkClass, menuSubTriggerClass, className),
-	})}
+	class={asChild ? "contents" : row}
 	focusable-when-disabled={focusableWhenDisabled === false
 		? "false"
 		: focusableWhenDisabled}
 	{...rest}
 >
-	<slot />
-	<Icon name="caret-right" class={menuSubCaretClass} />
+	{child ? (
+		<Fragment set:html={child} />
+	) : (
+		<>
+			<slot />
+			<Icon name="caret-right" class={menuSubCaretClass} />
+		</>
+	)}
 </ui-menu-sub-trigger>

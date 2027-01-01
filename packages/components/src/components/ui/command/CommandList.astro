@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { listScrollerClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { commandListClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -22,7 +23,7 @@ const {
 	data-slot={asChild ? undefined : "command-list"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(listScrollerClass, className)}
+	class={cn(listScrollerClass, commandListClass, className)}
 	{...rest}
 >
 	<slot />

@@ -1,4 +1,5 @@
 import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
+import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** The combobox and its popup, under each other. */
@@ -32,8 +33,10 @@ export const comboboxChipClass =
   "inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm bg-secondary px-1.5 text-xs";
 
 /** The button that removes it. */
-export const comboboxChipRemoveClass =
-  "inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground";
+export const comboboxChipRemoveClass = cn(
+  touchTargetClass,
+  "inline-flex size-4 cursor-pointer outline-ring focus-visible:outline-2 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
+);
 
 /** The chosen values, and the input after them. */
 export const comboboxChipsClass =

@@ -1,5 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { dialogDescriptionClass } from "./variants";
 
 type Props = HTMLAttributes<"p"> & {
 	/** Names the root when this part sits outside it. */
@@ -13,7 +15,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 
 <ui-dialog-description
 	data-slot={asChild ? undefined : "dialog-description"}
-	class={className}
+	class={cn(dialogDescriptionClass, className)}
 	as-child={asChild || undefined}
 	{...rest}
 >

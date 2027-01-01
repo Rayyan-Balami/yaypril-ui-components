@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "lib/ui/control.ts",
-      "content": "/**\n * In a label, a checkbox, radio or switch takes exactly the first line, however the label is\n * aligned. The control sets `--control-size` to its own height.\n */\nexport const inLabelClass =\n  \"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-var(--control-size))/2)]!\";\n\n/**\n * Room around a checkbox, radio or switch that can be pressed too. As wide as the padding of a\n * table cell. On a touch screen the SDK gives it more.\n */\nexport const hitAreaClass =\n  \"relative not-pointer-coarse:after:absolute not-pointer-coarse:after:-inset-2\";\n"
+      "content": "/**\n * In a label, or beside a FieldContent, a checkbox, radio or switch takes exactly the first line,\n * however the rest is aligned. The control sets `--control-size` to its own height.\n */\nexport const firstLineClass =\n  \"[[data-slot=field]:has(>[data-slot=field-content])>&]:my-[calc((1.25rem-var(--control-size))/2)] [:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-var(--control-size))/2)]!\";\n\n/**\n * Room around a checkbox, radio or switch that can be pressed too. As wide as the padding of a\n * table cell. On a touch screen it is as large as a finger.\n */\nexport const hitAreaClass =\n  \"relative after:absolute after:-inset-2 pointer-coarse:after:inset-[min(0px,calc((100%-2.75rem)/2))]\";\n\n/** On a touch screen a button can be pressed a little above and below it too, so a small one is easy to hit. */\nexport const touchTargetClass =\n  \"relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[min(0px,calc((100%-2.75rem)/2))]\";\n"
     }
   ]
 }

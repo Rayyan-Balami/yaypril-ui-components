@@ -156,9 +156,49 @@ test("React gets one file per component, in src/ or beside app/", async () => {
     assert.match(run("diff", "button").stdout, /same as the latest/);
     writeFileSync(file, "mine");
     assert.match(run("add", "button").stdout, /kept +(src\/)?components/);
-    run("add", "button", "--overwrite");
+    assert.equal(readFileSync(file, "utf8"), "mine");
+    // Colours someone changed stay, whatever is added.
+    const theme = join(dir, at, "styles/theme.css");
+    writeFileSync(theme, "/* mine */");
+    run("add", "button", "-o");
     assert.equal(readFileSync(file, "utf8"), button);
+    assert.equal(readFileSync(theme, "utf8"), "/* mine */");
   }
+});
+
+test("in a shadcn/ui project, shadcn's own command adds the components", () => {
+  const dir = temp();
+  const bin = temp();
+  writeFileSync(
+    join(dir, "package.json"),
+    '{ "packageManager": "npm@11.0.0", "dependencies": { "react": "19.0.0" } }',
+  );
+  writeFileSync(join(dir, "components.json"), "{}");
+  writeFileSync(join(bin, "npx"), '#!/bin/sh\necho "ran $*"\n', {
+    mode: 0o755,
+  });
+  const run = (...args) =>
+    spawnSync(process.execPath, [CLI, ...args, "--registry", registry], {
+      cwd: dir,
+      encoding: "utf8",
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+    });
+  const url = "https://ui.yaypril.com/r/button.json";
+  const ran = (...args) => run(...args).stdout.match(/^ran (.*)$/m)?.[1];
+  assert.equal(ran("add", "button"), `shadcn@latest add ${url}`);
+  assert.equal(
+    ran("add", "button", "--overwrite"),
+    `shadcn@latest add ${url} --overwrite`,
+  );
+  assert.equal(ran("diff", "button"), `shadcn@latest add ${url} --diff`);
+  assert.match(ran("add", "--all"), /accordion\.json .*use-[a-z-]+\.json$/);
+  assert.equal(run("add", "nothing").status, 1);
+  assert.match(run("init").stdout, /nothing to do/);
+  assert.ok(!existsSync(join(dir, "src")));
+  // With our theme in, the project is ours.
+  mkdirSync(join(dir, "styles"));
+  writeFileSync(join(dir, "styles/theme.css"), "");
+  assert.equal(ran("diff", "button"), undefined);
 });
 
 test("a React project's alias says where the files go, and its own styles are kept", async () => {

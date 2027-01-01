@@ -55,7 +55,7 @@
     },
     {
       "path": "components/ui/popover/variants.ts",
-      "content": "import { popupClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. With an arrow it cannot cut off what sticks out. */\nexport const popoverContentClass = cn(\n  \"z-50 flex w-72 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-lg flex-col gap-3 overflow-y-auto overscroll-contain scrollbar-thin has-[>[data-slot=popover-arrow]]:overflow-visible\",\n  popupClass,\n);\n\n/** The title and the description. */\nexport const popoverHeaderClass = \"flex flex-col gap-1\";\n\n/** The title. */\nexport const popoverTitleClass = \"text-sm font-semibold tracking-[-0.01em]\";\n\n/** What it is about. */\nexport const popoverDescriptionClass = \"text-sm text-muted-foreground\";\n"
+      "content": "import { popupClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. With an arrow it cannot cut off what sticks out. */\nexport const popoverContentClass = cn(\n  \"z-50 flex max-h-(--available-height) w-72 min-w-40 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-lg flex-col gap-3 p-4 overflow-y-auto overscroll-contain scrollbar-thin has-[>[data-slot=popover-arrow]]:overflow-visible\",\n  popupClass,\n);\n\n/** The title and the description. */\nexport const popoverHeaderClass = \"flex flex-col gap-1\";\n\n/** The title. */\nexport const popoverTitleClass = \"text-sm font-semibold tracking-[-0.01em]\";\n\n/** What it is about. */\nexport const popoverDescriptionClass = \"text-sm text-muted-foreground\";\n"
     }
   ]
 }

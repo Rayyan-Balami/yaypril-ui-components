@@ -6,7 +6,7 @@ export const labelCursorClass =
 
 /** Classes for Label. */
 export const labelClass = cn(
-  "text-sm font-medium text-foreground",
+  "inline-flex items-start gap-1.5 text-sm font-medium text-foreground",
   labelCursorClass,
   "peer-disabled:cursor-default peer-disabled:opacity-40",
 );

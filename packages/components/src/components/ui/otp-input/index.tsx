@@ -1,5 +1,5 @@
 import {
-  OTPInputGroup as OtpInputGroup,
+  OTPInputGroup as OtpInputGroupPrimitive,
   OTPInput as OtpInputPrimitive,
   OTPInputSeparator as OtpInputSeparatorPrimitive,
   OTPInputSlot as OtpInputSlotPrimitive,
@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
   otpInputClass,
+  otpInputGroupClass,
   otpInputSeparatorClass,
   otpInputSizeClass,
   otpInputSlotClass,
@@ -63,6 +64,19 @@ function OtpInputSeparator({
     >
       {children ?? <Icon name="minus" />}
     </OtpInputSeparatorPrimitive>
+  );
+}
+
+/** Slots that touch each other. */
+function OtpInputGroup({
+  className,
+  ...props
+}: ComponentProps<typeof OtpInputGroupPrimitive> & { className?: string }) {
+  return (
+    <OtpInputGroupPrimitive
+      {...props}
+      className={cn(otpInputGroupClass, className)}
+    />
   );
 }
 

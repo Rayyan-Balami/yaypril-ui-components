@@ -1,3 +1,4 @@
+import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** Visual style of a toggle. */
@@ -7,11 +8,14 @@ export type ToggleVariant = "default" | "outline";
 export type ToggleSize = "xs" | "sm" | "default" | "lg";
 
 const base = cn(
+  touchTargetClass,
   "relative m-0 inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent bg-transparent text-sm font-medium text-foreground",
   "transition-[color,background-color,border-color] motion-reduce:transition-none",
   "not-disabled:not-data-disabled:hover:bg-accent data-pressed:bg-accent data-mixed:bg-accent",
   "outline-none focus-visible:z-10 focus-visible:border-border-strong",
   "disabled:cursor-not-allowed disabled:opacity-40 data-disabled:cursor-not-allowed data-disabled:opacity-40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  // An icon alone is in a square.
+  "[&[aria-label]:has(>svg:only-child)]:px-0",
   // A group gives its toggles one look and one size.
   "group-data-[variant=outline]/toggle-group:not-focus-visible:border-input",
   "group-data-[size=xs]/toggle-group:h-7 group-data-[size=xs]/toggle-group:min-w-7 group-data-[size=xs]/toggle-group:px-1.5 group-data-[size=xs]/toggle-group:text-xs",

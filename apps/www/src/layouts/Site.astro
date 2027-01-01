@@ -56,30 +56,34 @@ const { title, description, noindex, schema, image } = Astro.props;
 <script>
 import { useLocalStorage } from "@/hooks/ui/use-local-storage";
 
-// The chosen package manager is remembered and applied to every command.
-const tabs = (name: string) =>
-	[
-		...document.querySelectorAll<HTMLElement>(
-			"[data-package-manager] [role=tab]",
-		),
-	].filter((tab) => tab.textContent?.trim() === name);
+// What is chosen in tabs with data-remember, such as the package manager, is kept under that name
+// and applied to all of them.
 let applying = false;
-const apply = (name: string) => {
+const apply = (key: string, value: string) => {
 	applying = true;
-	for (const tab of tabs(name))
-		if (tab.getAttribute("aria-selected") !== "true") tab.click();
+	for (const tab of document.querySelectorAll<HTMLElement>(
+		`[data-remember="${key}"] [role=tab]:not([aria-selected=true])`,
+	))
+		if (tab.textContent?.trim() === value) tab.click();
 	applying = false;
 };
-const chosen = useLocalStorage("package-manager", "npm");
-if (chosen.value !== "npm")
-	customElements.whenDefined("ui-tabs").then(() => apply(chosen.value));
+const keys = new Set(
+	[...document.querySelectorAll<HTMLElement>("[data-remember]")].map(
+		(tabs) => tabs.dataset.remember ?? "",
+	),
+);
+const choices = new Map(
+	[...keys].map((key) => [key, useLocalStorage(key, "")]),
+);
+customElements.whenDefined("ui-tabs").then(() => {
+	for (const [key, { value }] of choices) if (value) apply(key, value);
+});
 document.addEventListener("click", (event) => {
-	const tab = (event.target as Element).closest(
-		"[data-package-manager] [role=tab]",
-	);
-	const name = tab?.textContent?.trim();
-	if (!name || applying) return;
-	chosen.set(name);
-	apply(name);
+	const tab = (event.target as Element).closest("[role=tab]");
+	const key = tab?.closest<HTMLElement>("[data-remember]")?.dataset.remember;
+	const value = tab?.textContent?.trim();
+	if (!key || !value || applying) return;
+	choices.get(key)?.set(value);
+	apply(key, value);
 });
 </script>

@@ -1,17 +1,17 @@
-import { hitAreaClass, inLabelClass } from "@/lib/ui/control";
+import { firstLineClass, hitAreaClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** A group, one under the other. */
-export const radioGroupClass = "gap-3";
+export const radioGroupClass = "flex flex-col gap-3";
 
 /** The circle of one option. */
 export const radioGroupItemClass = cn(
-  "group/radio inline-flex align-middle size-4 shrink-0 items-center justify-center rounded-full border border-input bg-card",
+  "group/radio inline-flex cursor-pointer align-middle size-4 shrink-0 items-center justify-center rounded-full border border-input bg-card",
   "transition-[color,background-color,border-color] motion-reduce:transition-none",
   "not-data-disabled:not-data-checked:not-aria-invalid:hover:border-border-hover",
   "data-checked:border-foreground data-checked:bg-foreground",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-  inLabelClass,
+  firstLineClass,
   hitAreaClass,
   "[--control-size:1rem]",
   "aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40",

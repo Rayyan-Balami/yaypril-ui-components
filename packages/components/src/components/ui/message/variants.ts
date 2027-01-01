@@ -1,3 +1,4 @@
+import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** The side of a message: "start" for other people, "end" for the reader. */
@@ -80,8 +81,10 @@ export const messageReactionsClass = cn(
 );
 
 /** One of them, with its count. It fills while the reader is one of those who gave it. */
-export const messageReactionClass =
-  "flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-accent focus-visible:bg-accent aria-pressed:bg-brand/20";
+export const messageReactionClass = cn(
+  touchTargetClass,
+  "flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-accent focus-visible:bg-accent aria-pressed:bg-brand/20",
+);
 
 /** The popup of the reaction picker. */
 export const messagePickerClass =

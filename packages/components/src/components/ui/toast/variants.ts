@@ -1,8 +1,9 @@
+import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** Where the toasts stack. Only the toasts take presses, and the gaps between them while it is spread out, so it stays that way. */
 export const toastRegionClass = cn(
-  "pointer-events-none data-expanded:pointer-events-auto m-4 w-[min(24rem,calc(100vw-2rem))] sm:w-88 overflow-visible border-0 bg-transparent p-0",
+  "pointer-events-none fixed inset-auto z-60 data-expanded:pointer-events-auto data-[align=end]:end-0 data-[align=start]:start-0 data-[side=bottom]:bottom-0 data-[side=top]:top-0 data-[align=center]:left-1/2 data-[align=center]:mx-0 data-[align=center]:-translate-x-1/2 m-4 w-[min(24rem,calc(100vw-2rem))] sm:w-88 overflow-visible border-0 bg-transparent p-0",
   "h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--toast-stack-gap))]",
   "[--toast-stack-gap:calc(var(--spacing)*3)]",
   "*:data-[slot=toast-list]:pointer-events-none *:data-[slot=toast-list]:relative *:data-[slot=toast-list]:m-0 *:data-[slot=toast-list]:size-full *:data-[slot=toast-list]:list-none *:data-[slot=toast-list]:p-0",
@@ -10,7 +11,7 @@ export const toastRegionClass = cn(
 
 /** One toast. `--away` points into the screen: up from the bottom, down from the top. */
 export const toastClass = cn(
-  "pointer-events-auto absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] w-full origin-bottom overflow-hidden rounded-xl border-border bg-card p-0 text-card-foreground shadow-none select-none [--away:-1]",
+  "pointer-events-auto absolute block inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] w-full origin-bottom overflow-hidden rounded-xl border border-border bg-card p-0 text-sm/normal text-card-foreground shadow-none select-none [--away:-1]",
   "in-data-[side=top]:top-0 in-data-[side=top]:bottom-auto in-data-[side=top]:origin-top in-data-[side=top]:[--away:1]",
   // One colour says the type: the icon, the title and the button take it. Without a type they are neutral.
   "[--tone:var(--foreground)] [--tint:var(--secondary)] not-data-[type=default]:not-data-[type=loading]:[--tint:color-mix(in_oklab,var(--tone)_10%,transparent)]",
@@ -56,19 +57,23 @@ export const toastTitleClass = "text-sm font-medium text-(--tone)";
 export const toastDescriptionClass = "text-sm text-muted-foreground";
 
 /** The button of the toast. */
-export const toastActionClass =
-  "h-7 shrink-0 rounded-full border-0 bg-(--tint) px-3 text-xs font-medium text-(--tone) hover:bg-(--tone)/15";
+export const toastActionClass = cn(
+  touchTargetClass,
+  "inline-flex h-7 shrink-0 cursor-pointer outline-ring focus-visible:outline-2 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-0 bg-(--tint) px-3 text-xs font-medium text-(--tone) hover:bg-(--tone)/15",
+);
 
 /** The button that dismisses it, with an icon or your own words. */
-export const toastCloseClass =
-  "shrink-0 rounded-full border-0 bg-transparent text-muted-foreground hover:bg-foreground/8 hover:text-foreground";
+export const toastCloseClass = cn(
+  touchTargetClass,
+  "inline-flex size-7 shrink-0 cursor-pointer outline-ring focus-visible:outline-2 items-center justify-center rounded-full border-0 bg-transparent p-0 text-muted-foreground hover:bg-foreground/8 hover:text-foreground",
+);
 
 /** A second button with words, which dismisses it. */
 export const toastCancelClass = cn(
   toastCloseClass,
-  "h-7 w-auto px-3 text-xs font-medium before:hidden!",
+  "h-7 w-auto px-3 text-xs font-medium",
 );
 
 /** The time left. A toast that stays until it is dismissed has none. */
 export const toastProgressClass =
-  "bg-(--tone) motion-reduce:animate-none [[data-slot=toast]:not([style*='--toast-duration'])_&]:hidden";
+  "absolute start-0 bottom-0 h-0.5 w-full animate-toast-progress bg-(--tone) data-paused:[animation-play-state:paused] motion-reduce:animate-none [[data-slot=toast]:not([style*='--toast-duration'])_&]:hidden";

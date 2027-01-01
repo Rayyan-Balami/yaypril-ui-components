@@ -81,12 +81,12 @@ To opt an element out, such as an avatar, give it the class `no-squircle`. A hig
 
 ## Fonts
 
-The theme uses Geist, and JetBrains Mono for code. To use others, install them, then change the two imports at the top of `theme.css` and these two lines:
+The theme uses Geist, and JetBrains Mono for code. To use others, install them, then change the two imports at the top of `theme.css` and these two lines in it:
 
 ```css
-:root {
-  --ui-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --ui-font-mono: "Fira Code Variable", ui-monospace, monospace;
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code Variable", ui-monospace, monospace;
 }
 ```
 

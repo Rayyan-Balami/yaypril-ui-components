@@ -1,14 +1,16 @@
+import { backdropClass, dialogPanelClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
-/** Open and close motion of the dialog panel. web.css draws and places it. */
+/** The panel. In a viewport it is as tall as what is in it, and the viewport scrolls. */
 export const dialogContentClass = cn(
-  "rounded-xl wrap-break-word data-[presentation=sheet]:rounded-b-none origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
-  "transition-[opacity,scale] motion-reduce:transition-none",
+  dialogPanelClass,
+  "data-viewport:data-[presentation=dialog]:static data-viewport:data-[presentation=dialog]:max-h-none data-viewport:data-[presentation=dialog]:flex-none data-viewport:data-[presentation=dialog]:overflow-y-visible",
 );
 
 /** Blur and fade of the dim layer under `DialogContent`. */
 export const dialogBackdropClass = cn(
-  "bg-black/50 backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0",
+  backdropClass,
+  "data-starting-style:opacity-0 data-ending-style:opacity-0",
   "transition-opacity motion-reduce:transition-none",
 );
 
@@ -21,7 +23,10 @@ export const dialogFooterClass =
   "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end";
 
 /** The title. */
-export const dialogTitleClass = "text-lg leading-none";
+export const dialogTitleClass = "text-lg leading-none font-semibold";
+
+/** What it is about. Outside a header it sits closer to the title. */
+export const dialogDescriptionClass = "-mt-2 text-muted-foreground";
 
 /** Scrolls a tall dialog over the page. */
 export const dialogViewportClass =
@@ -29,7 +34,7 @@ export const dialogViewportClass =
 
 /** A panel with a close button. The title leaves room for it, and it stays in the corner in a viewport too. */
 export const dialogWithCloseClass =
-  "data-viewport:relative *:data-[slot=dialog-header]:pe-8 *:data-[slot=dialog-title]:pe-8";
+  "data-viewport:data-[presentation=dialog]:relative *:data-[slot=dialog-header]:pe-8 *:data-[slot=dialog-title]:pe-8";
 
 /** The close button in the corner. */
 export const dialogCornerClass = "absolute end-4 top-4";

@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants } from "@/lib/ui/popup";
+import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import ComboboxItemIndicator from "./ComboboxItemIndicator.astro";
 import ComboboxItemText from "./ComboboxItemText.astro";
@@ -29,17 +29,20 @@ const {
 	class: className,
 	...rest
 } = Astro.props;
+
+const row = listItemVariants({ class: cn(comboboxItemClass, className) });
+const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 
 <ui-combobox-item
 	data-slot={asChild ? undefined : "combobox-item"}
 	disabled={disabled || undefined}
 	as-child={asChild || undefined}
-	class={listItemVariants({ class: cn(comboboxItemClass, className) })}
+	class={asChild ? "contents" : row}
 	{...rest}
 >
-	{asChild ? (
-		<slot />
+	{child ? (
+		<Fragment set:html={child} />
 	) : (
 		<>
 			<ComboboxItemText>

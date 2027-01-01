@@ -2,11 +2,13 @@
 import Collapsible from "@/components/ui/collapsible/Collapsible.astro";
 import CollapsiblePanel from "@/components/ui/collapsible/CollapsiblePanel.astro";
 import CollapsibleTrigger from "@/components/ui/collapsible/CollapsibleTrigger.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
 ---
 
 <Collapsible class="flex w-full max-w-xs flex-col">
 	<CollapsibleTrigger variant="outline" class="justify-between">
 		Show the small print
+		<Icon name="caret-down" class="text-muted-foreground" />
 	</CollapsibleTrigger>
 	<CollapsiblePanel hiddenUntilFound>
 		<p class="mt-2 px-4 text-sm text-muted-foreground">

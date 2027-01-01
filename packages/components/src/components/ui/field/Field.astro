@@ -1,7 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { type FieldOrientation, fieldOrientationClass } from "./variants";
+import {
+	type FieldOrientation,
+	fieldClass,
+	fieldOrientationClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Puts the control under its label, beside it, or beside it once the FieldGroup is wide enough. Defaults to "vertical". */
@@ -30,7 +34,7 @@ const {
 	data-orientation={orientation}
 	invalid={invalid || undefined}
 	disabled={disabled || undefined}
-	class={cn(fieldOrientationClass[orientation], className)}
+	class={cn(fieldClass, fieldOrientationClass[orientation], className)}
 	{...rest}
 >
 	<slot />

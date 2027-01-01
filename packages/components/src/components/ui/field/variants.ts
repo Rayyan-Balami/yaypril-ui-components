@@ -4,6 +4,19 @@ export type FieldSize = "xs" | "sm" | "default" | "lg";
 /** Where the control of a field sits: under its label, beside it, or by the room there is. */
 export type FieldOrientation = "vertical" | "horizontal" | "responsive";
 
+/** A field: its label, its control and what is said about it, under each other. */
+export const fieldClass = "flex min-w-0 flex-col gap-1.5";
+
+/** Classes for FieldGroup. */
+export const fieldGroupClass =
+  "@container/field-group mt-3.5 flex flex-col gap-4";
+
+/** Classes for FieldDescription. */
+export const fieldDescriptionClass = "text-sm text-muted-foreground";
+
+/** Classes for FieldError. */
+export const fieldErrorClass = "text-sm text-destructive";
+
 /** The direction of a field. Beside several lines of text the control lines up with the first. */
 export const fieldOrientationClass: Record<FieldOrientation, string> = {
   vertical: "",
@@ -12,6 +25,11 @@ export const fieldOrientationClass: Record<FieldOrientation, string> = {
   responsive:
     "@md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-3 @md/field-group:has-data-[slot=field-content]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto",
 };
+
+/** Classes for FieldLabel. With a checkbox, a radio or a switch in it, the two are side by side. */
+export const fieldLabelClass =
+  "block text-sm font-medium text-foreground " +
+  "has-[>[data-slot=checkbox],>[data-slot=radio],>[data-slot=switch]]:inline-flex has-[>[data-slot=checkbox],>[data-slot=radio],>[data-slot=switch]]:items-start has-[>[data-slot=checkbox],>[data-slot=radio],>[data-slot=switch]]:gap-1.5";
 
 /** A FieldLabel around a whole Field: a card that can be pressed anywhere, and shows when its control is on. */
 export const fieldCardClass =
@@ -38,7 +56,7 @@ export const fieldAreaSizeClass: Record<FieldSize, string> = {
 
 /** Shared chrome for Input and Textarea. Size classes stay on the control. */
 export const fieldControlClass =
-  "w-full rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground " +
+  "block w-full min-w-0 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground " +
   // An iPhone zooms in on a field with smaller text.
   "pointer-coarse:text-base " +
   "transition-colors not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none " +

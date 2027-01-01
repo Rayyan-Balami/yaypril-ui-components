@@ -5,7 +5,7 @@ import {
   DrawerBackdrop as DrawerBackdropPrimitive,
   DrawerClose as DrawerClosePrimitive,
   DrawerContent as DrawerContentPrimitive,
-  DrawerDescription,
+  DrawerDescription as DrawerDescriptionPrimitive,
   DrawerHandle as DrawerHandlePrimitive,
   DrawerOutlet,
   DrawerShortcut as DrawerShortcutPrimitive,
@@ -21,10 +21,12 @@ import {
   drawerBackdropClass,
   drawerBarClass,
   drawerContentVariants,
+  drawerDescriptionClass,
   drawerGripClass,
   drawerHandleBarClass,
   drawerHandleClass,
   drawerHeaderClass,
+  drawerTitleClass,
 } from "./variants";
 
 /** The button that opens the drawer. */
@@ -128,7 +130,7 @@ function DrawerTitle({
   return (
     <DrawerTitlePrimitive
       {...props}
-      className={cn("text-lg leading-none", className)}
+      className={cn(drawerTitleClass, className)}
     />
   );
 }
@@ -168,6 +170,19 @@ function DrawerShortcut({
     <DrawerShortcutPrimitive
       {...props}
       className={cn(popupShortcutClass, className)}
+    />
+  );
+}
+
+/** What it is about. */
+function DrawerDescription({
+  className,
+  ...props
+}: ComponentProps<typeof DrawerDescriptionPrimitive> & { className?: string }) {
+  return (
+    <DrawerDescriptionPrimitive
+      {...props}
+      className={cn(drawerDescriptionClass, className)}
     />
   );
 }

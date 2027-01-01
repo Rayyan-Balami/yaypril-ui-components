@@ -24,4 +24,4 @@ export function kbdVariants(
 
 /** Keys pressed together. */
 export const kbdGroupClass =
-  "inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal";
+  "inline-flex flex-wrap items-center gap-1 font-sans text-sm font-normal";

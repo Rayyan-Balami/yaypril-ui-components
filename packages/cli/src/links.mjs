@@ -3,6 +3,8 @@
 /** Where components come from unless --registry says otherwise. */
 export const DEFAULT_REGISTRY =
   "https://raw.githubusercontent.com/Rayyan-Balami/yaypril-ui-components/main/registry";
+/** The same React components and hooks, as shadcn's command reads them. */
+export const SHADCN = "https://ui.yaypril.com/r";
 /** Every component has a page here. */
 export const DOCS = "https://ui.yaypril.com/docs/components";
 /** What is not as in shadcn/ui, for agents that know that one. */

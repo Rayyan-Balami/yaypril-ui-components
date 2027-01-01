@@ -20,7 +20,10 @@ export function TimelineHeadingsDemo() {
         <TimelineTime dateTime="2026-10-28">October 28</TimelineTime>
         <TimelineDescription>
           Faster search.{" "}
-          <a className="underline" href="#examples">
+          <a
+            className="text-foreground underline underline-offset-4"
+            href="#examples"
+          >
             More on 2.4
           </a>
         </TimelineDescription>
@@ -34,7 +37,10 @@ export function TimelineHeadingsDemo() {
         <TimelineTime dateTime="2026-09-30">September 30</TimelineTime>
         <TimelineDescription>
           Shared links.{" "}
-          <a className="underline" href="#examples">
+          <a
+            className="text-foreground underline underline-offset-4"
+            href="#examples"
+          >
             More on 2.3
           </a>
         </TimelineDescription>

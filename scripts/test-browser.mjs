@@ -380,6 +380,36 @@ test("site: every page is ready for search engines", async () => {
   assert.ok(!sitemap.includes("/docs/files/"));
 });
 
+test("site: shadcn's command can add every component, and what one needs stays in a folder of ours", () => {
+  const folder = join(SITE, "r");
+  const read = (name) =>
+    JSON.parse(readFileSync(join(folder, `${name}.json`), "utf8"));
+  const names = readdirSync(join(SITE, "../../../registry/react"))
+    .map((file) => file.slice(0, -5))
+    .filter((name) => !["index", "theme", "utils"].includes(name));
+  assert.ok(names.includes("select") && names.includes("use-in-view"));
+  for (const name of names)
+    for (const [id, target] of [
+      [name, /^@(ui|hooks)\/[\w-]+\.tsx?$/],
+      [`yaypril/${name}`, /^@(components|hooks)\/yaypril\/[\w-]+\.tsx?$/],
+    ]) {
+      const { files, registryDependencies } = read(id);
+      for (const url of registryDependencies) {
+        const other = url.replace(`${SITE_URL}/r/`, "").replace(".json", "");
+        assert.match(other, /^(theme$|yaypril\/)/);
+        read(other);
+      }
+      for (const file of files) {
+        assert.match(file.target, target);
+        assert.doesNotMatch(file.content, /\bdata-(open|selected|disabled):/);
+        assert.doesNotMatch(
+          file.content,
+          /"@\/components\/ui\/|"@\/hooks\/use-/,
+        );
+      }
+    }
+});
+
 test("site: the footer is at the bottom of a short page", async () => {
   const { page, done } = await openPage("/404.html");
   for (const viewport of [
@@ -1508,6 +1538,100 @@ test("command: what matched is bold, in the demos and the site search", async ()
     search.getByRole("option", { name: "Date picker" }).first().locator("mark"),
   );
   await assertBold(search.locator("[data-excerpt] mark"));
+  await done();
+});
+
+test("accordion: one that closes as another opens moves nothing below", async () => {
+  const { page, done } = await open("accordion");
+  const heights = await page.evaluate(async () => {
+    const root = document.querySelector("main [data-slot=accordion]");
+    const before = root.offsetHeight;
+    const list = [];
+    root.querySelectorAll("[data-slot=accordion-trigger]")[1].click();
+    const end = performance.now() + 400;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      list.push(Math.abs(root.offsetHeight - before));
+    }
+    return list;
+  });
+  assert.ok(Math.max(...heights) <= 2, `moved ${Math.max(...heights)}px`);
+  await done();
+});
+
+test("menu: a sheet is no wider than a drawer, and a submenu in it has a way back", async () => {
+  const { page, done } = await open("menu");
+  await page.getByRole("button", { name: "Options as a sheet" }).click();
+  const menu = page.getByRole("menu").first();
+  await menu.waitFor();
+  assert.ok((await menu.boundingBox()).width <= 512);
+  const back = page.getByRole("menuitem", { name: "Move to" });
+  await back.click();
+  const inbox = page.getByRole("menuitem", { name: "Inbox" });
+  await inbox.waitFor();
+  const [caret, text] = await back.evaluate((e) => {
+    const range = document.createRange();
+    range.selectNodeContents(
+      [...e.childNodes].find((n) => n.nodeType === 3 && n.data.trim()),
+    );
+    return [e.querySelector("svg"), range].map(
+      (n) => n.getBoundingClientRect().x,
+    );
+  });
+  assert.ok(caret < text);
+  const sub = page.getByRole("menu").last();
+  assert.equal(
+    await sub.evaluate((e) => getComputedStyle(e).borderTopWidth),
+    "0px",
+  );
+  await back.click();
+  await page.getByRole("menuitem", { name: "Rename" }).waitFor();
+  await done();
+});
+
+test("command and menu: a link is a row like any other, and keys are at its end", async () => {
+  const { page, done } = await open("command");
+  const row = (root, name) => root.getByRole("option", { name }).first();
+  const plain = await row(page, "Calendar").boundingBox();
+  const link = row(page, "Dialog");
+  assert.equal(await link.evaluate((e) => e.localName), "a");
+  assert.equal((await link.boundingBox()).height, plain.height);
+  await page.keyboard.press("ControlOrMeta+k");
+  const search = page.getByRole("dialog", { name: "Search the docs" });
+  const first = row(search, "Introduction");
+  assert.ok((await first.boundingBox()).height < plain.height + 4);
+  assert.equal(
+    await first.evaluate((e) => getComputedStyle(e).display),
+    "flex",
+  );
+  await page.goto(page.url().replace("/command", "/menu"));
+  await page.getByRole("button", { name: "File" }).first().click();
+  const item = page.getByRole("menuitem", { name: "New" }).first();
+  const keys = item.locator("[data-slot=menu-shortcut]");
+  const [box, end] = [await item.boundingBox(), await keys.boundingBox()];
+  assert.ok(box.x + box.width - end.x - end.width < 12);
+  await done();
+});
+
+test("docs: a component installs with either command, and the choice is kept", async () => {
+  const { page, done } = await open("button");
+  const install = page.locator("[data-install] > :visible");
+  const command = install.locator("code:visible").first();
+  const at = async (locator) => (await locator.boundingBox()).x;
+  const ours = install.getByRole("tab", { name: "yaypril" });
+  const theirs = install.getByRole("tab", { name: "shadcn" });
+  const copy = install.getByRole("button", { name: "Copy command" });
+  assert.ok((await at(ours)) < (await at(theirs)));
+  assert.ok((await at(theirs)) < (await at(copy)));
+  assert.equal(await command.textContent(), "npx yaypril@latest add button");
+  await theirs.click();
+  await install.getByRole("tab", { name: "pnpm" }).click();
+  await page.goto(page.url().replace("/button", "/card"));
+  await install.getByText("pnpm dlx shadcn@latest add").waitFor();
+  assert.equal(
+    await command.textContent(),
+    `pnpm dlx shadcn@latest add ${SITE_URL}/r/card.json`,
+  );
   await done();
 });
 

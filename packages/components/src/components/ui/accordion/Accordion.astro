@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { accordionClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Open item values when the page loads. A comma-separated string, matching UI-SDK. */
@@ -39,7 +40,7 @@ const {
 	multiple={multiple || undefined}
 	collapsible={collapsible ? undefined : "false"}
 	disabled={disabled || undefined}
-	class={cn("max-w-none", className)}
+	class={cn(accordionClass, className)}
 	keep-mounted={keepMounted === false ? "false" : keepMounted}
 	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
 	{...rest}

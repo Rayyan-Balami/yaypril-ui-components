@@ -14,5 +14,8 @@ const { class: className, for: htmlFor, end = false, ...rest } = Astro.props;
 ---
 
 <ui-date-picker-input for={htmlFor} end={end || undefined} class="contents">
-	<input class={cn(inputGroupControlClass, className)} {...rest}>
+	<input
+		class={cn(inputGroupControlClass, "tabular-nums", className)}
+		{...rest}
+	>
 </ui-date-picker-input>

@@ -7,7 +7,7 @@ import {
   MenuContextTrigger,
   MenuGroupLabel as MenuGroupLabelPrimitive,
   MenuGroup as MenuGroupPrimitive,
-  MenuItemIcon,
+  MenuItemIcon as MenuItemIconPrimitive,
   MenuItemIndicator as MenuItemIndicatorPrimitive,
   MenuItem as MenuItemPrimitive,
   Menu as MenuPrimitive,
@@ -24,6 +24,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import {
+  itemIconClass,
   type ListItemVariant,
   listGroupLabelClass,
   listItemVariants,
@@ -34,8 +35,11 @@ import {
 } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
+  menuChoiceItemClass,
   menuContentClass,
   menuDotClass,
+  menuItemClass,
+  menuItemIndicatorClass,
   menuScrollerClass,
   menuShortcutClass,
   menuSubCaretClass,
@@ -108,7 +112,7 @@ function MenuItem({
       {...props}
       data-variant={variant}
       destructive={variant === "destructive"}
-      className={cn(listItemVariants({ variant }), className)}
+      className={cn(listItemVariants({ variant }), menuItemClass, className)}
     />
   );
 }
@@ -125,7 +129,7 @@ function MenuCheckboxItem({
   return (
     <MenuCheckboxItemPrimitive
       {...props}
-      className={cn(listItemVariants(), className)}
+      className={cn(listItemVariants(), menuChoiceItemClass, className)}
     >
       <MenuItemIndicator />
       {children}
@@ -145,7 +149,7 @@ function MenuRadioItem({
   return (
     <MenuRadioItemPrimitive
       {...props}
-      className={cn(listItemVariants(), className)}
+      className={cn(listItemVariants(), menuChoiceItemClass, className)}
     >
       <MenuItemIndicator kind="dot" />
       {children}
@@ -169,6 +173,7 @@ function MenuRadioGroup({
 /** Shows that an item is on. Checkbox and radio items have one already. */
 function MenuItemIndicator({
   kind = "check",
+  className,
   children,
   ...props
 }: ComponentProps<typeof MenuItemIndicatorPrimitive> & {
@@ -178,7 +183,10 @@ function MenuItemIndicator({
   kind?: "check" | "dot";
 }) {
   return (
-    <MenuItemIndicatorPrimitive {...props}>
+    <MenuItemIndicatorPrimitive
+      {...props}
+      className={cn(menuItemIndicatorClass, className)}
+    >
       {children ?? (
         <Icon
           name={kind}
@@ -276,6 +284,19 @@ function MenuSubContent({
     >
       <div className={menuScrollerClass}>{children}</div>
     </MenuSubContentPrimitive>
+  );
+}
+
+/** The icon of an item. */
+function MenuItemIcon({
+  className,
+  ...props
+}: ComponentProps<typeof MenuItemIconPrimitive> & { className?: string }) {
+  return (
+    <MenuItemIconPrimitive
+      {...props}
+      className={cn(itemIconClass, className)}
+    />
   );
 }
 

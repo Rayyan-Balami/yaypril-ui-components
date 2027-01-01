@@ -3,10 +3,11 @@ import {
   TabsList as TabsListPrimitive,
   TabsPanel as TabsPanelPrimitive,
   Tabs as TabsPrimitive,
-  TabsTabIcon,
+  TabsTabIcon as TabsTabIconPrimitive,
   TabsTab as TabsTabPrimitive,
 } from "@ui-sdk/react/tabs";
 import type { ComponentProps } from "react";
+import { itemIconClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
   type TabsListVariant,
@@ -74,6 +75,16 @@ function TabsPanel({
 }: ComponentProps<typeof TabsPanelPrimitive> & { className?: string }) {
   return (
     <TabsPanelPrimitive {...props} className={cn(tabsPanelClass, className)} />
+  );
+}
+
+/** The icon of a tab. */
+function TabsTabIcon({
+  className,
+  ...props
+}: ComponentProps<typeof TabsTabIconPrimitive> & { className?: string }) {
+  return (
+    <TabsTabIconPrimitive {...props} className={cn(itemIconClass, className)} />
   );
 }
 

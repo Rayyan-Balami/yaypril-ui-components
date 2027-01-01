@@ -20,7 +20,7 @@ It reads your framework from `package.json`: React, Astro, Vue, Angular, Svelte 
 - `list` lists every component and hook.
 - `view <name...>` prints the files of one, without writing anything.
 
-A file you have changed is kept, unless you name its component with `add --overwrite`. [Every option](https://ui.yaypril.com/docs/commands) is in the docs.
+If you already have a component, `add` asks before it replaces it. In a script it keeps yours, unless you pass `--overwrite`. In a project that uses shadcn/ui, it runs shadcn's own command, so your theme and your other components stay. [Every option](https://ui.yaypril.com/docs/commands) is in the docs.
 
 Run it in your app's folder, also in a monorepo. Sharing one copy from a separate UI package is not supported yet.
 

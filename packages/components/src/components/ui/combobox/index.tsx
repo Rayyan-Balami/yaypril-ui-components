@@ -13,7 +13,7 @@ import {
   ComboboxGroupLabel as ComboboxGroupLabelPrimitive,
   ComboboxGroup as ComboboxGroupPrimitive,
   ComboboxInput as ComboboxInputPrimitive,
-  ComboboxItemIcon,
+  ComboboxItemIcon as ComboboxItemIconPrimitive,
   ComboboxItemIndicator as ComboboxItemIndicatorPrimitive,
   ComboboxItem as ComboboxItemPrimitive,
   ComboboxItemText as ComboboxItemTextPrimitive,
@@ -25,7 +25,7 @@ import {
   ComboboxStatus as ComboboxStatusPrimitive,
   ComboboxTrigger as ComboboxTriggerPrimitive,
   ComboboxValue,
-  ComboboxValueIcon,
+  ComboboxValueIcon as ComboboxValueIconPrimitive,
 } from "@ui-sdk/react/combobox";
 import { FieldControl } from "@ui-sdk/react/field";
 import { mergeProps } from "@ui-sdk/react/primitive";
@@ -59,6 +59,8 @@ import {
 } from "@/components/ui/input-group/variants";
 import { Spinner } from "@/components/ui/spinner";
 import {
+  itemIconClass,
+  itemIndicatorClass,
   listEmptyClass,
   listGroupLabelClass,
   listItemTextClass,
@@ -450,7 +452,7 @@ function ComboboxItemIndicator({
   return (
     <ComboboxItemIndicatorPrimitive
       {...props}
-      className={cn("shrink-0", className)}
+      className={cn(itemIndicatorClass, className)}
     >
       {children ?? <Icon name="check" />}
     </ComboboxItemIndicatorPrimitive>
@@ -585,6 +587,32 @@ function ComboboxCreate({
     <ComboboxCreatePrimitive
       {...props}
       className={cn(listItemVariants(), className)}
+    />
+  );
+}
+
+/** The icon of an option. */
+function ComboboxItemIcon({
+  className,
+  ...props
+}: ComponentProps<typeof ComboboxItemIconPrimitive> & { className?: string }) {
+  return (
+    <ComboboxItemIconPrimitive
+      {...props}
+      className={cn(itemIconClass, className)}
+    />
+  );
+}
+
+/** The icon of the chosen option. */
+function ComboboxValueIcon({
+  className,
+  ...props
+}: ComponentProps<typeof ComboboxValueIconPrimitive> & { className?: string }) {
+  return (
+    <ComboboxValueIconPrimitive
+      {...props}
+      className={cn(itemIconClass, className)}
     />
   );
 }

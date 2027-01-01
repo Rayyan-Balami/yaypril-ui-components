@@ -8,7 +8,7 @@ import {
   SelectGroupLabel as SelectGroupLabelPrimitive,
   SelectGroup as SelectGroupPrimitive,
   SelectInput as SelectInputPrimitive,
-  SelectItemIcon,
+  SelectItemIcon as SelectItemIconPrimitive,
   SelectItemIndicator as SelectItemIndicatorPrimitive,
   SelectItem as SelectItemPrimitive,
   SelectItemText as SelectItemTextPrimitive,
@@ -21,7 +21,7 @@ import {
   SelectSeparator as SelectSeparatorPrimitive,
   SelectStatus as SelectStatusPrimitive,
   SelectTrigger as SelectTriggerPrimitive,
-  SelectValueIcon,
+  SelectValueIcon as SelectValueIconPrimitive,
   SelectValue as SelectValuePrimitive,
 } from "@ui-sdk/react/select";
 import type { ComponentProps, ReactNode } from "react";
@@ -39,6 +39,8 @@ import { Icon } from "@/components/ui/icon";
 import { inputGroupIconButtonClass } from "@/components/ui/input-group/variants";
 import { Spinner } from "@/components/ui/spinner";
 import {
+  itemIconClass,
+  itemIndicatorClass,
   listEmptyClass,
   listGroupLabelClass,
   listItemTextClass,
@@ -243,7 +245,7 @@ function SelectItemIndicator({
   return (
     <SelectItemIndicatorPrimitive
       {...props}
-      className={cn("shrink-0", className)}
+      className={cn(itemIndicatorClass, className)}
     >
       {children ?? <Icon name="check" />}
     </SelectItemIndicatorPrimitive>
@@ -399,6 +401,32 @@ function SelectScrollDownArrow({
     >
       {children ?? <Icon name="caret-down" />}
     </SelectScrollDownArrowPrimitive>
+  );
+}
+
+/** The icon of an option. */
+function SelectItemIcon({
+  className,
+  ...props
+}: ComponentProps<typeof SelectItemIconPrimitive> & { className?: string }) {
+  return (
+    <SelectItemIconPrimitive
+      {...props}
+      className={cn(itemIconClass, className)}
+    />
+  );
+}
+
+/** The icon of the chosen option, in the trigger. */
+function SelectValueIcon({
+  className,
+  ...props
+}: ComponentProps<typeof SelectValueIconPrimitive> & { className?: string }) {
+  return (
+    <SelectValueIconPrimitive
+      {...props}
+      className={cn(itemIconClass, className)}
+    />
   );
 }
 

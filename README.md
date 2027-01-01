@@ -27,7 +27,7 @@
 This repository holds the components of yaypril/ui, the command that copies them, and the site that documents them.
 
 - Every component is made twice: one `.tsx` file in React, or `.astro` files with no React in Astro. Both look and behave the same.
-- It is used like shadcn/ui, with the same files, theme and sizes, and [a few other names](https://ui.yaypril.com/docs/shadcn-ui).
+- It is used like shadcn/ui, with the same files, theme and sizes, and [a few other names](https://ui.yaypril.com/docs/shadcn-ui). In a project that has shadcn/ui, its own command adds them too.
 - The hooks every project writes again are here too, such as `useCopyToClipboard` and `useLocalStorage`, for React and for Astro.
 - You own the code. Components are copied into a project as source files, not installed as a package.
 - Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.

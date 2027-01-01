@@ -45,6 +45,7 @@ import {
   commandInputClass,
   commandItemClass,
   commandItemIconClass,
+  commandListClass,
   commandSearchClass,
   commandShortcutClass,
 } from "./variants";
@@ -113,7 +114,7 @@ function CommandList({
   return (
     <CommandListPrimitive
       {...props}
-      className={cn(listScrollerClass, className)}
+      className={cn(listScrollerClass, commandListClass, className)}
     />
   );
 }

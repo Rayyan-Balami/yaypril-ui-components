@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { SHADCN } from "./links.mjs";
 
 const LOCKFILES = {
   "pnpm-lock.yaml": "pnpm",
@@ -137,6 +138,23 @@ function run(dir, command, args, { quiet = false } = {}) {
   );
   if (status !== 0)
     throw new Error(`"${command} ${args.join(" ")}" failed. Run it yourself.`);
+}
+
+/** Whether shadcn/ui set the project up, and our theme did not. */
+export const isShadcn = (dir) =>
+  existsSync(join(dir, "components.json")) &&
+  !existsSync(join(readProject(dir).src, "styles/theme.css"));
+
+/** Let shadcn's own command do it: it knows where the project keeps its files and styles. */
+export function shadcn(dir, names, flags = []) {
+  const [command, ...before] = runner(dir).split(" ");
+  const urls = names.map((name) => `${SHADCN}/${name}.json`);
+  const args = [...before, "shadcn@latest", "add", ...urls, ...flags];
+  console.log(`This project uses shadcn/ui, so its command does this:
+
+  ${command} ${args.join(" ")}
+`);
+  run(dir, command, args);
 }
 
 /** What to say about packages the project has at a version the components were not built with. */

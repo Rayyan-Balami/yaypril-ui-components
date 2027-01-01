@@ -1,7 +1,23 @@
+import { touchTargetClass } from "@/lib/ui/control";
+import { cn } from "@/lib/ui/utils";
+
+/** Classes for Accordion. */
+export const accordionClass = "w-full border-t border-border";
+
+/** Classes for AccordionItem. */
+export const accordionItemClass = "border-b border-border";
+
+/** Classes for AccordionTrigger. */
+export const accordionTriggerClass = cn(
+  touchTargetClass,
+  "group/accordion flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 text-start text-sm/normal font-medium text-foreground",
+  "outline-ring focus-visible:outline-4 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+);
+
 /** Classes for AccordionPanel. */
 export const accordionPanelClass =
-  "overflow-hidden pb-0 h-(--accordion-panel-height) data-starting-style:h-0 data-ending-style:h-0 transition-[height] motion-reduce:transition-none";
+  "overflow-hidden text-sm/normal text-muted-foreground h-(--accordion-panel-height) data-open:animate-panel-open data-closed:animate-panel-close motion-reduce:animate-none";
 
 /** The caret of AccordionTrigger, which turns while the item is open. */
 export const accordionIconClass =
-  "size-4 shrink-0 text-muted-foreground transition-transform group-data-open/accordion:rotate-180 motion-reduce:transition-none";
+  "size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-data-open/accordion:rotate-180 motion-reduce:transition-none";

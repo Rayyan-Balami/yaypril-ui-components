@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
+import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import { commandItemClass } from "./variants";
 
@@ -30,6 +30,11 @@ const {
 	for: htmlFor,
 	...rest
 } = Astro.props;
+
+const row = listItemVariants({
+	class: cn(commandItemClass, className),
+});
+const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 
 <ui-command-item
@@ -37,10 +42,8 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	disabled={disabled || undefined}
-	class={listItemVariants({
-		class: cn(listLinkClass, commandItemClass, className),
-	})}
+	class={asChild ? "contents" : row}
 	{...rest}
 >
-	<slot />
+	{child ? <Fragment set:html={child} /> : <slot />}
 </ui-command-item>

@@ -1,0 +1,39 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import { SHADCN, shadcnHref } from "../../lib/shadcn";
+import CommandTabsList from "./CommandTabsList.astro";
+import PackageCommand from "./PackageCommand.astro";
+
+type Props = {
+	/** Registry item name. */
+	item: string;
+};
+const name = Astro.props.item;
+---
+
+{/* Two commands add a React component. The switch sits in the header of the block, before Copy. */}
+<Tabs
+	defaultValue="yaypril"
+	class="relative gap-0 **:data-[slot=code-block-header]:pe-46 max-sm:[&_[data-slot=code-block-header]>svg]:hidden"
+	data-remember="command"
+>
+	<CommandTabsList
+		label="Command"
+		names={["yaypril", "shadcn"]}
+		class="absolute end-12 top-[11px] z-10"
+	/>
+	<TabsPanel value="yaypril" defaultSelected>
+		<PackageCommand run={`add ${name}`} />
+	</TabsPanel>
+	<TabsPanel value="shadcn">
+		<PackageCommand bin={SHADCN} run={`add ${shadcnHref(name)}`} />
+		<p class="mt-3 text-sm text-muted-foreground">
+			For a project that already uses shadcn/ui.{" "}
+			<a class="underline underline-offset-4" href="/docs/shadcn-ui#use-both">
+				What it adds
+			</a>
+			.
+		</p>
+	</TabsPanel>
+</Tabs>

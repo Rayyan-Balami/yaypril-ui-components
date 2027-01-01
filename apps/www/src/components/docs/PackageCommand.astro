@@ -6,12 +6,10 @@ import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.
 import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
-import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
-import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
-import TabsTab from "@/components/ui/tabs/TabsTab.astro";
 import { sdk } from "../../lib/registry";
 import { CLI } from "../../lib/site";
+import CommandTabsList from "./CommandTabsList.astro";
 
 type Props = {
 	/** Run a command, such as "add button". */
@@ -33,21 +31,13 @@ const managers = [
 ---
 
 <CodeBlock>
-	<Tabs defaultValue="npm" class="w-full gap-0" data-package-manager>
+	<Tabs defaultValue="npm" class="w-full gap-0" data-remember="package-manager">
 		<CodeBlockHeader>
 			<Icon name="terminal" />
-			<TabsList aria-label="Package manager" variant="ghost">
-				{managers.map(([name]) => (
-					<TabsTab
-						value={name}
-						defaultSelected={name === "npm"}
-						class="h-7 px-2.5 font-mono text-xs"
-					>
-						{name}
-					</TabsTab>
-				))}
-				<TabsIndicator />
-			</TabsList>
+			<CommandTabsList
+				label="Package manager"
+				names={managers.map(([name]) => name)}
+			/>
 		</CodeBlockHeader>
 		{managers.map(([name, exec, install]) => {
 			const command = run ? `${exec} ${bin} ${run}` : `${install} ${add}`;

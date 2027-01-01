@@ -1,20 +1,24 @@
 import { cn } from "@/lib/ui/utils";
 
-/** A command row: a list row with more room. A link inside it is the row, so it takes the same. */
-export const commandItemClass = "px-3 py-2 [&>a]:px-3 [&>a]:py-2";
+/** A command row: a list row with more room. */
+export const commandItemClass = "px-3 py-2";
 
 /** Lines what sits outside the list (the search field, the footer) up with the rows' content. */
 const commandInsetClass = "px-4.5";
 
 /** The panel. */
 export const commandClass =
-  "w-full rounded-xl bg-popover text-popover-foreground";
+  "flex w-full max-w-full flex-col overflow-hidden rounded-xl border border-border bg-popover text-sm text-popover-foreground";
 
 /** What it says when nothing matches. */
 export const commandEmptyClass = "hidden py-6 text-center data-empty:block";
 
 /** The keys of a command. */
-export const commandShortcutClass = "text-xs tracking-widest";
+export const commandShortcutClass =
+  "ms-auto text-xs tracking-widest text-muted-foreground";
+
+/** The commands. They scroll when there are many. */
+export const commandListClass = "max-h-72";
 
 /** The icon of a command. */
 export const commandItemIconClass =

@@ -27,6 +27,11 @@
   mask: url("/dots.svg");
 }
 
+/* A link in the sidebar or the menu. Once here, as every page has over a hundred of them. */
+@utility nav-link {
+  @apply rounded-md border border-transparent px-2.5 py-1.5 text-sm text-muted-foreground no-underline outline-none focus-visible:border-border-strong hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground;
+}
+
 /* The header is clear at the top of a page, and gets its background as something scrolls under it.
    The background hangs below the bar and thins out early, so it does not read as a glow. */
 @utility header-bar {

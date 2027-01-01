@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
+import { itemIndicatorClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"span"> & {
@@ -25,7 +26,7 @@ const {
 	data-slot={asChild ? undefined : "combobox-item-indicator"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("shrink-0", className)}
+	class={cn(itemIndicatorClass, className)}
 	keep-mounted={keepMounted || undefined}
 	{...rest}
 >

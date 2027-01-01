@@ -14,6 +14,10 @@ Yes. It is open source under the MIT license, for personal and commercial work.
 
 Yes, and with Vite or any other React 19 project. See the [React guide](/docs/react).
 
+## Can I use it in a project that has shadcn/ui?
+
+Yes, with [shadcn's own command](/docs/shadcn-ui#use-both). It asks before it replaces a component, and your theme stays as it is.
+
 ## Do I need React to use it in Astro?
 
 No. The Astro components are `.astro` files with small scripts, so your site ships no React.
@@ -28,7 +32,7 @@ Keyboard support, focus handling and screen reader names come from [UI SDK](http
 
 ## How do I update a component?
 
-[`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first.
+[`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again, and say yes when it asks. Commit your own changes first.
 
 ## Is it ready for production?
 

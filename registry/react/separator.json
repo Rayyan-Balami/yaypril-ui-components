@@ -3,7 +3,8 @@
   "title": "Separator",
   "description": "A divider line between groups of content, horizontal or vertical.",
   "registryDependencies": [
-    "theme"
+    "theme",
+    "utils"
   ],
   "dependencies": {
     "@ui-sdk/react": "0.1.0-beta.26"
@@ -11,7 +12,7 @@
   "files": [
     {
       "path": "components/ui/separator.tsx",
-      "content": "export { Separator } from \"@ui-sdk/react/separator\";\n"
+      "content": "import { Separator as SeparatorPrimitive } from \"@ui-sdk/react/separator\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** The line: across its place, or as tall as the row it is in. */\nconst separatorClass = {\n  horizontal: \"block h-px min-h-px w-full self-center bg-border\",\n  vertical: \"h-auto min-h-4 w-px shrink-0 self-stretch bg-border\",\n};\n\n/** A thin line between two things, across or, with `orientation=\"vertical\"`, down. */\nfunction Separator({\n  orientation = \"horizontal\",\n  className,\n  ...props\n}: ComponentProps<typeof SeparatorPrimitive> & { className?: string }) {\n  return (\n    <SeparatorPrimitive\n      {...props}\n      orientation={orientation}\n      className={cn(separatorClass[orientation], className)}\n    />\n  );\n}\n\nexport { Separator };\n"
     }
   ]
 }

@@ -12,7 +12,6 @@ import SelectList from "@/components/ui/select/SelectList.astro";
 import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
 import SelectValue from "@/components/ui/select/SelectValue.astro";
 import SelectValueIcon from "@/components/ui/select/SelectValueIcon.astro";
-import { listItemVariants } from "@/lib/ui/popup";
 
 const themes = [
 	{ value: "system", label: "System", icon: "monitor" },
@@ -34,7 +33,7 @@ const themes = [
 			<SelectList>
 				{themes.map(({ value, label, icon }) => (
 					<SelectItem value={value} label={label} asChild>
-						<div class={listItemVariants({ class: "gap-2" })}>
+						<div class="gap-2">
 							<SelectItemIcon>
 								<Icon name={icon} />
 							</SelectItemIcon>

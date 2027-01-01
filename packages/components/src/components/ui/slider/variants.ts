@@ -1,3 +1,4 @@
+import { touchTargetClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** The column that holds the value or a label, and the control. */
@@ -26,6 +27,7 @@ export const sliderIndicatorClass = "block rounded-full bg-primary";
 
 /** What is dragged: a pill along the rail. */
 export const sliderThumbClass = cn(
+  touchTargetClass,
   "block h-4 w-6 rounded-full border-0 bg-white ring-1 ring-border-strong",
   "[[data-orientation=vertical]>&]:h-6 [[data-orientation=vertical]>&]:w-4",
   // It gets longer while it is dragged, as that of a switch does.

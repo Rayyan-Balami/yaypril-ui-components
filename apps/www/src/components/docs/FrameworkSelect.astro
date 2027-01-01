@@ -7,7 +7,6 @@ import SelectItemIndicator from "@/components/ui/select/SelectItemIndicator.astr
 import SelectItemText from "@/components/ui/select/SelectItemText.astro";
 import SelectList from "@/components/ui/select/SelectList.astro";
 import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
-import { listItemVariants } from "@/lib/ui/popup";
 import { frameworks, guideHref, react } from "../../lib/frameworks";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
@@ -48,7 +47,7 @@ const guide = frameworks.find((each) => guideHref(each) === path);
 		<SelectList>
 			{frameworks.map(({ id, label }) => (
 				<SelectItem value={id} label={label} asChild>
-					<div class={listItemVariants({ class: "gap-2" })}>
+					<div class="gap-2">
 						<SelectItemIcon>
 							<FrameworkLogo id={id} />
 						</SelectItemIcon>

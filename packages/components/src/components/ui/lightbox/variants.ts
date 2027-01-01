@@ -16,7 +16,7 @@ export const lightboxBackdropClass =
 
 /** Covers the screen and draws nothing itself: no panel, and no motion of its own. The script handles touch, so the browser must not. */
 export const lightboxContentClass =
-  "group/lightbox-content m-0 size-full max-h-none max-w-none touch-none gap-0 overflow-hidden rounded-none border-0 bg-transparent p-0 shadow-none transition-none data-ending-style:scale-100 data-ending-style:opacity-100 data-starting-style:scale-100 data-starting-style:opacity-100";
+  "group/lightbox-content z-50 m-0 size-full max-h-none max-w-none touch-none gap-0 overflow-hidden rounded-none border-0 bg-transparent p-0 shadow-none transition-none data-ending-style:scale-100 data-ending-style:opacity-100 data-starting-style:scale-100 data-starting-style:opacity-100";
 
 /** Holds the enlarged copy. It starts at the size and place of the original, and the sidebar makes room by moving it over (--lightbox-inset). */
 export const lightboxFrameClass = cn(

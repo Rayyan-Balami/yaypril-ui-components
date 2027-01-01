@@ -5,7 +5,7 @@ import {
   DialogBackdrop as DialogBackdropPrimitive,
   DialogClose as DialogClosePrimitive,
   DialogContent as DialogContentPrimitive,
-  DialogDescription,
+  DialogDescription as DialogDescriptionPrimitive,
   DialogShortcut as DialogShortcutPrimitive,
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger as DialogTriggerPrimitive,
@@ -20,6 +20,7 @@ import {
   dialogBackdropClass,
   dialogContentClass,
   dialogCornerClass,
+  dialogDescriptionClass,
   dialogFooterClass,
   dialogHeaderClass,
   dialogTitleClass,
@@ -165,6 +166,19 @@ function DialogShortcut({
     <DialogShortcutPrimitive
       {...props}
       className={cn(popupShortcutClass, className)}
+    />
+  );
+}
+
+/** What it is about. */
+function DialogDescription({
+  className,
+  ...props
+}: ComponentProps<typeof DialogDescriptionPrimitive> & { className?: string }) {
+  return (
+    <DialogDescriptionPrimitive
+      {...props}
+      className={cn(dialogDescriptionClass, className)}
     />
   );
 }

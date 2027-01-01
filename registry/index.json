@@ -5,6 +5,7 @@
       "title": "Accordion",
       "description": "Collapsible sections that show and hide their content, such as an FAQ.",
       "registryDependencies": [
+        "control",
         "icon",
         "theme",
         "utils"
@@ -113,6 +114,7 @@
       "title": "Button",
       "description": "Buttons in every size and variant, with icons and a loading state.",
       "registryDependencies": [
+        "control",
         "icon",
         "theme",
         "utils"
@@ -209,6 +211,7 @@
       "description": "A searchable dropdown to pick one value or several, with autocomplete and chips.",
       "registryDependencies": [
         "button",
+        "control",
         "field",
         "icon",
         "input-group",
@@ -303,6 +306,7 @@
       "description": "A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.",
       "registryDependencies": [
         "button",
+        "control",
         "popup",
         "theme",
         "utils"
@@ -489,6 +493,7 @@
       "description": "A chat bubble with an avatar, a name, reactions, and actions that show on hover or when it is held.",
       "registryDependencies": [
         "button",
+        "control",
         "emoji-picker",
         "icon",
         "menu",
@@ -658,7 +663,8 @@
       "title": "Separator",
       "description": "A divider line between groups of content, horizontal or vertical.",
       "registryDependencies": [
-        "theme"
+        "theme",
+        "utils"
       ],
       "dependencies": {
         "@ui-sdk/web": "0.1.0-beta.26"
@@ -703,6 +709,7 @@
       "title": "Slider",
       "description": "Pick a number or a range by dragging a thumb along a line, or with the arrow keys.",
       "registryDependencies": [
+        "control",
         "theme",
         "utils"
       ],
@@ -755,6 +762,7 @@
       "title": "Tabs",
       "description": "Tabs that show one panel at a time, as a segmented control, a line or a column.",
       "registryDependencies": [
+        "popup",
         "theme",
         "utils"
       ],
@@ -816,6 +824,7 @@
       "title": "Toast",
       "description": "Toast notifications that stack, announce themselves and go away on their own.",
       "registryDependencies": [
+        "control",
         "icon",
         "theme",
         "utils"
@@ -829,6 +838,7 @@
       "title": "Toggle",
       "description": "A button that stays pressed until you press it again, alone or in a group.",
       "registryDependencies": [
+        "control",
         "theme",
         "utils"
       ],

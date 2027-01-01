@@ -28,10 +28,9 @@ export const listSeparatorClass = "-mx-1.5 my-1.5 h-px shrink-0 bg-border";
 /** Row style: "destructive" for actions such as delete. */
 export type ListItemVariant = "default" | "destructive";
 
-// The highlight fill shows where the keyboard is, so the SDK's ring on top of it is turned off.
-// A row is as tall on a touch screen as anywhere else: the SDK makes it taller there.
+// The fill shows where the keyboard is, so there is no ring on top of it.
 const listItemBase =
-  "min-h-8 cursor-pointer rounded-md py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 outline-none data-highlighted:bg-accent data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",
@@ -40,11 +39,20 @@ const listItemVariant: Record<ListItemVariant, string> = {
 };
 
 /**
- * Link rows (`MenuItem asChild`, `CommandItem asChild`). The wrapper draws no box, so the look has
- * to be set on the link itself, or it keeps the plain link underline and corners.
+ * A row with `asChild`: gives the first tag in it, such as a link, the classes of the row. Its own
+ * come after and win. The element around it draws nothing.
  */
-export const listLinkClass =
-  "[&>a]:min-h-8 [&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-md [&>a]:text-inherit [&>a]:no-underline";
+export function rowAsChild(content: string, row: string) {
+  // As Astro writes them in the HTML.
+  const escaped = row.replaceAll("&", "&amp;").replaceAll('"', "&#34;");
+  return content.replace(
+    /<([a-z][^\s/>]*)((?:"[^"]*"|[^">])*)>/i,
+    (_, name, attributes) => {
+      const [own, classes] = attributes.match(/\sclass="([^"]*)"/) ?? [""];
+      return `<${name} class="${cn(escaped, "no-underline", classes)}"${attributes.replace(own, "")}>`;
+    },
+  );
+}
 
 /** Shared row chrome for Select, Combobox, Menu and Command items. */
 export function listItemVariants(
@@ -57,6 +65,13 @@ export function listItemVariants(
 /** What matched a search is bold, not the browser's yellow. */
 export const matchClass =
   "[&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit";
+
+/** What holds the icon of a row, a tab or a value. */
+export const itemIconClass = "inline-flex shrink-0 items-center justify-center";
+
+/** What holds the check of a row, at its end. */
+export const itemIndicatorClass =
+  "ms-auto flex shrink-0 data-unchecked:invisible";
 
 /** A row's text. */
 export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
@@ -90,12 +105,31 @@ export const listStatusSpinnerClass = "[:not([data-loading])>&]:hidden";
 /** In a status line, the text: there once it has loaded. */
 export const listStatusTextClass = "[[data-loading]>&]:hidden";
 
+/** From the bottom edge of a small screen: as wide as a drawer, in the middle. */
+const sheetClass =
+  "data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:rounded-t-xl data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-b-0";
+
 /** Every popup: white surface, soft shadow, and it grows out of its trigger as it fades. */
 export const popupClass = [
-  "border-border bg-popover text-start text-popover-foreground shadow-popup",
+  "border border-border bg-popover text-start text-sm/normal text-popover-foreground shadow-popup outline-none",
+  sheetClass,
+  // Its colour goes on under it, so a pull up shows no gap.
+  "data-[presentation=sheet]:shadow-[0_1.5rem_0_var(--popover),0_3rem_0_var(--popover),0_4.5rem_0_var(--popover),0_6rem_0_var(--popover),var(--popup-shadow)]",
   "data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
   "transition-[opacity,scale] motion-reduce:transition-none",
 ].join(" ");
+
+/** The panel of a dialog: in the middle of the screen, and it scrolls when it is taller. */
+export const dialogPanelClass = [
+  "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100%-2rem))] flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-border bg-background p-6 text-sm/normal text-foreground wrap-break-word shadow-(--popup-shadow) outline-none",
+  "origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
+  "transition-[opacity,scale] motion-reduce:transition-none",
+  sheetClass,
+  "data-[presentation=sheet]:inset-auto data-[presentation=sheet]:my-0 data-[presentation=sheet]:shadow-[0_1.5rem_0_var(--background),0_3rem_0_var(--background),0_4.5rem_0_var(--background),0_6rem_0_var(--background),var(--popup-shadow)]",
+].join(" ");
+
+/** The dim layer under a dialog or a drawer. */
+export const backdropClass = "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs";
 
 /** The keys that do the same as the button or row they stand in. */
 export const popupShortcutClass =

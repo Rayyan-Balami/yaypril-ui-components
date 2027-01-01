@@ -14,7 +14,6 @@ import {
   CalendarYearSelect as CalendarYearSelectPrimitive,
 } from "@ui-sdk/react/calendar";
 import type { ComponentProps, ReactNode } from "react";
-import { buttonVariants } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
@@ -29,6 +28,7 @@ import {
   calendarRowsClass,
   calendarSelectClass,
   calendarSelectIconClass,
+  calendarStepClass,
   calendarWeekdayClass,
   calendarWeeksClass,
 } from "./variants";
@@ -126,10 +126,7 @@ function CalendarPrevious({
     <CalendarPreviousPrimitive
       aria-label="Previous month"
       {...props}
-      className={cn(
-        buttonVariants({ variant: "ghost-strong", size: "icon-sm" }),
-        className,
-      )}
+      className={cn(calendarStepClass, className)}
     >
       {children ?? <Icon name="caret-left" className="rtl:-scale-x-100" />}
     </CalendarPreviousPrimitive>
@@ -149,10 +146,7 @@ function CalendarNext({
     <CalendarNextPrimitive
       aria-label="Next month"
       {...props}
-      className={cn(
-        buttonVariants({ variant: "ghost-strong", size: "icon-sm" }),
-        className,
-      )}
+      className={cn(calendarStepClass, className)}
     >
       {children ?? <Icon name="caret-right" className="rtl:-scale-x-100" />}
     </CalendarNextPrimitive>

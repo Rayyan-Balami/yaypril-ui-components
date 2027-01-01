@@ -16,7 +16,7 @@ export const avatarSizeClass: Record<AvatarSize, string> = {
  * circle so a badge can sit on the corner.
  */
 export const avatarClass =
-  "group/avatar relative isolate inline-flex shrink-0 select-none overflow-visible rounded-full border border-border align-middle";
+  "group/avatar relative isolate inline-flex shrink-0 select-none items-center justify-center overflow-visible rounded-full border border-border bg-accent align-middle font-medium text-muted-foreground";
 
 /** Classes for AvatarBadge. */
 export const avatarBadgeClass =

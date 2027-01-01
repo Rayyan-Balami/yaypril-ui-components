@@ -22,7 +22,11 @@ const {
 		data-slot="input-clear"
 		type={type}
 		aria-label={rest["aria-label"] ?? "Clear value"}
-		class={cn(inputGroupIconButtonClass, className)}
+		class={cn(
+			inputGroupIconButtonClass,
+			"not-data-filled:invisible",
+			className,
+		)}
 		{...rest}
 	>
 		<slot>

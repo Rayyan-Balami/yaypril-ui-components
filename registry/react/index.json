@@ -122,7 +122,6 @@
       "title": "Calendar",
       "description": "A month to pick a date from, several dates, or a range, always in view.",
       "registryDependencies": [
-        "button",
         "icon",
         "theme",
         "utils"
@@ -575,7 +574,8 @@
       "title": "Separator",
       "description": "A divider line between groups of content, horizontal or vertical.",
       "registryDependencies": [
-        "theme"
+        "theme",
+        "utils"
       ],
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"

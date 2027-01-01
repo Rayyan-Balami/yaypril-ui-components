@@ -10,6 +10,7 @@ import {
   checkboxCheckClass,
   checkboxClass,
   checkboxGroupClass,
+  checkboxIndicatorClass,
   checkboxMixedClass,
 } from "./variants";
 
@@ -43,7 +44,7 @@ function CheckboxIndicator({
     <CheckboxIndicatorPrimitive
       {...props}
       keepMounted={keepMounted}
-      className={cn("group/indicator", className)}
+      className={cn(checkboxIndicatorClass, className)}
     >
       {children ?? (
         <>

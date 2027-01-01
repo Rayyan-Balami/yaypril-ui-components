@@ -1,5 +1,6 @@
-/** Choosing components from a list in the terminal, for `add` with no name. */
+/** What `add` asks in the terminal: which components, and whether to replace one. */
 import { emitKeypressEvents } from "node:readline";
+import { createInterface } from "node:readline/promises";
 import { styleText } from "node:util";
 
 const ROWS = 10;
@@ -98,4 +99,15 @@ export function pick(
     input.resume();
     draw();
   });
+}
+
+/** Ask a yes or no question. Anything but yes is no. */
+export async function confirm(question) {
+  const input = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  const answer = await input.question(`${question} (y/N) `);
+  input.close();
+  return /^y(es)?$/i.test(answer.trim());
 }

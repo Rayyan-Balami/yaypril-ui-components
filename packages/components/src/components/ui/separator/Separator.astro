@@ -1,5 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { separatorClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Which way the line runs. A vertical one divides items in a row. */
@@ -22,7 +24,7 @@ const {
 	data-slot="separator"
 	orientation={orientation}
 	data-orientation={orientation}
-	class={className}
+	class={cn(separatorClass[orientation], className)}
 	decorative={decorative === false ? "false" : decorative}
 	{...rest}
 ></ui-separator>

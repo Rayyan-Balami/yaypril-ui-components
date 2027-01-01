@@ -118,7 +118,11 @@ function DatePickerTrigger({
       <DatePickerTriggerPrimitive
         {...props}
         {...look}
-        className={cn(buttonVariants({ variant, size }), className)}
+        className={cn(
+          buttonVariants({ variant, size }),
+          "shrink-0 text-muted-foreground",
+          className,
+        )}
       >
         <Icon name="calendar" />
       </DatePickerTriggerPrimitive>
@@ -168,7 +172,7 @@ function DatePickerInput({
   return (
     <DatePickerInputPrimitive
       {...props}
-      className={cn(inputGroupControlClass, className)}
+      className={cn(inputGroupControlClass, "tabular-nums", className)}
     />
   );
 }

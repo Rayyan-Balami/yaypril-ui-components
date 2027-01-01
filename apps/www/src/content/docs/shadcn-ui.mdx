@@ -20,6 +20,20 @@ This was checked in December 2026. If something has changed, [tell us](https://g
 
 **Choose yaypril/ui if** you work in Astro, or want the same components in React and Astro. **Choose shadcn/ui if** you need what only it has, or want to build on Base UI, Radix or React Aria.
 
+## Use both
+
+In a React project that has shadcn/ui, its own command adds any of our [components](/docs/components) and [hooks](/docs/hooks):
+
+<PackageCommand bin="shadcn@latest" run="add https://ui.yaypril.com/r/heatmap.json" />
+
+```tsx
+import { Heatmap } from "@/components/ui/heatmap";
+```
+
+- **It asks first.** If you already have a component of that name, you choose whether to replace it. Some of our parts have other names, such as `TabsTab` for `TabsTrigger`, so code that used yours then needs a change.
+- **The rest stays as it is.** What ours need, such as our button, goes into `components/yaypril`, and not over yours.
+- **Your theme stays too.** Ours take your colours, and the few that only we have are added to your stylesheet. A value you have changed is never set back.
+
 ## What is the same
 
 - **Files.** `components/ui/button.tsx`, `lib/utils.ts` and `hooks/`, with the same imports.
@@ -35,11 +49,15 @@ Parts have the names of [UI SDK](https://ui-sdk.dev). Most are the same as in sh
   ["AccordionContent", "AccordionPanel, with the trigger in an AccordionHeader"],
   ["AlertDialogAction, AlertDialogCancel", "AlertDialogClose, with value=\"confirm\" on the one that agrees"],
   ["Bubble, BubbleContent", "MessageContent, straight in the Message"],
+  ["CollapsibleContent", "CollapsiblePanel"],
+  ["ComboboxChipsInput", "ComboboxInput, in the ComboboxChips"],
   ["CommandDialog", "CommandDialogContent, in a Dialog"],
   ["ContextMenu", "Menu, with a MenuContextTrigger"],
-  ["DialogOverlay", "DialogBackdrop, which you place yourself"],
+  ["DialogOverlay", "DialogBackdrop, which you place yourself. The same in AlertDialog and Drawer"],
+  ["DrawerSwipeHandle", "DrawerHandle"],
   ["DropdownMenu", "Menu"],
   ["InputOTP", "OtpInput"],
+  ["PaginationContent", "PaginationList"],
   ["Sheet", "Drawer, from any side"],
   ["TabsTrigger, TabsContent", "TabsTab, TabsPanel"],
   ["ToggleGroupItem", "Toggle, in a ToggleGroup"],

@@ -50,7 +50,11 @@ function InputClear({
     <InputClearPrimitive
       aria-label="Clear value"
       {...props}
-      className={cn(inputGroupIconButtonClass, className)}
+      className={cn(
+        inputGroupIconButtonClass,
+        "not-data-filled:invisible",
+        className,
+      )}
     >
       {children ?? <Icon name="close" />}
     </InputClearPrimitive>

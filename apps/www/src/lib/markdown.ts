@@ -11,6 +11,7 @@ import {
 import { hasCode, type Page } from "./nav";
 import { note, parts } from "./props";
 import { chain, item, type Kit, packages, sdk } from "./registry";
+import { SHADCN, shadcnHref } from "./shadcn";
 import { CLI, SITE_URL } from "./site";
 import { colours, themeFile } from "./theme";
 
@@ -51,7 +52,10 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
     const run = attribute(tag, "run");
     const uiSdk = attribute(tag, "uiSdk");
     const add = uiSdk ? sdk(uiSdk) : attribute(tag, "add");
-    return fence("bash", run ? `npx ${CLI} ${run}` : `npm install ${add}`);
+    return fence(
+      "bash",
+      run ? `npx ${attribute(tag, "bin") || CLI} ${run}` : `npm install ${add}`,
+    );
   },
   Prompt: (tag) =>
     fence(
@@ -70,6 +74,8 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
     return [
       command,
       `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.${needed.length ? ` They need these packages: ${needed.join(", ")}.` : ""}`,
+      kit === "react" &&
+        `In a project that already uses shadcn/ui: \`npx ${SHADCN} add ${shadcnHref(name)}\`. It asks before it replaces a file, and what the component needs goes into \`components/yaypril\`.`,
       kit === "react" &&
         `This page is for React. [The same page for Astro](${docsHref(name)}.astro.md). In other frameworks the command prints the steps for a coding agent: ${others.join(", ")}.`,
     ]

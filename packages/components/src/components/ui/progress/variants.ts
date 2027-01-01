@@ -16,7 +16,7 @@ export const progressTrackClass =
 
 /** What fills the rail. While the end is not known, a part of it moves along. */
 export const progressIndicatorClass = cn(
-  "block h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none",
-  "data-indeterminate:w-2/5 data-indeterminate:bg-none data-indeterminate:bg-primary",
+  "absolute inset-y-0 block rounded-full bg-primary transition-[width] motion-reduce:transition-none",
+  "data-indeterminate:w-2/5 data-indeterminate:bg-none",
   "motion-safe:data-indeterminate:animate-progress motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:opacity-40",
 );

@@ -1,6 +1,6 @@
 import {
   AccordionHeader as AccordionHeaderPrimitive,
-  AccordionItem,
+  AccordionItem as AccordionItemPrimitive,
   AccordionPanel as AccordionPanelPrimitive,
   Accordion as AccordionPrimitive,
   AccordionTrigger as AccordionTriggerPrimitive,
@@ -8,7 +8,13 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
-import { accordionIconClass, accordionPanelClass } from "./variants";
+import {
+  accordionClass,
+  accordionIconClass,
+  accordionItemClass,
+  accordionPanelClass,
+  accordionTriggerClass,
+} from "./variants";
 
 /** Sections that open and close. `value` and `defaultValue` are arrays, also with one item open. */
 function Accordion({
@@ -16,7 +22,7 @@ function Accordion({
   ...props
 }: ComponentProps<typeof AccordionPrimitive> & { className?: string }) {
   return (
-    <AccordionPrimitive {...props} className={cn("max-w-none", className)} />
+    <AccordionPrimitive {...props} className={cn(accordionClass, className)} />
   );
 }
 
@@ -42,7 +48,7 @@ function AccordionTrigger({
   return (
     <AccordionTriggerPrimitive
       {...props}
-      className={cn("group/accordion", className)}
+      className={cn(accordionTriggerClass, className)}
     >
       {children}
       <Icon name="caret-down" className={accordionIconClass} />
@@ -66,6 +72,19 @@ function AccordionPanel({
     >
       <div className="pb-4 [&_p:not(:last-child)]:mb-4">{children}</div>
     </AccordionPanelPrimitive>
+  );
+}
+
+/** One header and its panel. */
+function AccordionItem({
+  className,
+  ...props
+}: ComponentProps<typeof AccordionItemPrimitive> & { className?: string }) {
+  return (
+    <AccordionItemPrimitive
+      {...props}
+      className={cn(accordionItemClass, className)}
+    />
   );
 }
 

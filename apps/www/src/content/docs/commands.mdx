@@ -14,6 +14,7 @@ Run them in your project's folder. There is nothing to install first.
   ["init", "Sets the project up. You run it once.", "Yes"],
   ["add button", "Adds a component.", "Yes"],
   ["add", "The same, for components you choose from a list.", "Yes"],
+  ["add --all", "Adds every component and hook.", "Yes"],
   ["diff", "Lists which of your components differ from the latest.", "No"],
   ["diff button", "Shows the lines that differ.", "No"],
   ["list", "Lists every component.", "No"],
@@ -31,6 +32,8 @@ In every project, it:
 - adds a short part to `AGENTS.md`, [for your coding agent](#for-your-coding-agent)
 
 In React, it also adds `lib/utils.ts`, and prints what is left for you to do: where to import the styles, and the `@/` alias if you have none.
+
+In a React project that already uses shadcn/ui, there is nothing to set up, so it changes nothing.
 
 In Astro, it also:
 
@@ -56,7 +59,9 @@ Name one or several. With no name, it shows a list: type to search, press Space 
 
 It copies the components you name and what they are built on, such as the icons and the theme. It also installs the packages they need. In React a component is one file, such as `components/ui/button.tsx`. In Astro it is a folder in `src/components/ui`.
 
-A file you have changed is kept. `--overwrite` replaces your copy of the components you name, but not what they are built on.
+If you already have the component and it differs, it asks before it replaces yours. What it is built on is never replaced. A script or an agent cannot answer, so there yours is kept, unless you pass `--overwrite`.
+
+In a React project that uses shadcn/ui, it runs [shadcn's own command](/docs/shadcn-ui#use-both), so your theme and your other components stay.
 
 In Vue, Angular, Svelte and Solid, `add` changes no files. It copies a prompt for your coding agent, which rebuilds the component for your framework. An agent that runs the command itself gets the prompt directly.
 
@@ -66,12 +71,13 @@ In Vue, Angular, Svelte and Solid, `add` changes no files. It copies a prompt fo
 
 A line with `-` is only in your copy. A line with `+` is only in the latest. Your own edits show as `-` too, because it compares two files and cannot know who changed what. Outside React and Astro only `diff theme` works, as your agent wrote the rest.
 
-To update a component you have edited, copy over the lines you want, or ask your coding agent to. If you have not edited it, `add button --overwrite` is quicker.
+To update a component you have edited, copy over the lines you want, or ask your coding agent to. If you have not edited it, run `add button` again and say yes.
 
 ## Options
 
 <Table head={["Option", "Used with", "What it does"]} rows={[
-  ["--overwrite", "add", "Replaces your copy of the components you name."],
+  ["-a, --all", "add", "Adds every component and hook."],
+  ["-o, --overwrite", "add", "Replaces your copy of the components you name, without asking."],
   ["--no-starter", "init", "Does not make a first page."],
   ["--no-agents", "init", "Leaves AGENTS.md alone."],
   ["--registry", "all", "Reads components from another URL or folder."],

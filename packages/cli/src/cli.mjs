@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 import { addAgents } from "./agents.mjs";
 import { changes, lines } from "./diff.mjs";
 import { DEFAULT_REGISTRY, DOCS } from "./links.mjs";
-import { pick } from "./pick.mjs";
+import { confirm, pick } from "./pick.mjs";
 import {
   addAlias,
   addTailwind,
@@ -14,9 +14,11 @@ import {
   hasAlias,
   hasTailwind,
   install,
+  isShadcn,
   packageManager,
   readProject,
   runner,
+  shadcn,
 } from "./project.mjs";
 import { copyText, prompts, promptUrl } from "./prompt.mjs";
 import { collect, index, only, packagesOf, write } from "./registry.mjs";
@@ -35,7 +37,8 @@ const HELP = `yaypril: add UI components and hooks to your project
   list              every component and hook
   view <name...>    print the files of one, without writing anything
 
-  --overwrite                 add: replace your copy of the components you name
+  -a, --all                   add: every component and hook
+  -o, --overwrite             add: replace your copy of the components you name, without asking
   --no-agents                 init: leave AGENTS.md alone
   --no-starter                init: do not make a first page
   --registry <url or folder>  read components from somewhere else
@@ -47,7 +50,7 @@ const report = (at, { added, updated, kept }) => {
   for (const path of kept) console.log(`  kept     ${at}${path}`);
   if (kept.length)
     console.log(
-      "Kept files differ from the registry. To replace one, add its component by name with --overwrite.",
+      "Kept files differ from the registry. To replace one, add its component by name. In a script, also pass --overwrite.",
     );
   if (!added.length && !updated.length && !kept.length)
     console.log("Already up to date.");
@@ -65,6 +68,26 @@ function copy(project, { items, packages }, overwrite = []) {
   report(at, result);
   install(project, packages);
   return result;
+}
+
+/** The named items to replace: all with --overwrite, else those the person says yes to. */
+async function toReplace(project, { items }, names, overwrite) {
+  if (overwrite) return names;
+  // A script or an agent cannot answer, so what is there stays.
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return [];
+  const { src } = readProject(project);
+  const replace = [];
+  for (const item of items) {
+    if (!names.includes(item.name)) continue;
+    if (!changes(item, src)?.some(({ mine }) => mine)) continue;
+    if (
+      await confirm(
+        `${item.name} already exists. Would you like to overwrite it?`,
+      )
+    )
+      replace.push(item.name);
+  }
+  return replace;
 }
 
 const STYLES = "styles/globals.css";
@@ -126,7 +149,12 @@ const reactOf = (registry) => `${registry.replace(/\/$/, "")}/react`;
 async function compare(project, registry, names) {
   const { astro, react, at, src } = readProject(project);
   if (react) registry = reactOf(registry);
-  else if (!astro) {
+  if (react && isShadcn(project)) {
+    if (!names.length) throw new Error("Which component? yaypril diff button");
+    await collect(registry, names);
+    return shadcn(project, names, ["--diff"]);
+  }
+  if (!react && !astro) {
     if (names.some((name) => name !== "theme"))
       throw new Error(
         "Your agent rebuilt the components for this framework, so there is no copy to compare. For the theme: yaypril diff theme",
@@ -178,7 +206,8 @@ async function main() {
     allowPositionals: true,
     allowNegative: true,
     options: {
-      overwrite: { type: "boolean", default: false },
+      all: { type: "boolean", short: "a" },
+      overwrite: { type: "boolean", short: "o" },
       agents: { type: "boolean", default: true },
       starter: { type: "boolean", default: true },
       registry: { type: "string", default: DEFAULT_REGISTRY },
@@ -187,7 +216,7 @@ async function main() {
     },
   });
   const [command, ...names] = positionals;
-  const { overwrite, agents, starter, registry } = values;
+  const { all, overwrite, agents, starter, registry } = values;
   const project = process.cwd();
 
   if (values.version) {
@@ -225,6 +254,12 @@ async function main() {
   if (command === "diff") return compare(project, registry, names);
   if (command === "init") {
     const { astro, react } = readProject(project);
+    if (react && isShadcn(project))
+      return console.log(
+        `shadcn/ui has already set this project up, so there is nothing to do. Your theme stays, and ours take its colours.
+
+To add a component: ${runner(project)} yaypril@latest add button`,
+      );
     if (react) {
       const wanted = await fetchItems(reactOf(registry), ["theme", "utils"]);
       const result = copy(project, wanted);
@@ -287,6 +322,8 @@ It already imports Tailwind and the fonts.`,
       throw new Error(
         `No framework we know in package.json. The components are for React, Astro, Vue, Angular, Svelte and Solid: ${DOCS}`,
       );
+    if (all)
+      names.push(...(await components(registry)).map(({ name }) => name));
     if (!names.length) {
       // A script or an agent has no keyboard to choose with.
       if (!process.stdin.isTTY || !process.stdout.isTTY)
@@ -298,11 +335,17 @@ It already imports Tailwind and the fonts.`,
       react ? reactOf(registry) : registry,
       names,
     );
+    if (react && isShadcn(project))
+      return shadcn(project, names, overwrite ? ["--overwrite"] : []);
     if (react)
       return reactSteps(
         project,
         wanted,
-        copy(project, wanted, overwrite ? names : []),
+        copy(
+          project,
+          wanted,
+          await toReplace(project, wanted, names, overwrite),
+        ),
       );
     if (!astro) {
       // An agent builds the components for this framework.
@@ -324,7 +367,7 @@ ${names.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
       else console.log(text);
       return;
     }
-    copy(project, wanted, overwrite ? names : []);
+    copy(project, wanted, await toReplace(project, wanted, names, overwrite));
     if (!hasTailwind(project) || !hasAlias(project))
       console.warn(
         'Note: Tailwind or the "@/*" alias is not set up here. Run "yaypril init".',

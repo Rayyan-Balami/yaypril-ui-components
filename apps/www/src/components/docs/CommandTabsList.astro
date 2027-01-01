@@ -1,0 +1,30 @@
+---
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+
+type Props = {
+	/** What the tabs choose, for screen readers. */
+	label: string;
+	/** The tabs. The first is chosen. */
+	names: readonly string[];
+	class?: string;
+};
+const { label, names, class: className } = Astro.props;
+---
+
+{/* Tabs in the header of a command. The block is nearly the colour of `accent`, so the chosen one is filled as in tabs with a bar. */}
+<TabsList aria-label={label} variant="ghost" class={className}>
+	{names.map((name, index) => (
+		<TabsTab
+			value={name}
+			defaultSelected={index === 0}
+			class="h-7 px-2.5 text-xs group-not-has-data-visible/tabs-list:group-data-[variant=ghost]/tabs-list:data-selected:bg-card dark:group-not-has-data-visible/tabs-list:group-data-[variant=ghost]/tabs-list:data-selected:bg-secondary-strong"
+		>
+			{name}
+		</TabsTab>
+	))}
+	<TabsIndicator
+		class="group-data-[variant=ghost]/tabs-list:bg-card dark:group-data-[variant=ghost]/tabs-list:bg-secondary-strong"
+	/>
+</TabsList>

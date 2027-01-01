@@ -1,3 +1,4 @@
+import { backdropClass, dialogPanelClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 /** Width of the panel. "sm" is for a short question, with its two answers side by side. */
@@ -5,14 +6,14 @@ export type AlertDialogSize = "sm" | "default";
 
 /** Look and motion of the panel, the same as a dialog's. */
 export const alertDialogContentClass = cn(
-  "group/alert-dialog-content gap-6 rounded-xl wrap-break-word data-[size=sm]:w-[min(20rem,calc(100%-2rem))]",
-  "origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
-  "transition-[opacity,scale] motion-reduce:transition-none",
+  dialogPanelClass,
+  "group/alert-dialog-content gap-6 data-[size=sm]:w-[min(20rem,calc(100%-2rem))]",
 );
 
 /** The dim layer under the panel. */
 export const alertDialogBackdropClass = cn(
-  "bg-black/50 backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0",
+  backdropClass,
+  "data-starting-style:opacity-0 data-ending-style:opacity-0",
   "transition-opacity motion-reduce:transition-none",
 );
 
@@ -30,10 +31,11 @@ export const alertDialogMediaClass = cn(
 );
 
 /** The question. */
-export const alertDialogTitleClass = "text-lg leading-snug";
+export const alertDialogTitleClass = "text-lg leading-snug font-semibold";
 
 /** What will happen. */
-export const alertDialogDescriptionClass = "text-sm text-pretty";
+export const alertDialogDescriptionClass =
+  "-mt-2 text-sm text-pretty text-muted-foreground";
 
 /** The answers, the main one last. */
 export const alertDialogFooterClass = cn(

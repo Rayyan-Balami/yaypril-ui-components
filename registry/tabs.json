@@ -3,6 +3,7 @@
   "title": "Tabs",
   "description": "Tabs that show one panel at a time, as a segmented control, a line or a column.",
   "registryDependencies": [
+    "popup",
     "theme",
     "utils"
   ],
@@ -32,7 +33,7 @@
     },
     {
       "path": "components/ui/tabs/TabsTabIcon.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Mirror the icon in right-to-left layouts. */\n\tmirror?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tmirror = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tabs-tab-icon\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\tmirror={mirror || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-tabs-tab-icon>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { itemIconClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Mirror the icon in right-to-left layouts. */\n\tmirror?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tmirror = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tabs-tab-icon\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(itemIconClass, className)}\n\tmirror={mirror || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-tabs-tab-icon>\n"
     },
     {
       "path": "components/ui/tabs/variants.ts",

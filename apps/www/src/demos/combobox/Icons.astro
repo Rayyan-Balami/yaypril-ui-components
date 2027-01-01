@@ -13,7 +13,6 @@ import FieldLabel from "@/components/ui/field/FieldLabel.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import InputGroup from "@/components/ui/input-group/InputGroup.astro";
 import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
-import { listItemVariants } from "@/lib/ui/popup";
 ---
 
 <Field class="w-full max-w-xs">
@@ -28,7 +27,7 @@ import { listItemVariants } from "@/lib/ui/popup";
 		<ComboboxContent>
 			<ComboboxList>
 				<ComboboxItem value="light" label="Light" asChild>
-					<div class={listItemVariants({ class: "gap-2" })}>
+					<div class="gap-2">
 						<ComboboxItemIcon>
 							<Icon name="sun" />
 						</ComboboxItemIcon>
@@ -37,7 +36,7 @@ import { listItemVariants } from "@/lib/ui/popup";
 					</div>
 				</ComboboxItem>
 				<ComboboxItem value="dark" label="Dark" asChild>
-					<div class={listItemVariants({ class: "gap-2" })}>
+					<div class="gap-2">
 						<ComboboxItemIcon>
 							<Icon name="moon" />
 						</ComboboxItemIcon>
@@ -46,7 +45,7 @@ import { listItemVariants } from "@/lib/ui/popup";
 					</div>
 				</ComboboxItem>
 				<ComboboxItem value="system" label="System" asChild>
-					<div class={listItemVariants({ class: "gap-2" })}>
+					<div class="gap-2">
 						<ComboboxItemIcon>
 							<Icon name="terminal" />
 						</ComboboxItemIcon>

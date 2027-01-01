@@ -1,4 +1,4 @@
-import { hitAreaClass, inLabelClass } from "@/lib/ui/control";
+import { firstLineClass, hitAreaClass } from "@/lib/ui/control";
 import { cn } from "@/lib/ui/utils";
 
 /** Size of the switch. */
@@ -7,7 +7,7 @@ export type SwitchSize = "sm" | "default";
 /** The track. It reads its size from `data-size`. */
 export const switchClass = cn(
   "group/switch inline-flex align-middle h-5 w-10 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-muted-foreground/75 p-px data-[size=sm]:h-4 data-[size=sm]:w-8",
-  inLabelClass,
+  firstLineClass,
   hitAreaClass,
   // The thumb gets longer while it is pressed, and --switch-travel is how far it moves.
   "[--control-size:1.25rem] [--switch-thumb:1.5rem] [--switch-track:2.5rem] data-[size=sm]:[--control-size:1rem] data-[size=sm]:[--switch-thumb:1.125rem] data-[size=sm]:[--switch-track:2rem]",

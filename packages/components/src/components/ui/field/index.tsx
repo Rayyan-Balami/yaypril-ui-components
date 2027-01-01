@@ -6,7 +6,7 @@ import {
   FieldLabel as FieldLabelPrimitive,
   FieldLegend as FieldLegendPrimitive,
   Field as FieldPrimitive,
-  FieldSet,
+  FieldSet as FieldSetPrimitive,
 } from "@ui-sdk/react/field";
 import type { ComponentProps, ReactNode } from "react";
 import { labelCursorClass } from "@/components/ui/label/variants";
@@ -15,6 +15,11 @@ import { cn } from "@/lib/ui/utils";
 import {
   type FieldOrientation,
   fieldCardClass,
+  fieldClass,
+  fieldDescriptionClass,
+  fieldErrorClass,
+  fieldGroupClass,
+  fieldLabelClass,
   fieldLegendClass,
   fieldOrientationClass,
   fieldSeparatorClass,
@@ -34,7 +39,7 @@ function Field({
     <FieldPrimitive
       {...props}
       data-orientation={orientation}
-      className={cn(fieldOrientationClass[orientation], className)}
+      className={cn(fieldClass, fieldOrientationClass[orientation], className)}
     />
   );
 }
@@ -47,7 +52,12 @@ function FieldLabel({
   return (
     <FieldLabelPrimitive
       {...props}
-      className={cn("text-sm", labelCursorClass, fieldCardClass, className)}
+      className={cn(
+        fieldLabelClass,
+        labelCursorClass,
+        fieldCardClass,
+        className,
+      )}
     />
   );
 }
@@ -82,7 +92,7 @@ function FieldDescription({
   return (
     <FieldDescriptionPrimitive
       {...props}
-      className={cn("text-sm", className)}
+      className={cn(fieldDescriptionClass, className)}
     />
   );
 }
@@ -120,7 +130,7 @@ function FieldError({
     <FieldErrorPrimitive
       {...props}
       match={match ?? (errors ? true : undefined)}
-      className={cn("text-sm", className)}
+      className={cn(fieldErrorClass, className)}
     >
       {children ?? list}
     </FieldErrorPrimitive>
@@ -135,7 +145,7 @@ function FieldGroup({
   return (
     <FieldGroupPrimitive
       {...props}
-      className={cn("@container/field-group", className)}
+      className={cn(fieldGroupClass, className)}
     />
   );
 }
@@ -180,6 +190,14 @@ function FieldSeparator({
       )}
     </div>
   );
+}
+
+/** Fields that belong together, with a FieldLegend that names them. */
+function FieldSet({
+  className,
+  ...props
+}: ComponentProps<typeof FieldSetPrimitive> & { className?: string }) {
+  return <FieldSetPrimitive {...props} className={cn(fieldClass, className)} />;
 }
 
 export {

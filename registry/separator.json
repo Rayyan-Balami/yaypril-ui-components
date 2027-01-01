@@ -3,7 +3,8 @@
   "title": "Separator",
   "description": "A divider line between groups of content, horizontal or vertical.",
   "registryDependencies": [
-    "theme"
+    "theme",
+    "utils"
   ],
   "dependencies": {
     "@ui-sdk/web": "0.1.0-beta.26"
@@ -11,7 +12,11 @@
   "files": [
     {
       "path": "components/ui/separator/Separator.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Which way the line runs. A vertical one divides items in a row. */\n\torientation?: \"horizontal\" | \"vertical\";\n\t/** Hide the line from screen readers, when it divides nothing they need to know about. */\n\tdecorative?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\torientation = \"horizontal\",\n\tclass: className,\n\tdecorative,\n\t...rest\n} = Astro.props;\n---\n\n<ui-separator\n\tdata-slot=\"separator\"\n\torientation={orientation}\n\tdata-orientation={orientation}\n\tclass={className}\n\tdecorative={decorative === false ? \"false\" : decorative}\n\t{...rest}\n></ui-separator>\n\n<script>\nimport \"@ui-sdk/web/separator\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { separatorClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Which way the line runs. A vertical one divides items in a row. */\n\torientation?: \"horizontal\" | \"vertical\";\n\t/** Hide the line from screen readers, when it divides nothing they need to know about. */\n\tdecorative?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\torientation = \"horizontal\",\n\tclass: className,\n\tdecorative,\n\t...rest\n} = Astro.props;\n---\n\n<ui-separator\n\tdata-slot=\"separator\"\n\torientation={orientation}\n\tdata-orientation={orientation}\n\tclass={cn(separatorClass[orientation], className)}\n\tdecorative={decorative === false ? \"false\" : decorative}\n\t{...rest}\n></ui-separator>\n\n<script>\nimport \"@ui-sdk/web/separator\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/separator/variants.ts",
+      "content": "/** The line: across its place, or as tall as the row it is in. */\nexport const separatorClass = {\n  horizontal: \"block h-px min-h-px w-full self-center bg-border\",\n  vertical: \"h-auto min-h-4 w-px shrink-0 self-stretch bg-border\",\n};\n"
     }
   ]
 }

@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { labelCursorClass } from "@/components/ui/label/variants";
 import { cn } from "@/lib/ui/utils";
-import { fieldCardClass } from "./variants";
+import { fieldCardClass, fieldLabelClass } from "./variants";
 
 type Props = HTMLAttributes<"label"> & {
 	/** Names the field when this part sits outside it. */
@@ -17,7 +17,12 @@ const {
 	for: htmlFor,
 	...rest
 } = Astro.props;
-const classes = cn("text-sm", labelCursorClass, fieldCardClass, className);
+const classes = cn(
+	fieldLabelClass,
+	labelCursorClass,
+	fieldCardClass,
+	className,
+);
 // Rendered once, here: a second time would leave out the scripts of what is in it.
 const content = await Astro.slots.render("default");
 // Around a whole field the SDK binds a native label, so pressing it anywhere picks the control.

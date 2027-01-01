@@ -15,12 +15,12 @@ export const numberInputButtonClass = cn(
 );
 
 /** The number input. */
-export const numberInputClass = "w-full min-w-0";
+export const numberInputClass = "flex w-full min-w-0 flex-col gap-1.5";
 
 /** Where the number is typed. */
 export const numberInputControlClass = cn(
   inputGroupControlClass,
-  "m-0 h-full w-full px-3 text-start text-[length:inherit] tabular-nums pointer-coarse:text-base",
+  "m-0 w-full px-3 text-start tabular-nums",
   // Between two buttons it is centred.
   "[[data-slot=number-input-group]:has([data-slot=number-input-decrement])_&]:px-1 [[data-slot=number-input-group]:has([data-slot=number-input-decrement])_&]:text-center",
 );
@@ -28,11 +28,12 @@ export const numberInputControlClass = cn(
 /** The box around the number and its buttons. */
 export const numberInputGroupClass = cn(
   inputGroupBoxClass,
-  "overflow-hidden data-disabled:opacity-40",
+  "gap-0 overflow-hidden data-disabled:opacity-40",
 );
 
 /** What changes the number while it is dragged. */
-export const numberInputScrubAreaClass = "touch-none select-none";
+export const numberInputScrubAreaClass =
+  "inline-flex cursor-ew-resize touch-none select-none items-center gap-2 self-start data-[orientation=vertical]:cursor-ns-resize [&_[data-slot=field-label]]:cursor-[inherit]";
 
 /** What stands in for the pointer during a drag. */
 export const numberInputScrubAreaCursorClass =

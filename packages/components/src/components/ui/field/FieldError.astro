@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { fieldErrorClass } from "./variants";
 
 type Props = HTMLAttributes<"p"> & {
 	/** Which validation problem this error is for. "true" is an error from your own code. */
@@ -26,7 +27,7 @@ const {
 	as-child={asChild || undefined}
 	match={typeof match === "boolean" ? String(match) : match}
 	hidden={match !== true}
-	class={cn("text-sm", className)}
+	class={cn(fieldErrorClass, className)}
 	{...rest}
 >
 	<slot />
