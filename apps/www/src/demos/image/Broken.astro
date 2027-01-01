@@ -1,11 +1,12 @@
 ---
+import Icon from "@/components/ui/icon/Icon.astro";
 import Image from "@/components/ui/image/Image.astro";
 ---
 
-<div class="w-60 rounded-md bg-muted">
-	<Image
-		src="/missing-image.webp"
-		alt="A picture that does not exist"
-		class="aspect-video w-full rounded-md"
-	/>
-</div>
+<Image
+	src="/missing-image.webp"
+	alt="A picture that does not exist"
+	class="aspect-video w-60 rounded-md border"
+>
+	<Icon slot="fallback" name="image" />
+</Image>

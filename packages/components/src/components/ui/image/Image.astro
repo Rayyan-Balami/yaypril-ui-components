@@ -1,21 +1,69 @@
 ---
+import {
+	getImage,
+	type LocalImageProps,
+	Image as Optimized,
+} from "astro:assets";
+import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { imageClass } from "./variants";
+import {
+	imageBlurClass,
+	imageClass,
+	imageFallbackClass,
+	imageFrameClass,
+	imageFramedClass,
+	imageSkeletonClass,
+} from "./variants";
 
-type Props = HTMLAttributes<"img"> & {
-	/** Image URL. The image fades in once it has loaded. */
-	src: string;
-	/** What the image shows, or "" when it is decoration. */
-	alt: string;
-};
+type Props = Omit<HTMLAttributes<"img">, "src"> &
+	Partial<Pick<LocalImageProps, "widths" | "format" | "quality">> & {
+		/** Image URL, or an imported image, which Astro then resizes and compresses. */
+		src: string | ImageMetadata;
+		/** What the image shows, or "" when it is decoration. */
+		alt: string;
+		/** What shows while it loads: "skeleton", "blur" for an imported image, or the URL of a tiny picture to blur. */
+		placeholder?: "skeleton" | "blur" | (string & {});
+	};
 
-const { alt, class: className, ...rest } = Astro.props;
+const { src, alt, placeholder, class: className, ...rest } = Astro.props;
+const imported = typeof src !== "string";
+if (placeholder === "blur" && !imported)
+	throw new Error(
+		'Image: placeholder="blur" needs an imported image. For a URL, pass the URL of a tiny picture.',
+	);
+
+const Img = (imported ? Optimized : "img") as "img";
+const hasFallback = Astro.slots.has("fallback");
+const framed = Boolean(placeholder) || hasFallback;
+const tiny =
+	placeholder === "blur" && imported
+		? (await getImage({ src, width: 16 })).src
+		: placeholder;
 ---
 
-{/* A broken image stays transparent. */}
-<yp-image class="contents">
-	<img data-slot="image" alt={alt} class={cn(imageClass, className)} {...rest}>
+{/* A broken image stays transparent, and shows what is in the "fallback" slot. */}
+<yp-image
+	data-slot={framed ? "image-frame" : undefined}
+	class={framed ? cn(imageFrameClass, className) : "contents"}
+>
+	{placeholder === "skeleton" ? (
+		<span class={imageSkeletonClass}></span>
+	) : (
+		tiny && <img src={tiny} alt="" class={imageBlurClass}>
+	)}
+	<Img
+		{...rest}
+		data-slot="image"
+		src={src as string}
+		alt={alt}
+		class={cn(imageClass, framed ? imageFramedClass : className)}
+	/>
+	{hasFallback && (
+		<span data-slot="image-fallback" class={imageFallbackClass}>
+			<slot name="fallback" />
+		</span>
+	)}
 </yp-image>
 
 <script>

@@ -1,0 +1,41 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Image from "@/components/ui/image/Image.astro";
+
+// The same picture, 12 pixels wide.
+const tiny =
+	"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMAAgABABoJbACdAEU6Y6BtIAA/WtFYXW6mux06eWLsgDSFtNQPVTRHFxv2t0V7DoVqmULweaCy6rX4ZDc7J2BKeGFeRDbf+aQnpQO32cAAA==";
+---
+
+<div class="flex flex-wrap justify-center gap-4" data-demo="placeholders">
+	<Image
+		src="/lightbox/two.avif"
+		alt="Prayer flags around a white stupa"
+		placeholder="skeleton"
+		class="aspect-video w-60 rounded-md border"
+	/>
+	<Image
+		src="/lightbox/six.avif"
+		alt="Painted dragon coiled around a pillar"
+		placeholder={tiny}
+		class="aspect-video w-60 rounded-md border"
+	/>
+</div>
+<Button variant="outline" data-demo="load-again">Load again</Button>
+
+<script>
+const images = document.querySelector('[data-demo="placeholders"]');
+document
+	.querySelector('[data-demo="load-again"]')
+	?.addEventListener("click", () => {
+		for (const frame of images?.children ?? []) {
+			const copy = frame.cloneNode(true) as HTMLElement;
+			const image = copy.querySelector<HTMLImageElement>("[data-slot=image]");
+			if (!image) continue;
+			// A new address, or the browser would have it at once.
+			image.src = `${image.src.split("?")[0]}?${Date.now()}`;
+			image.removeAttribute("data-loading-status");
+			frame.replaceWith(copy);
+		}
+	});
+</script>

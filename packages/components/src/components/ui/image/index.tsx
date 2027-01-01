@@ -1,51 +1,106 @@
 "use client";
 
+import { type RenderProp, renderElement } from "@ui-sdk/react/primitive";
 import {
   type ComponentProps,
+  type ReactNode,
+  type SyntheticEvent,
   useEffect,
   useImperativeHandle,
   useRef,
   useState,
 } from "react";
 import { cn } from "@/lib/ui/utils";
-import { imageClass } from "./variants";
+import {
+  imageBlurClass,
+  imageClass,
+  imageFallbackClass,
+  imageFrameClass,
+  imageFramedClass,
+  imageSkeletonClass,
+} from "./variants";
 
-type ImageProps = ComponentProps<"img"> & {
-  /** What the image shows, or "" when it is decoration. */
-  alt: string;
-};
+type ImageProps = Omit<ComponentProps<"img">, "placeholder"> &
+  (
+    | {
+        /** What the image shows, or "" when it is decoration. With `render`, give it to that one. */
+        alt: string;
+      }
+    | { render: RenderProp }
+  ) & {
+    /** What shows while it loads: "skeleton", or the URL of a tiny picture to blur. */
+    placeholder?: "skeleton" | (string & {});
+    /** What shows in the place of a broken image, such as an `Icon`. */
+    fallback?: ReactNode;
+    /** Another image component to draw it with, such as the one of Next.js. */
+    render?: RenderProp;
+  };
 
-/** False for a broken image too. */
-const isLoaded = (image: HTMLImageElement | null) =>
-  Boolean(image?.complete && image.naturalWidth);
+/** What has become of it so far. */
+function read({ complete, naturalWidth }: HTMLImageElement) {
+  if (!complete) return "loading";
+  return naturalWidth ? "loaded" : "error";
+}
 
-/** An image that fades in once it has loaded. A broken one stays transparent: there is no broken-image icon. */
-function Image({ alt, className, onLoad, onError, ref, ...props }: ImageProps) {
+/** An image that fades in once it has loaded. A broken one never shows: there is no broken-image icon. */
+function Image({
+  className,
+  placeholder,
+  fallback,
+  render,
+  onLoad,
+  onError,
+  ref,
+  ...props
+}: ImageProps) {
   const own = useRef<HTMLImageElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState<ReturnType<typeof read>>("loading");
   useImperativeHandle(ref, () => own.current as HTMLImageElement);
 
-  // A cached image may have loaded before this ran.
-  useEffect(() => setLoaded(isLoaded(own.current)), []);
+  // A cached image may have loaded, or failed, before this ran.
+  useEffect(() => {
+    if (own.current) setStatus(read(own.current));
+  }, []);
+
+  const framed = Boolean(placeholder || fallback);
+  const image = renderElement(
+    "img",
+    {
+      "data-slot": "image",
+      "data-loading-status": status,
+      className: cn(imageClass, framed ? imageFramedClass : className),
+      // These also run when src changes later, so a broken new image is hidden.
+      onLoad: (event: SyntheticEvent<HTMLImageElement>) => {
+        setStatus(read(event.currentTarget));
+        onLoad?.(event);
+      },
+      onError: (event: SyntheticEvent<HTMLImageElement>) => {
+        setStatus(read(event.currentTarget));
+        onError?.(event);
+      },
+      ...props,
+      ref: own,
+    },
+    render,
+  );
+  if (!framed) return image;
 
   return (
-    <img
-      ref={own}
-      data-slot="image"
-      data-loaded={loaded ? "" : undefined}
-      alt={alt}
-      className={cn(imageClass, className)}
-      // These also run when src changes later, so a broken new image is hidden.
-      onLoad={(event) => {
-        setLoaded(isLoaded(event.currentTarget));
-        onLoad?.(event);
-      }}
-      onError={(event) => {
-        setLoaded(isLoaded(event.currentTarget));
-        onError?.(event);
-      }}
-      {...props}
-    />
+    <span data-slot="image-frame" className={cn(imageFrameClass, className)}>
+      {placeholder === "skeleton" ? (
+        <span className={imageSkeletonClass} />
+      ) : (
+        placeholder && (
+          <img src={placeholder} alt="" className={imageBlurClass} />
+        )
+      )}
+      {image}
+      {fallback && (
+        <span data-slot="image-fallback" className={imageFallbackClass}>
+          {fallback}
+        </span>
+      )}
+    </span>
   );
 }
 

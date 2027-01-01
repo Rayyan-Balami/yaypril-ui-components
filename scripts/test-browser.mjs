@@ -111,7 +111,44 @@ test("image: fades in once loaded", async () => {
   const { demos, done } = await open("image");
   const image = demos.locator('img[data-slot="image"]').first();
   await image.scrollIntoViewIfNeeded();
-  await demos.locator('img[data-slot="image"][data-loaded]').first().waitFor();
+  await demos
+    .locator('img[data-slot="image"][data-loading-status="loaded"]')
+    .first()
+    .waitFor();
+  await done();
+});
+
+test("image: a placeholder until it has loaded, and a fallback for a broken one", async () => {
+  const { page, demos, done } = await open("image");
+  const visible = (frame, selector) =>
+    frame
+      .locator(selector)
+      .evaluate((el) => el.checkVisibility({ visibilityProperty: true }));
+  const broken = demos.locator("yp-image:has([data-slot=image-fallback])");
+  await broken.locator('[data-loading-status="error"]').waitFor();
+  assert.equal(await visible(broken, "[data-slot=image-fallback]"), true);
+
+  // The next pictures wait until they are let go.
+  let go;
+  const gate = new Promise((resolve) => {
+    go = resolve;
+  });
+  await page.route(/\.avif\?\d/, async (route) => {
+    await gate;
+    await serve(route);
+  });
+  await demos.locator('[data-demo="load-again"]').click();
+  const frame = demos.locator("yp-image:has(.animate-pulse)");
+  await frame.locator('[data-loading-status="loading"]').waitFor();
+  assert.equal(await visible(frame, ".animate-pulse"), true);
+  go();
+  await frame.locator('[data-loading-status="loaded"]').waitFor();
+  await page.waitForFunction(
+    () =>
+      !document
+        .querySelector("yp-image .animate-pulse")
+        .checkVisibility({ visibilityProperty: true }),
+  );
   await done();
 });
 
@@ -243,7 +280,10 @@ test("lightbox: a cropped picture is enlarged as it looks", async () => {
   const { page, demos, done } = await open("lightbox");
   const picture = demos.locator("img.rounded-md").first();
   await picture.scrollIntoViewIfNeeded();
-  await demos.locator("img.rounded-md[data-loaded]").first().waitFor();
+  await demos
+    .locator('img.rounded-md[data-loading-status="loaded"]')
+    .first()
+    .waitFor();
   await picture.evaluate((el) => {
     el.style.width = "400px";
     el.style.objectFit = "cover";

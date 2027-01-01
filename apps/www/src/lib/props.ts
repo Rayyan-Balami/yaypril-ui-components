@@ -76,7 +76,12 @@ for (const code of Object.values(scripts))
   }
 
 const clean = (text: string) =>
-  text.replace(/\s+/g, " ").replace(/^\| /, "").trim();
+  text
+    .replace(/\s+/g, " ")
+    .replace(/^\| /, "")
+    // Written so only for the suggestions of an editor.
+    .replace("(string & {})", "string")
+    .trim();
 
 /** What the comment above a prop says. */
 const comment = (comments?: Node[]) =>
@@ -229,7 +234,8 @@ function readReact(component: string, source: string): Part[] {
       );
     /** Adds what a type holds. `keep` picks from it, as Pick and Omit do. */
     const visit = (type: Node, keep = (_: string) => true) => {
-      if (type.type === "TSIntersectionType") {
+      // Of a union, one is enough, so all of them are listed.
+      if (type.type === "TSIntersectionType" || type.type === "TSUnionType") {
         for (const each of type.types) visit(each, keep);
         return;
       }

@@ -1,7 +1,7 @@
 ---
 title: Image
-description: An image that fades in once it has loaded, and never shows a broken icon.
-search: Image with Fade In
+description: An image that fades in over a skeleton or a blurred preview, and never shows a broken icon.
+search: Image with Blur Placeholder and Fallback
 ---
 
 <Demo name="image/Default" />
@@ -46,11 +46,80 @@ Set an aspect ratio and `object-cover` to crop. Add `loading="lazy"` for images 
 
 <Demo name="image/AspectRatio" />
 
+### Placeholder
+
+<For not="react">
+
+Set `placeholder` to `skeleton`, or to the URL of a tiny picture, which shows blurred. For an imported image, pass `blur` and Astro makes the tiny picture.
+
+</For>
+<For framework="react">
+
+Set `placeholder` to `skeleton`, or to the URL of a tiny picture, which shows blurred. In Next.js an imported image has one: `photo.blurDataURL`.
+
+</For>
+
+Give the image an aspect ratio, so there is a box to show it in.
+
+<Demo name="image/Placeholder" />
+
 ### Broken image
 
-A broken image stays invisible, so no broken icon shows. Give its box a background if the space should be seen.
+<For not="react">
+
+A broken image stays invisible, so no broken icon shows. Put something in the `fallback` slot to show that instead.
+
+</For>
+<For framework="react">
+
+A broken image stays invisible, so no broken icon shows. Pass a `fallback` to show that instead.
+
+</For>
 
 <Demo name="image/Broken" />
+
+<For framework="astro">
+
+### Resized by Astro
+
+Import an image from `src/` and Astro resizes and compresses it. `widths` and `sizes` give small screens a small file.
+
+```astro
+---
+import Image from "@/components/ui/image/Image.astro";
+import lake from "@/assets/lake.jpg";
+---
+
+<Image
+  src={lake}
+  alt="A mountain lake"
+  placeholder="blur"
+  widths={[480, 960, 1440]}
+  sizes="(min-width: 48rem) 42rem, 100vw"
+  class="aspect-3/2"
+/>
+```
+
+</For>
+<For framework="react">
+
+### Resized by Next.js
+
+Pass the image of Next.js to `render`. It resizes and compresses, and this one adds the fade, the placeholder and the fallback.
+
+```tsx
+import NextImage from "next/image";
+import { Image } from "@/components/ui/image";
+import lake from "./lake.jpg";
+
+<Image
+  render={<NextImage src={lake} alt="A mountain lake" sizes="100vw" />}
+  placeholder={lake.blurDataURL}
+  className="aspect-3/2"
+/>
+```
+
+</For>
 
 ## API reference
 
@@ -58,10 +127,10 @@ A broken image stays invisible, so no broken icon shows. Give its box a backgrou
 
 ## Styling
 
-Pass <ClassName /> to size and shape the image. Set `width` and `height`, or an aspect ratio, so the page does not jump when it loads.
+Pass <ClassName /> to size and shape the image. With a placeholder or a fallback they go on the frame around it, which is as wide as its container unless you say otherwise. Set `width` and `height`, or an aspect ratio, so the page does not jump when it loads.
 
 <Table head={["Attribute", "On", "When"]} rows={[
-  ["data-loaded", "the img", "Once it has loaded."],
+  ["data-loading-status", "the img", "Always: loading, loaded or error."],
 ]} />
 
 Without scripting the image shows at once. With reduced motion it appears without a fade.

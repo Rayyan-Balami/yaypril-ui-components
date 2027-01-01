@@ -4,7 +4,7 @@ export type CardSize = "sm" | "default";
 /** The box. An image placed first or last reaches the edge. */
 export const cardClass =
   "group/card flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground data-[size=sm]:gap-4 data-[size=sm]:py-4 " +
-  "has-[>img:first-child]:overflow-hidden has-[>img:first-child]:pt-0 has-[>img:last-child]:overflow-hidden has-[>img:last-child]:pb-0";
+  "has-[>:is(img,[data-slot=image-frame]):first-child]:overflow-hidden has-[>:is(img,[data-slot=image-frame]):first-child]:pt-0 has-[>:is(img,[data-slot=image-frame]):last-child]:overflow-hidden has-[>:is(img,[data-slot=image-frame]):last-child]:pb-0";
 
 /** The title and what goes with it. */
 export const cardHeaderClass =

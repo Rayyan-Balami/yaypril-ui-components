@@ -13,12 +13,14 @@ export function own<T extends HTMLElement = HTMLElement>(
 /** The element that gets enlarged: the trigger's content, not the button around it. */
 export function contentOf(trigger: HTMLElement): HTMLElement {
   const child = trigger.firstElementChild as HTMLElement | null;
+  if (!child) return trigger;
+  // The frame of an Image also holds its placeholder and fallback.
+  if (child.matches('[data-slot="image-frame"]'))
+    return child.querySelector<HTMLElement>('[data-slot="image"]') ?? child;
   // A wrapper without a box of its own: what is inside it gets enlarged.
-  const picture =
-    child && getComputedStyle(child).display === "contents"
-      ? (child.firstElementChild as HTMLElement | null)
-      : child;
-  return picture ?? trigger;
+  return getComputedStyle(child).display === "contents"
+    ? ((child.firstElementChild as HTMLElement | null) ?? trigger)
+    : child;
 }
 
 /** What names an item: its trigger's aria-label, else the alt text of its image. */
@@ -52,12 +54,15 @@ export function copyOf(el: HTMLElement) {
     // An Image fades in once its script sees it load. A copy has no script: show it at once.
     if (node.matches('[data-slot="image"]')) {
       const image = node as HTMLImageElement;
-      const sync = () =>
-        image.toggleAttribute("data-loaded", image.naturalWidth > 0);
+      const sync = () => {
+        image.dataset.loadingStatus = image.naturalWidth ? "loaded" : "loading";
+      };
       sync();
       image.addEventListener("load", sync);
     }
   }
+  // An Image in a frame takes these from there.
+  const { objectFit, objectPosition } = getComputedStyle(el);
   // Scaled up, a small corner radius or border would turn big and heavy. The enlarged content is clean.
   Object.assign(copy.style, {
     width: "100%",
@@ -65,6 +70,8 @@ export function copyOf(el: HTMLElement) {
     margin: "0",
     borderRadius: "0",
     border: "0",
+    objectFit,
+    objectPosition,
   });
   return copy;
 }

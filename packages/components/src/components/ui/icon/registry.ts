@@ -32,6 +32,7 @@ import claude from "remixicon/icons/Logos/claude-line.svg?raw";
 import github from "remixicon/icons/Logos/github-fill.svg?raw";
 import chatgpt from "remixicon/icons/Logos/openai-line.svg?raw";
 import fitScreen from "remixicon/icons/Media/fullscreen-line.svg?raw";
+import image from "remixicon/icons/Media/image-line.svg?raw";
 import bell from "remixicon/icons/Media/notification-3-line.svg?raw";
 import volumeOff from "remixicon/icons/Media/volume-mute-line.svg?raw";
 import volume from "remixicon/icons/Media/volume-up-line.svg?raw";
@@ -91,6 +92,7 @@ export const icons = {
   github,
   "dots-three": dotsThree,
   "fit-screen": fitScreen,
+  image,
   info,
   italic,
   markdown,
