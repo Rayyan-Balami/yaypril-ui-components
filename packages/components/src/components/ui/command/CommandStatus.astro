@@ -1,7 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Spinner from "@/components/ui/spinner/Spinner.astro";
-import { listStatusVariants } from "@/lib/ui/popup";
+import {
+	listStatusSpinnerClass,
+	listStatusTextClass,
+	listStatusVariants,
+} from "@/lib/ui/popup";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -32,8 +36,8 @@ const {
 		<slot />
 	) : (
 		<>
-			<Spinner class="[:not([data-loading])>&]:hidden" />
-			<span class="[[data-loading]>&]:hidden">
+			<Spinner class={listStatusSpinnerClass} />
+			<span class={listStatusTextClass}>
 				<slot />
 			</span>
 		</>

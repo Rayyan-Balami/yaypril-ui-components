@@ -3,33 +3,12 @@ import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
 import { showOnTrigger } from "@/lib/ui/utils";
+import { dateText } from "./dates";
 
 type DatePickerRoot = HTMLElement & {
   value?: string | [string, string] | null;
-  mode?: "single" | "range";
   locale?: string;
   months?: number;
-};
-
-const formatIso = (iso: string, locale: string) => {
-  const [year, month, day] = iso.split("-").map(Number);
-  if (!year || !month || !day) return iso;
-  return new Date(year, month - 1, day).toLocaleDateString(locale);
-};
-
-const labelForValue = (root: DatePickerRoot, value: unknown) => {
-  const locale = root.locale || document.documentElement.lang || "en";
-  if (value == null) return "";
-  if (root.mode === "range" && Array.isArray(value)) {
-    const [start, end] = value;
-    if (!start && !end) return "";
-    if (start && end) {
-      return `${formatIso(start, locale)} - ${formatIso(end, locale)}`;
-    }
-    return start ? formatIso(start, locale) : formatIso(end, locale);
-  }
-  if (typeof value === "string") return formatIso(value, locale);
-  return String(value);
 };
 
 const wire = (root: DatePickerRoot) => {
@@ -61,7 +40,11 @@ const wire = (root: DatePickerRoot) => {
     root,
     button,
     label,
-    (value) => labelForValue(root, value),
+    (value) =>
+      dateText(
+        value as DatePickerRoot["value"],
+        root.locale || document.documentElement.lang || "en",
+      ),
     signal,
   );
   return cleanup;

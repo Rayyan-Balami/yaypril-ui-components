@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { toastProgressClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -13,7 +14,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 ---
 
 <ui-toast-progress
-	class={cn("motion-reduce:animate-none", className)}
+	class={cn(toastProgressClass, className)}
 	as-child={asChild || undefined}
 	{...rest}
 ></ui-toast-progress>

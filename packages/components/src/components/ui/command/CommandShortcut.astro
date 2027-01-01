@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { commandShortcutClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,7 +22,7 @@ const {
 	data-slot={asChild ? undefined : "command-shortcut"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("text-xs tracking-widest", className)}
+	class={cn(commandShortcutClass, className)}
 	{...rest}
 >
 	<slot />

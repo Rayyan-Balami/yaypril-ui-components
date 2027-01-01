@@ -36,6 +36,19 @@ function focusWhenScrolling(el: HTMLElement) {
   };
 }
 
+/** Gives a copy button without a text of its own the code beside it, so the page holds it once. */
+function fillCopyButton({ target }: MouseEvent) {
+  const button = (target as Element).closest<HTMLElement & { text?: string }>(
+    "yp-copy-button:not([text])",
+  );
+  // With one code per tab, the closest is the one of the same tab.
+  let around = button?.parentElement;
+  while (around && !around.querySelector("yp-code-block-content pre"))
+    around = around.parentElement;
+  const code = around?.querySelector("yp-code-block-content pre");
+  if (button && code) button.text = code.textContent.trimEnd();
+}
+
 /** A block of code with Expand and Collapse for `collapsible` content. */
 const codeBlock = definePrimitive({
   name: "code-block",
@@ -60,6 +73,10 @@ const codeBlock = definePrimitive({
       attrs: (state) => ({
         "data-expanded": state.expanded ? "" : undefined,
       }),
+      bind: (el) => {
+        el.addEventListener("click", fillCopyButton, true);
+        return () => el.removeEventListener("click", fillCopyButton, true);
+      },
     }),
     expand: slot({
       attrs: (state, part) => ({

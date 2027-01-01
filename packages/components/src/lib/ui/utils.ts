@@ -93,14 +93,6 @@ export function showOnTrigger(
   signal.addEventListener("abort", () => attribute.disconnect());
 }
 
-/** Attributes that stop password managers offering to fill a field that holds no credential. */
-export const passwordManagerIgnore = {
-  "data-1p-ignore": true,
-  "data-bwignore": true,
-  "data-lpignore": "true",
-  "data-form-type": "other",
-};
-
 let quietLabels = false;
 
 /**

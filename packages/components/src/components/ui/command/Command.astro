@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { commandClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** The command highlighted at first. Without it, the first one is. */
@@ -41,7 +42,7 @@ const {
 	loop={loop === false ? "false" : loop}
 	auto-highlight={autoHighlight === false ? "false" : autoHighlight}
 	pending-announcement={pendingAnnouncement}
-	class={cn("w-full rounded-xl bg-popover text-popover-foreground", className)}
+	class={cn(commandClass, className)}
 	{...rest}
 >
 	<slot />

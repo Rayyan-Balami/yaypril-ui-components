@@ -42,6 +42,32 @@ The value is always an item from the list. The text you type only filters it.
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "@/components/ui/combobox";
+```
+
+```tsx
+<Combobox name="country">
+  <ComboboxTrigger aria-label="Country">Choose a country</ComboboxTrigger>
+  <ComboboxContent>
+    <ComboboxInput variant="panel" placeholder="Search countries" />
+    <ComboboxList>
+      <ComboboxEmpty>No country found.</ComboboxEmpty>
+      <ComboboxItem value="np">Nepal</ComboboxItem>
+      <ComboboxItem value="in">India</ComboboxItem>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+The value is always an item from the list. The text you type only filters it. `value` with `onValueChange` keeps the choice in your own code. `Combobox` adds no element, so set a width on the field or on what is around it.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -72,7 +98,19 @@ Combobox                     holds the value, the search text and the open state
       └─ ComboboxCreate      offers the typed text as a new item
 ```
 
-`ComboboxItem` adds its own `ComboboxItemText` and `ComboboxItemIndicator`. Use `asChild` to write them yourself.
+`ComboboxItem` adds its own `ComboboxItemText` and `ComboboxItemIndicator`.
+
+<For not="react">
+
+Use `asChild` to write them yourself.
+
+</For>
+
+<For framework="react">
+
+Pass a function as its children to write them yourself.
+
+</For>
 
 ## Examples
 
@@ -108,7 +146,19 @@ The trigger takes every button variant. The default is `outline`.
 
 ### Multiple
 
-With `multiple` the list stays open while you choose. Put a chip in a `template` and it is copied for each value.
+With `multiple` the list stays open while you choose.
+
+<For not="react">
+
+Put a chip in a `template` and it is copied for each value.
+
+</For>
+
+<For framework="react">
+
+`ComboboxChips` shows a chip for each value.
+
+</For>
 
 <Demo name="combobox/Multiple" />
 
@@ -138,7 +188,19 @@ With `multiple` the list stays open while you choose. Put a chip in a `template`
 
 ### Custom items
 
-With `asChild` you write the inside of an item. Give it a `label` for the field, and `keywords` for extra words the search should match.
+<For not="react">
+
+With `asChild` you write the inside of an item.
+
+</For>
+
+<For framework="react">
+
+With a function as its children you write the inside of an item.
+
+</For>
+
+Give it a `label` for the field, and `keywords` for extra words the search should match.
 
 <Demo name="combobox/CustomItems" />
 
@@ -156,17 +218,51 @@ With `allowCustomValue`, text that matches no item can be the value.
 
 ### Create an item
 
-`ComboboxCreate` shows when no item matches the text exactly. Handle the `create` event to add the item and choose it. To save it on a server first, pass a promise to `event.detail.waitUntil()`.
+`ComboboxCreate` shows when no item matches the text exactly.
+
+<For not="react">
+
+Handle the `create` event to add the item and choose it. To save it on a server first, pass a promise to `event.detail.waitUntil()`.
+
+</For>
+
+<For framework="react">
+
+Add the item and choose it in `onCreate`. To save it on a server first, return a promise.
+
+</For>
 
 <Demo name="combobox/Create" />
 
 ### Async search
 
-Set `filter={false}`, search on `querychange`, then set the element's `items`. The `template` is copied for each result, and `status` tells the other parts what is happening. `ComboboxStatus` shows a spinner while it is loading, then what you put in it.
+<For not="react">
+
+Set `filter={false}`, search on `querychange`, then set the element's `items`. The `template` is copied for each result, and `status` tells the other parts what is happening.
+
+</For>
+
+<For framework="react">
+
+Set `filter={false}`, search in `onQueryChange`, and render the items you find. `status` tells the other parts what is happening.
+
+</For>
+
+`ComboboxStatus` shows a spinner while it is loading, then what you put in it.
 
 <Demo name="combobox/Async" />
 
+<For not="react">
+
 The `loadmore` event fires when the last item is reached, so you can add the next page.
+
+</For>
+
+<For framework="react">
+
+`onLoadMore` runs when the last item is reached, so you can add the next page.
+
+</For>
 
 ### Arrow and position
 
@@ -200,7 +296,7 @@ The chosen value is sent under `name`. With `multiple`, each value is sent as it
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "input, trigger, content", "While the list is open."],

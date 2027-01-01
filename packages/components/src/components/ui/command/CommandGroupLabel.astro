@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { listGroupLabelClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { commandGroupLabelClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -22,7 +23,7 @@ const {
 	data-slot={asChild ? undefined : "command-group-label"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(listGroupLabelClass, "px-3", className)}
+	class={cn(listGroupLabelClass, commandGroupLabelClass, className)}
 	{...rest}
 >
 	<slot />

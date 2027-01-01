@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { toastClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -22,7 +23,7 @@ const {
 <ui-toast
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("overflow-hidden rounded-2xl", className)}
+	class={cn(toastClass, className)}
 	{...rest}
 >
 	<slot />

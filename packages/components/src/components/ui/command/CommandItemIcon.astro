@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { commandItemIconClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Flips the icon in right-to-left text. */
@@ -25,10 +26,7 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	mirror={mirror || undefined}
-	class={cn(
-		"text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
-		className,
-	)}
+	class={cn(commandItemIconClass, className)}
 	{...rest}
 >
 	<slot />

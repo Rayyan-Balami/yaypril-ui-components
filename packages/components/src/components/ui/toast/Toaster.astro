@@ -1,13 +1,20 @@
 ---
-import "./toast.css";
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+import { toastIcons } from "./icons";
 import Toast from "./Toast.astro";
 import ToastAction from "./ToastAction.astro";
 import ToastClose from "./ToastClose.astro";
 import ToastDescription from "./ToastDescription.astro";
 import ToastProgress from "./ToastProgress.astro";
 import ToastTitle from "./ToastTitle.astro";
+import {
+	toastActionClass,
+	toastCancelClass,
+	toastIconClass,
+	toastRegionClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the screen the toasts stack on. Defaults to "bottom". */
@@ -50,38 +57,14 @@ const {
 	...rest
 } = Astro.props;
 
-const toastIcons = [
-	{
-		type: "default",
-		name: "bell",
-		class: "text-muted-foreground not-in-data-[type=default]:hidden",
-	},
-	{
-		type: "info",
-		name: "info",
-		class: "text-muted-foreground not-in-data-[type=info]:hidden",
-	},
-	{
-		type: "success",
-		name: "check",
-		class: "text-foreground not-in-data-[type=success]:hidden",
-	},
-	{
-		type: "warning",
-		name: "warning",
-		class: "text-foreground not-in-data-[type=warning]:hidden",
-	},
-	{
-		type: "error",
-		name: "warning",
-		class: "text-destructive not-in-data-[type=error]:hidden",
-	},
-	{
-		type: "loading",
-		name: "spinner",
-		class:
-			"animate-spin text-muted-foreground not-in-data-[type=loading]:hidden motion-reduce:animate-none",
-	},
+// Every toast holds all of them, and shows the one of its type.
+const icons = [
+	["default", "not-in-data-[type=default]:hidden"],
+	["info", "not-in-data-[type=info]:hidden"],
+	["success", "not-in-data-[type=success]:hidden"],
+	["warning", "not-in-data-[type=warning]:hidden"],
+	["error", "not-in-data-[type=error]:hidden"],
+	["loading", "not-in-data-[type=loading]:hidden"],
 ] as const;
 ---
 
@@ -90,7 +73,7 @@ const toastIcons = [
 	side={side}
 	align={align}
 	aria-label={ariaLabel}
-	class={className}
+	class={cn(toastRegionClass, className)}
 	max-visible={maxVisible}
 	expanded={expanded === false ? "false" : expanded}
 	pending-announcement={pendingAnnouncement}
@@ -102,24 +85,22 @@ const toastIcons = [
 >
 	<template>
 		<Toast>
-			<span
-				aria-hidden="true"
-				class="flex size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4"
-			>
-				{toastIcons.map((icon) => <Icon name={icon.name} class={icon.class} />)}
+			<span aria-hidden="true" class={toastIconClass}>
+				{icons.map(([type, shown]) => (
+					<Icon
+						name={toastIcons[type].name}
+						class={cn(toastIcons[type].class, shown)}
+					/>
+				))}
 			</span>
 			<ToastTitle />
 			<ToastDescription />
 			<ToastClose />
 			{/* Empty and unnamed, so it shows the toast's `cancel` and hides when there is none. */}
 			<ui-toast-close class="contents">
-				<button
-					type="button"
-					class="order-2 h-7 w-auto border border-input px-2.5 text-foreground before:hidden!"
-				></button>
+				<button type="button" class={toastCancelClass}></button>
 			</ui-toast-close>
-			{/* Drops below the description, so the close button stays beside the title. */}
-			<ToastAction class="order-2" />
+			<ToastAction class={toastActionClass} />
 			{progress && <ToastProgress />}
 		</Toast>
 	</template>

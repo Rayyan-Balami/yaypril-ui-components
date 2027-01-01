@@ -6,6 +6,7 @@ import {
 	type FieldSize,
 	fieldSizeClass,
 	fieldTriggerClass,
+	fieldTriggerValueClass,
 } from "@/components/ui/field/variants";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
@@ -49,10 +50,7 @@ const {
 		)}
 		{...rest}
 	>
-		<span
-			data-combobox-label
-			class="truncate data-placeholder:text-muted-foreground"
-		>
+		<span data-combobox-label class={fieldTriggerValueClass}>
 			<slot />
 		</span>
 		<Icon

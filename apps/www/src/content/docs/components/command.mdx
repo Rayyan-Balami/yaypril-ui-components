@@ -46,6 +46,33 @@ Listen for `action` on the command to run what was chosen.
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandItem, CommandItemText, CommandList } from "@/components/ui/command";
+```
+
+```tsx
+<Command onAction={(value) => run(value)}>
+  <CommandInput aria-label="Search commands" placeholder="Type a command" />
+  <CommandEmpty>No results found.</CommandEmpty>
+  <CommandList>
+    <CommandGroup>
+      <CommandGroupLabel>Suggestions</CommandGroupLabel>
+      <CommandItem value="calendar">
+        <CommandItemText>Calendar</CommandItemText>
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+Put the text of an item in `CommandItemText`, so the letters that match the search are bold. `onAction` gets the `value` of what was chosen, or give an item its own `onSelect`.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -77,7 +104,19 @@ A command menu is a Command in a Dialog. `CommandDialogContent` takes the place 
 
 ### Links
 
-Put a link inside an item with `asChild`. Enter follows it, and modified clicks work as on any link.
+<For not="react">
+
+Put a link inside an item with `asChild`.
+
+</For>
+
+<For framework="react">
+
+Pass a link to the `render` of an item.
+
+</For>
+
+Enter follows it, and modified clicks work as on any link.
 
 <Demo name="command/Links" />
 
@@ -89,7 +128,19 @@ An item's `page` opens the `CommandPage` with that value. Backspace in an empty 
 
 ### Results from a server
 
-Turn the filter off, then set `items` and `status` on the `ui-command` element from a script. `CommandStatus` shows a spinner while `status` is loading, then what you put in it.
+<For not="react">
+
+Turn the filter off, then set `items` and `status` on the `ui-command` element from a script.
+
+</For>
+
+<For framework="react">
+
+Turn the filter off, search in `onQueryChange`, and render the items you find.
+
+</For>
+
+`CommandStatus` shows a spinner while `status` is loading, then what you put in it.
 
 <Demo name="command/Async" />
 

@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { buttonVariants } from "@/components/ui/button/variants";
 import { cn } from "@/lib/ui/utils";
+import { datePickerPresetClass } from "./variants";
 
 type Props = HTMLAttributes<"button"> & {
 	/** Names the root when this part sits outside it. */
@@ -20,15 +20,7 @@ const {
 ---
 
 <ui-date-picker-preset for={htmlFor} class="contents" value={value}>
-	<button
-		type={type}
-		class={cn(
-			buttonVariants({ variant: "ghost", size: "sm" }),
-			"font-normal data-selected:border-secondary data-selected:bg-secondary sm:justify-start",
-			className,
-		)}
-		{...rest}
-	>
+	<button type={type} class={cn(datePickerPresetClass, className)} {...rest}>
 		<slot />
 	</button>
 </ui-date-picker-preset>

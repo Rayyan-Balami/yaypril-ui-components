@@ -31,6 +31,27 @@ Dates are strings such as `2027-03-18`. A range is written as `start,end` in `de
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { DatePicker, DatePickerContent, DatePickerTrigger } from "@/components/ui/date-picker";
+```
+
+```tsx
+<DatePicker name="due">
+  <DatePickerTrigger aria-label="Due date">Pick a date</DatePickerTrigger>
+  <DatePickerContent />
+</DatePicker>
+```
+
+Dates are strings such as `2027-03-18`, and a range is an array of two. The trigger shows the chosen date in the language of the page, or in `locale`. `value` with `onValueChange` keeps the date in your own code.
+
+In Next.js with Cache Components, wrap it in React's `Suspense`, as it reads today's date.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -62,13 +83,39 @@ For a date far away, such as a birthday. The years go from `min` to `max`, or te
 
 ### Range
 
-With `mode="range"` you pick a start and an end. Set `months={2}` on both the root and the content to show two months. A narrow screen shows one.
+With `mode="range"` you pick a start and an end.
+
+<For not="react">
+
+Set `months={2}` on both the root and the content to show two months.
+
+</For>
+
+<For framework="react">
+
+Set `months={2}` to show two months.
+
+</For>
+
+A narrow screen shows one.
 
 <Demo name="date-picker/Range" />
 
 ### Presets
 
-`DatePickerPresets` adds quick options counted from today. Give it the same `mode` as the picker.
+`DatePickerPresets` adds quick options counted from today.
+
+<For not="react">
+
+Give it the same `mode` as the picker.
+
+</For>
+
+<For framework="react">
+
+In a range they are spans.
+
+</For>
 
 <Demo name="date-picker/Presets" />
 
@@ -80,7 +127,19 @@ Each `DatePickerPreset` writes its `value`.
 
 ### Limits
 
-`min`, `max` and `unavailable` block dates. `unavailable` takes dates separated by commas.
+`min`, `max` and `unavailable` block dates.
+
+<For not="react">
+
+`unavailable` takes dates separated by commas.
+
+</For>
+
+<For framework="react">
+
+`unavailable` takes an array of dates.
+
+</For>
 
 <Demo name="date-picker/Limits" />
 
@@ -134,7 +193,17 @@ A date is sent under `name`. For a range, set `startName` and `endName`. A reset
 
 ### Events
 
+<For not="react">
+
 Call `preventDefault()` on `valuechange` to refuse a date.
+
+</For>
+
+<For framework="react">
+
+Call `details.cancel()` in `onValueChange` to refuse a date.
+
+</For>
 
 <Demo name="date-picker/Events" />
 
@@ -144,7 +213,7 @@ Call `preventDefault()` on `valuechange` to refuse a date.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "root, trigger, content", "While the calendar is open."],

@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { menuSubCaretClass, menuSubTriggerClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the menu when this part sits outside it. */
@@ -33,7 +34,7 @@ const {
 	as-child={asChild || undefined}
 	disabled={disabled || undefined}
 	class={listItemVariants({
-		class: cn(listLinkClass, "justify-between", className),
+		class: cn(listLinkClass, menuSubTriggerClass, className),
 	})}
 	focusable-when-disabled={focusableWhenDisabled === false
 		? "false"
@@ -41,5 +42,5 @@ const {
 	{...rest}
 >
 	<slot />
-	<Icon name="caret-right" class="text-muted-foreground rtl:-scale-x-100" />
+	<Icon name="caret-right" class={menuSubCaretClass} />
 </ui-menu-sub-trigger>

@@ -51,6 +51,10 @@ export const fieldControlClass =
 export const fieldTriggerClass =
   "w-full min-w-0 shrink justify-between text-start font-normal aria-invalid:border-destructive";
 
+/** The value in that button, or the placeholder while there is none. */
+export const fieldTriggerValueClass =
+  "truncate data-placeholder:text-muted-foreground";
+
 /** Inputs keep a strong border for as long as they are focused. */
 export const fieldFocusClass = "focus:border-border-strong";
 

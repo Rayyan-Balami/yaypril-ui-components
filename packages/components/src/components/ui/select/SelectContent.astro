@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listPanelClass, type PopupSide, popupClass } from "@/lib/ui/popup";
+import { listPopupClass, type PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"div"> & {
@@ -57,12 +57,7 @@ const {
 	side={side}
 	align={align}
 	side-offset={sideOffset}
-	class={cn(
-		"z-50 flex origin-(--transform-origin) rounded-lg flex-col overflow-hidden has-[>ui-select-arrow]:overflow-visible",
-		popupClass,
-		listPanelClass,
-		className,
-	)}
+	class={cn(listPopupClass, className)}
 	align-offset={alignOffset}
 	collision-padding={collisionPadding}
 	arrow-padding={arrowPadding}

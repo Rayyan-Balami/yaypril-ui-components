@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import { menuShortcutClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,7 +22,7 @@ const {
 <ui-menu-shortcut
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(popupShortcutClass, "ms-auto", className)}
+	class={cn(popupShortcutClass, menuShortcutClass, className)}
 	{...rest}
 >
 	<slot />

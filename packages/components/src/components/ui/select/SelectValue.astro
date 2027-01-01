@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { fieldTriggerValueClass } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"span"> & {
@@ -18,7 +19,7 @@ const { class: className, maxLabels, asChild, ...rest } = Astro.props;
 
 <ui-select-value
 	data-slot={asChild ? undefined : "select-value"}
-	class={cn("truncate data-placeholder:text-muted-foreground", className)}
+	class={cn(fieldTriggerValueClass, className)}
 	max-labels={maxLabels}
 	as-child={asChild || undefined}
 	{...rest}

@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { selectScrollArrowClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,10 +22,7 @@ const {
 <ui-select-scroll-up-arrow
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"flex items-center justify-center py-1 text-muted-foreground",
-		className,
-	)}
+	class={cn(selectScrollArrowClass, className)}
 	{...rest}
 >
 	<slot>

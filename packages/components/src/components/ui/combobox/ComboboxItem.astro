@@ -4,6 +4,7 @@ import { listItemVariants } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import ComboboxItemIndicator from "./ComboboxItemIndicator.astro";
 import ComboboxItemText from "./ComboboxItemText.astro";
+import { comboboxItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Sent with the form. Must be unique in the combobox. */
@@ -34,7 +35,7 @@ const {
 	data-slot={asChild ? undefined : "combobox-item"}
 	disabled={disabled || undefined}
 	as-child={asChild || undefined}
-	class={listItemVariants({ class: cn("justify-between gap-3", className) })}
+	class={listItemVariants({ class: cn(comboboxItemClass, className) })}
 	{...rest}
 >
 	{asChild ? (

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { commandEmptyClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -21,7 +22,7 @@ const {
 	data-slot={asChild ? undefined : "command-empty"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("hidden py-6 text-center data-empty:block", className)}
+	class={cn(commandEmptyClass, className)}
 	{...rest}
 >
 	<slot>No results found.</slot>

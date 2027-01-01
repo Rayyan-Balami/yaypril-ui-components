@@ -92,6 +92,19 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - The trigger already looks like a button, and takes its `variant` and `size`.
 
+### Combobox
+
+- With a `ComboboxTrigger`, put `<ComboboxInput variant="panel" />` above the list to search in it.
+- **`ComboboxChips` draws the chips itself.** Put only the input in it.
+- It opens under the whole field without `useComboboxAnchor`.
+- `ComboboxCreate` adds what was typed, and `ComboboxSelectAll` takes everything.
+
+### Command
+
+- Put `CommandDialogContent` in a [Dialog](/docs/components/dialog), where shadcn/ui has `CommandDialog`.
+- The heading of a group is a `CommandGroupLabel`, not a `heading` prop.
+- `CommandPage` opens a second list in the same place, and `CommandFooter` shows the keys.
+
 ### Date Picker
 
 - It is a component, where shadcn/ui has a recipe made of Calendar, Popover and Button. A date can also be typed.
@@ -111,6 +124,12 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - With `listen`, a key lights up while it is held on the keyboard.
 
+### Menu
+
+- **It is also the context menu.** Use `MenuContextTrigger` in place of `MenuTrigger`, and the rest stays the same.
+- The trigger is a button already, and takes `variant` and `size`.
+- **The page stays usable while it is open.** A press outside closes it and also reaches what you pressed. There it only closes the menu, which `modal="pointer"` gives you here. Select works the same way.
+
 ### OTP Input
 
 - `pattern` takes a name: `"digits"`, `"letters"` or `"alphanumeric"`. A regular expression works too, and has to match one character, not the whole code.
@@ -125,6 +144,12 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 
 - The trigger is a button already. It takes `variant` and `size`, as the trigger of a dialog does.
 - `PopoverClose`, `PopoverArrow` and `PopoverShortcut` are parts of it.
+
+### Select
+
+- **The options go in a `SelectList`** inside `SelectContent`, so a `SelectInput` above it can search them.
+- The trigger is as wide as its field, and takes a `variant` and the four sizes of a field.
+- `SelectClear` empties it, and `SelectSelectAll` takes everything when it is `multiple`.
 
 ### Sidebar
 
@@ -150,6 +175,11 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 ### Textarea
 
 - `submitShortcut` sends the form with Enter, or with Command or Control and Enter.
+
+### Toast
+
+- `Toaster` takes a `side` and an `align`, so the toasts can be in any corner.
+- `progress` shows the time that is left, and a toast can have a `cancel` button beside its action.
 
 ### Toggle
 

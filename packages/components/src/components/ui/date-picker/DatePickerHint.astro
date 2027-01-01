@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { datePickerHintClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -13,7 +14,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 ---
 
 <ui-date-picker-hint
-	class={cn("text-sm text-muted-foreground", className)}
+	class={cn(datePickerHintClass, className)}
 	as-child={asChild || undefined}
 	{...rest}
 >

@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listScrollerClass, type PopupSide } from "@/lib/ui/popup";
+import type { PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import { menuContentClass } from "./variants";
+import { menuContentClass, menuScrollerClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the submenu trigger the menu opens on. Defaults to "right". */
@@ -59,9 +59,7 @@ const {
 	as-child={asChild || undefined}
 	{...rest}
 >
-	{/* An arrow sits outside the scroller, which would clip it. */}
-	<slot name="arrow" />
-	<div class={listScrollerClass}>
+	<div class={menuScrollerClass}>
 		<slot />
 	</div>
 </ui-menu-sub-content>

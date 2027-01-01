@@ -39,6 +39,32 @@ import SelectValue from "@/components/ui/select/SelectValue.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectList, SelectTrigger, SelectValue } from "@/components/ui/select";
+```
+
+```tsx
+<Select name="role" placeholder="Choose a role">
+  <SelectTrigger aria-label="Role">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectList>
+      <SelectItem value="admin">Admin</SelectItem>
+      <SelectItem value="editor">Editor</SelectItem>
+    </SelectList>
+  </SelectContent>
+</Select>
+```
+
+`value` with `onValueChange` keeps the choice in your own code. `Select` adds no element, so set a width on the trigger or on what is around it.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -66,7 +92,19 @@ Select                    holds the value and the open state
    └─ SelectArrow         points at the trigger
 ```
 
-`SelectItem` adds its own `SelectItemText` and `SelectItemIndicator`. Use `asChild` to write them yourself.
+`SelectItem` adds its own `SelectItemText` and `SelectItemIndicator`.
+
+<For not="react">
+
+Use `asChild` to write them yourself.
+
+</For>
+
+<For framework="react">
+
+Pass a function as its children to write them yourself.
+
+</For>
 
 ## Examples
 
@@ -112,7 +150,17 @@ By default the list opens over the trigger, with the chosen item in place. Set `
 
 ### Loading options
 
+<For not="react">
+
 Set `items` and `status` on the `ui-select` element from a script. The `template` is the markup of each item. `SelectStatus` shows a spinner while `status` is loading.
+
+</For>
+
+<For framework="react">
+
+Render the items you have, and set `status`. `SelectStatus` shows a spinner while it is "loading". Turn the `filter` off if your server does the search.
+
+</For>
 
 <Demo name="select/Async" />
 
@@ -152,7 +200,7 @@ Inside a `Field` the field's label names the trigger, and its error describes it
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "trigger, content", "While the list is open."],

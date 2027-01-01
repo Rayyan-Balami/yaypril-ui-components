@@ -1,0 +1,39 @@
+import { buttonVariants } from "@/components/ui/button/variants";
+import { popupClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+/** The field and its popup, under each other. */
+export const datePickerClass = "flex w-full flex-col gap-2";
+
+/** The popup: the calendar, and what you put beside it. */
+export const datePickerContentClass = cn(
+  "z-50 flex origin-(--transform-origin) flex-col gap-3 rounded-lg border p-3 text-sm outline-none sm:flex-row sm:items-start",
+  popupClass,
+);
+
+/** The calendar in it. A narrow screen has room for one month. */
+export const datePickerCalendarClass =
+  "max-sm:[&_[data-slot=calendar-grid]~[data-slot=calendar-grid]]:hidden";
+
+/** Your content: a column before the calendar, or under it on a narrow screen, where it wraps and does not widen the popup. */
+export const datePickerAsideClass =
+  "w-0 min-w-full sm:order-first sm:w-32 sm:min-w-0 sm:self-stretch";
+
+/** The format of a date. */
+export const datePickerHintClass = "text-sm text-muted-foreground";
+
+/** A quick option. It fills while its date is chosen. */
+export const datePickerPresetClass = cn(
+  buttonVariants({ variant: "ghost", size: "sm" }),
+  "font-normal data-selected:border-secondary data-selected:bg-secondary sm:justify-start",
+);
+
+/** The quick options. */
+export const datePickerPresetsClass =
+  "flex flex-wrap gap-1 sm:h-full sm:flex-col sm:flex-nowrap";
+
+/** The option that removes the date, at the end of the column. */
+export const datePickerPresetsClearClass = cn(
+  buttonVariants({ variant: "ghost", size: "sm" }),
+  "h-8 w-auto font-normal text-muted-foreground sm:mt-auto sm:w-full sm:justify-start",
+);

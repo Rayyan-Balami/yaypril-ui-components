@@ -35,6 +35,33 @@ toast({ title: "Event created", description: "Sunday at 9:00 AM" });
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+Render one `Toaster` in your layout.
+
+```tsx
+import { Toaster } from "@/components/ui/toast";
+```
+
+```tsx
+<body>
+  {children}
+  <Toaster />
+</body>
+```
+
+Then call `toast` from any client component.
+
+```tsx
+import { toast } from "@/components/ui/toast";
+
+toast({ title: "Event created", description: "Sunday at 9:00 AM" });
+```
+
+</For>
+
 ## Anatomy
 
 `Toaster` is the region toasts appear in. It builds each toast from these parts:
@@ -74,7 +101,7 @@ An `action` adds a button that runs and then closes the toast. Keep important ac
 
 Set these on the `Toaster`. `progress` shows the time left on each toast.
 
-```astro
+```tsx
 <Toaster side="top" align="center" maxVisible={3} progress />
 ```
 

@@ -84,6 +84,12 @@ export function listStatusVariants(opts: {
   );
 }
 
+/** In a status line, the spinner: there only while it loads. */
+export const listStatusSpinnerClass = "[:not([data-loading])>&]:hidden";
+
+/** In a status line, the text: there once it has loaded. */
+export const listStatusTextClass = "[[data-loading]>&]:hidden";
+
 /** Every popup: white surface, soft shadow, and it grows out of its trigger as it fades. */
 export const popupClass = [
   "border-border bg-popover text-start text-popover-foreground shadow-popup",
@@ -106,3 +112,18 @@ export const popupArrowClass = [
   "data-[side=left]:-right-[4.5px] data-[side=left]:border-t data-[side=left]:border-r",
   "data-[side=right]:-left-[4.5px] data-[side=right]:border-b data-[side=right]:border-l",
 ].join(" ");
+
+/** The popup of a list or a menu. With an arrow it cannot cut off what sticks out. */
+export const listPopupClass = cn(
+  "z-50 flex origin-(--transform-origin) rounded-lg flex-col overflow-hidden has-[>[data-slot$=-arrow]]:overflow-visible",
+  popupClass,
+  listPanelClass,
+);
+
+/** Attributes that stop password managers offering to fill a field that holds no credential. */
+export const passwordManagerIgnore = {
+  "data-1p-ignore": true,
+  "data-bwignore": true,
+  "data-lpignore": "true",
+  "data-form-type": "other",
+};

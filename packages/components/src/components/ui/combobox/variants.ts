@@ -1,6 +1,9 @@
 import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
 
+/** The combobox and its popup, under each other. */
+export const comboboxClass = "flex w-full flex-col gap-2";
+
 /** Native control styles for `variant="panel"`. */
 export function comboboxPanelInputVariants({ size }: { size: FieldSize }) {
   return cn(
@@ -12,14 +15,36 @@ export function comboboxPanelInputVariants({ size }: { size: FieldSize }) {
   );
 }
 
-/** Panel search row on `ComboboxContent` (divider on `ui-combobox-input`, not the `<input>`). */
-export const comboboxContentInputSlotClass =
-  "[&>ui-combobox-input]:flex [&>ui-combobox-input]:w-full [&>ui-combobox-input]:min-w-0 [&>ui-combobox-input]:shrink-0 [&>ui-combobox-input]:border-b [&>ui-combobox-input]:border-border [&_ui-combobox-input_input]:rounded-none [&_ui-combobox-input_input]:border-0 [&_ui-combobox-input_input]:bg-transparent [&_ui-combobox-input_input]:shadow-none";
+/** The search row at the top of the list, around the input with `variant="panel"`. */
+export const comboboxSearchClass =
+  "flex w-full min-w-0 shrink-0 border-b border-border";
 
 /**
  * A grouped input among chips: as tall as a chip, taking the rest of the row. With no chips its text
  * starts where a plain field's does.
  */
 export const comboboxChipsInputClass =
-  "in-[ui-combobox-chips]:h-6 in-[ui-combobox-chips]:w-auto in-[ui-combobox-chips]:min-w-16 " +
-  "[ui-combobox-chips:not(:has(ui-combobox-chip))_&]:ps-[7px]";
+  "in-data-[slot=combobox-chips]:h-6 in-data-[slot=combobox-chips]:w-auto in-data-[slot=combobox-chips]:min-w-16 " +
+  "[[data-slot=combobox-chips]:not(:has([data-slot=combobox-chip]))_&]:ps-[7px]";
+
+/** One chosen value. */
+export const comboboxChipClass =
+  "inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded-sm bg-secondary px-1.5 text-xs";
+
+/** The button that removes it. */
+export const comboboxChipRemoveClass =
+  "inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground";
+
+/** The chosen values, and the input after them. */
+export const comboboxChipsClass =
+  "flex w-full min-w-0 flex-wrap items-center gap-[5px]";
+
+/** Counts the chips that do not fit. */
+export const comboboxChipsOverflowClass =
+  "shrink-0 whitespace-nowrap text-xs text-muted-foreground";
+
+/** Names the combobox. */
+export const comboboxLabelClass = "text-sm font-medium text-foreground";
+
+/** An item: its text, and the check at the end. */
+export const comboboxItemClass = "justify-between gap-3";

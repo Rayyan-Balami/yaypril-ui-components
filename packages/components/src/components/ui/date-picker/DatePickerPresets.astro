@@ -1,9 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { buttonVariants } from "@/components/ui/button/variants";
 import { cn } from "@/lib/ui/utils";
 import DatePickerClear from "./DatePickerClear.astro";
 import DatePickerPreset from "./DatePickerPreset.astro";
+import { datePresets } from "./dates";
+import {
+	datePickerPresetsClass,
+	datePickerPresetsClearClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** The picker's mode: "single" offers days, "range" offers spans. Defaults to "single". */
@@ -11,50 +15,17 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const { mode = "single", class: className, ...rest } = Astro.props;
-
-// Ids the script turns into dates.
-const presets =
-	mode === "range"
-		? [
-				["today", "Today"],
-				["yesterday", "Yesterday"],
-				["last-7-days", "Last 7 days"],
-				["last-30-days", "Last 30 days"],
-				["this-month", "This month"],
-				["last-month", "Last month"],
-				["this-year", "This year"],
-				["last-year", "Last year"],
-			]
-		: [
-				["today", "Today"],
-				["yesterday", "Yesterday"],
-				["tomorrow", "Tomorrow"],
-				["in-3-days", "In 3 days"],
-				["in-a-week", "In a week"],
-				["in-a-month", "In a month"],
-				["in-a-year", "In a year"],
-			];
 ---
 
 <yp-date-picker-presets
 	data-slot="date-picker-presets"
-	class={cn(
-		"flex flex-wrap gap-1 sm:h-full sm:flex-col sm:flex-nowrap",
-		className,
-	)}
+	class={cn(datePickerPresetsClass, className)}
 	{...rest}
 >
-	{presets.map(([id, label]) => (
+	{datePresets[mode].map(([id, label]) => (
 		<DatePickerPreset data-date-preset={id}>{label}</DatePickerPreset>
 	))}
-	<DatePickerClear
-		class={cn(
-			buttonVariants({ variant: "ghost", size: "sm" }),
-			"h-8 w-auto font-normal text-muted-foreground sm:mt-auto sm:w-full sm:justify-start",
-		)}
-	>
-		Clear
-	</DatePickerClear>
+	<DatePickerClear class={datePickerPresetsClearClass}> Clear </DatePickerClear>
 </yp-date-picker-presets>
 
 <script>

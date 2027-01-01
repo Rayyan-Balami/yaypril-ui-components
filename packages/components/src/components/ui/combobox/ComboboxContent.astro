@@ -1,8 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listPanelClass, type PopupSide, popupClass } from "@/lib/ui/popup";
+import { listPopupClass, type PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import { comboboxContentInputSlotClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Side of the field the list opens on. Defaults to "bottom". */
@@ -49,13 +48,7 @@ const {
 	side={side}
 	align={align}
 	side-offset={sideOffset}
-	class={cn(
-		"z-50 flex origin-(--transform-origin) rounded-lg flex-col overflow-hidden has-[>ui-combobox-arrow]:overflow-visible",
-		popupClass,
-		listPanelClass,
-		comboboxContentInputSlotClass,
-		className,
-	)}
+	class={cn(listPopupClass, className)}
 	align-offset={alignOffset}
 	collision-padding={collisionPadding}
 	arrow-padding={arrowPadding}

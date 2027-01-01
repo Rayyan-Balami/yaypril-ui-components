@@ -1,8 +1,13 @@
 ---
 import type { ComponentProps, HTMLAttributes } from "astro/types";
 import CalendarBody from "@/components/ui/calendar/CalendarBody.astro";
-import { type PopupSide, popupClass } from "@/lib/ui/popup";
+import type { PopupSide } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
+import {
+	datePickerAsideClass,
+	datePickerCalendarClass,
+	datePickerContentClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** "dropdown" lets people choose the month and the year from a list. Defaults to "label". */
@@ -58,11 +63,7 @@ const {
 	side={side}
 	align={align}
 	side-offset={sideOffset}
-	class={cn(
-		"z-50 flex origin-(--transform-origin) flex-col gap-3 rounded-lg border p-3 text-sm outline-none sm:flex-row sm:items-start",
-		popupClass,
-		className,
-	)}
+	class={cn(datePickerContentClass, className)}
 	align-offset={alignOffset}
 	collision-padding={collisionPadding}
 	arrow-padding={arrowPadding}
@@ -74,11 +75,10 @@ const {
 	<CalendarBody
 		captionLayout={captionLayout}
 		months={months}
-		class="max-sm:[&_[data-slot=calendar-grid]~[data-slot=calendar-grid]]:hidden"
+		class={datePickerCalendarClass}
 	/>
-	{/* Quick options: a column before the calendar, or under it on a narrow screen, where they wrap and do not widen the popup. */}
 	{Astro.slots.has("default") && (
-		<div class="w-0 min-w-full sm:order-first sm:w-32 sm:min-w-0 sm:self-stretch">
+		<div class={datePickerAsideClass}>
 			<slot />
 		</div>
 	)}

@@ -154,7 +154,10 @@ test("React gets one file per component, in src/ or beside app/", async () => {
     assert.match(run("add", "use-breakpoint").stdout, /added +(src\/)?hooks/);
     assert.ok(existsSync(join(dir, at, "hooks/use-breakpoint.ts")));
     assert.match(run("diff", "button").stdout, /same as the latest/);
-    assert.match(run("diff", "toast").stderr, /No React version of toast/);
+    assert.match(
+      run("diff", "timeline").stderr,
+      /No React version of timeline/,
+    );
     writeFileSync(file, "mine");
     assert.match(run("add", "button").stdout, /kept +(src\/)?components/);
     run("add", "button", "--overwrite");

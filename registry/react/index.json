@@ -168,6 +168,37 @@
       }
     },
     {
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "A searchable dropdown to pick one value or several, with autocomplete and chips.",
+      "registryDependencies": [
+        "icon",
+        "spinner",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "description": "A command palette to search actions and links, inline or opened with Cmd K.",
+      "registryDependencies": [
+        "dialog",
+        "icon",
+        "input-group",
+        "kbd",
+        "spinner",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "copy-button",
       "title": "Copy button",
       "description": "A button that copies text to the clipboard and shows that it worked.",
@@ -178,6 +209,21 @@
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "date-picker",
+      "title": "Date picker",
+      "description": "A calendar datepicker for one date or a range, with presets and limits.",
+      "registryDependencies": [
+        "calendar",
+        "icon",
+        "theme",
+        "use-breakpoint",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
       }
     },
     {
@@ -301,6 +347,20 @@
       }
     },
     {
+      "name": "menu",
+      "title": "Menu",
+      "description": "A dropdown menu of actions, with submenus, checkboxes and a right click menu.",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "number-input",
       "title": "Number input",
       "description": "A field for numbers with step buttons, limits, and formats for prices, percentages and units.",
@@ -407,6 +467,20 @@
       "description": "Radio buttons to choose one option from a set, with arrow keys and form support.",
       "registryDependencies": [
         "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "description": "A custom select dropdown for one value or several, with search and groups.",
+      "registryDependencies": [
+        "icon",
+        "spinner",
         "theme",
         "utils"
       ],
@@ -533,6 +607,19 @@
         "@fontsource-variable/jetbrains-mono": "^5.3.1",
         "@ui-sdk/core": "0.1.0-beta.26",
         "tailwindcss": "^4.3.5"
+      }
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Toast notifications that stack, announce themselves and go away on their own.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
       }
     },
     {

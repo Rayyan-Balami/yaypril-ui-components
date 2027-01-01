@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { comboboxChipRemoveClass } from "./variants";
 
 type Props = HTMLAttributes<"button"> & {
 	/** Names the root when this part sits outside it. */
@@ -20,10 +21,7 @@ const {
 	<button
 		type={type}
 		aria-label={rest["aria-label"] ?? "Remove"}
-		class={cn(
-			"inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
-			className,
-		)}
+		class={cn(comboboxChipRemoveClass, className)}
 		{...rest}
 	>
 		<slot>

@@ -4,7 +4,7 @@ import {
   CollapsibleTrigger as CollapsibleTriggerPrimitive,
 } from "@ui-sdk/react/collapsible";
 import type { ComponentProps } from "react";
-import { type Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/ui/utils";
 import { collapsiblePanelClass } from "./variants";
 
@@ -12,18 +12,13 @@ import { collapsiblePanelClass } from "./variants";
 function CollapsibleTrigger({
   variant = "secondary",
   size = "default",
-  className,
   ...props
 }: ComponentProps<typeof CollapsibleTriggerPrimitive> &
-  Pick<ComponentProps<typeof Button>, "variant" | "size"> & {
-    className?: string;
-  }) {
+  Pick<ComponentProps<typeof Button>, "variant" | "size">) {
   return (
     <CollapsibleTriggerPrimitive
+      render={<Button variant={variant} size={size} />}
       {...props}
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size }), className)}
     />
   );
 }

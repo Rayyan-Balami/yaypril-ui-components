@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import { popupArrowClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
-/** Put it in MenuContent with slot="arrow". */
+/** Put it in MenuContent. */
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
 	for?: string;

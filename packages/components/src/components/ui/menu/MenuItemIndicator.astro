@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
+import { menuDotClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Checkbox items show a check. Radio items show a filled dot. */
@@ -32,10 +33,9 @@ const {
 	{...rest}
 >
 	<slot>
-		{/* With its margin the dot is as wide as the check, so both share a centre. */}
 		<Icon
 			name={kind === "dot" ? "dot" : "check"}
-			class={kind === "dot" ? "mx-[4.5px] size-1.75" : undefined}
+			class={kind === "dot" ? menuDotClass : undefined}
 		/>
 	</slot>
 </ui-menu-item-indicator>

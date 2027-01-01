@@ -27,7 +27,7 @@ const code = `const greeting = "Hello";`;
 <CodeBlock>
   <CodeBlockContent code={code} lang="ts" />
   <CodeBlockActions>
-    <CodeBlockCopyButton value={code} />
+    <CodeBlockCopyButton />
   </CodeBlockActions>
 </CodeBlock>
 ```
@@ -62,7 +62,7 @@ The header takes any button beside the copy button. The first demo has one that 
 
 ### Without a header
 
-The copy button floats over the code. It shows while the mouse is over the block or the focus is in it, and always on a touch screen.
+The copy button floats over the code, and copies it. Give it a `value` to copy something else. It shows while the mouse is over the block or the focus is in it, and always on a touch screen.
 
 <Demo name="code-block/Floating" />
 

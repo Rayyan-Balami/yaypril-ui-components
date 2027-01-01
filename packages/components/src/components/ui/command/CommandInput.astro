@@ -4,7 +4,9 @@ import Icon from "@/components/ui/icon/Icon.astro";
 import InputGroup from "@/components/ui/input-group/InputGroup.astro";
 import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
 import { inputGroupControlClass } from "@/components/ui/input-group/variants";
-import { cn, passwordManagerIgnore } from "@/lib/ui/utils";
+import { passwordManagerIgnore } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+import { commandInputClass, commandSearchClass } from "./variants";
 
 type Props = HTMLAttributes<"input"> & {
 	/** Names the root when this part sits outside it. */
@@ -15,7 +17,7 @@ const { class: className, for: htmlFor, ...rest } = Astro.props;
 ---
 
 {/* An InputGroup, flush with the panel: no border of its own. What is slotted goes after the input. */}
-<InputGroup class="rounded-none border-0 bg-transparent ps-4.5! pe-4.5! mt-1.5">
+<InputGroup class={commandSearchClass}>
 	<InputGroupAddon>
 		<Icon name="search" />
 	</InputGroupAddon>
@@ -23,7 +25,7 @@ const { class: className, for: htmlFor, ...rest } = Astro.props;
 		<input
 			data-slot="command-input"
 			{...passwordManagerIgnore}
-			class={cn(inputGroupControlClass, "h-full!", className)}
+			class={cn(inputGroupControlClass, commandInputClass, className)}
 			{...rest}
 		>
 	</ui-command-input>

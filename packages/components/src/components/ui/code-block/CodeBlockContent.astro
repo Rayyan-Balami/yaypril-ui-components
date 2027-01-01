@@ -41,18 +41,37 @@ const {
 const variantOf = (line: number) =>
 	(highlight.includes(line) && "highlighted") ||
 	(added.includes(line) && "added") ||
-	(removed.includes(line) && "removed") ||
-	"default";
+	(removed.includes(line) && "removed");
 
-/** Marks each highlighted line the way CodeBlockLine does. */
-const lines = {
+type Transformer = NonNullable<
+	ComponentProps<typeof Code>["transformers"]
+>[number];
+
+/** Marks lines the way CodeBlockLine does, and leaves out what says nothing, as long code makes a heavy page. */
+const lines: Transformer = {
 	// The highlighter makes every <pre> a tab stop. The element around it is what scrolls.
-	pre(node: { properties: Record<string, unknown> }) {
+	pre(node) {
 		delete node.properties.tabindex;
 	},
-	line(node: { properties: Record<string, unknown> }, line: number) {
+	line(node, line) {
+		const variant = variantOf(line);
+		if (!variant) return;
 		node.properties["data-slot"] = "code-block-line";
-		node.properties["data-variant"] = variantOf(line);
+		node.properties["data-variant"] = variant;
+	},
+	// Text in the colour of the <pre> needs no span of its own.
+	code(node) {
+		for (const line of node.children) {
+			if (line.type !== "element") continue;
+			line.children = line.children.flatMap((token) =>
+				token.type === "element" &&
+				/^color:#24292e;--shiki-dark:#e1e4e8$/i.test(
+					String(token.properties.style),
+				)
+					? token.children
+					: token,
+			);
+		}
 	},
 };
 
