@@ -1,0 +1,27 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+---
+
+<p class="flex items-center gap-2 text-sm" data-demo="use-breakpoint">
+	This screen is as wide as a
+	<Badge>desktop</Badge>
+</p>
+
+<script>
+import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
+
+for (const badge of document.querySelectorAll(
+	'[data-demo="use-breakpoint"] [data-slot="badge"]',
+)) {
+	const show = () => {
+		badge.textContent = phone.matches
+			? "phone"
+			: tablet.matches
+				? "tablet"
+				: "desktop";
+	};
+	const phone = useBreakpoint("max-md", show);
+	const tablet = useBreakpoint("md:max-lg", show);
+	show();
+}
+</script>

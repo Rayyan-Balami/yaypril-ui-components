@@ -1,0 +1,39 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+
+const questions = [
+	["Prefers dark", "(prefers-color-scheme: dark)"],
+	["Wants less motion", "(prefers-reduced-motion: reduce)"],
+	["Uses a finger", "(pointer: coarse)"],
+];
+---
+
+<ul
+	class="flex w-full max-w-xs flex-col gap-3 text-sm"
+	data-demo="use-media-query"
+>
+	{questions.map(([text, query]) => (
+		<li
+			class="group flex items-center justify-between gap-4"
+			data-query={query}
+		>
+			{text}
+			<Badge class="not-group-data-matches:hidden">Yes</Badge>
+			<Badge variant="outline" class="group-data-matches:hidden">
+				No
+			</Badge>
+		</li>
+	))}
+</ul>
+
+<script>
+import { useMediaQuery } from "@/hooks/ui/use-media-query";
+
+for (const row of document.querySelectorAll<HTMLElement>(
+	'[data-demo="use-media-query"] [data-query]',
+)) {
+	const show = (matches: boolean) =>
+		row.toggleAttribute("data-matches", matches);
+	show(useMediaQuery(row.dataset.query ?? "", show).matches);
+}
+</script>

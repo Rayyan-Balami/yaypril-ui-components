@@ -1,0 +1,28 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Button variant="outline" class="group" data-demo="use-copy-to-clipboard">
+	<Icon name="copy" data-icon="inline-start" class="group-data-copied:hidden" />
+	<Icon
+		name="check"
+		data-icon="inline-start"
+		class="not-group-data-copied:hidden"
+	/>
+	<span class="group-data-copied:hidden">Copy the code YAK-20</span>
+	<span class="not-group-data-copied:hidden">Copied, enjoy the trek</span>
+</Button>
+
+<script>
+import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+
+for (const button of document.querySelectorAll(
+	'[data-demo="use-copy-to-clipboard"]',
+)) {
+	const { copy } = useCopyToClipboard((copied) =>
+		button.toggleAttribute("data-copied", copied),
+	);
+	button.addEventListener("click", () => void copy("YAK-20"));
+}
+</script>

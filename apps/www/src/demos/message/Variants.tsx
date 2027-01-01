@@ -1,4 +1,4 @@
-import { Message, MessageBubble, MessageGroup } from "@/components/ui/message";
+import { Message, MessageContent, MessageGroup } from "@/components/ui/message";
 
 const variants = [
   ["brand", "Brand"],
@@ -14,14 +14,14 @@ export function MessageVariantsDemo() {
   return (
     <MessageGroup className="max-w-sm gap-3">
       <Message>
-        <MessageBubble>Default, for other people</MessageBubble>
+        <MessageContent>Default, for other people</MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble>Default, for the reader</MessageBubble>
+        <MessageContent>Default, for the reader</MessageContent>
       </Message>
       {variants.map(([variant, text]) => (
         <Message key={variant}>
-          <MessageBubble variant={variant}>{text}</MessageBubble>
+          <MessageContent variant={variant}>{text}</MessageContent>
         </Message>
       ))}
     </MessageGroup>

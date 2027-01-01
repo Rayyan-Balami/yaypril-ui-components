@@ -4,7 +4,6 @@ import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
 import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
 import Message from "@/components/ui/message/Message.astro";
 import MessageAvatar from "@/components/ui/message/MessageAvatar.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageFooter from "@/components/ui/message/MessageFooter.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
@@ -19,17 +18,13 @@ import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 				</AvatarFallback>
 			</Avatar>
 		</MessageAvatar>
-		<MessageContent>
-			<MessageHeader>Maya</MessageHeader>
-			<MessageBubble
-				>The hut has two beds left. Shall I take them?</MessageBubble
-			>
-		</MessageContent>
+		<MessageHeader>Maya</MessageHeader>
+		<MessageContent
+			>The hut has two beds left. Shall I take them?</MessageContent
+		>
 	</Message>
 	<Message align="end">
-		<MessageContent>
-			<MessageBubble>Yes, both!</MessageBubble>
-			<MessageFooter>Read 09:41</MessageFooter>
-		</MessageContent>
+		<MessageContent>Yes, both!</MessageContent>
+		<MessageFooter>Read 09:41</MessageFooter>
 	</Message>
 </div>

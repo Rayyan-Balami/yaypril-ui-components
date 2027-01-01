@@ -1,6 +1,6 @@
 ---
 import Message from "@/components/ui/message/Message.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 
 const variants = [
@@ -15,13 +15,13 @@ const variants = [
 ---
 
 <MessageGroup class="max-w-sm gap-3">
-	<Message><MessageBubble>Default, for other people</MessageBubble></Message>
+	<Message><MessageContent>Default, for other people</MessageContent></Message>
 	<Message align="end">
-		<MessageBubble>Default, for the reader</MessageBubble>
+		<MessageContent>Default, for the reader</MessageContent>
 	</Message>
 	{variants.map(([variant, text]) => (
 		<Message>
-			<MessageBubble variant={variant}>{text}</MessageBubble>
+			<MessageContent variant={variant}>{text}</MessageContent>
 		</Message>
 	))}
 </MessageGroup>

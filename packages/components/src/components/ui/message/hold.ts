@@ -20,18 +20,18 @@ export const menuItemsOf = (buttons: HTMLElement[]) =>
   }));
 
 /**
- * Lets the reader hold a bubble, `box`, to reach the buttons in `actions` where there is no mouse or
+ * Lets the reader hold a message, `box`, to reach the buttons in `actions` where there is no mouse or
  * no room for them. Several open as a menu, and one is pressed at once. Returns what undoes it.
  */
 export function holdForActions(
   box: HTMLElement,
   actions: HTMLElement,
   on: {
-    /** The screen has no room for buttons beside a bubble. */
+    /** The screen has no room for buttons beside a message. */
     isSmall: () => boolean;
-    /** Show these as a menu at the bubble. */
+    /** Show these as a menu at the message. */
     onMenu: (buttons: HTMLElement[]) => void;
-    /** Open what the only button opens, at the bubble. False when it opens nothing. */
+    /** Open what the only button opens, at the message. False when it opens nothing. */
     onOpen: (button: HTMLElement) => boolean;
   },
 ) {
@@ -69,7 +69,7 @@ export function holdForActions(
   const release = (event: TouchEvent) => {
     if (!letGo) return;
     letGo = false;
-    // It is not a tap: that would move the focus to a link in the bubble, and close what opened.
+    // It is not a tap: that would move the focus to a link in the message, and close what opened.
     event.preventDefault();
     const button = waiting;
     // After the hold has dropped the click of its own press.

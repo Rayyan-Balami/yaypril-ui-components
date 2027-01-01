@@ -1,12 +1,12 @@
 ---
 title: React
-description: Add accessible UI components to React, Next.js or Vite, one file each, that you own.
+description: Add free, accessible UI components to Next.js, Vite or any React project, one file each, that you own.
 search: UI Components for React and Next.js
 group: Frameworks
-order: 2
+order: 1
 ---
 
-A command copies a component into your project as one file, such as `components/ui/button.tsx`. If you know shadcn/ui, it works the same way, with [a few differences](/docs/shadcn-ui#what-is-different).
+A command copies a component into your project as one file, such as `components/ui/button.tsx`. If you know shadcn/ui, it works the same way, with [a few other names](/docs/shadcn-ui#other-names).
 
 ## Requirements
 
@@ -97,38 +97,6 @@ export function Next() {
 ```
 
 Choose React at the top of the page, and every component page shows its React code, commands and props.
-
-## What it is built on
-
-Behaviour comes from `@ui-sdk/react`, which the command installs.
-
-To use its parts yourself, install it:
-
-<PackageCommand uiSdk="react" />
-
-Each part is a component, such as this dialog:
-
-```tsx
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@ui-sdk/react/dialog";
-
-export function Share() {
-  return (
-    <Dialog>
-      <DialogTrigger>Share</DialogTrigger>
-      <DialogBackdrop />
-      <DialogContent>
-        <DialogTitle>Share link</DialogTitle>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
 
 ## Next.js
 

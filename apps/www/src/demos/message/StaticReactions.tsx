@@ -1,6 +1,6 @@
 import {
   Message,
-  MessageBubble,
+  MessageContent,
   MessageGroup,
   MessageReactions,
 } from "@/components/ui/message";
@@ -9,17 +9,17 @@ export function MessageStaticReactionsDemo() {
   return (
     <MessageGroup className="max-w-sm gap-6">
       <Message>
-        <MessageBubble>
+        <MessageContent>
           The bus leaves at seven.
           <MessageReactions
             side="top"
             disabled
             defaultValue={[{ emoji: "😮", count: 1 }]}
           />
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble>
+        <MessageContent>
           In the morning?
           <MessageReactions
             disabled
@@ -28,7 +28,7 @@ export function MessageStaticReactionsDemo() {
               { emoji: "😂", count: 1 },
             ]}
           />
-        </MessageBubble>
+        </MessageContent>
       </Message>
     </MessageGroup>
   );

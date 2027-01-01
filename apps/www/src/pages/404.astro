@@ -10,9 +10,9 @@ import InputGroup from "@/components/ui/input-group/InputGroup.astro";
 import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
 import HeatmapArt from "../components/site/HeatmapArt.astro";
 import Site from "../layouts/Site.astro";
-import { componentPages, href } from "../lib/nav";
+import { href, pagesOf } from "../lib/nav";
 
-const pages = await componentPages();
+const pages = await pagesOf("components");
 
 const art = [
 	".........................",

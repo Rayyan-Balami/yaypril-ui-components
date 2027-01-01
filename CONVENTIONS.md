@@ -37,7 +37,7 @@ The kit is not installed as a package: the `yaypril` command copies a folder int
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
 - `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common), `popup` (the look of popups and their rows) and `control` (where a checkbox, radio or switch sits in a label, and the room around it that can be pressed). A helper that one component needs stays in that component.
 - A UI-SDK part writes only the attributes it renames or changes (`default-value={defaultValue}`, `disabled={disabled || undefined}`) and then spreads `{...rest}`, which carries the others: never `debug={debug}`. A boolean the SDK turns on by default is written as `"false"` when off: `loop={loop === false ? "false" : loop}`.
-- A hook is a helper a script calls to start something and stop it later, named `use…`. It lives in `src/hooks/ui`, and its React version, a real React hook, in `src/hooks/react`. `use-breakpoint` (`useBreakpoint("md:max-lg")`) gives scripts Tailwind's breakpoint names, read from the theme.
+- A hook is a small helper that every project would write again, named `use…`. The Astro version, for scripts, is in `src/hooks/ui`: it takes what to run on a change, and gives what is so now and a `stop`. The React version, a real hook, is in `src/hooks/react`, and takes what the two share from the Astro one. Neither needs a package. A component uses a hook where there is one, and there is none for what UI SDK has, such as `useShortcut`.
 - A UI-SDK component imports `@ui-sdk/web/<name>` from the root component's `<script>`. Closed popups keep `hidden` until the elements upgrade.
 
 ## Props
@@ -143,7 +143,7 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - A file starts with `"use client"` only when it needs it: it uses a hook, it passes a function to a part of the SDK, as Calendar does, or it gives a part another component of the kit to `render`, as DrawerTrigger does with Button. A server page cannot do the first two, and in the third what is in the part would be lost.
 - Every part of the Astro version is in `index.tsx`, under the same name.
 - Everything is where a shadcn/ui project has it: `components/ui/<name>.tsx`, `lib/utils.ts` and `hooks/<name>.ts`.
-- What is not as in shadcn/ui is there because UI SDK does it so or because it is better, stays small, and is written in `apps/www/src/content/docs/shadcn-ui.mdx`. The part `yaypril init` adds to `AGENTS.md` links to that page and repeats only what matters in every file.
+- What is not as in shadcn/ui is there because UI SDK does it so or because it is better, and stays small. Another name, or what would surprise someone who knows shadcn/ui, is in `apps/www/src/content/docs/shadcn-ui.mdx`. The rest is on the component's own page. The part `yaypril init` adds to `AGENTS.md` links to that page and repeats only what matters in every file.
 - A user gets files that belong to their framework only. A React file does not mention Astro, `yp-*` or `@ui-sdk/web`, an Astro file has no React in it, and neither names a file the user does not get. What only the docs site draws, such as the logos of frameworks, lives in `apps/www`.
 
 ## Comments
@@ -156,8 +156,9 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 
 ## Docs
 
-- Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
+- Every hook has a page at `apps/www/src/content/docs/hooks/<name>.mdx`, as `use-in-view.mdx`. Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
 - A page follows the order of `button.mdx`. A section with nothing to say is left out.
+- In the docs, `**words**` at the start of a list item are in the colour of a title, not bold, to find the item by. Nothing else is marked.
 - A demo named `Mobile<…>` is shown in a frame as narrow as a phone.
 - A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute. Each has a React version beside it, `<Name>.tsx`, whose code the docs show.
 - The header holds the framework. What only some frameworks see is wrapped in `<For framework="react">` or `<For not="react">`, and `<ClassName />` writes `class` or `className`. Every component page has a `## Usage` for Astro and one for React.

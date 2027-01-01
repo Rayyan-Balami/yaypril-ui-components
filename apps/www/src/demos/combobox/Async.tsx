@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Combobox,
   ComboboxContent,
@@ -11,28 +11,27 @@ import {
   ComboboxStatus,
 } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
 
 const movies = ["Alien", "Arrival", "Casablanca", "Gladiator", "Inception"];
 
 export function ComboboxAsyncDemo() {
   const [found, setFound] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const timer = useRef(0);
-
-  const search = useCallback((query: string) => {
-    window.clearTimeout(timer.current);
+  // Stands in for a request to your server.
+  const load = useDebouncedCallback((query: string) => {
+    setFound(
+      movies.filter((title) =>
+        title.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    );
+    setLoading(false);
+  }, 500);
+  const search = (query: string) => {
     setLoading(true);
-    // Stands in for a request to your server.
-    timer.current = window.setTimeout(() => {
-      setFound(
-        movies.filter((title) =>
-          title.toLowerCase().includes(query.trim().toLowerCase()),
-        ),
-      );
-      setLoading(false);
-    }, 500);
-  }, []);
-  useEffect(() => search(""), [search]);
+    load(query);
+  };
+  useEffect(() => load(""), [load]);
 
   return (
     <Field className="w-full max-w-xs">

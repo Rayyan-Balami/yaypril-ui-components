@@ -1,22 +1,24 @@
 # yaypril
 
-Copies [yaypril/ui](https://github.com/Rayyan-Balami/yaypril-ui-components) components into your project, where you can change anything.
+Beautiful React and Astro components.
+
+Copies [yaypril/ui](https://github.com/Rayyan-Balami/yaypril-ui-components) components and hooks into your React or Astro project, where you can change anything.
 
 ```
 npx yaypril@latest init
 npx yaypril@latest add button
 ```
 
-It reads your framework from `package.json`: Astro, React, Vue, Angular, Svelte or Solid.
+It reads your framework from `package.json`: React, Astro, Vue, Angular, Svelte or Solid.
 
 - `init` sets the project up, once: the theme, and a part in `AGENTS.md` for your coding agent. In React also `lib/utils.ts`. In Astro also Tailwind, the `@/` alias, and a first page if the project is empty.
-- `add [name...]` adds components. With no name, you choose from a list.
-  - In Astro it copies the files into `src/` and installs the packages they need.
-  - In React it does the same, with one file per component.
+- `add [name...]` adds components and hooks. With no name, you choose from a list.
+  - In React it copies one file per component and installs the packages it needs.
+  - In Astro it does the same, with a folder of `.astro` files per component.
   - Elsewhere it copies a prompt for your coding agent, or prints it when the agent runs the command itself.
-- `diff [name...]` compares your copy with the latest, in Astro and React. With no name, it lists what differs.
-- `list` lists every component.
-- `view <name...>` prints a component's files, without writing anything.
+- `diff [name...]` compares your copy with the latest, in React and Astro. With no name, it lists what differs.
+- `list` lists every component and hook.
+- `view <name...>` prints the files of one, without writing anything.
 
 A file you have changed is kept, unless you name its component with `add --overwrite`. [Every option](https://ui.yaypril.com/docs/commands) is in the docs.
 

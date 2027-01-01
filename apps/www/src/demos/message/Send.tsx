@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Message,
-  MessageBubble,
   MessageContent,
   MessageHeader,
 } from "@/components/ui/message";
@@ -26,16 +25,12 @@ export function MessageSendDemo() {
         className="flex h-48 flex-col gap-3 overflow-y-auto scroll-fade-y scrollbar-thin"
       >
         <Message>
-          <MessageContent>
-            <MessageHeader>Maya</MessageHeader>
-            <MessageBubble>What shall we cook tonight?</MessageBubble>
-          </MessageContent>
+          <MessageHeader>Maya</MessageHeader>
+          <MessageContent>What shall we cook tonight?</MessageContent>
         </Message>
         {sent.map((text, i) => (
           <Message key={i} align="end">
-            <MessageContent>
-              <MessageBubble>{text}</MessageBubble>
-            </MessageContent>
+            <MessageContent>{text}</MessageContent>
           </Message>
         ))}
       </div>

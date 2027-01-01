@@ -16,6 +16,8 @@
     // The examples for React.
     "jsx": "react-jsx",
     "paths": {
+      // Where the React examples import a hook from, as a React project has it.
+      "@/hooks/use-*": ["../../packages/components/src/hooks/react/use-*"],
       "@/*": ["../../packages/components/src/*"],
       // Their entry file expects a type error that .astro support has fixed, so it is skipped.
       "@vercel/*/astro": ["./node_modules/@vercel/*/dist/astro/index.astro"]

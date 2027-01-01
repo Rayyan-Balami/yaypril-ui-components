@@ -1,50 +1,34 @@
 ---
 title: Questions
-description: Short answers about yaypril/ui. What it costs, where it works, what the AI prompts do and how updates work.
-search: "UI Components FAQ: Price, Frameworks and AI Prompts"
+description: Short answers about yaypril/ui. What it costs, where it works and how updates work.
+search: "UI Components FAQ: Price, Frameworks and Updates"
 group: Getting started
-order: 5
+order: 6
 ---
-
-## What is yaypril/ui?
-
-yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro and React it copies the files. In Vue, Angular, Svelte and Solid it gives your coding agent a prompt to rebuild them.
 
 ## Is it free?
 
 Yes. It is open source under the MIT license, for personal and commercial work.
 
-## Does it work with Next.js or Nuxt?
+## Does it work with Next.js?
 
-Yes. In [Next.js](/docs/react#nextjs) the [`add`](/docs/commands#add) command copies the React files. In [Nuxt](/docs/vue#nuxt) it always gives a prompt, and your coding agent rebuilds the component as Vue code.
+Yes, and with Vite or any other React 19 project. See the [React guide](/docs/react).
 
-## Do I need Astro?
+## Do I need React to use it in Astro?
 
-No. In React you get React files. For other frameworks the source is written in Astro, but the prompt tells your agent to rebuild it as native code for your framework and not to add Astro.
+No. The Astro components are `.astro` files with small scripts, so your site ships no React.
 
-## What does the prompt do?
+## Can I use it with Vue, Angular, Svelte or Solid?
 
-It links your agent to the docs and the full source of one component, and lists the steps to rebuild it: same parts, same props, same keyboard support. It works with any coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
-
-## I already use Base UI, Radix or Reka UI. Do I need UI SDK?
-
-With a prompt, no. It tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component. The Astro and React files are built on UI SDK.
-
-## Is the rebuilt component the same as the original?
-
-It should look and behave the same, but an agent writes it, so review it like any other change. The prompt asks the agent to run your type check and to list anything it could not match.
-
-## Do I need Tailwind CSS?
-
-Yes, Tailwind CSS 4. The components are styled with its classes, and the theme is a set of CSS variables.
+With a coding agent, such as Claude Code, Cursor or Codex. The [`add`](/docs/commands#add) command gives it a prompt with the source and the steps. If your components already use a library such as Reka UI, the prompt keeps it. An agent writes the result, so review it like any other change.
 
 ## Are the components accessible?
 
-Keyboard support, focus handling and screen reader names come from UI SDK, or from your own library if you keep it. The page of each interactive component lists its keys, and automated tests check them in Chromium. That is not a formal audit, so test your own pages too.
+Keyboard support, focus handling and screen reader names come from [UI SDK](https://ui-sdk.dev). The page of each interactive component lists its keys, and automated tests check them in Chromium. That is not a formal audit, so test your own pages too.
 
 ## How do I update a component?
 
-In Astro and React, [`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first. In other frameworks, run `add` again and give your agent the new prompt.
+[`diff`](/docs/commands#diff) shows what is different in the latest one, so you can take only what you want. To replace your copy, run `add` again with `--overwrite`, and commit your own changes first.
 
 ## Is it ready for production?
 
@@ -52,8 +36,4 @@ The code is yours, so nothing changes under you. The behaviour comes from UI SDK
 
 ## Are blocks and templates coming?
 
-Yes. More components, blocks and templates are on the way. There is no date yet.
-
-## How is it different from shadcn/ui?
-
-Both give you code to own. shadcn/ui is written for React. yaypril/ui has native files for Astro and for React, and a prompt that rebuilds them in other frameworks. See [the full comparison](/docs/shadcn-ui).
+Yes. There is no date yet.

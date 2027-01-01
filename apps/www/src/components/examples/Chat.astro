@@ -9,7 +9,6 @@ import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
 import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
 import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
 import Message from "@/components/ui/message/Message.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
 import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageHeader from "@/components/ui/message/MessageHeader.astro";
 import MessageReaction from "@/components/ui/message/MessageReaction.astro";
@@ -45,26 +44,22 @@ const messages = [
 		>
 			{messages.map(([name, text]) => (
 				<Message>
-					<MessageContent>
-						<MessageHeader>{name}</MessageHeader>
-						<MessageBubble>{text}</MessageBubble>
-					</MessageContent>
+					<MessageHeader>{name}</MessageHeader>
+					<MessageContent>{text}</MessageContent>
 				</Message>
 			))}
 			<Message align="end">
-				<MessageContent>
-					<MessageBubble
-						>Fine. Someone wake Jun.
-						<MessageReactions
-							><MessageReaction emoji="😴" count={2} /></MessageReactions
-						></MessageBubble
-					>
-				</MessageContent>
+				<MessageContent
+					>Fine. Someone wake Jun.
+					<MessageReactions
+						><MessageReaction emoji="😴" count={2} /></MessageReactions
+					></MessageContent
+				>
 			</Message>
 		</div>
 		<template>
 			<Message align="end">
-				<MessageContent><MessageBubble /></MessageContent>
+				<MessageContent />
 			</Message>
 		</template>
 		<form>
@@ -95,7 +90,7 @@ for (const chat of document.querySelectorAll('[data-example="chat"]')) {
 		const text = String(new FormData(form).get("message")).trim();
 		if (!(log && template && text)) return;
 		const message = template.content.cloneNode(true) as DocumentFragment;
-		message.querySelector('[data-slot="message-bubble"]')?.prepend(text);
+		message.querySelector('[data-slot="message-content"]')?.prepend(text);
 		log.append(message);
 		log.scrollTop = log.scrollHeight;
 		form.reset();

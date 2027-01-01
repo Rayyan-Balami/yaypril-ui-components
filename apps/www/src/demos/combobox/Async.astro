@@ -26,6 +26,8 @@ import FieldLabel from "@/components/ui/field/FieldLabel.astro";
 </Field>
 
 <script>
+import { useDebouncedCallback } from "@/hooks/ui/use-debounced-callback";
+
 const movies = ["Alien", "Arrival", "Casablanca", "Gladiator", "Inception"];
 
 type AsyncBox = HTMLElement & { items: { value: string; label: string }[] };
@@ -34,20 +36,19 @@ for (const box of document.querySelectorAll<AsyncBox>(
 	'[data-demo="combobox-async"]',
 )) {
 	const count = box.querySelector("[data-demo-count]");
-	let timer = 0;
 	// Stands in for a request to your server.
+	const load = useDebouncedCallback((query: string) => {
+		const found = movies.filter((title) =>
+			title.toLowerCase().includes(query.trim().toLowerCase()),
+		);
+		box.items = found.map((title) => ({ value: title, label: title }));
+		box.setAttribute("status", "idle");
+		if (count)
+			count.textContent = `${found.length} ${found.length === 1 ? "movie" : "movies"}`;
+	}, 500);
 	const search = (query: string) => {
-		window.clearTimeout(timer);
 		box.setAttribute("status", "loading");
-		timer = window.setTimeout(() => {
-			const found = movies.filter((title) =>
-				title.toLowerCase().includes(query.trim().toLowerCase()),
-			);
-			box.items = found.map((title) => ({ value: title, label: title }));
-			box.setAttribute("status", "idle");
-			if (count)
-				count.textContent = `${found.length} ${found.length === 1 ? "movie" : "movies"}`;
-		}, 500);
+		load(query);
 	};
 	box.addEventListener("querychange", (event) => {
 		const { value, reason } = (

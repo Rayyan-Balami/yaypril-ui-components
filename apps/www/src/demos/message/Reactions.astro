@@ -1,7 +1,7 @@
 ---
 import Message from "@/components/ui/message/Message.astro";
 import MessageActions from "@/components/ui/message/MessageActions.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 import MessageReaction from "@/components/ui/message/MessageReaction.astro";
 import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
@@ -10,28 +10,28 @@ import MessageReactions from "@/components/ui/message/MessageReactions.astro";
 
 <MessageGroup class="max-w-sm gap-6">
 	<Message>
-		<MessageBubble>
+		<MessageContent>
 			Lunch is on me today.
 			<MessageReactions>
 				<MessageReaction emoji="❤️" count={3} pressed />
 				<MessageReaction emoji="😂" />
 			</MessageReactions>
 			<MessageActions><MessageReactionPicker /></MessageActions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 	<Message>
-		<MessageBubble>
+		<MessageContent>
 			I may have booked the wrong week.
 			<MessageActions><MessageReactionPicker /></MessageActions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 	<Message align="end">
-		<MessageBubble>
+		<MessageContent>
 			Shall we walk there?
 			<MessageReactions align="start" />
 			<MessageActions>
 				<MessageReactionPicker emojis={["👍", "👎", "🥾", "🚕"]} />
 			</MessageActions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 </MessageGroup>

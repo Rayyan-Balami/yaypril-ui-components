@@ -1,34 +1,31 @@
 ---
+import PageCards from "../../../components/docs/PageCards.astro";
 import PageHeader from "../../../components/docs/PageHeader.astro";
 import Docs from "../../../layouts/Docs.astro";
-import { componentPages, href, imageHref } from "../../../lib/nav";
+import { groupsOf, imageHref } from "../../../lib/nav";
 
-const pages = await componentPages();
-const count = pages.length;
+const letters = await groupsOf("components");
+const count = letters.flatMap(({ pages }) => pages).length;
 ---
 
 <Docs
 	title="All UI Components: Buttons, Forms, Modals and More"
-	description={`${count} free UI components with live examples: buttons, forms, modals, dropdowns, date pickers and more, for React, Vue, Angular, Svelte and Astro.`}
+	description={`${count} free UI components with live examples: buttons, forms, modals, dropdowns, date pickers and more, for React and Astro.`}
 	image={imageHref("components")}
 >
 	<article class="prose">
 		<PageHeader
 			title="Components"
-			description={`${count} accessible components, each with live examples, code and full docs.`}
-			parents={[{ title: "Docs", href: "/docs" }]}
+			description={`${count} accessible components, all for React and Astro.`}
 		/>
-		<div class="docs-block grid gap-3 sm:grid-cols-2">
-			{pages.map((page) => (
-				<a
-					href={href(page)}
-					class="rounded-xl border bg-card p-4 text-foreground no-underline hover:bg-accent"
-				>
-					<p class="font-medium">{page.data.title}</p>
-					<p class="mt-1 text-sm text-muted-foreground">
-						{page.data.description}
-					</p>
-				</a>
+		<div class="docs-block flex flex-col gap-8">
+			{letters.map(({ name, pages }) => (
+				<section aria-label={name}>
+					<h2 class="mb-3 px-4.25 font-mono text-sm text-muted-foreground">
+						{name}
+					</h2>
+					<PageCards pages={pages} />
+				</section>
 			))}
 		</div>
 	</article>

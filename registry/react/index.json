@@ -220,7 +220,8 @@
       "registryDependencies": [
         "button",
         "icon",
-        "theme"
+        "theme",
+        "use-copy-to-clipboard"
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26"
@@ -275,6 +276,7 @@
       "registryDependencies": [
         "icon",
         "theme",
+        "use-in-view",
         "utils"
       ],
       "dependencies": {
@@ -313,6 +315,7 @@
       "description": "A grid of coloured cells like GitHub's contribution graph, for many days or slots.",
       "registryDependencies": [
         "theme",
+        "use-click-outside",
         "utils"
       ],
       "dependencies": {
@@ -423,7 +426,7 @@
     {
       "name": "message",
       "title": "Message",
-      "description": "A chat message with a bubble, an avatar, a name, reactions, and actions that show on hover or when it is held.",
+      "description": "A chat bubble with an avatar, a name, reactions, and actions that show on hover or when it is held.",
       "registryDependencies": [
         "button",
         "emoji-picker",
@@ -752,9 +755,54 @@
     },
     {
       "name": "use-breakpoint",
+      "title": "useBreakpoint",
+      "description": "Know how wide the screen is, in the same words as Tailwind.",
       "registryDependencies": [
-        "theme"
+        "theme",
+        "use-media-query"
       ],
+      "dependencies": {}
+    },
+    {
+      "name": "use-click-outside",
+      "title": "useClickOutside",
+      "description": "Close or finish something when someone presses anywhere else.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "title": "useCopyToClipboard",
+      "description": "Copy text, and show for a moment that it was copied.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-debounced-callback",
+      "title": "useDebouncedCallback",
+      "description": "Run something once when someone stops typing, and not with every key.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-in-view",
+      "title": "useInView",
+      "description": "Know when an element comes onto the screen, to load or animate it then.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-local-storage",
+      "title": "useLocalStorage",
+      "description": "Keep a value in the browser between visits, the same in every tab.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-media-query",
+      "title": "useMediaQuery",
+      "description": "Ask the browser about the screen and the person, such as whether they want less motion.",
+      "registryDependencies": [],
       "dependencies": {}
     },
     {

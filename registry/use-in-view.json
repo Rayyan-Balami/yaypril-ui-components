@@ -1,0 +1,13 @@
+{
+  "name": "use-in-view",
+  "title": "useInView",
+  "description": "Know when an element comes onto the screen, to load or animate it then.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-in-view.ts",
+      "content": "/** When an element counts as in view. */\nexport type InViewOptions = {\n  /** Stop after the first time. Defaults to false. */\n  once?: boolean;\n  /** Grows the screen it is measured against, such as \"200px\" to know a little before. */\n  rootMargin?: string;\n  /** How much of it has to show, from 0 to 1. Defaults to 0, any of it. */\n  threshold?: number;\n};\n\n/** Runs `onChange` when an element comes into view or leaves it. Gives what stops it. */\nexport function watchInView(\n  element: Element,\n  onChange: (inView: boolean) => void,\n  { once = false, rootMargin, threshold }: InViewOptions = {},\n) {\n  let inView = false;\n  const observer = new IntersectionObserver(\n    (entries) => {\n      const next = entries.at(-1)?.isIntersecting ?? false;\n      if (next === inView) return;\n      inView = next;\n      if (next && once) observer.disconnect();\n      onChange(next);\n    },\n    { rootMargin, threshold },\n  );\n  observer.observe(element);\n  return () => observer.disconnect();\n}\n\n/**\n * Know whether an element is on the screen. `inView` is the last that was seen; `onChange` runs\n * when it flips. Call `stop` to stop watching.\n */\nexport function useInView(\n  element: Element,\n  onChange?: (inView: boolean) => void,\n  options?: InViewOptions,\n): { readonly inView: boolean; stop: () => void } {\n  let inView = false;\n  const stop = watchInView(\n    element,\n    (next) => {\n      inView = next;\n      onChange?.(next);\n    },\n    options,\n  );\n  return {\n    get inView() {\n      return inView;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

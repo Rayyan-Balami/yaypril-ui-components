@@ -38,7 +38,7 @@ function write(reaction: HTMLElement) {
   }
 }
 
-/** The screen has no room for buttons beside a bubble. One for the page, as a chat has many messages. */
+/** The screen has no room for buttons beside a message. One for the page, as a chat has many messages. */
 let small: ReturnType<typeof useBreakpoint> | undefined;
 const isSmall = () => {
   small ??= useBreakpoint("max-md");
@@ -57,7 +57,7 @@ function popupOf(button: HTMLElement, actions: Element) {
 const alignOf = (el: Element) =>
   el.closest("yp-message")?.getAttribute("data-align") ?? "start";
 
-/** Show the buttons as a menu at the bubble. Choosing an item presses its button. */
+/** Show the buttons as a menu at the message. Choosing an item presses its button. */
 function openMenu(actions: Element, buttons: HTMLElement[], box: HTMLElement) {
   const menu = actions
     .querySelector<HTMLTemplateElement>(':scope > template[data-part="menu"]')
@@ -94,33 +94,33 @@ function openMenu(actions: Element, buttons: HTMLElement[], box: HTMLElement) {
 }
 
 function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
-  const bubbleOf = () => elements(context, "bubble")[0]?.el;
+  const contentOf = () => elements(context, "content")[0]?.el;
   const find = (emoji: string) =>
-    [...(bubbleOf()?.querySelectorAll("yp-message-reaction") ?? [])].find(
+    [...(contentOf()?.querySelectorAll("yp-message-reaction") ?? [])].find(
       (el) => el.getAttribute("emoji") === emoji,
     );
   /** A new part, from the template the picker keeps for it. */
   const make = (part: string) =>
-    bubbleOf()
+    contentOf()
       ?.querySelector<HTMLTemplateElement>(`template[data-part="${part}"]`)
       ?.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
 
   /** Show how many people gave a reaction, such as when someone else does. With 0 it goes. */
   function setReaction(emoji: string, count: number, pressed?: boolean) {
-    const bubble = bubbleOf();
+    const content = contentOf();
     const shown = find(emoji);
     const reaction = shown ?? make("reaction");
     const row =
-      bubble?.querySelector<HTMLElement>("yp-message-reactions") ??
+      content?.querySelector<HTMLElement>("yp-message-reactions") ??
       make("reactions");
     // Without a picker there is nothing to make a new one from.
-    if (!(bubble && reaction && row)) return;
+    if (!(content && reaction && row)) return;
     if (count > 0) {
       reaction.setAttribute("emoji", emoji);
       reaction.setAttribute("count", String(count));
       reaction.toggleAttribute("pressed", pressed ?? isPressed(reaction));
       if (!shown) row.append(reaction);
-      if (!bubble.contains(row)) bubble.append(row);
+      if (!content.contains(row)) content.append(row);
     } else reaction.remove();
     row.hidden = !row.querySelector("yp-message-reaction");
     // Under the last message of a chat it can be out of view.
@@ -131,9 +131,9 @@ function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
     setReaction,
     /** Give a reaction, or take it back. One replaces the other, when `multiple` is off. */
     react(emoji: string, event?: Event) {
-      const bubble = bubbleOf();
+      const content = contentOf();
       const shown = find(emoji);
-      if (!bubble || !(shown ?? make("reaction"))) return;
+      if (!content || !(shown ?? make("reaction"))) return;
       const pressed = !(shown && isPressed(shown));
       const value = { emoji, pressed };
       if (dispatch(context, "onReact", value, { reason: "press", event }))
@@ -142,9 +142,9 @@ function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
       const hadFocus = shown?.contains(document.activeElement);
       if (
         pressed &&
-        bubble.querySelector('yp-message-reactions[multiple="false"]')
+        content.querySelector('yp-message-reactions[multiple="false"]')
       )
-        for (const other of bubble.querySelectorAll("yp-message-reaction"))
+        for (const other of content.querySelectorAll("yp-message-reaction"))
           if (isPressed(other))
             setReaction(
               other.getAttribute("emoji") ?? "",
@@ -158,7 +158,7 @@ function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
       );
       // The last one of a reaction takes its button with it, and the focus.
       if (hadFocus && !shown?.isConnected)
-        bubble
+        content
           .querySelector<HTMLElement>("yp-message-reaction-picker button")
           ?.focus();
     },
@@ -174,10 +174,9 @@ const message = definePrimitive({
   slots: (slot) => ({
     root: slot({}),
     avatar: slot({}),
-    content: slot({}),
     header: slot({}),
     footer: slot({}),
-    bubble: slot({}),
+    content: slot({}),
     reactions: slot({}),
     reaction: slot<{ emoji: string; count?: string; pressed?: boolean }>({
       // The page can change the count too, and `write` shows it.
@@ -189,7 +188,7 @@ const message = definePrimitive({
     }),
     actions: slot({
       bind: (el) => {
-        const box = el.closest<HTMLElement>('[data-slot="message-bubble"]');
+        const box = el.closest<HTMLElement>('[data-slot="message-content"]');
         if (!box) return;
         return holdForActions(box, el, {
           isSmall,
@@ -216,7 +215,7 @@ const message = definePrimitive({
           if (unicode) api.react(unicode, event);
           popover.api.close();
         };
-        // A chat has many bubbles, so the choices are in the page only while they show.
+        // A chat has many messages, so the choices are in the page only while they show.
         const fill = (event: Event) => {
           if (!(event as CustomEvent<{ value: boolean }>).detail.value) return;
           store.set({ more: false });
@@ -278,12 +277,11 @@ const message = definePrimitive({
 createParts(message, {
   root: { tag: "yp-message", api: ["react", "setReaction"] },
   avatar: "yp-message-avatar",
-  content: "yp-message-content",
   header: "yp-message-header",
   footer: "yp-message-footer",
-  bubble: {
-    tag: "yp-message-bubble",
-    target: wrappedChild('[data-slot="message-bubble"]'),
+  content: {
+    tag: "yp-message-content",
+    target: wrappedChild('[data-slot="message-content"]'),
     display: "contents",
   },
   reactions: "yp-message-reactions",

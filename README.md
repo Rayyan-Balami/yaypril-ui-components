@@ -2,7 +2,7 @@
   <a href="https://ui.yaypril.com">
     <img
       src="apps/www/public/og/home.png"
-      alt="yaypril/ui: Let your agent build the UI components."
+      alt="yaypril/ui: Beautiful React and Astro components."
       width="720"
     >
   </a>
@@ -11,7 +11,8 @@
 <h1 align="center">yaypril/ui</h1>
 
 <p align="center">
-  Free, accessible UI components that you copy into your project and own.
+  Beautiful, accessible components and hooks for React and Astro, ready to copy
+  into your project. Free, and yours to change.
 </p>
 
 <p align="center">
@@ -25,10 +26,13 @@
 
 This repository holds the components of yaypril/ui, the command that copies them, and the site that documents them.
 
-- **You own the code.** Components are copied into a project as source files, not installed as a package.
-- **Accessible.** Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.
-- **Styled with Tailwind CSS 4.** Colours, corners and motion come from one theme file.
-- **Made for coding agents too.** Every component page has a prompt that an agent follows to build it in Vue, Angular, Svelte or Solid.
+- Every component is made twice: one `.tsx` file in React, or `.astro` files with no React in Astro. Both look and behave the same.
+- It is used like shadcn/ui, with the same files, theme and sizes, and [a few other names](https://ui.yaypril.com/docs/shadcn-ui).
+- The hooks every project writes again are here too, such as `useCopyToClipboard` and `useLocalStorage`, for React and for Astro.
+- You own the code. Components are copied into a project as source files, not installed as a package.
+- Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.
+- It is styled with Tailwind CSS 4. Colours, corners and motion come from one theme file.
+- Coding agents can use it too. Every page is also Markdown, and each component has a prompt that builds it in Vue, Angular, Svelte or Solid.
 
 To use the components in a project, start with the [installation guide](https://ui.yaypril.com/docs/installation).
 
@@ -38,7 +42,7 @@ It is a pnpm workspace.
 
 | Path                                         | What it holds                                                                                         |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [`packages/components`](packages/components) | The components, written in Astro and in React.                                                        |
+| [`packages/components`](packages/components) | The components, written in React and in Astro.                                                        |
 | [`packages/cli`](packages/cli)               | The `yaypril` command, published on npm.                                                              |
 | [`apps/www`](apps/www)                       | The website and the docs.                                                                             |
 | [`registry`](registry)                       | The components as JSON, which the command and coding agents read. Generated, so never edited by hand. |

@@ -1,0 +1,13 @@
+{
+  "name": "use-click-outside",
+  "title": "useClickOutside",
+  "description": "Close or finish something when someone presses anywhere else.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-click-outside.ts",
+      "content": "/** Runs `callback` when someone presses anywhere outside an element. Call `stop` to stop listening. */\nexport function useClickOutside(\n  element: Element,\n  callback: (event: PointerEvent) => void,\n) {\n  const listener = (event: PointerEvent) => {\n    // By path, as a press can remove what was pressed before this runs.\n    if (!event.composedPath().includes(element)) callback(event);\n  };\n  document.addEventListener(\"pointerdown\", listener);\n  return {\n    stop: () => document.removeEventListener(\"pointerdown\", listener),\n  };\n}\n"
+    }
+  ]
+}

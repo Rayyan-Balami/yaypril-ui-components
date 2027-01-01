@@ -1,0 +1,73 @@
+---
+title: useMediaQuery
+description: Ask the browser about the screen and the person, such as whether they want less motion.
+search: "useMediaQuery Hook"
+group: Hooks
+---
+
+<Demo name="use-media-query/Default" />
+
+## Installation
+
+<Install item="use-media-query" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<video id="trek" src="/trek.mp4" muted loop></video>
+
+<script>
+  import { useMediaQuery } from "@/hooks/ui/use-media-query";
+
+  const video = document.querySelector<HTMLVideoElement>("#trek");
+  const show = (isCalm: boolean) =>
+    isCalm ? video?.pause() : video?.play();
+  show(useMediaQuery("(prefers-reduced-motion: reduce)", show).matches);
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useMediaQuery } from "@/hooks/use-media-query";
+```
+
+```tsx
+const isCalm = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+return <video src="/trek.mp4" autoPlay={!isCalm} muted loop />;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["query", "Any media query, with its brackets."],
+  ["onChange", "Runs with true or false when it changes."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["matches", "Whether it matches now."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives `true` or `false`, and your component renders again when that changes. It is `false` on the server and while the page hydrates.
+
+</For>
+
+For the width of the screen, use [useBreakpoint](/docs/hooks/use-breakpoint), which knows the names in your theme.

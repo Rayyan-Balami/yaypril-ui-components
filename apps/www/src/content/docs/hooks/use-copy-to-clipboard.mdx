@@ -1,0 +1,90 @@
+---
+title: useCopyToClipboard
+description: Copy text, and show for a moment that it was copied.
+search: "useCopyToClipboard: a Copy to Clipboard Hook"
+group: Hooks
+---
+
+<Demo name="use-copy-to-clipboard/Default" />
+
+## Installation
+
+<Install item="use-copy-to-clipboard" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="copy">Copy</button>
+
+<script>
+  import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+
+  const button = document.querySelector("#copy");
+  const { copy } = useCopyToClipboard((copied) => {
+    if (button) button.textContent = copied ? "Copied" : "Copy";
+  });
+  button?.addEventListener("click", () => copy("YAK-20"));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+```
+
+```tsx
+const { copied, copy } = useCopyToClipboard();
+
+return (
+  <button type="button" onClick={() => copy("YAK-20")}>
+    {copied ? "Copied" : "Copy"}
+  </button>
+);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["onChange", "Runs with true after a copy, and with false when the moment is over."],
+  ["options.timeout", "How long that moment is, in milliseconds. 2000 by default."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["copied", "True for a moment after a copy."],
+  ["copy(text)", "Copies the text. It resolves to false when the browser refused."],
+  ["stop()", "Drops the timer, when what shows it is gone."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+<Table head={["Option", "What it is"]} rows={[
+  ["timeout", "How long copied stays true, in milliseconds. 2000 by default."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["copied", "True for a moment after a copy."],
+  ["copy(text)", "Copies the text. It resolves to false when the browser refused."],
+]} />
+
+</For>
+
+## Good to know
+
+- **Just a button?** [Copy button](/docs/components/copy-button) is ready made, and built on this hook.
+- **It needs https,** or `localhost`. Anywhere else the browser refuses, and `copied` stays false.
+- **Tell a screen reader too** when only an icon changes. `announce("Copied")` from `@ui-sdk/core` does that.

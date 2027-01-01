@@ -1,0 +1,86 @@
+---
+title: useBreakpoint
+description: Know how wide the screen is, in the same words as Tailwind.
+search: "useBreakpoint: a Tailwind Breakpoint Hook"
+group: Hooks
+---
+
+<Demo name="use-breakpoint/Default" />
+
+## Installation
+
+<Install item="use-breakpoint" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<p id="hint">Click to open</p>
+
+<script>
+  import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
+
+  const hint = document.querySelector("#hint");
+  const show = (isPhone: boolean) => {
+    if (hint) hint.textContent = isPhone ? "Tap to open" : "Click to open";
+  };
+  show(useBreakpoint("max-md", show).matches);
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useBreakpoint } from "@/hooks/use-breakpoint";
+```
+
+```tsx
+const isPhone = useBreakpoint("max-md");
+
+return <p>{isPhone ? "Tap to open" : "Click to open"}</p>;
+```
+
+It takes the place of `useIsMobile()` from shadcn/ui.
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["spec", "The width to ask for, as in the table below."],
+  ["onChange", "Runs with true or false when it changes."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["matches", "Whether the screen is that wide now."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives `true` or `false`, and your component renders again when that changes. It is `false` on the server and while the page hydrates.
+
+</For>
+
+## What to ask
+
+The words are the ones you use in classes, and the widths come from your theme. So `useBreakpoint("max-md")` and a `max-md:` class always agree.
+
+<Table head={["Ask for", "It is true when the screen is"]} rows={[
+  ["md", "md or wider"],
+  ["max-md", "narrower than md: a phone"],
+  ["md:max-lg", "between the two: a tablet"]
+]} />
+
+If a class can do the job, use the class. It needs no script and is right from the first paint.

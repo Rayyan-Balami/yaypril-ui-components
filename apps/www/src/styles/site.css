@@ -123,6 +123,12 @@
   text-underline-offset: 4px;
 }
 
+/* The words to find a line by: in the colour of a title, and not bold. */
+.prose > :is(p, ul, ol) strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
 /* One rhythm: a block sits as far under what is above it as a paragraph does. */
 .prose > :is([data-slot="code-block"], ui-tabs, .docs-block) {
   margin-block: 1rem 0;

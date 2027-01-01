@@ -7,7 +7,7 @@ import { cn } from "@/lib/ui/utils";
 import { messageActionsClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
-	/** What the menu is called that holding the bubble opens. Defaults to "Message actions". */
+	/** What the menu is called that holding the message opens. Defaults to "Message actions". */
 	"aria-label"?: string;
 };
 
@@ -18,14 +18,14 @@ const {
 } = Astro.props;
 ---
 
-{/* Buttons beside the bubble, shown while a mouse points at it. On a small or touch screen, holding the bubble shows them as a menu. */}
+{/* Buttons beside the message, shown while a mouse points at it. On a small or touch screen, holding the message shows them as a menu. */}
 <yp-message-actions
 	data-slot="message-actions"
 	class={cn(messageActionsClass, className)}
 	{...rest}
 >
 	<slot />
-	{/* The menu is made from this when the bubble is held, with an item for each button. It is not a new message to read out. */}
+	{/* The menu is made from this when the message is held, with an item for each button. It is not a new message to read out. */}
 	<template data-part="menu">
 		<Menu>
 			<MenuContent aria-label={ariaLabel} aria-live="off"

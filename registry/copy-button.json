@@ -5,7 +5,8 @@
   "registryDependencies": [
     "button",
     "icon",
-    "theme"
+    "theme",
+    "use-copy-to-clipboard"
   ],
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.26",
@@ -18,7 +19,7 @@
     },
     {
       "path": "components/ui/copy-button/copy-button.ts",
-      "content": "import { announce, definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** How long the button says it has copied, in milliseconds. */\nconst SHOWN = 2000;\n\ntype CopyButtonOptions = {\n  /** What is copied. */\n  text?: string;\n  /** Fired as `copy` once the text is on the clipboard. */\n  onCopy?: (text: string) => void;\n};\n\n/** A button that copies `text`, and shows `data-copied` for a moment. */\nconst copyButton = definePrimitive({\n  name: \"copy-button\",\n  options: { text: \"string\", onCopy: \"callback\" },\n  state: (_options: CopyButtonOptions) => ({ copied: false }),\n  api: (context) => {\n    let timer: ReturnType<typeof setTimeout> | undefined;\n    context.onDestroy(() => clearTimeout(timer));\n    return {\n      async copy() {\n        const { text = \"\", onCopy } = context.options();\n        try {\n          await navigator.clipboard.writeText(text);\n        } catch {\n          // The browser refused, or the page is not on https: say nothing rather than claim a copy.\n          return;\n        }\n        clearTimeout(timer);\n        context.store.set({ copied: true });\n        announce(\"Copied\");\n        onCopy?.(text);\n        timer = setTimeout(() => context.store.set({ copied: false }), SHOWN);\n      },\n    };\n  },\n  slots: (slot) => ({\n    root: slot({\n      attrs: (state) => ({ \"data-copied\": state.copied ? \"\" : undefined }),\n      // The root has no box of its own: the click comes from the button inside.\n      on: { click: (_event, { api }) => api.copy() },\n    }),\n  }),\n});\n\ncreateParts(copyButton, { root: \"yp-copy-button\" });\n"
+      "content": "import { announce, definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\nimport { useCopyToClipboard } from \"@/hooks/ui/use-copy-to-clipboard\";\n\ntype CopyButtonOptions = {\n  /** What is copied. */\n  text?: string;\n  /** Fired as `copy` once the text is on the clipboard. */\n  onCopy?: (text: string) => void;\n};\n\n/** A button that copies `text`, and shows `data-copied` for a moment. */\nconst copyButton = definePrimitive({\n  name: \"copy-button\",\n  options: { text: \"string\", onCopy: \"callback\" },\n  state: (_options: CopyButtonOptions) => ({ copied: false }),\n  api: (context) => {\n    const clipboard = useCopyToClipboard((copied) =>\n      context.store.set({ copied }),\n    );\n    context.onDestroy(clipboard.stop);\n    return {\n      async copy() {\n        const { text = \"\", onCopy } = context.options();\n        // Refused, it says nothing rather than claim a copy.\n        if (!(await clipboard.copy(text))) return;\n        announce(\"Copied\");\n        onCopy?.(text);\n      },\n    };\n  },\n  slots: (slot) => ({\n    root: slot({\n      attrs: (state) => ({ \"data-copied\": state.copied ? \"\" : undefined }),\n      // The root has no box of its own: the click comes from the button inside.\n      on: { click: (_event, { api }) => api.copy() },\n    }),\n  }),\n});\n\ncreateParts(copyButton, { root: \"yp-copy-button\" });\n"
     }
   ]
 }

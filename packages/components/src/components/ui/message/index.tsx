@@ -31,12 +31,11 @@ import { holdForActions, menuItemsOf } from "./hold";
 import { MESSAGE_EMOJIS } from "./reactions";
 import {
   type MessageAlign,
-  type MessageBubbleVariant,
+  type MessageVariant,
   messageActionsClass,
   messageAvatarClass,
-  messageBubbleVariants,
   messageClass,
-  messageContentClass,
+  messageContentVariants,
   messageFooterClass,
   messageGroupClass,
   messageHeaderClass,
@@ -48,8 +47,8 @@ import {
 /** The side of the message. What opens from it lines up there. */
 const AlignContext = createContext<MessageAlign>("start");
 
-/** What the parts of a bubble share: its box, and the button of its picker, and how its reactions take an emoji from that. */
-const BubbleContext = createContext<{
+/** What the parts of a message share: its box, and the button of its picker, and how its reactions take an emoji from that. */
+const ContentContext = createContext<{
   box: RefObject<HTMLElement | null>;
   picker: RefObject<HTMLButtonElement | null>;
   react: RefObject<((emoji: string) => void) | null>;
@@ -91,23 +90,12 @@ function MessageGroup({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** Holds an `Avatar`, level with the bubble. Empty, it keeps the width of one. */
+/** Holds an `Avatar`, level with the box. Empty, it keeps the width of one. */
 function MessageAvatar({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="message-avatar"
       className={cn(messageAvatarClass, className)}
-      {...props}
-    />
-  );
-}
-
-/** Holds the header, the bubble and the footer. */
-function MessageContent({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="message-content"
-      className={cn(messageContentClass, className)}
       {...props}
     />
   );
@@ -135,15 +123,15 @@ function MessageFooter({ className, ...props }: ComponentProps<"div">) {
   );
 }
 
-/** The box around the words, with the reactions and actions that belong to it. */
-function MessageBubble({
+/** What was said, in a box, with the reactions and actions that belong to it. */
+function MessageContent({
   variant = "default",
   render,
   className,
   ...props
 }: ComponentProps<"div"> & {
   /** Colours. "default" fills the reader's own and mutes those of other people. "ghost" has no box and takes the whole width. */
-  variant?: MessageBubbleVariant;
+  variant?: MessageVariant;
   /** Another element to be, such as `<a href="/trips" />` or `<button type="button" />`. It cannot hold reactions or actions then. */
   render?: RenderProp;
 }) {
@@ -152,16 +140,16 @@ function MessageBubble({
   const react = useRef<((emoji: string) => void) | null>(null);
   const parts = useMemo(() => ({ box, picker, react }), []);
   return (
-    <BubbleContext value={parts}>
+    <ContentContext value={parts}>
       {renderElement(
         "div",
         mergeProps(
           {
             ref: box,
-            "data-slot": "message-bubble",
+            "data-slot": "message-content",
             "data-variant": variant,
             className: cn(
-              messageBubbleVariants({ variant, pressable: Boolean(render) }),
+              messageContentVariants({ variant, pressable: Boolean(render) }),
               className,
             ),
           },
@@ -169,7 +157,7 @@ function MessageBubble({
         ),
         render,
       )}
-    </BubbleContext>
+    </ContentContext>
   );
 }
 
@@ -226,12 +214,12 @@ function MessageReactions({
   multiple?: boolean;
   /** Only shows them: the reader cannot press one. */
   disabled?: boolean;
-  /** The edge of the bubble they hang over. Defaults to "bottom". */
+  /** The edge of the message they hang over. Defaults to "bottom". */
   side?: "top" | "bottom";
   /** The corner they sit at. Defaults to "end". */
   align?: MessageAlign;
 }) {
-  const { picker, react } = useContext(BubbleContext);
+  const { picker, react } = useContext(ContentContext);
   const row = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue);
   const shown = value ?? own;
@@ -308,17 +296,17 @@ function MessageReaction({
   );
 }
 
-/** Buttons beside the bubble, shown while a mouse points at it. On a small or touch screen, holding the bubble shows them as a menu. */
+/** Buttons beside the message, shown while a mouse points at it. On a small or touch screen, holding the message shows them as a menu. */
 function MessageActions({
   "aria-label": label = "Message actions",
   className,
   children,
   ...props
 }: ComponentProps<"div"> & {
-  /** What the menu is called that holding the bubble opens. Defaults to "Message actions". */
+  /** What the menu is called that holding the message opens. Defaults to "Message actions". */
   "aria-label"?: string;
 }) {
-  const { box } = useContext(BubbleContext);
+  const { box } = useContext(ContentContext);
   const align = useContext(AlignContext);
   const actions = useRef<HTMLDivElement>(null);
   const [buttons, setButtons] = useState<HTMLElement[]>([]);
@@ -381,7 +369,7 @@ function MessageActions({
   );
 }
 
-/** A button that opens a row of emoji, for `MessageActions`. What is picked goes to the `MessageReactions` of the bubble. */
+/** A button that opens a row of emoji, for `MessageActions`. What is picked goes to the `MessageReactions` of the message. */
 function MessageReactionPicker({
   "aria-label": label = "Add a reaction",
   emojis = MESSAGE_EMOJIS,
@@ -401,11 +389,11 @@ function MessageReactionPicker({
   /** Props of the `EmojiPicker` it opens, such as its language. */
   picker?: ComponentProps<typeof EmojiPicker>;
 }) {
-  const { box, picker: trigger, react } = useContext(BubbleContext);
+  const { box, picker: trigger, react } = useContext(ContentContext);
   const align = useContext(AlignContext);
   const [open, setOpen] = useState(false);
   const [all, setAll] = useState(false);
-  // Held, the buttons do not show, so it opens at the bubble.
+  // Held, the buttons do not show, so it opens at the message.
   const anchor = {
     getBoundingClientRect: () =>
       (trigger.current?.closest("[data-held]")
@@ -479,7 +467,6 @@ export {
   Message,
   MessageActions,
   MessageAvatar,
-  MessageBubble,
   MessageContent,
   MessageFooter,
   MessageGroup,

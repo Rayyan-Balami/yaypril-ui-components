@@ -49,17 +49,8 @@ const name = Astro.props.item;
 </div>
 
 <script>
-// The source is most of a page's weight, so it is only fetched once it comes near the screen.
-const watch = new IntersectionObserver(
-	(entries) => {
-		for (const { isIntersecting, target } of entries) {
-			if (!isIntersecting) continue;
-			watch.unobserve(target);
-			void load(target as HTMLElement);
-		}
-	},
-	{ rootMargin: "600px" },
-);
+import { useInView } from "@/hooks/ui/use-in-view";
+
 // When it cannot be fetched, the link to GitHub stays.
 const load = async (el: HTMLElement) => {
 	const items = el.dataset.files?.split(" ") ?? [];
@@ -72,5 +63,7 @@ const load = async (el: HTMLElement) => {
 	).catch(() => null);
 	if (parts) el.innerHTML = parts.join("");
 };
-for (const el of document.querySelectorAll("[data-files]")) watch.observe(el);
+// The source is most of a page's weight, so it is only fetched once it comes near the screen.
+for (const el of document.querySelectorAll<HTMLElement>("[data-files]"))
+	useInView(el, () => void load(el), { once: true, rootMargin: "600px" });
 </script>

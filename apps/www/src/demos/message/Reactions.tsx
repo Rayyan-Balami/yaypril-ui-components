@@ -1,7 +1,7 @@
 import {
   Message,
   MessageActions,
-  MessageBubble,
+  MessageContent,
   MessageGroup,
   MessageReactionPicker,
   MessageReactions,
@@ -11,7 +11,7 @@ export function MessageReactionsDemo() {
   return (
     <MessageGroup className="max-w-sm gap-6">
       <Message>
-        <MessageBubble>
+        <MessageContent>
           Lunch is on me today.
           <MessageReactions
             defaultValue={[
@@ -22,25 +22,25 @@ export function MessageReactionsDemo() {
           <MessageActions>
             <MessageReactionPicker />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message>
-        <MessageBubble>
+        <MessageContent>
           I may have booked the wrong week.
           <MessageReactions />
           <MessageActions>
             <MessageReactionPicker />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble>
+        <MessageContent>
           Shall we walk there?
           <MessageReactions align="start" />
           <MessageActions>
             <MessageReactionPicker emojis={["👍", "👎", "🥾", "🚕"]} />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
     </MessageGroup>
   );

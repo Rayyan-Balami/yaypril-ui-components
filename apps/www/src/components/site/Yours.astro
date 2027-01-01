@@ -11,7 +11,7 @@ import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
-import { astro, frameworks, prompt } from "../../lib/frameworks";
+import { frameworks, prompt, react } from "../../lib/frameworks";
 import { hasFiles } from "../../lib/registry";
 import { CLI } from "../../lib/site";
 import ExampleCard from "../examples/ExampleCard.astro";
@@ -99,14 +99,14 @@ const keys = [
 
 		<ExampleCard
 			title="Bring your framework"
-			description="A command for Astro and React, a prompt for the rest."
+			description="One command in React and Astro, a prompt for the rest."
 		>
-			<Tabs defaultValue={astro.id} class="w-full">
+			<Tabs defaultValue={react.id} class="w-full">
 				<TabsList aria-label="Framework">
 					{ways.map(({ id, label }) => (
 						<TabsTab
 							value={id}
-							defaultSelected={id === astro.id}
+							defaultSelected={id === react.id}
 							aria-label={label}
 							title={label}
 						>
@@ -116,7 +116,7 @@ const keys = [
 					<TabsIndicator />
 				</TabsList>
 				{ways.map(({ id, label, command, text }) => (
-					<TabsPanel value={id} defaultSelected={id === astro.id}>
+					<TabsPanel value={id} defaultSelected={id === react.id}>
 						<CodeBlock>
 							<CodeBlockContent
 								lang={command ? "bash" : "md"}

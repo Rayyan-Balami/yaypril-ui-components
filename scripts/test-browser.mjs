@@ -353,8 +353,8 @@ test("site: every page is ready for search engines", async () => {
       problems.push(`${file}: a description of ${about?.length} characters`);
     // Every page under a section says where it sits.
     if (
-      /^docs\/(components\/)?[^/]+\/index\.html$/.test(file) &&
-      file !== "docs/components/index.html"
+      /^docs\/((components|hooks)\/)?[^/]+\/index\.html$/.test(file) &&
+      !["docs/components/index.html", "docs/hooks/index.html"].includes(file)
     ) {
       const schema = html.match(
         /<script type="application\/ld\+json">(.*?)<\/script>/,
@@ -500,7 +500,7 @@ test("site: a link in On this page glides to its section", async () => {
   const top = () => page.evaluate(() => scrollY);
   await page
     .getByRole("navigation", { name: "On this page" })
-    .getByRole("link", { name: "Events" })
+    .getByRole("link", { name: "Styling" })
     .click();
   const passed = new Set();
   for (let i = 0; i < 100 && passed.size < 4; i++) {
@@ -509,7 +509,7 @@ test("site: a link in On this page glides to its section", async () => {
   }
   assert.ok(passed.size >= 4, "it jumped");
   await page.waitForFunction(() => {
-    const { top } = document.getElementById("events").getBoundingClientRect();
+    const { top } = document.getElementById("styling").getBoundingClientRect();
     return top >= 60 && top < innerHeight;
   });
   await done();
@@ -639,7 +639,7 @@ test("site: on a small screen the menu is a drawer", async () => {
   assert.ok(
     await list.evaluate((el) => {
       const at = el
-        .querySelector('nav[aria-label="Documentation"] [aria-current]')
+        .querySelector('nav[aria-label="Components"] [aria-current]')
         .getBoundingClientRect();
       const view = el.getBoundingClientRect();
       return at.top >= view.top && at.bottom <= view.bottom;
@@ -947,7 +947,7 @@ test("message: a reaction is added, replaced, taken back and refused", async () 
   const { page, demos, done } = await open("message");
   const demo = demos.filter({ hasText: "Lunch is on me today." });
   const point = (message) =>
-    message.locator('[data-slot="message-bubble"]').hover();
+    message.locator('[data-slot="message-content"]').hover();
   const pick = async (message, emoji) => {
     await point(message);
     await message.getByRole("button", { name: "Add a reaction" }).click();
@@ -1011,7 +1011,7 @@ test("message: a reaction is added, replaced, taken back and refused", async () 
   await pick(week, "😂");
   assert.deepEqual(await given(week), []);
 
-  // A bubble has no buttons of its own.
+  // A message has no buttons of its own.
   const bare = page.locator("yp-message", { hasText: "Tinted" });
   assert.equal(await bare.getByRole("button").count(), 0);
   const plain = demos.locator("yp-message", { hasText: "The yak ate" });
@@ -1080,7 +1080,7 @@ test("message: on a touch screen, holding it opens its menu or the emoji", async
   });
   const touch = await page.context().newCDPSession(page);
   const press = async (message, time) => {
-    const box = message.locator('[data-slot="message-bubble"]');
+    const box = message.locator('[data-slot="message-content"]');
     // In view, and done scrolling.
     await box.tap({ trial: true });
     const { x, y, width, height } = await box.boundingBox();
@@ -1121,8 +1121,10 @@ test("message: on a touch screen, holding it opens its menu or the emoji", async
   await press(own, 700);
   const edit = own.getByRole("menuitem", { name: "Edit" });
   await edit.waitFor();
-  // It is at the bubble, and not at the button it belongs to.
-  const under = await own.locator('[data-slot="message-bubble"]').boundingBox();
+  // It is at the message, and not at the button it belongs to.
+  const under = await own
+    .locator('[data-slot="message-content"]')
+    .boundingBox();
   const menu = await own.getByRole("menu").boundingBox();
   assert.ok(
     menu.y >= under.y + under.height || menu.y + menu.height <= under.y,
@@ -1160,7 +1162,7 @@ test("message: on a touch screen, holding it opens its menu or the emoji", async
   // The width of the screen decides, so a mouse holds it too on a small one, and only there.
   const mouse = await open("message");
   const holdWith = async (message) => {
-    await message.locator('[data-slot="message-bubble"]').hover();
+    await message.locator('[data-slot="message-content"]').hover();
     await mouse.page.mouse.down();
     await mouse.page.waitForTimeout(700);
     await mouse.page.mouse.up();
@@ -1274,6 +1276,66 @@ test("otp input: takes a pasted code and says when it is full", async () => {
   await done();
 });
 
+test("hooks: the examples do what they say", async () => {
+  const { page, done } = await openPage("/docs/hooks/use-breakpoint/");
+  const example = (name) =>
+    page
+      .locator("[data-demo-tabs] [role=tabpanel]")
+      .first()
+      .filter({
+        has: page.locator(`[data-demo="${name}"]`),
+      });
+  const visit = (name) => page.goto(`${ORIGIN}/docs/hooks/${name}/`);
+
+  const width = example("use-breakpoint");
+  await width.getByText("desktop", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 800, height: 800 });
+  await width.getByText("tablet", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await width.getByText("phone", { exact: true }).waitFor();
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  await visit("use-media-query");
+  const motion = example("use-media-query")
+    .getByRole("listitem")
+    .filter({ hasText: "less motion" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await motion.getByText("Yes").waitFor();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await motion.getByText("No", { exact: true }).waitFor();
+
+  await visit("use-local-storage");
+  const name = page.getByRole("textbox", { name: "Trail name" });
+  await name.fill("Slow Yak");
+  await page.reload();
+  assert.equal(await name.inputValue(), "Slow Yak");
+  await page.getByRole("button", { name: "Forget it" }).click();
+  assert.equal(await name.inputValue(), "");
+
+  await visit("use-debounced-callback");
+  await page
+    .getByRole("textbox", { name: "Trip notes" })
+    .pressSequentially("socks");
+  await page.getByText("Typing…", { exact: true }).waitFor();
+  await page.getByText("Saved 5 characters, once.").waitFor();
+
+  await visit("use-in-view");
+  const climb = example("use-in-view");
+  await climb.getByText("Keep scrolling").waitFor();
+  await climb.getByText("Summit").scrollIntoViewIfNeeded();
+  await climb.getByText("You are at the top").waitFor();
+
+  await visit("use-click-outside");
+  const title = page.getByRole("textbox", { name: "Title" });
+  await page.getByRole("button", { name: "Trip to Namche" }).click();
+  await title.fill("Trip to Lukla");
+  await title.click();
+  assert.ok(await title.isVisible());
+  await page.getByRole("heading", { level: 1 }).click();
+  await page.getByRole("button", { name: "Trip to Lukla" }).waitFor();
+  await done();
+});
+
 test("site: the components are one list, from A to Z", async () => {
   const { page, done } = await openPage("/docs/components/");
   const names = await page.locator("article a p:first-child").allTextContents();
@@ -1282,11 +1344,17 @@ test("site: the components are one list, from A to Z", async () => {
     names,
     names.toSorted((a, b) => a.localeCompare(b)),
   );
-  const sidebar = page.locator("aside nav[aria-label=Documentation]").first();
-  assert.deepEqual(
-    (await sidebar.locator("p").allTextContents()).map((name) => name.trim()),
-    ["Getting started", "Frameworks", "Components"],
-  );
+  const groups = async (name) =>
+    (
+      await page.locator(`aside nav[aria-label=${name}] p`).allTextContents()
+    ).map((text) => text.trim());
+  const letters = await groups("Components");
+  assert.deepEqual(letters, [...new Set(names.map((name) => name[0]))]);
+  // The docs and the hooks have a list of their own.
+  await page.goto(`${ORIGIN}/docs/`);
+  assert.deepEqual(await groups("Docs"), ["Getting started", "Frameworks"]);
+  await page.goto(`${ORIGIN}/docs/hooks/`);
+  assert.deepEqual(await groups("Hooks"), ["Hooks"]);
   await done();
 });
 
@@ -1449,8 +1517,7 @@ test("docs: the Manual tab loads the files when it is opened", async () => {
   const files = install.locator("[data-files]");
   assert.equal(await files.locator("yp-code-block").count(), 0);
   await install.getByRole("tab", { name: "Manual" }).click();
-  await install.getByText("npx astro add tailwind").waitFor();
-  await files.getByText("src/components/ui/button/Button.astro").waitFor();
+  await files.getByText("components/ui/button.tsx").waitFor();
   await files.getByRole("button", { name: "Expand" }).first().click();
   await done();
 });
@@ -1467,21 +1534,25 @@ test("docs: the page follows the framework chosen in the header", async () => {
       .click();
     await page.getByRole("option", { name }).click();
   };
-  assert.equal(await install.getAttribute("data-for"), "astro");
-
-  // React has files, code and props of its own.
-  await demo.getByRole("tab", { name: "Code" }).click();
-  await demo.getByText("Button.astro").waitFor();
-  await choose("React");
-  assert.equal(await install.getAttribute("data-for"), "react");
-  await demo.getByText("export function").waitFor();
-  assert.equal(await demo.getByText("Button.astro").isVisible(), false);
-  await install.getByRole("tab", { name: "Manual" }).click();
-  await install.getByText("components/ui/button.tsx").waitFor();
-  assert.equal(await usage.count(), 1);
   const toc = page.getByRole("navigation", { name: "On this page" });
-  assert.equal(await toc.getByRole("link", { name: "Usage" }).count(), 1);
+  assert.equal(await install.getAttribute("data-for"), "react");
   assert.equal(await toc.getByRole("link", { name: "Events" }).count(), 0);
+
+  // Astro has files, code and props of its own.
+  await demo.getByRole("tab", { name: "Code" }).click();
+  await demo.getByText("export function").waitFor();
+  await choose("Astro");
+  assert.equal(await install.getAttribute("data-for"), "astro");
+  await demo.getByText("Button.astro").waitFor();
+  assert.equal(await demo.getByText("export function").isVisible(), false);
+  await install.getByRole("tab", { name: "Manual" }).click();
+  await install.getByText("npx astro add tailwind").waitFor();
+  await install
+    .getByText("src/components/ui/button/Button.astro")
+    .first()
+    .waitFor();
+  assert.equal(await usage.count(), 1);
+  assert.equal(await toc.getByRole("link", { name: "Usage" }).count(), 1);
 
   // The others have a prompt, and an example goes back to its preview.
   await choose("Vue");

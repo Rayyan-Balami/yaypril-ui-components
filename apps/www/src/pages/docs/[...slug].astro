@@ -4,7 +4,6 @@ import Button from "@/components/ui/button/Button.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ClassName from "../../components/docs/ClassName.astro";
 import Demo from "../../components/docs/Demo.astro";
-import Dependencies from "../../components/docs/Dependencies.astro";
 import For from "../../components/docs/For.astro";
 import Install from "../../components/docs/Install.astro";
 import PackageCommand from "../../components/docs/PackageCommand.astro";
@@ -19,11 +18,13 @@ import ThemeFile from "../../components/docs/ThemeFile.astro";
 import Toc from "../../components/site/Toc.astro";
 import Docs from "../../layouts/Docs.astro";
 import {
+	hasCode,
 	href,
 	imageHref,
-	isComponent,
-	navigation,
 	type Page,
+	pagesOf,
+	SECTIONS,
+	sectionOf,
 } from "../../lib/nav";
 
 export async function getStaticPaths() {
@@ -37,24 +38,21 @@ export async function getStaticPaths() {
 type Props = { page: Page };
 const { page } = Astro.props;
 const { Content, headings } = await render(page);
-const all = (await navigation()).flatMap((group) => group.pages);
+const section = sectionOf(href(page));
+const all = await pagesOf(section);
 const at = all.findIndex((other) => other.id === page.id);
 const previous = all[at - 1];
 const next = all[at + 1];
 const { title: heading, description: line, search = heading } = page.data;
-const component = isComponent(page);
 // What people search for: "Dialog" alone could be anything.
-const title = component ? `${search} for React, Vue and Astro` : search;
-const parents = [
-	{ title: "Docs", href: "/docs" },
-	...(component ? [{ title: "Components", href: "/docs/components" }] : []),
-];
+const title = hasCode(page) ? `${search} for React and Astro` : search;
+const parents = [SECTIONS[section]];
 // Search results have room for more than the line under the title.
 const description =
 	[
-		`${line} Free Astro and React code, and AI prompts for Vue, Angular and Svelte.`,
-		`${line} For Astro, React, Vue, Angular and Svelte.`,
-	].find((text) => component && text.length <= 160) ?? line;
+		`${line} Free React and Astro code that you copy into your project and own.`,
+		`${line} For React and Astro.`,
+	].find((text) => hasCode(page) && text.length <= 160) ?? line;
 // The trail above the title, for search results.
 const schema = {
 	"@type": "BreadcrumbList",
@@ -71,7 +69,6 @@ const schema = {
 const components = {
 	ClassName,
 	Demo,
-	Dependencies,
 	For,
 	Install,
 	PackageCommand,

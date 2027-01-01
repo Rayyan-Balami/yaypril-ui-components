@@ -1,23 +1,23 @@
-import { Message, MessageBubble, MessageGroup } from "@/components/ui/message";
+import { Message, MessageContent, MessageGroup } from "@/components/ui/message";
 
 export function MessagePressableDemo() {
   return (
     <MessageGroup className="max-w-sm">
       <Message>
-        <MessageBubble>What would you like to know?</MessageBubble>
+        <MessageContent>What would you like to know?</MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble variant="outline" render={<button type="button" />}>
+        <MessageContent variant="outline" render={<button type="button" />}>
           How do I install it?
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble
+        <MessageContent
           variant="outline"
           render={<a href="/docs/components/" />}
         >
           Show me every component
-        </MessageBubble>
+        </MessageContent>
       </Message>
     </MessageGroup>
   );

@@ -1,3 +1,5 @@
+import { useMediaQuery } from "./use-media-query";
+
 /** The media query for Tailwind's breakpoint names. The widths are the theme's --breakpoint-* values. */
 export function breakpointQuery(spec: string) {
   const styles = getComputedStyle(document.documentElement);
@@ -16,17 +18,7 @@ export function breakpointQuery(spec: string) {
  * `useBreakpoint("max-lg")` always agree. `matches` is always current; `onChange` runs
  * when it flips. Call `stop` to stop listening.
  */
-export function useBreakpoint(
+export const useBreakpoint = (
   spec: string,
   onChange?: (matches: boolean) => void,
-): { readonly matches: boolean; stop: () => void } {
-  const query = matchMedia(breakpointQuery(spec));
-  const listener = () => onChange?.(query.matches);
-  query.addEventListener("change", listener);
-  return {
-    get matches() {
-      return query.matches;
-    },
-    stop: () => query.removeEventListener("change", listener),
-  };
-}
+) => useMediaQuery(breakpointQuery(spec), onChange);

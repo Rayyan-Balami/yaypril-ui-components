@@ -1,0 +1,99 @@
+---
+title: useLocalStorage
+description: Keep a value in the browser between visits, the same in every tab.
+search: "useLocalStorage Hook"
+group: Hooks
+---
+
+<Demo name="use-local-storage/Default" />
+
+## Installation
+
+<Install item="use-local-storage" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="view">View</button>
+
+<script>
+  import { useLocalStorage } from "@/hooks/ui/use-local-storage";
+
+  const button = document.querySelector("#view");
+  const show = (view: string) => {
+    if (button) button.textContent = `Now a ${view}`;
+  };
+  const view = useLocalStorage("view", "grid", show);
+  show(view.value);
+  button?.addEventListener("click", () => view.set("list"));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useLocalStorage } from "@/hooks/use-local-storage";
+```
+
+```tsx
+const [view, setView, resetView] = useLocalStorage("view", "grid");
+
+return (
+  <button type="button" onClick={() => setView("list")}>
+    Now a {view}
+  </button>
+);
+```
+
+Use it like `useState`. `setView` also takes a function: `setView((view) => …)`.
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["key", "The name it is saved under."],
+  ["defaultValue", "The value until something is saved."],
+  ["onChange", "Runs with the value when it changes, here or in another tab."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["value", "What is saved now, or the default."],
+  ["set(next)", "Saves a value, or what a function makes of the one there is."],
+  ["reset()", "Forgets what was saved, so the default is back."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["key", "The name it is saved under."],
+  ["defaultValue", "The value until something is saved, on the server, and while the page hydrates."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["value", "What is saved, or the default."],
+  ["setValue(next)", "Saves a value, or what a function makes of the one there is."],
+  ["reset()", "Forgets what was saved, so the default is back."],
+]} />
+
+</For>
+
+## Good to know
+
+- **It is saved as JSON,** so a value can be text, a number, a list or a plain object. A `Date` comes back as text.
+- **Every use of a key stays the same,** in the page and in other tabs.
+- **A browser can refuse,** such as when its storage is full. Then the value stays as it was.
+- **Nothing secret goes in it.** Any script on the page can read it.

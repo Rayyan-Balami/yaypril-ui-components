@@ -1,0 +1,30 @@
+---
+import PageCards from "../../../components/docs/PageCards.astro";
+import PageHeader from "../../../components/docs/PageHeader.astro";
+import Docs from "../../../layouts/Docs.astro";
+import { imageHref, pagesOf } from "../../../lib/nav";
+
+const pages = await pagesOf("hooks");
+---
+
+<Docs
+	title="Hooks for React and Astro: Clipboard, Local Storage and More"
+	description={`${pages.length} small hooks for React and Astro that you copy into your project: clipboard, local storage, debounce, media queries, in view and more.`}
+	image={imageHref("hooks")}
+>
+	<article class="prose">
+		<PageHeader
+			title="Hooks"
+			description="The small things every project writes again, for React and Astro. None of them needs a package."
+		/>
+		<div class="docs-block"><PageCards pages={pages} /></div>
+		<p>
+			For keyboard shortcuts, use the one in{" "}
+			<a href="https://ui-sdk.dev">UI SDK</a>, which comes with the components:{" "}
+			<code>useShortcut("mod+s", save)</code> from{" "}
+			<code>@ui-sdk/react/shortcuts</code>, or{" "}
+			<code>registerShortcut</code> from{" "}
+			<code>@ui-sdk/core</code> in Astro.
+		</p>
+	</article>
+</Docs>

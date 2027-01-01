@@ -17,6 +17,9 @@ type Props = {
 };
 const { item: name, kit } = Astro.props;
 const inReact = kit === "react";
+const needed = packages(name, kit);
+// A hook that reads nothing from the theme is only a file.
+const isStyled = chain(name, kit).includes("theme");
 const alias = `{
   "compilerOptions": {
     "paths": { "@/*": ["./src/*"] }
@@ -35,11 +38,14 @@ const steps = [
 			: "Import the styles once, in your layout.",
 	],
 ] as const;
+const shown = steps.filter(
+	([step]) => isStyled || step === "alias" || step === "files",
+);
 const link = "text-sm underline underline-offset-4";
 ---
 
 <Timeline aria-label="Manual installation" class="mt-4">
-	{steps.map(([step, title], index) => (
+	{shown.map(([step, title], index) => (
 		<TimelineItem>
 			<TimelineMarker>{index + 1}</TimelineMarker>
 			<TimelineConnector />
@@ -56,9 +62,7 @@ const link = "text-sm underline underline-offset-4";
 					) : (
 						<PackageCommand bin="astro" run="add tailwind" />
 					))}
-				{step === "packages" && (
-					<PackageCommand add={packages(name, kit).join(" ")} />
-				)}
+				{step === "packages" && <PackageCommand add={needed.join(" ")} />}
 				{step === "alias" && <CodeSnippet code={alias} lang="json" />}
 				{step === "alias" && inReact && (
 					<p class="text-sm text-muted-foreground">

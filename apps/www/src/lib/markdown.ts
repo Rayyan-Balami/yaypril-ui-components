@@ -1,25 +1,26 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
 import { demoSource, reactSource } from "./demos";
 import {
+  docsHref,
   type FrameworkId,
   frameworkOf,
   idsFor,
   ported,
   prompt,
 } from "./frameworks";
-import { isComponent, type Page } from "./nav";
+import { hasCode, type Page } from "./nav";
 import { note, parts } from "./props";
-import { chain, item, type Kit, needs, packages, sdk } from "./registry";
+import { chain, item, type Kit, packages, sdk } from "./registry";
 import { CLI, SITE_URL } from "./site";
 import { colours, themeFile } from "./theme";
 
-/** The kits a page is written out for. A component has a page of its own for React. */
+/** The kits a page is written out for. A component or a hook has a page of its own for Astro. */
 export const markdownKits = (page: Page): Kit[] =>
-  isComponent(page) ? ["astro", "react"] : ["astro"];
+  hasCode(page) ? ["react", "astro"] : ["react"];
 
 /** Where a page's Markdown lives. */
-export const markdownHref = (page: Page, kit: Kit = "astro") =>
-  `/docs/${page.id}${kit === "react" ? ".react" : ""}.md`;
+export const markdownHref = (page: Page, kit: Kit = "react") =>
+  `/docs/${page.id}${kit === "astro" ? ".astro" : ""}.md`;
 
 const fence = (lang: string, code: string) =>
   `\`\`\`${lang}\n${code.trimEnd()}\n\`\`\``;
@@ -61,15 +62,16 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
     const name = attribute(tag, "item");
     const command = fence("bash", `npx ${CLI} add ${name}`);
     const files = chain(name, kit).flatMap((n) => item(n, kit).files);
+    const needed = packages(name, kit);
     const others = ported.map(
       ({ id, label }) =>
         `[${label}](${new URL(`/docs/prompts/${id}/${name}.md`, SITE_URL)})`,
     );
     return [
       command,
-      `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}. They need these packages: ${packages(name, kit).join(", ")}.`,
-      kit === "astro" &&
-        `This page is for Astro. [The same page for React](${new URL(`/docs/components/${name}.react.md`, SITE_URL)}). In other frameworks the command prints the steps for a coding agent: ${others.join(", ")}.`,
+      `Or copy these files into \`src/\`: ${files.map((f) => `\`${f.path}\``).join(", ")}.${needed.length ? ` They need these packages: ${needed.join(", ")}.` : ""}`,
+      kit === "react" &&
+        `This page is for React. [The same page for Astro](${docsHref(name)}.astro.md). In other frameworks the command prints the steps for a coding agent: ${others.join(", ")}.`,
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -106,18 +108,14 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
     );
     return [note(found), ...sections].filter(Boolean).join("\n\n");
   },
-  Dependencies(tag, kit) {
-    const name = attribute(tag, "item");
-    return `Builds on: ${needs(name, kit).join(", ")}.\n\nPackages: ${packages(name, kit).join(", ")}.`;
-  },
 };
 
 /** The page as Markdown, with each docs component written out. */
-export function markdown(page: Page, kit: Kit = "astro") {
-  const all = !isComponent(page);
+export function markdown(page: Page, kit: Kit = "react") {
+  const all = !hasCode(page);
   // Code is left as written: only the tags in the prose stand for something.
   const body = (page.body ?? "")
-    .replace(/<For ([^>]*)>\n([\s\S]*?)<\/For>\n/g, (_, tag, text) => {
+    .replace(/<For ([^>]*)>\n([\s\S]*?)<\/For>(?:\n|$)/g, (_, tag, text) => {
       const ids = idsFor({
         framework: attribute(tag, "framework") as FrameworkId,
         not: attribute(tag, "not") as FrameworkId,

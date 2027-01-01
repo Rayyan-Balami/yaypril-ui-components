@@ -9,6 +9,7 @@ import type {
 } from "emoji-picker-element/shared";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
+import { useInView } from "@/hooks/react/use-in-view";
 import { cn } from "@/lib/ui/utils";
 import { dress } from "./look";
 import { emojiPickerClass, emojiPickerElementClass } from "./variants";
@@ -48,10 +49,11 @@ function EmojiPicker({
   const box = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLSpanElement>(null);
   const [picker, setPicker] = useState<Picker>();
+  const [view, isSeen] = useInView({ once: true });
 
   useEffect(() => {
     const element = box.current;
-    if (!element) return;
+    if (!(element && isSeen)) return;
     let made: Picker | undefined;
     let gone = false;
     const load = async () => {
@@ -76,18 +78,12 @@ function EmojiPicker({
       if (autoFocus) made.shadowRoot?.querySelector("input")?.focus();
       setPicker(made);
     };
-    const seen = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      seen.disconnect();
-      void load();
-    });
-    seen.observe(element);
+    void load();
     return () => {
       gone = true;
-      seen.disconnect();
       made?.remove();
     };
-  }, [dataSource, locale, i18n, skinToneEmoji, autoFocus]);
+  }, [isSeen, dataSource, locale, i18n, skinToneEmoji, autoFocus]);
 
   useEffect(() => {
     if (!picker) return;
@@ -110,7 +106,7 @@ function EmojiPicker({
     <div
       data-slot="emoji-picker"
       className={cn(emojiPickerClass, className)}
-      {...mergeProps({ ref: box }, props)}
+      {...mergeProps({ ref: box }, { ref: view }, props)}
     >
       {/* Closes the skin tones. The picker gets a copy. */}
       <span ref={close} hidden>

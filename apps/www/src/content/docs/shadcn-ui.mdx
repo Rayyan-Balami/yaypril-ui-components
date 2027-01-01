@@ -1,217 +1,59 @@
 ---
 title: Compared with shadcn/ui
-description: What is the same as in shadcn/ui, what is different and why, and when to choose each one.
-search: A shadcn/ui Alternative for Astro, React and Vue
+description: yaypril/ui is used like shadcn/ui, in React and in Astro. What is the same, and the few things that are not.
+search: A shadcn/ui Alternative for React and Astro
 group: Getting started
-order: 7
+order: 5
 ---
 
-Both put the source of a component in your project, where you can change it. If you know [shadcn/ui](https://ui.shadcn.com), you know most of yaypril/ui. The main difference is where it works: shadcn/ui is written in React, and yaypril/ui is made for Astro and React, with a prompt for other frameworks.
-
-## Which one to choose
-
-**Choose yaypril/ui if** you work in Astro, want the same components in Astro and React, or want your coding agent to rebuild them for Vue, Angular, Svelte or Solid.
-
-**Choose shadcn/ui if** you work only in React and need what it has and this does not, such as charts, a data table or a carousel, or if you build on Base UI, Radix or React Aria.
-
-## Side by side
+yaypril/ui follows [shadcn/ui](https://ui.shadcn.com): you own the code, the files are in the same places, and the theme, sizes and classes match. The main difference is that every component here is made twice, for React and for Astro.
 
 <Table plain head={["", "yaypril/ui", "shadcn/ui"]} rows={[
-  ["You own the code", "Yes", "Yes"],
-  ["Price", "Free, MIT", "Free, MIT"],
-  ["In Astro", "Astro files, no React", "React components, with React added"],
-  ["In React", "A command", "A command"],
-  ["In other frameworks", "A prompt for Vue, Angular, Svelte and Solid", "Not from the project itself"],
+  ["In React", "Every component, one file each", "Every component, one file each"],
+  ["In Astro", "Every component, with no React", "React components, with React added"],
   ["Behaviour from", "UI SDK, in beta", "Base UI, Radix, React Aria or UI SDK"],
-  ["Styling", "Tailwind CSS 4", "Tailwind CSS"],
-  ["Not in the other", "Date picker, emoji picker, QR code, barcode, lightbox, heatmap, timeline", "Charts, data table, carousel"],
+  ["Only here", "Date picker, emoji picker, QR code, barcode, lightbox, heatmap, timeline", ""],
+  ["Only there", "", "Charts, data table, carousel, navigation menu, menubar, resizable panels and a few more"]
 ]} />
 
 This was checked in December 2026. If something has changed, [tell us](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).
 
+**Choose yaypril/ui if** you work in Astro, or want the same components in React and Astro. **Choose shadcn/ui if** you need what only it has, or want to build on Base UI, Radix or React Aria.
+
 ## What is the same
 
-- **Files.** In React a component is one file, `components/ui/button.tsx`, with `lib/utils.ts` and `hooks/` beside it. You import it the same way.
-- **Theme.** Every colour has the same name, such as `--primary` and `--muted-foreground`, so [a theme made for shadcn/ui](/docs/theming#use-a-shadcnui-theme) works here.
-- **Sizes.** Text, icons, buttons, fields, cards and tables have the same sizes and spacing, except for [the few below](#sizes).
-- **Classes.** `cn`, `buttonVariants` and `data-slot` work the same way. An icon takes the size of what holds it, unless you give it its own `size-*`.
-
-## What is different
-
-A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behaviour, works that way, or because we think it is better.
-
-### Everywhere
-
-- **Icons go by name.** Write `<Icon name="check" />`, not an import from an icon library. To change the icon library you edit one file, and the names stay.
-- **`render`, not `asChild`, in React.** Write `<Button render={<a href="/home" />}>Home</Button>`. The Base UI and UI SDK versions of shadcn/ui do the same. In Astro, Button takes an `href`.
-- **Parts have the names of UI SDK.** Most are the same. shadcn/ui keeps its own names in its UI SDK version too: `AccordionPanel` is `AccordionContent` there, `TabsTab` is `TabsTrigger`, and `DialogBackdrop` is `DialogOverlay`. `Menu` is `DropdownMenu` there, and `OtpInput` is `InputOTP`.
-- **One component for each job.** [Drawer](/docs/components/drawer) opens from any side, so there is no Sheet. [Message](/docs/components/message) has the bubble in it, so there is no Bubble.
-- **Corners are a little rounder.** `--radius` is `0.8rem`, and `0.625rem` there. The classes are the same, but an alert and a code block are as round as a card.
-- **Focus is a stronger border,** not a ring around the control.
-
-### Sizes
-
-- **The smallest button is larger,** so it is easier to press: `xs` is 28 pixels high.
-- **A large button has 16 pixel text,** as a large field has. Fields come in the same four sizes as buttons.
-- **Textarea starts taller,** and grows with its text only when you set `autoResize`.
-- **Forms and accordions are closer together.** That spacing comes from UI SDK.
-- **A row in a command list is taller.**
-- **A table cell wraps** its text, so a long one does not push the table wide.
-
-### Accordion
-
-- The trigger goes inside an `AccordionHeader`, so you choose the level of the heading.
-- There is no `type`. One item is open at a time, and `multiple` keeps several open.
-- In React `value` and `defaultValue` are always arrays. In Astro they are text, with commas between the values.
-
-### Alert Dialog
-
-- `AlertDialogClose` is every answer. The one that agrees takes `value="confirm"`, where shadcn/ui has `AlertDialogAction` and `AlertDialogCancel`.
-- **It can wait for your work.** Return a promise from `action`, and the dialog stays open with a spinner until it is done.
-
-### Alert
-
-- A long title wraps. It is not cut after one line.
-- `AlertAction` holds buttons or links, under the text.
-
-### Button
-
-- **It does not submit a form by accident.** Say `type="submit"` when it should.
-- **It has a loading state.** In React, return a promise from `onClick`: the button shows a spinner and ignores clicks until it settles. In Astro, see [Pending](/docs/components/button#pending).
-- There are more variants, such as `brand` and `card`.
-
-### Calendar
-
-- It is built on UI SDK, not React DayPicker, so the props differ. A date is text, such as `"2026-10-16"`.
-
-### Checkbox
-
-- `CheckboxGroup` holds several under one value, and a `parent` checkbox turns them all on or off.
-
-### Code Block
-
-- **It colours the code itself,** with the `lang` you pass. In Astro that is done while the site is built, and in React in the browser.
-- Give `highlight`, `added` and `removed` the numbers of the lines, where you write out each `CodeBlockLine` there.
-- The copy button needs no `value`: it copies the code beside it.
-- `collapsible` with a `CodeBlockExpand` cuts long code short.
-
-### Collapsible
-
-- The trigger already looks like a button, and takes its `variant` and `size`.
-
-### Combobox
-
-- With a `ComboboxTrigger`, put `<ComboboxInput variant="panel" />` above the list to search in it.
-- **`ComboboxChips` draws the chips itself.** Put only the input in it.
-- It opens under the whole field without `useComboboxAnchor`.
-- `ComboboxCreate` adds what was typed, and `ComboboxSelectAll` takes everything.
-
-### Command
-
-- Put `CommandDialogContent` in a [Dialog](/docs/components/dialog), where shadcn/ui has `CommandDialog`.
-- The heading of a group is a `CommandGroupLabel`, not a `heading` prop.
-- `CommandPage` opens a second list in the same place, and `CommandFooter` shows the keys.
-
-### Date Picker
-
-- It is a component, where shadcn/ui has a recipe made of Calendar, Popover and Button. A date can also be typed.
-- The calendar in the popup is [Calendar](/docs/components/calendar) itself, so a change to one is in both.
-
-### Dialog
-
-- You place `DialogBackdrop` yourself, so you can leave it out or style it.
-- The close button in the corner is off until you add `showCloseButton`. There it is on.
-
-### Input Group
-
-- `InputGroup` takes a `size`, the same four as a field.
-- `InputGroupSeparator` puts a line, or a word such as "to", between two fields.
-
-### Kbd
-
-- With `listen`, a key lights up while it is held on the keyboard.
-
-### Menu
-
-- **It is also the context menu.** Use `MenuContextTrigger` in place of `MenuTrigger`, and the rest stays the same.
-- The trigger is a button already, and takes `variant` and `size`.
-- **The page stays usable while it is open.** A press outside closes it and also reaches what you pressed. There it only closes the menu, which `modal="pointer"` gives you here. Select works the same way.
-
-### Message
-
-- **The bubble is part of it.** `MessageBubble` is `Bubble` and `BubbleContent` in one.
-- **Reactions work.** `MessageReactions` counts them and lets people take theirs back, and `MessageReactionPicker` adds one. There you build both.
-- `MessageActions` shows buttons beside the bubble, and on a phone holding the bubble opens them as a menu.
-
-### OTP Input
-
-- `pattern` takes a name: `"digits"`, `"letters"` or `"alphanumeric"`. A regular expression works too, and has to match one character, not the whole code.
-- It takes a `size`, the same four as a field.
-
-### Pagination
-
-- **It works out the pages.** Give it a `pageCount` and it draws the numbers, the gaps and both ends. Pass children to lay it out yourself.
-- `getHref` makes every page a link.
-
-### Popover
-
-- The trigger is a button already. It takes `variant` and `size`, as the trigger of a dialog does.
-- `PopoverClose`, `PopoverArrow` and `PopoverShortcut` are parts of it.
-
-### Select
-
-- **The options go in a `SelectList`** inside `SelectContent`, so a `SelectInput` above it can search them.
-- The trigger is as wide as its field, and takes a `variant` and the four sizes of a field.
-- `SelectClear` empties it, and `SelectSelectAll` takes everything when it is `multiple`.
-
-### Sidebar
-
-- It is remembered in a cookie only when you name one with `cookie`.
-- On a phone it can push the page aside, with `mobile="push"`.
-- `useSidebar` returns the same values.
-
-### Slider
-
-- The thumb is a pill along the line, not a small circle.
-- Each thumb of a range has a name for screen readers, which you set with `thumbLabels`.
-
-### Switch
-
-- The thumb is a pill, like that of the slider, and gets longer while it is pressed.
-
-### Table
-
-- It can take focus only while it is wider than its place, so the arrow keys can scroll it.
-- Mark a row with `data-selected`, not `data-state="selected"`.
-
-### Tabs
-
-- `TabsIndicator` slides to the selected tab. Put it in the `TabsList`.
-- There is a `ghost` variant too, with no surface around the tabs.
-
-### Textarea
-
-- `submitShortcut` sends the form with Enter, or with Command or Control and Enter.
-
-### Toast
-
-- **The oldest toast always leaves first.** There the ones behind the third stop counting, so the newest can go before them.
-- `Toaster` takes a `side` and an `align`, so the toasts can be in any corner.
-- It is narrower, and has a border but no shadow. The icon, the title and the button take the colour of the type.
-- `progress` shows the time that is left, and a toast can have a `cancel` button beside its action.
-
-### Toggle
-
-- `ToggleGroup` comes in the same file as `Toggle`, and holds `Toggle` parts. There is no `ToggleGroupItem`.
-
-### Hooks
-
-- **`useBreakpoint` takes the place of `useIsMobile`.** `useBreakpoint("max-md")` is the same question, and it can ask about any breakpoint. See [Hooks](/docs/hooks).
-
-## In Astro
-
-shadcn/ui works in Astro too. Its components are React, so you add Astro's React integration, and an interactive one needs a `client:` directive to load React in the browser. The components here are `.astro` files. They arrive as HTML, and only the interactive ones load a small script.
-
-## Use both
-
-You can have both in one project, if you keep them in separate folders. In React both use `components/ui`, so change the folder of one of them.
+- **Files.** `components/ui/button.tsx`, `lib/utils.ts` and `hooks/`, with the same imports.
+- **Theme.** Every colour has the same name, so [a theme made for shadcn/ui](/docs/theming#use-a-shadcnui-theme) works here.
+- **Look.** Text, icons, buttons, fields, cards and tables have the same sizes, with slightly rounder corners.
+- **Code.** `cn`, `buttonVariants` and `data-slot` work the same way.
+
+## Other names
+
+Parts have the names of [UI SDK](https://ui-sdk.dev). Most are the same as in shadcn/ui. These are not:
+
+<Table head={["shadcn/ui", "Here"]} rows={[
+  ["AccordionContent", "AccordionPanel, with the trigger in an AccordionHeader"],
+  ["AlertDialogAction, AlertDialogCancel", "AlertDialogClose, with value=\"confirm\" on the one that agrees"],
+  ["Bubble, BubbleContent", "MessageContent, straight in the Message"],
+  ["CommandDialog", "CommandDialogContent, in a Dialog"],
+  ["ContextMenu", "Menu, with a MenuContextTrigger"],
+  ["DialogOverlay", "DialogBackdrop, which you place yourself"],
+  ["DropdownMenu", "Menu"],
+  ["InputOTP", "OtpInput"],
+  ["Sheet", "Drawer, from any side"],
+  ["TabsTrigger, TabsContent", "TabsTab, TabsPanel"],
+  ["ToggleGroupItem", "Toggle, in a ToggleGroup"],
+  ["useIsMobile()", "useBreakpoint(\"max-md\"), one of the hooks"]
+]} />
+
+## Worth knowing
+
+- **Icons go by name,** as in `<Icon name="check" />`. To change the icon library you edit one file.
+- **In React, use `render`** and not `asChild`, as in `<Button render={<a href="/home" />}>Home</Button>`.
+- **A button does not submit a form** until you say `type="submit"`. It shows a spinner while the promise of its `onClick` runs.
+- **Triggers are buttons already.** That of a dialog, menu or popover takes `variant` and `size`.
+- **A dialog has no close button** in the corner until you add `showCloseButton`.
+- **The options of a select** go in a `SelectList`, so an input above it can search them.
+- **A date is text,** such as `"2026-10-16"`. Calendar is not built on React DayPicker.
+
+The page of each component has its parts, props and examples.

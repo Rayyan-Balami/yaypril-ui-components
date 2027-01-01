@@ -46,7 +46,7 @@ const SAMPLES = {
   "/docs/commands/": "menu",
   "/docs/components/": "command",
   "/docs/faq/": "accordion",
-  "/docs/hooks/": "sidebar",
+  "/docs/hooks/": "toast",
   "/docs/installation/": "card",
   "/docs/shadcn-ui/": "select",
   "/docs/theming/": "calendar",
@@ -267,18 +267,24 @@ const row = `<div class="logos">${Object.values(logos).join("")}</div>`;
 const rings = `<svg class="rings" viewBox="0 0 52 12"><circle cx="6" cy="6" r="5"/><circle cx="26" cy="6" r="5"/><circle cx="46" cy="6" r="5"/></svg>`;
 
 /** Runs in the page: the first lines of its first example, without what comes before the markup. */
-function example(count) {
+function example({ count, isHook }) {
   const lines = [
     ...document
-      .querySelector("pre[data-language=astro]")
+      .querySelector("pre[data-language=tsx]")
       .querySelectorAll(".line"),
   ];
   const text = lines.map((line) => line.textContent.trim());
-  const imports = text.lastIndexOf("---");
+  const markup = text.indexOf("return (") + 1;
+  // A hook is called above the markup. A short one is shown whole, from its imports.
+  const start = isHook
+    ? text.findIndex((line) => line.startsWith("export function"))
+    : markup;
+  const end = markup && !isHook ? text.indexOf(");", start) : lines.length;
   return lines
-    .slice(text.findIndex((line, i) => line && i > imports))
-    .slice(0, count)
-    .map((line) => line.outerHTML)
+    .slice(start, Math.min(end, start + count))
+    .map((line) =>
+      isHook ? line.outerHTML : line.outerHTML.replace(/> {4}/, ">"),
+    )
     .join("\n");
 }
 
@@ -304,13 +310,18 @@ async function draw(path) {
     .locator('meta[property="og:image"]')
     .getAttribute("content");
   const logo = logos[path];
-  const isComponent = /^\/docs\/components\/./.test(path);
-  const shown = isComponent
+  const hasExample = /^\/docs\/(components|hooks)\/./.test(path);
+  const shown = hasExample
     ? path
     : `/docs/components/${SAMPLES[path] ?? SAMPLES["/"]}/`;
   const file = GUIDES[path];
   if (!file && shown !== path) await page.goto(ORIGIN + shown);
-  const code = file ? await guide(file) : await page.evaluate(example, LINES);
+  const code = file
+    ? await guide(file)
+    : await page.evaluate(example, {
+        count: LINES,
+        isHook: path.startsWith("/docs/hooks/use-"),
+      });
   await page.close();
   const result = logo ?? (await photograph(shown));
   const canvas = await browser.newPage({
@@ -319,7 +330,7 @@ async function draw(path) {
   await canvas.setContent(
     `${style}<div class="dots"></div>
     <div class="side">${brand}<h1>${title}</h1>${path === "/" ? "" : description}${logo ? "" : row}</div>
-    <div class="window code"><header>${file ? basename(file) : `${shown.split("/").at(-2)}.astro`}${rings}</header><pre>${code}</pre></div>
+    <div class="window code"><header>${file ? basename(file) : `${shown.split("/").at(-2)}.tsx`}${rings}</header><pre>${code}</pre></div>
     <div class="window result${logo ? " logo" : ""}">${result}</div>`,
   );
   await canvas.evaluate(() => document.fonts.ready);

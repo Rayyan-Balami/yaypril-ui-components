@@ -22,18 +22,18 @@ import { copyText, prompts, promptUrl } from "./prompt.mjs";
 import { collect, index, only, packagesOf, write } from "./registry.mjs";
 import { addStarter, isEmpty, STARTER } from "./starter.mjs";
 
-const HELP = `yaypril: add UI components to your project
+const HELP = `yaypril: add UI components and hooks to your project
 
   init              set the project up, once: theme, Tailwind, the @/ alias and AGENTS.md,
                     and a first page when the project is still empty
-  add [name...]     add components; with no name, choose from a list
-                      Astro: copies the files and installs the packages they need
-                      React: the same, one file per component
+  add [name...]     add components and hooks; with no name, choose from a list
+                      React: copies one file per component and installs its packages
+                      Astro: the same, with a folder of .astro files per component
                       Vue, Angular, Svelte, Solid: copies a prompt for your coding
                       agent, or prints it when the agent runs this itself
   diff [name...]    compare your copy with the latest; with no name, list what differs
-  list              every component
-  view <name...>    print a component's files, without writing anything
+  list              every component and hook
+  view <name...>    print the files of one, without writing anything
 
   --overwrite                 add: replace your copy of the components you name
   --no-agents                 init: leave AGENTS.md alone
@@ -115,7 +115,7 @@ function tellAgents(project) {
   else if (done) console.log(`  ${done.padEnd(8)} AGENTS.md`);
 }
 
-/** The components of a registry, without the helpers they share. */
+/** The components and hooks of a registry, without the helpers they share. */
 const components = async (registry) =>
   (await index(registry)).filter((item) => item.description);
 
@@ -285,7 +285,7 @@ It already imports Tailwind and the fonts.`,
     const { astro, react, framework } = readProject(project);
     if (!framework)
       throw new Error(
-        `No framework we know in package.json. The components are for Astro, React, Vue, Angular, Svelte and Solid: ${DOCS}`,
+        `No framework we know in package.json. The components are for React, Astro, Vue, Angular, Svelte and Solid: ${DOCS}`,
       );
     if (!names.length) {
       // A script or an agent has no keyboard to choose with.

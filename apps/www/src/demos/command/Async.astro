@@ -18,6 +18,8 @@ import CommandStatus from "@/components/ui/command/CommandStatus.astro";
 </Command>
 
 <script>
+import { useDebouncedCallback } from "@/hooks/ui/use-debounced-callback";
+
 const issues = ["Login loop", "Dark mode flash", "Slow search", "Broken link"];
 
 type AsyncCommand = HTMLElement & {
@@ -28,20 +30,19 @@ for (const command of document.querySelectorAll<AsyncCommand>(
 	'[data-demo="command-async"]',
 )) {
 	const count = command.querySelector("[data-demo-count]");
-	let timer = 0;
 	// Stands in for a request to your server.
+	const load = useDebouncedCallback((query: string) => {
+		const found = issues.filter((title) =>
+			title.toLowerCase().includes(query.trim().toLowerCase()),
+		);
+		command.items = found.map((title) => ({ value: title, label: title }));
+		command.setAttribute("status", "idle");
+		if (count)
+			count.textContent = `${found.length} ${found.length === 1 ? "issue" : "issues"}`;
+	}, 500);
 	const search = (query: string) => {
-		window.clearTimeout(timer);
 		command.setAttribute("status", "loading");
-		timer = window.setTimeout(() => {
-			const found = issues.filter((title) =>
-				title.toLowerCase().includes(query.trim().toLowerCase()),
-			);
-			command.items = found.map((title) => ({ value: title, label: title }));
-			command.setAttribute("status", "idle");
-			if (count)
-				count.textContent = `${found.length} ${found.length === 1 ? "issue" : "issues"}`;
-		}, 500);
+		load(query);
 	};
 	command.addEventListener("querychange", (event) =>
 		search((event as CustomEvent<{ value: string }>).detail.value),

@@ -3,18 +3,22 @@ import Examples from "../components/examples/Examples.astro";
 import Hero from "../components/site/Hero.astro";
 import Yours from "../components/site/Yours.astro";
 import Site from "../layouts/Site.astro";
-import { portedNames } from "../lib/frameworks";
+import { pagesOf } from "../lib/nav";
 import { NAME } from "../lib/site";
+
+const components = (await pagesOf("components")).length;
+const hooks = (await pagesOf("hooks")).length;
+const offer = `${components} free, accessible components and ${hooks} hooks`;
 ---
 
 <Site
-	title="Free UI Components for React, Vue, Angular and Astro"
+	title="Free React and Astro UI Components and Hooks"
 	schema={{ "@type": "WebSite", name: NAME, url: Astro.site }}
-	description={`Free, accessible UI components you own. One command for Astro and React, one AI prompt for ${portedNames("conjunction")}.`}
+	description={`${offer} for React and Astro. Add one with a command, and the code is in your project and yours to change.`}
 >
 	<div class="dots fixed inset-0 -z-10" aria-hidden="true"></div>
 	<main id="content">
-		<Hero />
+		<Hero offer={offer} />
 
 		<Examples />
 

@@ -2,11 +2,12 @@
  * The voice and the noises of the mascot. They are made while they play, so there are no files to
  * load. Only what someone does to it is heard, never what it does by itself.
  */
-const KEY = "mascot-sound";
+import { useLocalStorage } from "@/hooks/ui/use-local-storage";
+
 /** Seconds of silence after which the browser can let go of the speakers. */
 const IDLE = 3;
 
-let on = localStorage.getItem(KEY) !== "off";
+const on = useLocalStorage("mascot-sound", true);
 let aloud = false;
 let context: AudioContext | undefined;
 let out: AudioNode;
@@ -15,10 +16,9 @@ let idle = 0;
 /** What is playing, to be able to cut it short. */
 const playing = new Map<AudioScheduledSourceNode, GainNode>();
 
-export const isOn = () => on;
+export const isOn = () => on.value;
 export function turn(value: boolean) {
-  on = value;
-  localStorage.setItem(KEY, value ? "on" : "off");
+  on.set(value);
   if (!value) hush();
 }
 
@@ -29,7 +29,7 @@ export function listen(value: boolean) {
 
 /** A browser allows sound from the first press on, so this is called with every press. */
 export function wake() {
-  if (!on) return;
+  if (!on.value) return;
   if (!context) {
     context = new AudioContext();
     const loudness = new GainNode(context, { gain: 0.3 });
@@ -44,7 +44,7 @@ export function wake() {
 
 /** The speakers for so many seconds, if it may be heard now. */
 function speakers(seconds: number) {
-  if (!on || !aloud || !context || document.hidden) return;
+  if (!on.value || !aloud || !context || document.hidden) return;
   // Before the first press is over, sounds would wait and then all come at once.
   if (context.state !== "running" && !navigator.userActivation?.hasBeenActive)
     return;

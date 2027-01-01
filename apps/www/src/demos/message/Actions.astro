@@ -8,14 +8,14 @@ import MenuItem from "@/components/ui/menu/MenuItem.astro";
 import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 import Message from "@/components/ui/message/Message.astro";
 import MessageActions from "@/components/ui/message/MessageActions.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker.astro";
 ---
 
 <MessageGroup class="max-w-sm gap-6">
 	<Message>
-		<MessageBubble>
+		<MessageContent>
 			The yak ate the map.
 			<MessageActions>
 				<MessageReactionPicker />
@@ -24,10 +24,10 @@ import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker
 				</Button>
 				<CopyButton size="icon" value="The yak ate the map." />
 			</MessageActions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 	<Message align="end">
-		<MessageBubble>
+		<MessageContent>
 			Then we follow the yak.
 			<MessageActions>
 				<Menu>
@@ -40,6 +40,6 @@ import MessageReactionPicker from "@/components/ui/message/MessageReactionPicker
 					</MenuContent>
 				</Menu>
 			</MessageActions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 </MessageGroup>

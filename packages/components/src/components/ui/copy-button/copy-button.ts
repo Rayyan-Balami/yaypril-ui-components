@@ -1,8 +1,6 @@
 import { announce, definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
-
-/** How long the button says it has copied, in milliseconds. */
-const SHOWN = 2000;
+import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
 
 type CopyButtonOptions = {
   /** What is copied. */
@@ -17,22 +15,17 @@ const copyButton = definePrimitive({
   options: { text: "string", onCopy: "callback" },
   state: (_options: CopyButtonOptions) => ({ copied: false }),
   api: (context) => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    context.onDestroy(() => clearTimeout(timer));
+    const clipboard = useCopyToClipboard((copied) =>
+      context.store.set({ copied }),
+    );
+    context.onDestroy(clipboard.stop);
     return {
       async copy() {
         const { text = "", onCopy } = context.options();
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          // The browser refused, or the page is not on https: say nothing rather than claim a copy.
-          return;
-        }
-        clearTimeout(timer);
-        context.store.set({ copied: true });
+        // Refused, it says nothing rather than claim a copy.
+        if (!(await clipboard.copy(text))) return;
         announce("Copied");
         onCopy?.(text);
-        timer = setTimeout(() => context.store.set({ copied: false }), SHOWN);
       },
     };
   },

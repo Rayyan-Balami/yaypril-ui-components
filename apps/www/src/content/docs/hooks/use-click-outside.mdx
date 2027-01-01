@@ -1,0 +1,73 @@
+---
+title: useClickOutside
+description: Close or finish something when someone presses anywhere else.
+search: "useClickOutside Hook"
+group: Hooks
+---
+
+<Demo name="use-click-outside/Default" />
+
+## Installation
+
+<Install item="use-click-outside" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<details id="box"><summary>Filters</summary>Open now</details>
+
+<script>
+  import { useClickOutside } from "@/hooks/ui/use-click-outside";
+
+  const box = document.querySelector<HTMLDetailsElement>("#box");
+  if (box) useClickOutside(box, () => (box.open = false));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useRef } from "react";
+import { useClickOutside } from "@/hooks/use-click-outside";
+```
+
+```tsx
+const box = useRef<HTMLDivElement>(null);
+useClickOutside(box, () => setIsEditing(false));
+
+return <div ref={box}>…</div>;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["element", "The element."],
+  ["callback", "Runs with the event when a press lands outside it."],
+]} />
+
+It gives `stop()`, which stops listening.
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["ref", "A ref to the element."],
+  ["callback", "Runs with the event when a press lands outside it. It can be a new function every time."],
+]} />
+
+</For>
+
+[Popover](/docs/components/popover), [Menu](/docs/components/menu) and [Dialog](/docs/components/dialog) do this already, and close with Escape too. Use the hook for something that stays in the page, such as a title you edit in place.

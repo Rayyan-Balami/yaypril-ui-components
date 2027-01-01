@@ -1,0 +1,13 @@
+{
+  "name": "use-copy-to-clipboard",
+  "title": "useCopyToClipboard",
+  "description": "Copy text, and show for a moment that it was copied.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-copy-to-clipboard.ts",
+      "content": "/** Put text on the clipboard. Gives false when the browser refuses, such as on a page without https. */\nexport async function writeClipboard(text: string) {\n  try {\n    await navigator.clipboard.writeText(text);\n    return true;\n  } catch {\n    return false;\n  }\n}\n\n/**\n * Copy text, and know for a moment that it was copied. `copied` is always current; `onChange` runs\n * when it turns on, and when it turns off again. Call `stop` when what shows it is gone.\n */\nexport function useCopyToClipboard(\n  onChange?: (copied: boolean) => void,\n  {\n    timeout = 2000,\n  }: {\n    /** How long `copied` stays true, in milliseconds. Defaults to 2000. */\n    timeout?: number;\n  } = {},\n) {\n  let copied = false;\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const set = (value: boolean) => {\n    if (copied === value) return;\n    copied = value;\n    onChange?.(value);\n  };\n  return {\n    get copied() {\n      return copied;\n    },\n    /** Copies the text. Gives false when the browser refused. */\n    async copy(text: string) {\n      if (!(await writeClipboard(text))) return false;\n      clearTimeout(timer);\n      set(true);\n      timer = setTimeout(() => set(false), timeout);\n      return true;\n    },\n    stop: () => clearTimeout(timer),\n  };\n}\n"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Command,
   CommandEmpty,
@@ -10,28 +10,27 @@ import {
   CommandList,
   CommandStatus,
 } from "@/components/ui/command";
+import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
 
 const issues = ["Login loop", "Dark mode flash", "Slow search", "Broken link"];
 
 export function CommandAsyncDemo() {
   const [found, setFound] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const timer = useRef(0);
-
-  const search = useCallback((query: string) => {
-    window.clearTimeout(timer.current);
+  // Stands in for a request to your server.
+  const load = useDebouncedCallback((query: string) => {
+    setFound(
+      issues.filter((title) =>
+        title.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    );
+    setLoading(false);
+  }, 500);
+  const search = (query: string) => {
     setLoading(true);
-    // Stands in for a request to your server.
-    timer.current = window.setTimeout(() => {
-      setFound(
-        issues.filter((title) =>
-          title.toLowerCase().includes(query.trim().toLowerCase()),
-        ),
-      );
-      setLoading(false);
-    }, 500);
-  }, []);
-  useEffect(() => search(""), [search]);
+    load(query);
+  };
+  useEffect(() => load(""), [load]);
 
   return (
     <Command

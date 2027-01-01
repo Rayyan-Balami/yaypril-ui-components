@@ -2,7 +2,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Message,
   MessageAvatar,
-  MessageBubble,
   MessageContent,
   MessageGroup,
   MessageHeader,
@@ -13,16 +12,12 @@ export function MessageGroupDemo() {
     <MessageGroup className="max-w-sm">
       <Message>
         <MessageAvatar />
-        <MessageContent>
-          <MessageHeader>Maya</MessageHeader>
-          <MessageBubble>I am at the station.</MessageBubble>
-        </MessageContent>
+        <MessageHeader>Maya</MessageHeader>
+        <MessageContent>I am at the station.</MessageContent>
       </Message>
       <Message>
         <MessageAvatar />
-        <MessageContent>
-          <MessageBubble>There is a dog here.</MessageBubble>
-        </MessageContent>
+        <MessageContent>There is a dog here.</MessageContent>
       </Message>
       <Message>
         <MessageAvatar aria-hidden="true">
@@ -31,9 +26,7 @@ export function MessageGroupDemo() {
             <AvatarFallback>M</AvatarFallback>
           </Avatar>
         </MessageAvatar>
-        <MessageContent>
-          <MessageBubble>We may be late.</MessageBubble>
-        </MessageContent>
+        <MessageContent>We may be late.</MessageContent>
       </Message>
     </MessageGroup>
   );

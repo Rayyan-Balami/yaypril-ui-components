@@ -8,6 +8,7 @@ import {
   selects,
 } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
+import { useClickOutside } from "@/hooks/ui/use-click-outside";
 import { cellAt, nextCell, placeReadout } from "./grid";
 
 type HeatmapOptions = {
@@ -112,19 +113,7 @@ const heatmap = definePrimitive({
   }),
   api,
   slots: (slot) => ({
-    root: slot({
-      // A press anywhere outside the grid closes the readout.
-      bind: (_el, part) => {
-        const outside = (event: Event) => {
-          const grid = (event.target as Element).closest?.(
-            '[data-slot="heatmap-grid"]',
-          );
-          if (!grid) part.api.hide();
-        };
-        document.addEventListener("pointerdown", outside);
-        return () => document.removeEventListener("pointerdown", outside);
-      },
-    }),
+    root: slot({}),
     grid: slot({
       keys: [
         "ArrowUp",
@@ -136,6 +125,8 @@ const heatmap = definePrimitive({
         "Escape",
       ],
       attrs: (state) => ({ tabindex: state.interactive ? "0" : undefined }),
+      // A press anywhere else closes the readout.
+      bind: (el, { api }) => useClickOutside(el, () => api.hide()).stop,
       on: {
         keydown: (event, { api, el, store }) => {
           if (!(el && store.get().interactive)) return;

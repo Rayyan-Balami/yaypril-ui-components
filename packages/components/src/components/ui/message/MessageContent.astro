@@ -1,17 +1,45 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { messageContentClass } from "./variants";
+import { type MessageVariant, messageContentVariants } from "./variants";
 
-type Props = HTMLAttributes<"div">;
+type Props = (
+	| HTMLAttributes<"div">
+	| HTMLAttributes<"a">
+	| HTMLAttributes<"button">
+) & {
+	/** Colours. "default" fills the reader's own and mutes those of other people. "ghost" has no box and takes the whole width. */
+	variant?: MessageVariant;
+	/** Renders the box as a link to this URL. For a link that also has reactions or actions, put an `<a>` in it. */
+	href?: string;
+	/** The element of the box: a "button" for a reply to pick, which cannot hold reactions or actions. Defaults to "div", or a link with href. */
+	as?: "div" | "button";
+};
 
-const { class: className, ...rest } = Astro.props;
+const {
+	variant = "default",
+	href,
+	as = "div",
+	class: className,
+	...rest
+} = Astro.props;
+const Tag = href ? "a" : as;
 ---
 
-<yp-message-content
-	data-slot="message-content"
-	class={cn(messageContentClass, className)}
-	{...rest}
->
-	<slot />
+{/* What was said, in a box, with the reactions and actions that belong to it. */}
+<yp-message-content class="contents">
+	<Tag
+		data-slot="message-content"
+		data-variant={variant}
+		href={href}
+		// Without a type it would send the form around it.
+		{...Tag === "button" && { type: "button" }}
+		class={cn(
+			messageContentVariants({ variant, pressable: Tag !== "div" }),
+			className,
+		)}
+		{...rest as HTMLAttributes<"div">}
+	>
+		<slot />
+	</Tag>
 </yp-message-content>

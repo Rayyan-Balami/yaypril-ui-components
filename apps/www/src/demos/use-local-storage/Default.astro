@@ -1,0 +1,37 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<div
+	class="flex w-full max-w-xs flex-col items-start gap-3"
+	data-demo="use-local-storage"
+>
+	<Field>
+		<FieldLabel>Trail name</FieldLabel>
+		<Input placeholder="Slow Yak" />
+		<FieldDescription>Reload the page: it is still here.</FieldDescription>
+	</Field>
+	<Button variant="outline" size="sm">Forget it</Button>
+</div>
+
+<script>
+import { useLocalStorage } from "@/hooks/ui/use-local-storage";
+
+for (const demo of document.querySelectorAll(
+	'[data-demo="use-local-storage"]',
+)) {
+	const input = demo.querySelector("input");
+	if (!input) continue;
+	const show = (value: string) => {
+		if (input.value !== value) input.value = value;
+	};
+	const name = useLocalStorage("demo-name", "", show);
+	show(name.value);
+	input.addEventListener("input", () => name.set(input.value));
+	demo.querySelector("button")?.addEventListener("click", name.reset);
+}
+</script>

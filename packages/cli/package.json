@@ -1,7 +1,7 @@
 {
   "name": "yaypril",
   "version": "0.2.0",
-  "description": "Add yaypril/ui components to your project. The source is copied in, so you can change anything.",
+  "description": "Beautiful, accessible React and Astro components and hooks, copied into your project with one command and yours to change.",
   "type": "module",
   "license": "MIT",
   "author": "Rayyan Balami",
@@ -11,11 +11,13 @@
     "directory": "packages/cli"
   },
   "keywords": [
-    "components",
-    "ui",
-    "astro",
     "react",
-    "web-components"
+    "nextjs",
+    "astro",
+    "ui",
+    "components",
+    "tailwindcss",
+    "shadcn"
   ],
   "bin": {
     "yaypril": "src/cli.mjs"

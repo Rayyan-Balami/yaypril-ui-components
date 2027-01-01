@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
+import { useMediaQuery } from "@/hooks/react/use-media-query";
 import { breakpointQuery } from "@/hooks/ui/use-breakpoint";
 
 /**
@@ -7,21 +8,10 @@ import { breakpointQuery } from "@/hooks/ui/use-breakpoint";
  * `useBreakpoint("max-lg")` always agree. It is false on the server and while the page hydrates.
  */
 export function useBreakpoint(spec: string) {
+  // The server has no screen to ask, and no theme to read.
   const query = useMemo(
-    () =>
-      typeof window === "undefined" ? null : matchMedia(breakpointQuery(spec)),
+    () => (typeof window === "undefined" ? "" : breakpointQuery(spec)),
     [spec],
   );
-  const subscribe = useCallback(
-    (onChange: () => void) => {
-      query?.addEventListener("change", onChange);
-      return () => query?.removeEventListener("change", onChange);
-    },
-    [query],
-  );
-  return useSyncExternalStore(
-    subscribe,
-    () => query?.matches ?? false,
-    () => false,
-  );
+  return useMediaQuery(query);
 }

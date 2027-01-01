@@ -1,6 +1,6 @@
 ---
 import Message from "@/components/ui/message/Message.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 import MessageReaction from "@/components/ui/message/MessageReaction.astro";
 import MessageReactions from "@/components/ui/message/MessageReactions.astro";
@@ -8,20 +8,20 @@ import MessageReactions from "@/components/ui/message/MessageReactions.astro";
 
 <MessageGroup class="max-w-sm gap-6">
 	<Message>
-		<MessageBubble>
+		<MessageContent>
 			The bus leaves at seven.
 			<MessageReactions side="top">
 				<MessageReaction emoji="😮" disabled />
 			</MessageReactions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 	<Message align="end">
-		<MessageBubble>
+		<MessageContent>
 			In the morning?
 			<MessageReactions>
 				<MessageReaction emoji="❤️" count={3} disabled />
 				<MessageReaction emoji="😂" disabled />
 			</MessageReactions>
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 </MessageGroup>

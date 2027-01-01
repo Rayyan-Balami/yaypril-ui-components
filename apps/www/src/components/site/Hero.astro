@@ -2,14 +2,35 @@
 import Button from "@/components/ui/button/Button.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
 import { demo } from "../../lib/demos";
-import { frameworks, guideHref, portedNames } from "../../lib/frameworks";
+import { frameworks, guideHref, idsFor } from "../../lib/frameworks";
 import { TAGLINE } from "../../lib/site";
 import PackageCommand from "../docs/PackageCommand.astro";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
-const { Example, source } = await demo("lightbox/Default");
-// Without the imports.
-const code = source.split(/^---$/m).at(-1)?.trim();
+type Props = {
+	/** What there is, counted: "58 free, accessible components and 7 hooks". */
+	offer: string;
+};
+const { offer } = Astro.props;
+const { Example, source, react } = await demo("lightbox/Default");
+// Without the imports, and in React without the function around it.
+const codes = [
+	{
+		file: "lightbox.tsx",
+		lang: "tsx",
+		ids: idsFor({ framework: "react" }),
+		code: react
+			.split("  return (\n")[1]
+			.replace(/\n {2}\);\n\}\s*$/, "")
+			.replace(/^ {4}/gm, ""),
+	},
+	{
+		file: "lightbox.astro",
+		lang: "astro",
+		ids: idsFor({ not: "react" }),
+		code: source.split(/^---$/m).at(-1)?.trim() ?? "",
+	},
+] as const;
 ---
 
 {/* Laid out like the link preview pictures of scripts/og.mjs, with a component that works. */}
@@ -23,7 +44,7 @@ const code = source.split(/^---$/m).at(-1)?.trim();
 			{TAGLINE}
 		</h1>
 		<p class="max-w-lg text-lg text-pretty text-muted-foreground">
-			{`Free, accessible and yours to change. One command for Astro and React, or one prompt for ${portedNames("disjunction")}.`}
+			{offer}. Add one with a command, and the code is yours to change.
 		</p>
 		<nav aria-label="Frameworks" class="flex flex-wrap gap-5">
 			{frameworks.map((framework) => (
@@ -55,17 +76,22 @@ const code = source.split(/^---$/m).at(-1)?.trim();
 			<div
 				class="mx-5 flex h-12 items-center justify-between border-b text-sm text-muted-foreground"
 			>
-				lightbox.astro
+				{codes.map(({ file, ids }) => <span data-for={ids}>{file}</span>)}
 				<span class="flex gap-2" aria-hidden="true">
 					{[1, 2, 3].map(() => (
 						<span class="size-2.5 rounded-full border border-border-strong"></span>
 					))}
 				</span>
 			</div>
-			<CodeBlockContent
-				code={code}
-				class="h-full overflow-hidden px-1 [tab-size:2]"
-			/>
+			{codes.map(({ code, lang, ids }) => (
+				<div data-for={ids} class="h-full">
+					<CodeBlockContent
+						code={code}
+						lang={lang}
+						class="h-full overflow-hidden px-1 [tab-size:2]"
+					/>
+				</div>
+			))}
 		</div>
 		<div
 			class="relative ms-auto -mt-44 w-fit max-w-[calc(100%-1.5rem)] rounded-xl border bg-card p-6 shadow-popup sm:p-8"

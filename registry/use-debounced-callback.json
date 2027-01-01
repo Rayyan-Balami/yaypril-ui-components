@@ -1,0 +1,13 @@
+{
+  "name": "use-debounced-callback",
+  "title": "useDebouncedCallback",
+  "description": "Run something once when someone stops typing, and not with every key.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-debounced-callback.ts",
+      "content": "/**\n * A function that waits until it has not been called for `wait` milliseconds, and then runs\n * `callback` once, with what it was last called with. `cancel` drops a call that still waits.\n */\nexport function useDebouncedCallback<Args extends unknown[]>(\n  callback: (...args: Args) => void,\n  wait = 300,\n) {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const cancel = () => clearTimeout(timer);\n  const run = (...args: Args) => {\n    cancel();\n    timer = setTimeout(() => callback(...args), wait);\n  };\n  return Object.assign(run, { cancel });\n}\n"
+    }
+  ]
+}

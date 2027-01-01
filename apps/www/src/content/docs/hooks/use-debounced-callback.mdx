@@ -1,0 +1,80 @@
+---
+title: useDebouncedCallback
+description: Run something once when someone stops typing, and not with every key.
+search: "useDebouncedCallback: a Debounce Hook"
+group: Hooks
+---
+
+<Demo name="use-debounced-callback/Default" />
+
+## Installation
+
+<Install item="use-debounced-callback" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<input id="search" />
+
+<script>
+  import { useDebouncedCallback } from "@/hooks/ui/use-debounced-callback";
+
+  const input = document.querySelector<HTMLInputElement>("#search");
+  const search = useDebouncedCallback((query: string) => {
+    console.log(`Search for ${query}`);
+  }, 300);
+  input?.addEventListener("input", () => search(input.value));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
+```
+
+```tsx
+const search = useDebouncedCallback((query: string) => {
+  void load(query);
+}, 300);
+
+return <input onChange={(event) => search(event.target.value)} />;
+```
+
+It always runs the latest version of your function, so the state it reads is not old.
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["callback", "What to run, with what the last call was given."],
+  ["wait", "How long it has to be quiet first, in milliseconds. 300 by default."],
+]} />
+
+It gives a function to call as often as you like. Its `cancel()` drops a call that still waits.
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["callback", "What to run, with what the last call was given."],
+  ["wait", "How long it has to be quiet first, in milliseconds. 300 by default."],
+]} />
+
+It gives a function to call as often as you like. Its `cancel()` drops a call that still waits, which also happens when the component goes.
+
+</For>
+
+See it in a search that asks a server, with [Combobox](/docs/components/combobox#async-search) or [Command](/docs/components/command#results-from-a-server).

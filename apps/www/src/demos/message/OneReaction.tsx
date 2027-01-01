@@ -1,7 +1,7 @@
 import {
   Message,
   MessageActions,
-  MessageBubble,
+  MessageContent,
   MessageReactionPicker,
   MessageReactions,
 } from "@/components/ui/message";
@@ -9,7 +9,7 @@ import {
 export function MessageOneReactionDemo() {
   return (
     <Message className="max-w-sm">
-      <MessageBubble>
+      <MessageContent>
         The release is out. Thank you, everyone!
         <MessageReactions
           multiple={false}
@@ -22,7 +22,7 @@ export function MessageOneReactionDemo() {
         <MessageActions>
           <MessageReactionPicker emojis={["🎉", "🙏", "🚀", "🫖"]} />
         </MessageActions>
-      </MessageBubble>
+      </MessageContent>
     </Message>
   );
 }

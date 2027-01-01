@@ -1,0 +1,13 @@
+{
+  "name": "use-local-storage",
+  "title": "useLocalStorage",
+  "description": "Keep a value in the browser between visits, the same in every tab.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-local-storage.ts",
+      "content": "/** The text saved under a key, or null. A browser can refuse storage, which is the same as nothing saved. */\nexport function readStorage(key: string) {\n  try {\n    return localStorage.getItem(key);\n  } catch {\n    return null;\n  }\n}\n\n/** What saved text stands for, or `fallback` when there is none, or something else wrote it. */\nexport function parseStorage<T>(text: string | null, fallback: T): T {\n  if (text === null) return fallback;\n  try {\n    return JSON.parse(text);\n  } catch {\n    return fallback;\n  }\n}\n\n/** Save a value under a key, or forget it with undefined. */\nexport function writeStorage(key: string, value: unknown) {\n  try {\n    if (value === undefined) localStorage.removeItem(key);\n    else localStorage.setItem(key, JSON.stringify(value));\n  } catch {\n    // Refused, or full: the value stays as it was.\n    return;\n  }\n  // The browser tells the other tabs. This one has to be told too.\n  dispatchEvent(new StorageEvent(\"storage\", { key }));\n}\n\n/** Runs when what is under a key changes, in this tab or another. Gives what stops it. */\nexport function watchStorage(key: string, onChange: () => void) {\n  const listener = (event: StorageEvent) => {\n    // Without a key, everything was cleared.\n    if (event.key === key || event.key === null) onChange();\n  };\n  addEventListener(\"storage\", listener);\n  return () => removeEventListener(\"storage\", listener);\n}\n\n/**\n * A value kept in the browser between visits, as JSON. `value` is always current; `onChange` runs\n * when it changes, here or in another tab. Call `stop` to stop listening.\n */\nexport function useLocalStorage<T>(\n  key: string,\n  defaultValue: T,\n  onChange?: (value: NoInfer<T>) => void,\n) {\n  const read = () => parseStorage(readStorage(key), defaultValue);\n  const stop = watchStorage(key, () => onChange?.(read()));\n  return {\n    get value() {\n      return read();\n    },\n    /** Saves a value, or what a function makes of the one there is. */\n    set: (next: T | ((value: T) => T)) =>\n      writeStorage(key, next instanceof Function ? next(read()) : next),\n    /** Forgets what was saved, so the default is back. */\n    reset: () => writeStorage(key, undefined),\n    stop,\n  };\n}\n"
+    }
+  ]
+}

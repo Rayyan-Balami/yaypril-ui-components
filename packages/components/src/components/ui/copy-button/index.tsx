@@ -1,12 +1,10 @@
 "use client";
 
 import { announce } from "@ui-sdk/core";
-import { type ComponentProps, useEffect, useRef, useState } from "react";
+import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-
-/** How long the button says it has copied, in milliseconds. */
-const SHOWN = 2000;
+import { useCopyToClipboard } from "@/hooks/react/use-copy-to-clipboard";
 
 type CopyButtonProps = Omit<
   ComponentProps<typeof Button>,
@@ -31,23 +29,14 @@ function CopyButton({
   children,
   ...props
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const { copied, copy } = useCopyToClipboard();
 
-  async function copy() {
+  async function copyValue() {
     const text = typeof value === "function" ? value() : value;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // The browser refused, or the page is not on https: say nothing rather than claim a copy.
-      return;
-    }
-    clearTimeout(timer.current);
-    setCopied(true);
+    // Refused, it says nothing rather than claim a copy.
+    if (!(await copy(text))) return;
     announce("Copied");
     onCopy?.(text);
-    timer.current = setTimeout(() => setCopied(false), SHOWN);
   }
 
   return (
@@ -58,7 +47,7 @@ function CopyButton({
       variant={variant}
       size={size}
       onClick={(event, details) => {
-        void copy();
+        void copyValue();
         return onClick?.(event, details);
       }}
     >

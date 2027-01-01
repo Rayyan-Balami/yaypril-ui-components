@@ -5,7 +5,6 @@ import {
   Message,
   MessageActions,
   MessageAvatar,
-  MessageBubble,
   MessageContent,
   MessageGroup,
   MessageHeader,
@@ -23,24 +22,22 @@ export function MessageAttachmentDemo() {
             <AvatarFallback>M</AvatarFallback>
           </Avatar>
         </MessageAvatar>
-        <MessageContent>
-          <MessageHeader>Maya</MessageHeader>
-          <MessageBubble variant="ghost">
-            <Image
-              src="/lightbox/five.avif"
-              alt="Village street lined with flowering vines"
-              className="aspect-video w-56 rounded-lg object-cover"
-            />
-            <MessageReactions defaultValue={[{ emoji: "❤️", count: 2 }]} />
-            <MessageActions>
-              <MessageReactionPicker />
-            </MessageActions>
-          </MessageBubble>
+        <MessageHeader>Maya</MessageHeader>
+        <MessageContent variant="ghost">
+          <Image
+            src="/lightbox/five.avif"
+            alt="Village street lined with flowering vines"
+            className="aspect-video w-56 rounded-lg object-cover"
+          />
+          <MessageReactions defaultValue={[{ emoji: "❤️", count: 2 }]} />
+          <MessageActions>
+            <MessageReactionPicker />
+          </MessageActions>
         </MessageContent>
       </Message>
       <MessageGroup>
         <Message align="end">
-          <MessageBubble variant="outline">
+          <MessageContent variant="outline">
             <a
               href="/dots.svg"
               download="map.svg"
@@ -52,10 +49,10 @@ export function MessageAttachmentDemo() {
             <MessageActions>
               <MessageReactionPicker />
             </MessageActions>
-          </MessageBubble>
+          </MessageContent>
         </Message>
         <Message align="end">
-          <MessageBubble>Here is the way back.</MessageBubble>
+          <MessageContent>Here is the way back.</MessageContent>
         </Message>
       </MessageGroup>
     </div>

@@ -1,0 +1,86 @@
+---
+title: useInView
+description: Know when an element comes onto the screen, to load or animate it then.
+search: "useInView: an Intersection Observer Hook"
+group: Hooks
+---
+
+<Demo name="use-in-view/Default" />
+
+## Installation
+
+<Install item="use-in-view" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<div id="late"></div>
+
+<script>
+  import { useInView } from "@/hooks/ui/use-in-view";
+
+  const late = document.querySelector("#late");
+  const load = () => {
+    if (late) late.textContent = "Loaded just in time";
+  };
+  if (late) useInView(late, load, { once: true, rootMargin: "200px" });
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useInView } from "@/hooks/use-in-view";
+```
+
+```tsx
+const [ref, inView] = useInView({ once: true, rootMargin: "200px" });
+
+return <div ref={ref}>{inView && <p>Loaded just in time</p>}</div>;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["element", "The element to watch."],
+  ["onChange", "Runs with true when it comes into view, and with false when it leaves."],
+  ["options.once", "Stop after the first time. Off by default."],
+  ["options.rootMargin", "Grows the screen it is measured against, such as 200px to know a little before."],
+  ["options.threshold", "How much of it has to show, from 0 to 1. By default any of it."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["inView", "Whether it is on the screen."],
+  ["stop()", "Stops watching."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+<Table head={["Option", "What it is"]} rows={[
+  ["once", "Stop after the first time. Off by default."],
+  ["rootMargin", "Grows the screen it is measured against, such as 200px to know a little before."],
+  ["threshold", "How much of it has to show, from 0 to 1. By default any of it."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["ref", "Goes on the element to watch."],
+  ["inView", "Whether it is on the screen. False on the server."],
+]} />
+
+</For>
+
+For a picture, `loading="lazy"` is enough, and [Image](/docs/components/image) fades it in.

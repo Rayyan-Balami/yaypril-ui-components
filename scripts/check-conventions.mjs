@@ -8,11 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const UI = join(ROOT, "packages/components/src/components/ui");
-const LIBS = [
-  join(ROOT, "packages/components/src/lib/ui"),
-  join(ROOT, "packages/components/src/hooks/ui"),
-  join(ROOT, "packages/components/src/hooks/react"),
-];
+const HOOKS = join(ROOT, "packages/components/src/hooks");
+const LIBS = [join(ROOT, "packages/components/src/lib/ui"), HOOKS];
 
 const problems = [];
 const report = (file, index, text, rule) => {
@@ -442,23 +439,27 @@ function checkExportDocs(path, text) {
   });
 }
 
-// ---------- Docs: every component has a page, and every demo is shown on one
+// ---------- Docs: every component and hook has a page, and every demo is shown on one
 const WWW = join(ROOT, "apps/www/src");
-const PAGES = join(WWW, "content/docs/components");
+const PAGES = join(WWW, "content/docs");
 const pages = new Map(
-  walk(PAGES).map((path) => [
-    relative(PAGES, path).replace(".mdx", ""),
-    readFileSync(path, "utf8"),
-  ]),
+  ["components", "hooks"]
+    .flatMap((folder) => walk(join(PAGES, folder)))
+    .map((path) => [
+      relative(PAGES, path).replace(".mdx", ""),
+      readFileSync(path, "utf8"),
+    ]),
 );
-for (const folder of folders)
-  if (!pages.has(folder))
-    report(
-      join(PAGES, `${folder}.mdx`),
-      -1,
-      "",
-      `Docs: "${folder}" has no docs page`,
-    );
+const hooks = readdirSync(join(HOOKS, "ui"));
+for (const file of hooks)
+  if (!existsSync(join(HOOKS, "react", file)))
+    report(join(HOOKS, "react", file), -1, "", "Files: no React version");
+for (const name of [
+  ...folders.map((folder) => `components/${folder}`),
+  ...hooks.map((file) => `hooks/${file.replace(".ts", "")}`),
+])
+  if (!pages.has(name))
+    report(join(PAGES, `${name}.mdx`), -1, "", "Docs: it has no docs page");
 // The usage is what people paste first, so it has to work as it is.
 for (const [name, text] of pages)
   for (const framework of ["astro", "react"]) {
@@ -478,7 +479,7 @@ for (const [name, text] of pages)
         ],
       ),
     );
-    for (const [, tag] of usage.matchAll(/<([A-Z]\w*)/g))
+    for (const [, tag] of usage.matchAll(/(?<!\w)<([A-Z]\w*)/g))
       if (!imported.has(tag))
         report(
           page,

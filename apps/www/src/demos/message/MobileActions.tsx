@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import {
   Message,
   MessageActions,
-  MessageBubble,
+  MessageContent,
   MessageGroup,
   MessageReactionPicker,
   MessageReactions,
@@ -14,7 +14,7 @@ export function MessageMobileActionsDemo() {
   return (
     <MessageGroup className="min-h-svh justify-center gap-6 p-4">
       <Message>
-        <MessageBubble>
+        <MessageContent>
           Hold me for a menu.
           <MessageReactions />
           <MessageActions>
@@ -24,16 +24,16 @@ export function MessageMobileActionsDemo() {
             </Button>
             <CopyButton size="icon" value="Hold me for a menu." />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble>
+        <MessageContent>
           Hold me for just the emoji.
           <MessageReactions />
           <MessageActions>
             <MessageReactionPicker />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
     </MessageGroup>
   );

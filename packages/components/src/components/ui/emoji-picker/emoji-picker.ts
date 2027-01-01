@@ -1,6 +1,7 @@
 import { definePrimitive, elements, type PrimitiveContext } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
 import type { Picker } from "emoji-picker-element";
+import { useInView } from "@/hooks/ui/use-in-view";
 import { dress } from "./look";
 
 function api(context: PrimitiveContext<object, object, string>) {
@@ -42,15 +43,8 @@ const emojiPicker = definePrimitive({
   api,
   slots: (slot) => ({
     root: slot({
-      bind: (el, { api }) => {
-        const seen = new IntersectionObserver((entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          seen.disconnect();
-          api.load();
-        });
-        seen.observe(el);
-        return () => seen.disconnect();
-      },
+      bind: (el, { api }) =>
+        useInView(el, () => void api.load(), { once: true }).stop,
     }),
   }),
 });

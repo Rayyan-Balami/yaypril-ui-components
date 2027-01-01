@@ -15,10 +15,10 @@ function guide(dir) {
     ? [
         `The components in \`${at}components/ui\` were copied in, so they are this project's own code. They are used like shadcn/ui, and are built on UI SDK (\`@ui-sdk/react\`).`,
         "",
-        `- Before you build a piece of interface, look in \`${at}components/ui\`, then in the list of components: ${INDEX}`,
+        `- Before you build a piece of interface or write a hook, look in \`${at}components/ui\`, then in the list: ${INDEX}`,
         `- Add one with \`${run} add <name>\`. It copies one file, and keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
-        `- Read a component's page before you use it: ${DOCS}/<name>.react.md`,
+        `- Read a component's page before you use it: ${DOCS}/<name>.md`,
         '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',
         `- The app imports \`${at}styles/globals.css\`, once. It already imports Tailwind CSS.`,
       ]
@@ -26,10 +26,10 @@ function guide(dir) {
       ? [
           "The components in `src/components/ui` were copied in, so they are this project's own code.",
           "",
-          `- Before you build a piece of interface, look in \`src/components/ui\`, then in the list of components: ${INDEX}`,
+          `- Before you build a piece of interface or write a hook, look in \`src/components/ui\`, then in the list: ${INDEX}`,
           `- Add one with \`${run} add <name>\`. It keeps files that were changed here.`,
           `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
-          `- Read a component's page before you use it: ${DOCS}/<name>.md. What is not as in shadcn/ui: ${DIFFERENCES}`,
+          `- Read a component's page before you use it: ${DOCS}/<name>.astro.md. What is not as in shadcn/ui: ${DIFFERENCES}`,
           '- Import each part from its own file: `import Button from "@/components/ui/button/Button.astro"`.',
           "- The layout imports `@/styles/globals.css`, once. It already imports Tailwind CSS.",
         ]

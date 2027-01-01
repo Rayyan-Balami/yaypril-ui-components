@@ -7,6 +7,7 @@ import DrawerTitle from "@/components/ui/drawer/DrawerTitle.astro";
 import DrawerTrigger from "@/components/ui/drawer/DrawerTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import { SECTIONS, sectionOf } from "../../lib/nav";
 import { REPO } from "../../lib/site";
 import { SOON } from "../../lib/soon";
 import FrameworkSelect from "../docs/FrameworkSelect.astro";
@@ -21,24 +22,16 @@ const links: {
 	label: string;
 	href: string;
 	active: boolean;
-	class?: string;
 }[] = [
-	{
-		label: "Docs",
-		href: "/docs",
-		active: path.startsWith("/docs") && !path.startsWith("/docs/components"),
-	},
-	{
-		label: "Components",
-		href: "/docs/components",
-		active: path.startsWith("/docs/components"),
-	},
+	...Object.entries(SECTIONS).map(([name, { title, href }]) => ({
+		label: title,
+		href,
+		active: path.startsWith("/docs") && sectionOf(path) === name,
+	})),
 	...SOON.map(({ name, href }) => ({
 		label: name,
 		href,
 		active: path.startsWith(href),
-		// On a smaller screen only the menu has room for them.
-		class: "max-lg:hidden",
 	})),
 ];
 ---
@@ -80,15 +73,12 @@ const links: {
 			</DrawerContent>
 		</Drawer>
 		<Logo />
-		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 sm:flex">
+		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 lg:flex">
 			{links.map((link) => (
 				<a
 					href={link.href}
 					aria-current={link.active ? "page" : undefined}
-					class:list={[
-						"text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground",
-						link.class,
-					]}
+					class="text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground"
 				>
 					{link.label}
 				</a>
@@ -98,7 +88,13 @@ const links: {
 			{path.startsWith("/docs") && <FrameworkSelect />}
 			<Search />
 			<div class="flex gap-2">
-				<Button href={REPO} variant="ghost" size="icon-sm" aria-label="GitHub">
+				<Button
+					href={REPO}
+					variant="ghost"
+					size="icon-sm"
+					class="max-[22rem]:hidden"
+					aria-label="GitHub"
+				>
 					<Icon name="github" />
 				</Button>
 				<SoundToggle

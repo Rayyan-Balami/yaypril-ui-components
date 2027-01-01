@@ -1,19 +1,21 @@
 ---
 import Message from "@/components/ui/message/Message.astro";
-import MessageBubble from "@/components/ui/message/MessageBubble.astro";
+import MessageContent from "@/components/ui/message/MessageContent.astro";
 import MessageGroup from "@/components/ui/message/MessageGroup.astro";
 ---
 
 <MessageGroup class="max-w-sm">
-	<Message><MessageBubble>What would you like to know?</MessageBubble></Message>
+	<Message
+		><MessageContent>What would you like to know?</MessageContent></Message
+	>
 	<Message align="end">
-		<MessageBubble variant="outline" as="button">
+		<MessageContent variant="outline" as="button">
 			How do I install it?
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 	<Message align="end">
-		<MessageBubble variant="outline" href="/docs/components/">
+		<MessageContent variant="outline" href="/docs/components/">
 			Show me every component
-		</MessageBubble>
+		</MessageContent>
 	</Message>
 </MessageGroup>

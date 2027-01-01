@@ -9,12 +9,12 @@ import {
   type PointerEvent,
   type ReactNode,
   useContext,
-  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { useClickOutside } from "@/hooks/react/use-click-outside";
 import { cn } from "@/lib/ui/utils";
 import { cellAt, nextCell, placeReadout } from "./grid";
 import { type HeatmapValue, heatmapCells, heatmapHeat } from "./scale";
@@ -150,19 +150,8 @@ function Heatmap({
     placeReadout(readout.current, cell as HTMLElement, touch);
   }, [active, text, touch]);
 
-  // A press anywhere outside the grid closes the readout.
-  const close = useRef(() => {});
-  useEffect(() => {
-    close.current = () => read(null);
-  });
-  useEffect(() => {
-    if (!interactive) return;
-    const outside = (event: Event) => {
-      if (!grid.current?.contains(event.target as Node)) close.current();
-    };
-    document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
-  }, [interactive]);
+  // A press anywhere else closes the readout.
+  useClickOutside(grid, () => read(null));
 
   return (
     <LevelContext

@@ -1,0 +1,13 @@
+{
+  "name": "use-in-view",
+  "title": "useInView",
+  "description": "Know when an element comes onto the screen, to load or animate it then.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-in-view.ts",
+      "content": "import { useCallback, useState } from \"react\";\n\n/** When an element counts as in view. */\ntype InViewOptions = {\n  /** Stop after the first time. Defaults to false. */\n  once?: boolean;\n  /** Grows the screen it is measured against, such as \"200px\" to know a little before. */\n  rootMargin?: string;\n  /** How much of it has to show, from 0 to 1. Defaults to 0, any of it. */\n  threshold?: number;\n};\n\n/** Runs `onChange` when an element comes into view or leaves it. Gives what stops it. */\nfunction watchInView(\n  element: Element,\n  onChange: (inView: boolean) => void,\n  { once = false, rootMargin, threshold }: InViewOptions = {},\n) {\n  let inView = false;\n  const observer = new IntersectionObserver(\n    (entries) => {\n      const next = entries.at(-1)?.isIntersecting ?? false;\n      if (next === inView) return;\n      inView = next;\n      if (next && once) observer.disconnect();\n      onChange(next);\n    },\n    { rootMargin, threshold },\n  );\n  observer.observe(element);\n  return () => observer.disconnect();\n}\n\n/** Whether an element is on the screen. Put the `ref` it gives on that element. */\nexport function useInView<T extends Element = HTMLDivElement>({\n  once,\n  rootMargin,\n  threshold,\n}: InViewOptions = {}) {\n  const [inView, setInView] = useState(false);\n  const ref = useCallback(\n    (element: T) =>\n      watchInView(element, setInView, { once, rootMargin, threshold }),\n    [once, rootMargin, threshold],\n  );\n  return [ref, inView] as const;\n}\n"
+    }
+  ]
+}

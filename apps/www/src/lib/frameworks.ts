@@ -5,10 +5,18 @@ import { CLI, NAME, RAW, REPO, SITE_URL } from "./site";
 export type FrameworkId =
   "angular" | "astro" | "react" | "solid" | "svelte" | "vue";
 
-/** "helpers" are libraries its projects may already get behaviour from. */
-export type Framework = { id: FrameworkId; label: string; helpers?: string };
+/**
+ * "helpers" are libraries its projects may already get behaviour from, and "hook" is what it calls
+ * a hook.
+ */
+export type Framework = {
+  id: FrameworkId;
+  label: string;
+  helpers?: string;
+  hook?: string;
+};
 
-export const astro: Framework = { id: "astro", label: "Astro" };
+const astro: Framework = { id: "astro", label: "Astro" };
 export const react: Framework = {
   id: "react",
   label: "React",
@@ -16,16 +24,33 @@ export const react: Framework = {
 };
 /** The ones an agent rebuilds every component for. */
 export const ported: Framework[] = [
-  { id: "vue", label: "Vue", helpers: "Reka UI, Ark UI or Headless UI" },
+  {
+    id: "vue",
+    label: "Vue",
+    helpers: "Reka UI, Ark UI or Headless UI",
+    hook: "composable",
+  },
   {
     id: "angular",
     label: "Angular",
     helpers: "Angular CDK, Angular Aria or spartan/ui",
+    hook: "function that gives a signal, and cleans up with DestroyRef",
   },
-  { id: "svelte", label: "Svelte", helpers: "Bits UI, Melt UI or Ark UI" },
-  { id: "solid", label: "Solid", helpers: "Kobalte, Corvu or Ark UI" },
+  {
+    id: "svelte",
+    label: "Svelte",
+    helpers: "Bits UI, Melt UI or Ark UI",
+    hook: "function with runes, in a .svelte.ts file",
+  },
+  {
+    id: "solid",
+    label: "Solid",
+    helpers: "Kobalte, Corvu or Ark UI",
+    hook: "primitive that gives a signal, and cleans up with onCleanup",
+  },
 ];
-export const frameworks = [astro, react, ...ported];
+/** In the order people see them. The first is shown until they choose. */
+export const frameworks = [react, astro, ...ported];
 
 /** The ids `data-for` lists, for what only some frameworks see: one of them, or all but one. */
 export const idsFor = ({
@@ -41,8 +66,9 @@ export const idsFor = ({
     .join(" ");
 
 /** Their names in a sentence: "Vue, Angular and Svelte". */
-export const portedNames = (type: "conjunction" | "disjunction") =>
-  new Intl.ListFormat("en-GB", { type }).format(ported.map((f) => f.label));
+export const portedNames = new Intl.ListFormat("en-GB").format(
+  ported.map((f) => f.label),
+);
 
 /** A framework by its id. */
 export function frameworkOf(id: string): Framework {
@@ -60,9 +86,13 @@ export const source = (name: string, kit: Kit) =>
 /** Where the registry keeps the files of a framework. */
 const folder = (kit: Kit) => (kit === "react" ? "registry/react" : "registry");
 
-/** A component's docs page. With .md after it, the same page as Markdown. */
-const docs = (name: string) =>
-  new URL(`/docs/components/${name}`, SITE_URL).href;
+/** Hooks are named as what they are called by: use-in-view. */
+export const isHook = (name: string) => name.startsWith("use-");
+
+/** The docs page of a component or a hook. With .md after it, the same page as Markdown. */
+export const docsHref = (name: string) =>
+  new URL(`/docs/${isHook(name) ? "hooks" : "components"}/${name}`, SITE_URL)
+    .href;
 
 const bullets = (names: string[], kit: Kit) =>
   names.map((name) => `- ${RAW}/${folder(kit)}/${name}.json`).join("\n");
@@ -76,11 +106,32 @@ const steps = (lines: (string | false)[]) =>
 const sdkFile = (pkg: "core" | "web", path: string) =>
   `https://unpkg.com/${sdk(pkg)}/${path}`;
 
-/** What to paste into a coding agent to get a component into a project. */
-export function prompt(
-  name: string,
-  { id, label, helpers }: Framework,
-): string {
+/** The same for a hook, which is a small file with no styles. */
+function hookPrompt(name: string, { id, label, hook }: Framework) {
+  const ask = (kit: Kit) => bullets(chain(name, kit).filter(isHook), kit);
+  const native = hasFiles(id);
+  return `Add the ${NAME} "${name}" hook to this ${label} project.
+
+Read the docs, with an example: ${docsHref(name)}${id === "react" ? "" : ".astro"}.md
+
+Source. Each file is JSON with a "files" list of paths and contents:
+${native ? ask(id) : `${ask("astro")}\n\nThe same for React, to compare:\n${ask("react")}`}
+
+${steps([
+  native &&
+    `Run: npx ${CLI} add ${name}. If the command cannot run, copy every file above into src/, or into the project folder if there is no src/, at its "path".`,
+  !native &&
+    "Look at this project first. If it already has a helper that does this, its own or from a library, say so and ask before you add another.",
+  !native &&
+    `Rewrite it as a ${label} ${hook}. Keep its name, its arguments and what it gives. Stop its listeners and timers when the component goes, and do not touch the browser on the server.`,
+  "Run the project's type check, then show me a short usage example.",
+])}`;
+}
+
+/** What to paste into a coding agent to get a component or a hook into a project. */
+export function prompt(name: string, framework: Framework): string {
+  if (isHook(name)) return hookPrompt(name, framework);
+  const { id, label, helpers } = framework;
   // Without files of its own, a framework gets the Astro ones to work from.
   const kit = hasFiles(id) ? id : "astro";
   const native = kit === id;
@@ -88,8 +139,8 @@ export function prompt(
   const reading = `Read the docs and the source before you write anything.
 
 Docs, with examples, props, keyboard support and events. If they do not open, work from the source:
-- ${docs(name)}${kit === "react" ? ".react" : ""}.md (Markdown, best for you to read)
-- ${docs(name)} (the same page, with live examples)
+- ${docsHref(name)}${kit === "astro" ? ".astro" : ""}.md (Markdown, best for you to read)
+- ${docsHref(name)} (the same page, with live examples)
 
 Source. Each file is JSON with a "files" list of paths and contents:
 ${bullets([name], kit)}`;

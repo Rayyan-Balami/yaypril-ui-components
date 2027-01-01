@@ -1,47 +1,32 @@
 ---
 title: Installation
-description: How to add yaypril/ui to a new or existing project. Pick your framework and follow its guide.
-search: Install UI Components in Astro, React or Vue
+description: Add yaypril/ui to a new or existing React or Astro project with one command.
+search: Install UI Components in React, Next.js or Astro
 group: Getting started
 order: 2
 ---
 
-## Pick your framework
-
-Each guide starts from an empty project and ends with something on the screen.
-
-- [Astro](/docs/astro): one command copies the component's files.
-- [React](/docs/react), with Vite or Next.js: the command copies one file, or gives your coding agent a prompt when a component is not ready for React yet.
-- [Vue](/docs/vue), with Vite or Nuxt: the command gives your coding agent a prompt.
-- [Angular](/docs/angular): the same.
-- [Svelte](/docs/svelte), with SvelteKit or Vite: the same.
-- [Solid](/docs/solid): the same.
-
-## What you need
-
-- Node 22.23.4 or newer. Some frameworks ask for a newer one.
-- [Tailwind CSS 4](https://tailwindcss.com). In Astro, our command sets it up for you.
-- For Vue, Angular, Svelte and Solid, and for components not ready for React yet, a coding agent that can read links and edit files, such as Claude Code, Cursor or Codex.
-
-## Set up
-
-Every guide runs this once, in the project folder:
+You need Node 22.23.4 or newer. In your project's folder, run this once:
 
 <PackageCommand run="init" />
 
-It copies the theme and installs what it needs. In Astro it also sets up Tailwind, and gives an empty project its first page. A file you have changed is never replaced. [Commands](/docs/commands) lists everything it does.
+Then add what you need:
 
-In a monorepo, run it in the app's folder: sharing one copy from a separate UI package is not supported yet.
+<PackageCommand run="add button" />
 
-## Make it yours
+The guides go through it step by step, from an empty project:
 
-Colours, corners, fonts and dark mode are all in one file. See [Theming](/docs/theming).
+- [React](/docs/react), with Vite or Next.js. You need [Tailwind CSS 4](https://tailwindcss.com).
+- [Astro](/docs/astro). The command sets Tailwind up for you.
+- [Vue](/docs/vue), [Angular](/docs/angular), [Svelte](/docs/svelte) and [Solid](/docs/solid), where `add` gives your coding agent a prompt.
+
+In a monorepo, run it in the app's folder. Sharing one copy from a separate UI package is not supported yet.
 
 ## If it does not look right
 
 - **No styles at all.** Check that `globals.css` is imported once, and that Tailwind is set up in your build.
 - **Some styles are off.** Look for a second Tailwind import, or for styles that came with your starter. `globals.css` already imports Tailwind.
 - **`@/components/…` is not found.** Check that `paths` in `tsconfig.json` points `@/*` at the folder that holds `components`, such as `./src/*`.
-- **Always light, or always dark.** The theme is dark when the `html` element has the class `dark`. [Theme toggle](/docs/components/theme-toggle) sets it for you.
+- **Always light, or always dark.** Check the class `dark` on the `html` element, which makes the theme dark. [Theme toggle](/docs/components/theme-toggle) sets it for you.
 
 Still stuck? [Open an issue](https://github.com/Rayyan-Balami/yaypril-ui-components/issues).

@@ -38,33 +38,6 @@ import { Button } from "@/components/ui/button";
 
 </For>
 
-## Anatomy
-
-<For not="react">
-
-Button is one part. It renders a native `button`, or a link when you pass `href`, inside a `ui-button` element that adds the behaviour.
-
-```txt
-Button
-└─ <ui-button>              behaviour: action, pending, disabled
-   └─ <button> or <a>       your classes and attributes land here
-      ├─ your content       hidden while pending
-      └─ spinner            shown while pending
-```
-
-</For>
-<For framework="react">
-
-Button is one part. It renders a native `button`, or the element you pass to `render`.
-
-```txt
-Button            your classes and attributes land here
-├─ your content   hidden while pending
-└─ spinner        shown while pending
-```
-
-</For>
-
 ## Examples
 
 ### Variants
@@ -161,7 +134,3 @@ While an action is pending, screen readers hear "Loading" after one second. Chan
 ]} />
 
 </For>
-
-## Dependencies
-
-<Dependencies item="button" />

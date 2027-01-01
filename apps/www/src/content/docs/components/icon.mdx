@@ -40,23 +40,16 @@ import { Icon } from "@/components/ui/icon";
 
 </For>
 
-## Anatomy
-
 <For not="react">
 
-Icon is one part: an inline `svg`. The names live in `registry.ts` next to it.
+The names live in `registry.ts` next to it.
 
 </For>
 <For framework="react">
 
-Icon is one part: an inline `svg`. The names are the `icons` list in `components/ui/icon.tsx`.
+The names are the `icons` list in `components/ui/icon.tsx`.
 
 </For>
-
-```txt
-Icon
-└─ <svg>    your classes and attributes land here
-```
 
 ## Examples
 
@@ -104,7 +97,3 @@ Pass <ClassName /> to set the size and colour.
 ## Keyboard and accessibility
 
 Without an `aria-label` the icon is hidden from screen readers. With one it is announced as an image with that name. It never takes focus.
-
-## Dependencies
-
-<Dependencies item="icon" />

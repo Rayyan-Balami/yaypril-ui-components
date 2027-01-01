@@ -248,7 +248,7 @@ Set `filter={false}`, search in `onQueryChange`, and render the items you find. 
 
 </For>
 
-`ComboboxStatus` shows a spinner while it is loading, then what you put in it.
+`ComboboxStatus` shows a spinner while it is loading, then what you put in it. The example waits until the typing stops, with [useDebouncedCallback](/docs/hooks/use-debounced-callback).
 
 <Demo name="combobox/Async" />
 
@@ -345,7 +345,3 @@ Listen on the `ui-combobox` element. Events do not bubble. Call `preventDefault(
 ]} />
 
 </For>
-
-## Dependencies
-
-<Dependencies item="combobox" />

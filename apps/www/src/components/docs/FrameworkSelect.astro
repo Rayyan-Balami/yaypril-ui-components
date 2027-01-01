@@ -8,7 +8,7 @@ import SelectItemText from "@/components/ui/select/SelectItemText.astro";
 import SelectList from "@/components/ui/select/SelectList.astro";
 import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
 import { listItemVariants } from "@/lib/ui/popup";
-import { astro, frameworks, guideHref } from "../../lib/frameworks";
+import { frameworks, guideHref, react } from "../../lib/frameworks";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "");
@@ -31,7 +31,7 @@ const guide = frameworks.find((each) => guideHref(each) === path);
 })();
 </script>
 <Select
-	defaultValue={astro.id}
+	defaultValue={react.id}
 	class="w-auto shrink-0"
 	data-framework-select
 	data-guide={guide?.id}

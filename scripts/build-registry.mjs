@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "packages/components/src");
 const OUT = join(ROOT, "registry");
-const DOCS = join(ROOT, "apps/www/src/content/docs/components");
+const DOCS = join(ROOT, "apps/www/src/content/docs");
 const PINS = JSON.parse(
   readFileSync(join(ROOT, "packages/components/package.json"), "utf8"),
 ).dependencies;
@@ -45,7 +45,7 @@ const walk = (dir) =>
     .filter(({ path }) => !path.endsWith(".tsx") && path !== "hooks/react")
     .flatMap(({ path, folder }) => (folder ? walk(path) : [path]));
 
-// ---------- Items: every component folder, and the shared files they stand on
+// ---------- Items: every component folder, every hook, and the shared files they stand on
 const items = new Map();
 for (const { path, folder } of list("components/ui"))
   if (folder) items.set(basename(path), walk(path));
@@ -53,7 +53,8 @@ items.set("theme", walk("styles"));
 items.set("utils", ["lib/ui/utils.ts"]);
 items.set("popup", ["lib/ui/popup.ts"]);
 items.set("control", ["lib/ui/control.ts"]);
-items.set("use-breakpoint", ["hooks/ui/use-breakpoint.ts"]);
+for (const { path } of list("hooks/ui"))
+  items.set(basename(path, ".ts"), [path]);
 
 const owner = new Map();
 for (const [name, files] of items)
@@ -87,10 +88,12 @@ const UNREADABLE = /import\.meta\.glob|^\s*@(?:plugin|reference|config)\s/m;
 
 const sorted = (values) => [...values].sort();
 
-/** The title and description of a component's docs page, so they are written once. */
+/** The title and description of the docs page of a component or a hook, so they are written once. */
 function about(name) {
-  const page = join(DOCS, `${name}.mdx`);
-  if (!existsSync(page)) return {};
+  const page = ["components", "hooks"]
+    .map((folder) => join(DOCS, folder, `${name}.mdx`))
+    .find(existsSync);
+  if (!page) return {};
   const front = readFileSync(page, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1];
   const field = (key) =>
     front?.match(new RegExp(`^${key}: (.+)$`, "m"))?.[1].trim();
@@ -133,9 +136,9 @@ function joinImports(statements) {
 }
 
 const IMPORT = /^import\b[^;]*;\n/gm;
-/** Where what several files share is: the files beside a component, such as its variants, or lib/ui. */
+/** Where what several files share is: the files beside a component, such as its variants, lib/ui, or the Astro version of a hook. */
 const SHARED =
-  /"(\.\/[\w-]+|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
+  /"(\.\/[\w-]+|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+|@\/hooks\/ui\/[\w-]+)"/;
 
 /** The names an import statement brings in. */
 const namesIn = (statement) =>
@@ -181,8 +184,10 @@ function declarations(path, names, found = new Map(), outside = new Set()) {
     // A block of several constants is written once, whichever of them is asked for.
     if (!block || written.has(block)) return;
     written.add(block);
-    // What it stands on goes first. A word in a comment or in a class is not a name.
-    const code = block.replace(/\/\*[\s\S]*?\*\/|\/\/.*|"[^"]*"/g, "");
+    // What it stands on goes first. A word in a comment or a text is not a name.
+    const code = block
+      .replace(/\/\*[\s\S]*?\*\/|\/\/.*|"[^"]*"/g, "")
+      .replace(/`[^`]*`/g, (text) => `${text.match(/\$\{[^}]*\}/g)}`);
     for (const [word] of code.matchAll(/\b[A-Za-z]\w*\b/g)) {
       if (blocks.has(word) || from.has(word)) visit(word);
       if (needs.has(word)) outside.add(needs.get(word));
@@ -199,9 +204,8 @@ const shared = (path, statement) => {
   return `${id.startsWith("@/") ? id.slice(2) : posix.join(dirname(path), id)}.ts`;
 };
 
-/** A component's React version as one file, with the styling it uses written into it. */
-function reactFile(name) {
-  const path = `components/ui/${name}/index.tsx`;
+/** The React version of a component or a hook as one file, with what it shares with the Astro one written into it. */
+function reactFile(path, to) {
   const CLIENT = /^"use client";\n/;
   const source = readFileSync(join(SRC, path), "utf8");
   const statements = source.match(IMPORT) ?? [];
@@ -211,7 +215,7 @@ function reactFile(name) {
   for (const line of statements)
     if (SHARED.test(line))
       declarations(shared(path, line), namesIn(line), found, outside);
-  const classes = [...found.values()].join("\n\n");
+  const own = [...found.values()].join("\n\n");
   const text = [
     // Only the first lines of a file can say "use client".
     source.match(CLIENT)?.[0] ?? "",
@@ -220,14 +224,14 @@ function reactFile(name) {
       ...outside,
     ]),
     // What the component exports is listed at its end. React says className.
-    classes
+    own
       .replace(/^export /gm, "")
       .replace(/\bclass\?:/g, "className?:")
       .replace(/\bopts\.class\b/g, "opts.className"),
     body,
   ].join("\n\n");
   return tidy(
-    `${name}.tsx`,
+    basename(to),
     text
       .replaceAll("@/lib/ui/", "@/lib/")
       .replaceAll("@/hooks/react/", "@/hooks/"),
@@ -241,18 +245,6 @@ function firstFunction(path, name) {
   if (!start.includes(`export function ${name}(`))
     fail(`${path} no longer starts with ${name}`);
   return start;
-}
-
-/** A hook's React version, with the function it shares with the Astro one written into it. */
-function reactHook(name, shared) {
-  const source = readFileSync(join(SRC, `hooks/react/${name}.ts`), "utf8");
-  const line = `import { ${shared} } from "@/hooks/ui/${name}";\n`;
-  if (!source.includes(line)) fail(`hooks/react/${name}.ts has no ${line}`);
-  const own = firstFunction(`hooks/ui/${name}.ts`, shared);
-  return tidy(
-    `${name}.ts`,
-    source.replace(line, `\n${own.replace(/^export /m, "")}`),
-  );
 }
 
 /** What gives away that a file was written for the other framework. */
@@ -278,8 +270,15 @@ function checkNative(framework, set) {
 function build(name, files, find) {
   const needs = new Set();
   const packages = new Set();
-  // Components are styled by the theme's tokens, and hooks read them, which no import shows.
-  if (/^(components|hooks)\//.test(files[0].path)) needs.add("theme");
+  // Components are styled by the theme's tokens, and a hook can read them, which no import shows.
+  if (
+    files.some(
+      ({ path, content }) =>
+        path.startsWith("components/") ||
+        (path.startsWith("hooks/") && content.includes("--breakpoint-")),
+    )
+  )
+    needs.add("theme");
 
   for (const { path, content } of files) {
     if (UNREADABLE.test(content))
@@ -349,21 +348,17 @@ const react = new Map([
       },
     ],
   ],
-  [
-    "use-breakpoint",
-    [
-      {
-        path: "hooks/use-breakpoint.ts",
-        content: reactHook("use-breakpoint", "breakpointQuery"),
-      },
-    ],
-  ],
 ]);
 for (const { path, folder } of list("components/ui")) {
   if (!folder) continue;
   const name = basename(path);
-  react.set(name, [
-    { path: `components/ui/${name}.tsx`, content: reactFile(name) },
+  const to = `components/ui/${name}.tsx`;
+  react.set(name, [{ path: to, content: reactFile(`${path}/index.tsx`, to) }]);
+}
+for (const { path } of list("hooks/react")) {
+  const to = `hooks/${basename(path)}`;
+  react.set(basename(path, ".ts"), [
+    { path: to, content: reactFile(path, to) },
   ]);
 }
 checkNative("astro", astro);

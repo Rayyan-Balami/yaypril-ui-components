@@ -5,7 +5,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
 import {
   Message,
   MessageActions,
-  MessageBubble,
+  MessageContent,
   MessageGroup,
   MessageReactionPicker,
   MessageReactions,
@@ -15,7 +15,7 @@ export function MessageActionsDemo() {
   return (
     <MessageGroup className="max-w-sm gap-6">
       <Message>
-        <MessageBubble>
+        <MessageContent>
           The yak ate the map.
           <MessageReactions />
           <MessageActions>
@@ -25,10 +25,10 @@ export function MessageActionsDemo() {
             </Button>
             <CopyButton size="icon" value="The yak ate the map." />
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
       <Message align="end">
-        <MessageBubble>
+        <MessageContent>
           Then we follow the yak.
           <MessageActions>
             <Menu>
@@ -47,7 +47,7 @@ export function MessageActionsDemo() {
               </MenuContent>
             </Menu>
           </MessageActions>
-        </MessageBubble>
+        </MessageContent>
       </Message>
     </MessageGroup>
   );

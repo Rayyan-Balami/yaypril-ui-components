@@ -1,0 +1,13 @@
+{
+  "name": "use-click-outside",
+  "title": "useClickOutside",
+  "description": "Close or finish something when someone presses anywhere else.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-click-outside.ts",
+      "content": "import { type RefObject, useEffect, useRef } from \"react\";\n\n/** Runs the latest `callback` when someone presses anywhere outside the element of `ref`. */\nexport function useClickOutside(\n  ref: RefObject<Element | null>,\n  callback: (event: PointerEvent) => void,\n) {\n  const latest = useRef(callback);\n  useEffect(() => {\n    latest.current = callback;\n  });\n  useEffect(() => {\n    const listener = (event: PointerEvent) => {\n      // By path, as a press can remove what was pressed before this runs.\n      if (ref.current && !event.composedPath().includes(ref.current))\n        latest.current(event);\n    };\n    document.addEventListener(\"pointerdown\", listener);\n    return () => document.removeEventListener(\"pointerdown\", listener);\n  }, [ref]);\n}\n"
+    }
+  ]
+}

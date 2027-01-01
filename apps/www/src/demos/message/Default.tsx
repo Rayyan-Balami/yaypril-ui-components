@@ -2,7 +2,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Message,
   MessageAvatar,
-  MessageBubble,
   MessageContent,
   MessageFooter,
   MessageHeader,
@@ -18,18 +17,14 @@ export function MessageDemo() {
             <AvatarFallback>M</AvatarFallback>
           </Avatar>
         </MessageAvatar>
+        <MessageHeader>Maya</MessageHeader>
         <MessageContent>
-          <MessageHeader>Maya</MessageHeader>
-          <MessageBubble>
-            The hut has two beds left. Shall I take them?
-          </MessageBubble>
+          The hut has two beds left. Shall I take them?
         </MessageContent>
       </Message>
       <Message align="end">
-        <MessageContent>
-          <MessageBubble>Yes, both!</MessageBubble>
-          <MessageFooter>Read 09:41</MessageFooter>
-        </MessageContent>
+        <MessageContent>Yes, both!</MessageContent>
+        <MessageFooter>Read 09:41</MessageFooter>
       </Message>
     </div>
   );
