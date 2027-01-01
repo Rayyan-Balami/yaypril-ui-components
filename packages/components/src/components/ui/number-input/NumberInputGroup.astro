@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
-import { inputGroupBoxClass } from "@/components/ui/input-group/variants";
 import { cn } from "@/lib/ui/utils";
+import { numberInputGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Height of the field and its buttons. Defaults to "default". */
@@ -21,12 +21,7 @@ const { size = "default", class: className, asChild, ...rest } = Astro.props;
 	data-slot={asChild ? undefined : "number-input-group"}
 	data-size={size}
 	as-child={asChild || undefined}
-	class={cn(
-		inputGroupBoxClass,
-		fieldSizeClass[size],
-		"overflow-hidden px-0 data-disabled:opacity-40",
-		className,
-	)}
+	class={cn(numberInputGroupClass, fieldSizeClass[size], "px-0", className)}
 	{...rest}
 >
 	<slot />

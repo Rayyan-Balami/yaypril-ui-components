@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { popoverHeaderClass } from "./variants";
 
 type Props = HTMLAttributes<"div">;
 
@@ -10,7 +11,7 @@ const { class: className, ...rest } = Astro.props;
 {/* Holds PopoverTitle and PopoverDescription. */}
 <yp-popover-header
 	data-slot="popover-header"
-	class={cn("flex flex-col gap-1", className)}
+	class={cn(popoverHeaderClass, className)}
 	{...rest}
 >
 	<slot />

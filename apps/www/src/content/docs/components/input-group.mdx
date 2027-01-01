@@ -32,6 +32,27 @@ import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+```
+
+```tsx
+<InputGroup>
+  <InputGroupInput aria-label="Website" placeholder="example.com" />
+  <InputGroupAddon>
+    <InputGroupText>https://</InputGroupText>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+`onValueChange` on the field gives you the text.
+
+</For>
+
 ## Anatomy
 
 An addon is placed by its `align`, not by where you write it. `InputClear` from the input component can also sit in the group.
@@ -89,7 +110,7 @@ The group takes the state of the control inside it.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-filled", "group", "While the control holds any text."],

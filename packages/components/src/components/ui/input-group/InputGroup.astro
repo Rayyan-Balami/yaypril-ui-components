@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
 import { cn } from "@/lib/ui/utils";
-import { inputGroupBoxClass, inputGroupSizeClass } from "./variants";
+import { inputGroupClass, inputGroupSizeClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Height and padding of the group. Defaults to "default". */
@@ -24,25 +24,9 @@ const {
 	data-size={size}
 	debug={debug || undefined}
 	class={cn(
-		inputGroupBoxClass,
+		inputGroupClass,
 		fieldSizeClass[size],
 		inputGroupSizeClass[size],
-		// The group pads, so the control inside does not pad again.
-		"[&_input]:px-0 [&_textarea]:px-0",
-		// With a clear button of ours, a search input does not also show the browser's.
-		"has-[ui-input-clear]:[&_input::-webkit-search-cancel-button]:hidden",
-		"has-[>ui-input-clear:last-child]:pe-1",
-		"has-[textarea]:h-auto",
-		"has-[ui-combobox-chips]:h-auto",
-		"has-[[data-align=inline-start]>svg]:ps-2.5",
-		"has-[[data-align=inline-end]>svg]:pe-2.5",
-		"has-[[data-align=inline-start]]:[&_input]:ps-2",
-		"has-[[data-align=inline-end]]:[&_input]:pe-2",
-		"has-[[data-align=block-start]]:h-auto has-[[data-align=block-start]]:flex-col has-[[data-align=block-start]]:px-0",
-		"has-[[data-align=block-end]]:h-auto has-[[data-align=block-end]]:flex-col has-[[data-align=block-end]]:px-0",
-		"has-[[data-align=block-start]]:[&_input]:px-3 has-[[data-align=block-start]]:[&_textarea]:px-3",
-		"has-[[data-align=block-end]]:[&_input]:px-3 has-[[data-align=block-end]]:[&_textarea]:px-3",
-		"has-[[data-align=block-start]]:[&_input]:pb-2 has-[[data-align=block-end]]:[&_input]:pt-2",
 		className,
 	)}
 	{...rest}

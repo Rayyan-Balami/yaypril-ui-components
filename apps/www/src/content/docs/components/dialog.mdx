@@ -38,6 +38,30 @@ import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger>Edit profile</DialogTrigger>
+  <DialogBackdrop />
+  <DialogContent>
+    <DialogTitle>Edit profile</DialogTitle>
+    <DialogDescription>Update your display name.</DialogDescription>
+    <DialogClose>Close</DialogClose>
+  </DialogContent>
+</Dialog>
+```
+
+`open` with `onOpenChange` keeps the state in your own code.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -62,7 +86,17 @@ Dialog                    holds the open state
 
 ### Form
 
+<For not="react">
+
 A form with `method="dialog"` closes the dialog once it is valid. The `value` of the button that sent it is the `returnValue` of `openchange`.
+
+</For>
+
+<For framework="react">
+
+A form with `method="dialog"` closes the dialog once it is valid. The `value` of the button that sent it is the `returnValue` that `onOpenChange` gets.
+
+</For>
 
 <Demo name="dialog/Form" />
 
@@ -98,13 +132,33 @@ Wrap the content in `DialogViewport` to let a tall dialog scroll over the page.
 
 ### Not dismissible
 
+<For not="react">
+
 With `dismissible={false}`, only the buttons close it. Listen for `dismissattempt` to answer a refused try.
+
+</For>
+
+<For framework="react">
+
+With `dismissible={false}`, only the buttons close it. `onDismissAttempt` runs when a try is refused.
+
+</For>
 
 <Demo name="dialog/NotDismissible" />
 
 ### Open from a menu
 
+<For not="react">
+
 Keep the dialog outside the menu and open it from a script. Closing it returns focus to the menu button.
+
+</For>
+
+<For framework="react">
+
+Keep the dialog outside the menu and open it with `open`. Closing it returns focus to the menu button.
+
+</For>
 
 <Demo name="dialog/FromMenu" />
 
@@ -114,7 +168,7 @@ Keep the dialog outside the menu and open it from a script. Closing it returns f
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "trigger, backdrop, content", "While the dialog is open."],

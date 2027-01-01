@@ -10,7 +10,6 @@ export function SliderEventDemo() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Slider
         onValueCommit={(value) => setSaved(Number(value))}
-        data-demo="slider-event"
         defaultValue={30}
         step={10}
         aria-label="Font size"

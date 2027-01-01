@@ -3,7 +3,11 @@ import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
 import DialogClose from "./DialogClose.astro";
-import { dialogContentClass } from "./variants";
+import {
+	dialogContentClass,
+	dialogCornerClass,
+	dialogWithCloseClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Shows a close button in the top corner. Defaults to false. */
@@ -40,9 +44,7 @@ const {
 	hidden
 	class={cn(
 		dialogContentClass,
-		// The title leaves room for the button, which stays in the corner in a DialogViewport too.
-		showCloseButton &&
-			"data-viewport:relative *:data-[slot=dialog-header]:pe-8 *:data-[slot=dialog-title]:pe-8",
+		showCloseButton && dialogWithCloseClass,
 		className,
 	)}
 	initial-focus={initialFocus}
@@ -53,7 +55,7 @@ const {
 >
 	<slot />
 	{showCloseButton && (
-		<DialogClose size="icon-sm" aria-label="Close" class="absolute end-4 top-4">
+		<DialogClose size="icon-sm" aria-label="Close" class={dialogCornerClass}>
 			<Icon name="close" />
 		</DialogClose>
 	)}

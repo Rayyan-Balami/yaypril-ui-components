@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { otpInputSlotClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Which character it shows, from 0. Defaults to its place among the slots. */
@@ -18,17 +19,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 <ui-otp-input-slot
 	data-slot={asChild ? undefined : "otp-input-slot"}
 	as-child={asChild || undefined}
-	class={cn(
-		"size-(--otp-slot) border-input bg-card text-[length:inherit] font-medium first:rounded-s-lg last:rounded-e-lg",
-		"transition-colors motion-reduce:transition-none",
-		"data-active:border-border-strong data-active:outline-none",
-		"group-not-has-[input:disabled,input:focus-visible,[aria-invalid=true],input:user-invalid]/otp:group-hover/otp:border-border-hover",
-		"group-has-[[aria-invalid=true],input:user-invalid]/otp:border-destructive",
-		// The whole field fades, with its separators.
-		"data-disabled:opacity-100",
-		"data-fake-caret:after:motion-safe:animate-pulse",
-		className,
-	)}
+	class={cn(otpInputSlotClass, className)}
 	{...rest}
 	><slot /></ui-otp-input-slot
 >

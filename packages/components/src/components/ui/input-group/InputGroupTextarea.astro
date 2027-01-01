@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { inputGroupControlClass } from "./variants";
+import { inputGroupTextareaClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"textarea">, "readonly"> & {
 	/** Text in the field when the page loads. */
@@ -44,7 +44,7 @@ const {
 >
 	<textarea
 		readonly={readOnly}
-		class={cn(inputGroupControlClass, "w-full resize-none", className)}
+		class={cn(inputGroupTextareaClass, className)}
 		{...rest}
 	>{value ?? defaultValue}</textarea>
 </ui-textarea>

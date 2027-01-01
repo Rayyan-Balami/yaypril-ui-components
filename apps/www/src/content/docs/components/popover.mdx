@@ -34,6 +34,28 @@ import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger>Share</PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Share this page</PopoverTitle>
+    <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+  </PopoverContent>
+</Popover>
+```
+
+`open` with `onOpenChange` keeps the state in your own code.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -94,7 +116,7 @@ Pressing the trigger still opens it. Do not put anything here that people can on
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-open", "trigger, content, arrow", "While the popover is open."],

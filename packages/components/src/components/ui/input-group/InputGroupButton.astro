@@ -5,7 +5,7 @@ import type {
 	ButtonSize,
 	ButtonVariant,
 } from "@/components/ui/button/variants";
-import { cn } from "@/lib/ui/utils";
+import { inputGroupButtonVariants } from "./variants";
 
 type Props = Omit<HTMLAttributes<"button">, "size" | "disabled"> & {
 	/** Visual style. Defaults to "ghost". */
@@ -30,13 +30,7 @@ const {
 	type={type}
 	variant={variant}
 	size={size}
-	class={cn(
-		"rounded-[calc(var(--radius)-3px)]",
-		// The smallest field has less room inside than the button is tall.
-		size === "xs" && "in-[[data-slot=input-group][data-size=xs]]:h-6",
-		size === "icon-xs" && "in-[[data-slot=input-group][data-size=xs]]:size-6",
-		className,
-	)}
+	class={inputGroupButtonVariants({ size, class: className ?? undefined })}
 >
 	<slot />
 </Button>

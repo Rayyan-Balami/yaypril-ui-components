@@ -14,7 +14,6 @@ export function InputFilterDemo() {
         }}
         autoCapitalize="none"
         autoComplete="off"
-        data-demo="input-filter"
       />
       <FieldDescription>Small letters and numbers only.</FieldDescription>
     </Field>

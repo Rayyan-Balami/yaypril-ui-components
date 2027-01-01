@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { inputGroupTextClass } from "./variants";
 
 type Props = HTMLAttributes<"span">;
 
@@ -9,11 +10,7 @@ const { class: className, ...rest } = Astro.props;
 
 <yp-input-group-text
 	data-slot="input-group-text"
-	class={cn(
-		// The same size as the text typed beside it, from the variable fields use.
-		"flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none",
-		className,
-	)}
+	class={cn(inputGroupTextClass, className)}
 	{...rest}
 >
 	<slot />

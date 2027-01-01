@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { numberInputClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** The number when the page loads. */
@@ -60,7 +61,7 @@ const {
 	required={required || undefined}
 	disabled={disabled || undefined}
 	read-only={readOnly || undefined}
-	class={cn("w-full min-w-0", className)}
+	class={cn(numberInputClass, className)}
 	{...rest}
 >
 	<slot />

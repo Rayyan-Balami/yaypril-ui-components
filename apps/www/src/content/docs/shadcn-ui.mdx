@@ -102,14 +102,29 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 - You place `DialogBackdrop` yourself, so you can leave it out or style it.
 - The close button in the corner is off until you add `showCloseButton`. There it is on.
 
+### Input Group
+
+- `InputGroup` takes a `size`, the same four as a field.
+- `InputGroupSeparator` puts a line, or a word such as "to", between two fields.
+
 ### Kbd
 
 - With `listen`, a key lights up while it is held on the keyboard.
+
+### OTP Input
+
+- `pattern` takes a name: `"digits"`, `"letters"` or `"alphanumeric"`. A regular expression works too, and has to match one character, not the whole code.
+- It takes a `size`, the same four as a field.
 
 ### Pagination
 
 - **It works out the pages.** Give it a `pageCount` and it draws the numbers, the gaps and both ends. Pass children to lay it out yourself.
 - `getHref` makes every page a link.
+
+### Popover
+
+- The trigger is a button already. It takes `variant` and `size`, as the trigger of a dialog does.
+- `PopoverClose`, `PopoverArrow` and `PopoverShortcut` are parts of it.
 
 ### Sidebar
 

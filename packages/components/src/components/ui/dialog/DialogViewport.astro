@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { dialogViewportClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -24,10 +25,7 @@ const {
 	hidden
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"fixed inset-0 z-50 flex overflow-y-auto overscroll-contain p-4",
-		className,
-	)}
+	class={cn(dialogViewportClass, className)}
 	keep-mounted={keepMounted || undefined}
 	{...rest}
 >

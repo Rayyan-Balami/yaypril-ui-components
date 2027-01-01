@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { inputGroupControlClass } from "@/components/ui/input-group/variants";
 import { cn } from "@/lib/ui/utils";
+import { numberInputControlClass } from "./variants";
 
 type Props = Omit<
 	HTMLAttributes<"input">,
@@ -18,13 +18,7 @@ const { class: className, for: htmlFor, ...rest } = Astro.props;
 <ui-number-input-control for={htmlFor} class="contents">
 	<input
 		data-slot="number-input-control"
-		class={cn(
-			inputGroupControlClass,
-			"m-0 h-full w-full px-3 text-start text-[length:inherit] tabular-nums pointer-coarse:text-base",
-			// Between two buttons it is centred.
-			"[ui-number-input-decrement+*>&]:px-1 [ui-number-input-decrement+*>&]:text-center",
-			className,
-		)}
+		class={cn(numberInputControlClass, className)}
 		{...rest}
 	>
 </ui-number-input-control>

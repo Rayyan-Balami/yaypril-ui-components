@@ -34,6 +34,28 @@ import NumberInputIncrement from "@/components/ui/number-input/NumberInputIncrem
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputGroup, NumberInputIncrement } from "@/components/ui/number-input";
+```
+
+```tsx
+<NumberInput name="guests" defaultValue={2} min={1} max={8}>
+  <NumberInputGroup>
+    <NumberInputDecrement />
+    <NumberInputControl aria-label="Guests" />
+    <NumberInputIncrement />
+  </NumberInputGroup>
+</NumberInput>
+```
+
+`value` with `onValueChange` keeps the number in your own code. It is `null` while the field is empty.
+
+</For>
+
 ## Anatomy
 
 Name it with a `FieldLabel`, or `aria-label` on `NumberInputControl`. Leave the buttons out for a plain field, and put the scrub area inside or outside the group.
@@ -92,7 +114,7 @@ A read only number is sent with the form. A disabled one is not.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-disabled", "every part", "While it is disabled. On a button, also at its limit."],

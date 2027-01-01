@@ -19,6 +19,7 @@ const {
 
 <ui-input-clear for={htmlFor} class="contents">
 	<button
+		data-slot="input-clear"
 		type={type}
 		aria-label={rest["aria-label"] ?? "Clear value"}
 		class={cn(inputGroupIconButtonClass, className)}

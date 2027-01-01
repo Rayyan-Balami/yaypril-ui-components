@@ -181,6 +181,20 @@
       }
     },
     {
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "A modal window over the page for a task or a question, with focus kept inside.",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "drawer",
       "title": "Drawer",
       "description": "A panel that slides in from an edge of the screen, and can be dragged, resized and swiped away.",
@@ -252,6 +266,19 @@
       }
     },
     {
+      "name": "input-group",
+      "title": "Input group",
+      "description": "Places icons, text and buttons inside the border of a text input or textarea.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "kbd",
       "title": "Kbd",
       "description": "Shows a keyboard key or a shortcut as keycaps, such as Cmd K.",
@@ -266,6 +293,32 @@
       "title": "Label",
       "description": "A form label that names a control, and passes a click on its text to it.",
       "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "number-input",
+      "title": "Number input",
+      "description": "A field for numbers with step buttons, limits, and formats for prices, percentages and units.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "otp-input",
+      "title": "OTP input",
+      "description": "A field for one-time codes, with a slot for each character and support for pasting and autofill.",
+      "registryDependencies": [
+        "icon",
         "theme",
         "utils"
       ],
@@ -297,6 +350,32 @@
         "theme"
       ],
       "dependencies": {}
+    },
+    {
+      "name": "password-input",
+      "title": "Password input",
+      "description": "A password field with a button that shows and hides what was typed.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "A floating panel beside its button, for details, controls or a short form.",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
     },
     {
       "name": "progress",
