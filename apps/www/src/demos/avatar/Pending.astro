@@ -1,0 +1,32 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Avatar size="lg" data-demo="pending">
+	<AvatarImage src="/avatar/one.png" alt="Avery Lane" />
+	<AvatarFallback>
+		<span aria-hidden="true">AL</span>
+		<span class="sr-only">Avery Lane</span>
+	</AvatarFallback>
+</Avatar>
+<Button variant="outline" data-demo="upload" pendingAnnouncement="Uploading">
+	Change picture
+</Button>
+
+<script>
+const avatar = document.querySelector('[data-demo="pending"]');
+document
+	.querySelector('[data-demo="upload"]')
+	?.closest("ui-button")
+	?.addEventListener("action", (event) => {
+		const upload = new Promise((resolve) => setTimeout(resolve, 1500));
+		avatar?.toggleAttribute("data-pending", true);
+		void upload.then(() => avatar?.removeAttribute("data-pending"));
+		(
+			event as CustomEvent<{ waitUntil(p: Promise<unknown>): void }>
+		).detail.waitUntil(upload);
+	});
+</script>

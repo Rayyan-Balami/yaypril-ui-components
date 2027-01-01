@@ -41,6 +41,7 @@
       "title": "Avatar",
       "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
       "registryDependencies": [
+        "icon",
         "theme",
         "utils"
       ],

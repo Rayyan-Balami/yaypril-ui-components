@@ -3,7 +3,8 @@ import {
   AvatarImage as AvatarImagePrimitive,
   Avatar as AvatarPrimitive,
 } from "@ui-sdk/react/avatar";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
   type AvatarSize,
@@ -14,24 +15,39 @@ import {
   avatarGroupCountClass,
   avatarImageClass,
   avatarSizeClass,
+  avatarSpinnerClass,
 } from "./variants";
 
 /** A person's picture in a circle, with initials until it has loaded. */
 function Avatar({
   size = "default",
+  pending = false,
   className,
+  children,
   ...props
 }: ComponentProps<typeof AvatarPrimitive> & {
   className?: string;
+  children?: ReactNode;
   /** Diameter of the circle. Defaults to "default", which is 32 pixels. */
   size?: AvatarSize;
+  /** Covers it with a spinner, while a new picture uploads. */
+  pending?: boolean;
 }) {
   return (
     <AvatarPrimitive
       {...props}
       data-size={size}
+      data-pending={pending || undefined}
       className={cn(avatarClass, avatarSizeClass[size], className)}
-    />
+    >
+      {children}
+      <span className={avatarSpinnerClass}>
+        <Icon
+          name="spinner"
+          className="animate-spin motion-reduce:animate-none"
+        />
+      </span>
+    </AvatarPrimitive>
   );
 }
 

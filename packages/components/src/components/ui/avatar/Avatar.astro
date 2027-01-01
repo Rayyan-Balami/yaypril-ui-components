@@ -1,31 +1,48 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
-import { type AvatarSize, avatarClass, avatarSizeClass } from "./variants";
+import {
+	type AvatarSize,
+	avatarClass,
+	avatarSizeClass,
+	avatarSpinnerClass,
+} from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Diameter of the circle. Defaults to "default" (32px). */
 	size?: AvatarSize;
+	/** Covers it with a spinner, while a new picture uploads. */
+	pending?: boolean;
 	/** Logs every loading-status change with its reason to the console, in development builds. */
 	debug?: boolean;
 };
 
-const { size = "default", class: className, ...rest } = Astro.props;
+const {
+	size = "default",
+	pending = false,
+	class: className,
+	...rest
+} = Astro.props;
 ---
 
 <ui-avatar
 	data-slot="avatar"
 	data-size={size}
+	data-pending={pending || undefined}
 	class={cn(
 		avatarClass,
 		avatarSizeClass[size],
-		// Until the script runs, an image and its fallback would sit side by side, and a broken image would show as one.
-		"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden [@media(scripting:enabled)]:[&:not(:defined)>img]:opacity-0",
+		// Until the script runs, an image and its fallback would sit side by side.
+		"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden",
 		className,
 	)}
 	{...rest}
 >
 	<slot />
+	<span class={avatarSpinnerClass}>
+		<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
+	</span>
 </ui-avatar>
 
 <script>

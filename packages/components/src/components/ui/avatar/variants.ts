@@ -30,9 +30,13 @@ export const avatarFallbackClass =
 export const avatarGroupClass =
   "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background";
 
-/** Classes for AvatarImage. */
+/** Classes for AvatarImage. It fades in once it has loaded, as Image does. A broken one never shows. */
 export const avatarImageClass =
-  "aspect-square size-full rounded-full object-cover";
+  "aspect-square size-full rounded-full object-cover opacity-0 transition-opacity duration-300 data-[loading-status=loaded]:opacity-100 noscript:opacity-100 motion-reduce:transition-none [[data-pending]>&]:opacity-0!";
+
+/** The spinner that covers a pending avatar. */
+export const avatarSpinnerClass =
+  "absolute inset-0 hidden items-center justify-center rounded-full bg-muted text-muted-foreground [[data-pending]>&]:flex";
 
 /** Classes for AvatarGroupCount, which takes the size of the avatars beside it. */
 export const avatarGroupCountClass = cn(

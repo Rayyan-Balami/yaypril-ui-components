@@ -51,7 +51,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 ```txt
 AvatarGroup             overlapping avatars
 ├─ Avatar               the circle, tracks the image's loading
-│  ├─ AvatarImage       a native img
+│  ├─ AvatarImage       a native img that fades in
 │  ├─ AvatarFallback    shown until the image loads, or if it fails
 │  └─ AvatarBadge       a mark on the corner
 └─ AvatarGroupCount     how many are not shown
@@ -70,6 +70,21 @@ Keep `AvatarImage` a direct child of `Avatar`.
 Set `delay` in milliseconds so initials do not flash before a fast image.
 
 <Demo name="avatar/Delay" />
+
+### Pending
+
+<For not="react">
+
+Set `pending` while a new picture uploads, and the avatar shows the spinner of a pending button. From a script, set or remove its `data-pending` attribute.
+
+</For>
+<For framework="react">
+
+Set `pending` while a new picture uploads, and the avatar shows the spinner of a pending button.
+
+</For>
+
+<Demo name="avatar/Pending" />
 
 ### Badge
 
@@ -99,12 +114,13 @@ Pass <ClassName /> to any part.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-size", "avatar", "Always: xs, sm, default or lg."],
+  ["data-pending", "avatar", "While it is pending."],
   ["data-loading-status", "avatar, image, fallback", "Always: idle, loading, loaded or error."],
 ]} />
 
 ## Keyboard and accessibility
 
-An avatar does not take focus. Give the image `alt` text with the person's name. When you show initials, add the full name as hidden text, as the demos do. To make an avatar clickable, put it inside a button that has an `aria-label`.
+An avatar does not take focus. Give the image `alt` text with the person's name. When you show initials, add the full name as hidden text, as the demos do. A pending avatar says nothing by itself, so let the button that started the upload say it. To make an avatar clickable, put it inside a button that has an `aria-label`.
 
 <For framework="astro">
 

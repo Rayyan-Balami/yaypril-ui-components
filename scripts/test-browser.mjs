@@ -2264,6 +2264,22 @@ test("avatar: no broken image shows before its script runs", async () => {
   await page.close();
 });
 
+test("avatar: a spinner takes the place of its picture while it is pending", async () => {
+  const { page, demos, done } = await open("avatar");
+  const avatar = demos.locator('[data-demo="pending"]');
+  const look = () =>
+    avatar.evaluate((el) => ({
+      picture: getComputedStyle(el.querySelector("img")).opacity,
+      spinner: el.querySelector(".animate-spin").checkVisibility(),
+    }));
+  assert.deepEqual(await look(), { picture: "1", spinner: false });
+  await demos.locator('[data-demo="upload"]').click();
+  assert.deepEqual(await look(), { picture: "0", spinner: true });
+  await page.waitForFunction(() => !document.querySelector("[data-pending]"));
+  assert.deepEqual(await look(), { picture: "1", spinner: false });
+  await done();
+});
+
 test("docs: the icon of the tab changes nothing but its eyes", async () => {
   const { page, done } = await open("button", {
     reducedMotion: "no-preference",
