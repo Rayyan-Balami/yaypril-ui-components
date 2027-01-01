@@ -3,16 +3,23 @@ import type { ComponentProps } from "astro/types";
 import Sidebar from "../components/site/Sidebar.astro";
 import Site from "./Site.astro";
 
-type Props = Omit<ComponentProps<typeof Site>, "noindex">;
+type Props = Omit<ComponentProps<typeof Site>, "noindex"> & {
+	/** The page takes the column on the right too. */
+	wide?: boolean;
+};
+const { wide, ...site } = Astro.props;
 const column =
 	"sticky top-17.5 hidden h-[calc(100dvh-4.375rem)] overflow-y-auto pt-10 pb-8 scroll-fade-y scrollbar-thin";
 ---
 
-<Site {...Astro.props}>
+<Site {...site}>
 	{/* The columns are sized here, not by what is in them. A long page draws before the last column
 	    has arrived, and the middle one must not move when it does. */}
 	<div
-		class="grid grid-cols-[minmax(0,1fr)] items-start lg:grid-cols-[12.375rem_minmax(0,1fr)] xl:grid-cols-[12.375rem_minmax(0,1fr)_16rem]"
+		class:list={[
+			"grid grid-cols-[minmax(0,1fr)] items-start lg:grid-cols-[12.375rem_minmax(0,1fr)]",
+			!wide && "xl:grid-cols-[12.375rem_minmax(0,1fr)_16rem]",
+		]}
 	>
 		<aside
 			aria-label="Sidebar"
@@ -21,15 +28,22 @@ const column =
 			<Sidebar />
 		</aside>
 		<main id="content">
-			<div class="mx-auto max-w-3xl pt-10 pb-24 lg:px-10">
+			<div
+				class:list={[
+					"mx-auto pt-10 pb-24",
+					wide ? "lg:ps-10" : "max-w-3xl lg:px-10",
+				]}
+			>
 				<slot />
 			</div>
 		</main>
-		<aside
-			aria-label="On this page"
-			class:list={[column, "w-64 ps-6 xl:block"]}
-		>
-			<slot name="aside" />
-		</aside>
+		{!wide && (
+			<aside
+				aria-label="On this page"
+				class:list={[column, "w-64 ps-6 xl:block"]}
+			>
+				<slot name="aside" />
+			</aside>
+		)}
 	</div>
 </Site>

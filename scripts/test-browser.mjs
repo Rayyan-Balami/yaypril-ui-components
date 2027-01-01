@@ -1368,7 +1368,9 @@ test("hooks: the examples do what they say", async () => {
 
 test("site: the components are one list, from A to Z", async () => {
   const { page, done } = await openPage("/docs/components/");
-  const names = await page.locator("article a p:first-child").allTextContents();
+  const names = (
+    await page.locator(".docs-block > section h3").allTextContents()
+  ).map((text) => text.trim());
   assert.ok(names.includes("Drawer"));
   assert.deepEqual(
     names,
@@ -1380,11 +1382,69 @@ test("site: the components are one list, from A to Z", async () => {
     ).map((text) => text.trim());
   const letters = await groups("Components");
   assert.deepEqual(letters, [...new Set(names.map((name) => name[0]))]);
+  // Nothing is wider than the screen, on a phone or a tablet.
+  const { width, height } = page.viewportSize();
+  for (const narrow of [390, 1024]) {
+    await page.setViewportSize({ width: narrow, height });
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      narrow,
+    );
+  }
+  await page.setViewportSize({ width, height });
+  // Three in a row on a wide screen, two on a tablet, and no row has a hole.
+  for (const [wide, columns] of [
+    [1440, 3],
+    [800, 2],
+  ]) {
+    await page.setViewportSize({ width: wide, height });
+    const grid = await page.locator(".docs-block").evaluate((el) => {
+      const boxes = [...el.querySelectorAll(":scope > section > div")].map(
+        (item) => item.getBoundingClientRect(),
+      );
+      const edge = el.getBoundingClientRect().right;
+      return {
+        columns: getComputedStyle(el).gridTemplateColumns.split(" ").length,
+        // The last of a row, when the next one starts further to the left.
+        holes: boxes.filter(
+          ({ left, right }, index) =>
+            !(boxes[index + 1]?.left > left) && edge - right > 1,
+        ).length,
+      };
+    });
+    assert.deepEqual(grid, { columns, holes: 0 });
+  }
+  await page.setViewportSize({ width, height });
+  // Each is shown live, and no two share an id.
+  await page.getByRole("button", { name: "Bold" }).click();
+  await page.locator('[aria-label="Bold"][aria-pressed="true"]').waitFor();
+  const ids = await page
+    .locator("[id]")
+    .evaluateAll((all) => all.map(({ id }) => id));
+  assert.deepEqual(
+    ids.filter((id, index) => ids.indexOf(id) !== index),
+    [],
+  );
+  // The list beside a component has the way back to all of them.
+  const all = page
+    .locator("aside nav[aria-label=Components]")
+    .getByRole("link", { name: "All", exact: true });
+  assert.equal(await all.getAttribute("aria-current"), "page");
+  await page.goto(`${ORIGIN}/docs/components/menu/`);
+  await all.click();
+  await page.waitForURL(/\/docs\/components\/?$/);
   // The docs and the hooks have a list of their own.
   await page.goto(`${ORIGIN}/docs/`);
   assert.deepEqual(await groups("Docs"), ["Getting started", "Frameworks"]);
   await page.goto(`${ORIGIN}/docs/hooks/`);
   assert.deepEqual(await groups("Hooks"), ["Hooks"]);
+  // Each hook is shown live too.
+  assert.equal(
+    await page.locator(".docs-block > section > div").count(),
+    await page.locator("aside nav[aria-label=Hooks] div a").count(),
+  );
+  await page.getByRole("button", { name: "Trip to Namche" }).click();
+  await page.getByRole("textbox", { name: "Title" }).waitFor();
   await done();
 });
 
@@ -1539,6 +1599,55 @@ test("command: what matched is bold, in the demos and the site search", async ()
   );
   await assertBold(search.locator("[data-excerpt] mark"));
   await done();
+});
+
+test("accordion: a panel moves when it is pressed, not as the page loads", async () => {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const { page, demos, done } = await open("accordion", { reducedMotion });
+    const moves = () =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const panel = document.querySelector(
+              "main [data-slot=accordion-panel][data-open]",
+            );
+            const heights = new Set();
+            const start = performance.now();
+            // Played again from its start, as on a new page.
+            panel.style.animation = "none";
+            panel.getBoundingClientRect();
+            panel.style.animation = "";
+            const look = () => {
+              heights.add(panel.getBoundingClientRect().height);
+              if (performance.now() - start < 300) requestAnimationFrame(look);
+              else resolve(heights.size > 1);
+            };
+            look();
+          }),
+      );
+    assert.equal(await moves(), false);
+    const second = demos.locator("[data-slot=accordion-trigger]").nth(1);
+    const heights = await second.evaluate(
+      (el) =>
+        new Promise((resolve) => {
+          const seen = new Set();
+          const start = performance.now();
+          const panel = document.querySelectorAll(
+            "main [data-slot=accordion-panel]",
+          )[1];
+          el.click();
+          const look = () => {
+            seen.add(Math.round(panel.getBoundingClientRect().height));
+            if (performance.now() - start < 400) requestAnimationFrame(look);
+            else resolve([...seen].filter((height) => height > 0).length);
+          };
+          look();
+        }),
+    );
+    if (reducedMotion === "reduce") assert.equal(heights, 1);
+    else assert.ok(heights > 2);
+    await done();
+  }
 });
 
 test("accordion: one that closes as another opens moves nothing below", async () => {

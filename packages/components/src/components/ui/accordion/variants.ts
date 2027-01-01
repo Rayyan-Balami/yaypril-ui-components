@@ -16,7 +16,7 @@ export const accordionTriggerClass = cn(
 
 /** Classes for AccordionPanel. */
 export const accordionPanelClass =
-  "overflow-hidden text-sm/normal text-muted-foreground h-(--accordion-panel-height) data-open:animate-panel-open data-closed:animate-panel-close motion-reduce:animate-none";
+  "overflow-hidden text-sm/normal text-muted-foreground [--panel-height:var(--accordion-panel-height)] h-(--panel-height) motion-safe:data-open:animate-panel-open motion-safe:data-closed:animate-panel-close";
 
 /** The caret of AccordionTrigger, which turns while the item is open. */
 export const accordionIconClass =

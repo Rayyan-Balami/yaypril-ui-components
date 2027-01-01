@@ -117,15 +117,17 @@
   --animate-progress: progress 1.5s ease-in-out infinite;
   --animate-toast-progress: toast-progress var(--toast-duration) linear forwards;
 
+  /* The height is a length only while it opens or closes. At rest it is `auto`, which makes this
+     invalid, so a panel that is open from the start does not move. */
   @keyframes panel-open {
     from {
-      height: 0;
+      height: calc(var(--panel-height) * 0);
     }
   }
 
   @keyframes panel-close {
     to {
-      height: 0;
+      height: calc(var(--panel-height) * 0);
     }
   }
 

@@ -73,7 +73,10 @@ const links: {
 			</DrawerContent>
 		</Drawer>
 		<Logo />
-		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 lg:flex">
+		<nav
+			aria-label="Main"
+			class="ms-6 hidden items-center gap-4 lg:flex xl:gap-6"
+		>
 			{links.map((link) => (
 				<a
 					href={link.href}

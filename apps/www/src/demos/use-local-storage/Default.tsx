@@ -10,7 +10,7 @@ export function UseLocalStorageDemo() {
 
   return (
     <div className="flex w-full max-w-xs flex-col items-start gap-3">
-      <Field>
+      <Field className="w-full">
         <FieldLabel>Trail name</FieldLabel>
         <Input
           placeholder="Slow Yak"

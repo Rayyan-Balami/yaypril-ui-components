@@ -1,6 +1,6 @@
 {
   "name": "yaypril",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Beautiful, accessible React and Astro components and hooks, copied into your project with one command and yours to change.",
   "type": "module",
   "license": "MIT",

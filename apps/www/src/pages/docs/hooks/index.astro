@@ -1,24 +1,26 @@
 ---
-import PageCards from "../../../components/docs/PageCards.astro";
+import PageDemos from "../../../components/docs/PageDemos.astro";
 import PageHeader from "../../../components/docs/PageHeader.astro";
 import Docs from "../../../layouts/Docs.astro";
-import { imageHref, pagesOf } from "../../../lib/nav";
+import { groupsOf, imageHref } from "../../../lib/nav";
 
-const pages = await pagesOf("hooks");
+const groups = await groupsOf("hooks");
+const count = groups.flatMap(({ pages }) => pages).length;
 ---
 
 <Docs
 	title="Hooks for React and Astro: Clipboard, Local Storage and More"
-	description={`${pages.length} small hooks for React and Astro that you copy into your project: clipboard, local storage, debounce, media queries, in view and more.`}
+	description={`${count} small hooks for React and Astro that you copy into your project: clipboard, local storage, debounce, media queries, in view and more.`}
 	image={imageHref("hooks")}
+	wide
 >
 	<article class="prose">
 		<PageHeader
 			title="Hooks"
 			description="The small things every project writes again, for React and Astro. None of them needs a package."
 		/>
-		<div class="docs-block"><PageCards pages={pages} /></div>
-		<p>
+		<PageDemos groups={groups} />
+		<p class="mt-10! max-w-3xl">
 			For keyboard shortcuts, use the one in{" "}
 			<a href="https://ui-sdk.dev">UI SDK</a>, which comes with the components:{" "}
 			<code>useShortcut("mod+s", save)</code> from{" "}

@@ -1,0 +1,107 @@
+---
+import { type groupsOf, href, type Page } from "../../lib/nav";
+import Preview from "./Preview.astro";
+
+type Props = {
+	/** The pages to link to, each with its first example, live. The title of a single group is only for screen readers. */
+	groups: Awaited<ReturnType<typeof groupsOf>>;
+};
+const { groups } = Astro.props;
+
+const nameOf = (page: Page) => page.id.slice(page.id.indexOf("/") + 1);
+/** The ones that look best in two columns. */
+const WIDE = [
+	"accordion",
+	"code-block",
+	"heatmap",
+	"image",
+	"pagination",
+	"sidebar",
+	"table",
+	"use-breakpoint",
+];
+
+/** How many columns each takes of a grid, so that every row is full. */
+function fill(needs: number[], columns: number) {
+	const taken: number[] = [];
+	let left = columns;
+	for (const need of needs) {
+		const takes = Math.min(need, columns);
+		if (takes > left) {
+			taken[taken.length - 1] += left;
+			left = columns;
+		}
+		taken.push(takes);
+		left = left - takes || columns;
+	}
+	if (left < columns) taken[taken.length - 1] += left;
+	return taken;
+}
+
+const needs = groups.map(({ pages }) =>
+	pages.map((page) => (WIDE.includes(nameOf(page)) ? 2 : 1)),
+);
+/** The columns of each group, and of each page in it. Groups with few share a row. */
+function layout(columns: number) {
+	const sums = needs.map((all) => all.reduce((sum, need) => sum + need, 0));
+	return fill(sums, columns).map((group, index) => ({
+		group,
+		pages: fill(needs[index], group),
+	}));
+}
+const tablet = layout(2);
+const desktop = layout(3);
+
+/** Written out, for Tailwind to find. */
+const TABLET = ["", "md:col-span-1", "md:col-span-2"];
+const DESKTOP = [
+	"",
+	"min-[84rem]:col-span-1",
+	"min-[84rem]:col-span-2",
+	"min-[84rem]:col-span-3",
+];
+---
+
+<div
+	class="docs-block grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-12 md:grid-cols-2 min-[84rem]:grid-cols-3"
+>
+	{groups.map(({ name, pages }, at) => (
+		<section
+			aria-label={name}
+			class:list={[
+				"grid grid-cols-subgrid grid-rows-[auto_1fr] gap-y-8",
+				TABLET[tablet[at].group],
+				DESKTOP[desktop[at].group],
+			]}
+		>
+			<h2
+				class={
+					groups.length > 1
+						? "col-span-full -mb-4 font-mono text-sm text-muted-foreground"
+						: "sr-only"
+				}
+			>
+				{name}
+			</h2>
+			{pages.map((page, index) => (
+				<div
+					class:list={[
+						"flex min-w-0 flex-col gap-3",
+						TABLET[tablet[at].pages[index]],
+						DESKTOP[desktop[at].pages[index]],
+					]}
+				>
+					<h3 class="text-sm font-medium">
+						<a
+							href={href(page)}
+							class="text-foreground underline-offset-4 hover:underline"
+						>
+							{page.data.title}
+						</a>
+					</h3>
+					<Preview name={`${nameOf(page)}/Default`} class="flex-1 sm:p-4" />
+				</div>
+			))}
+		</section>
+	))}
+</div>

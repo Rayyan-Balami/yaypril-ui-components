@@ -1,6 +1,6 @@
 /** The window. What is in it fills its width. */
 export const browserFrameClass =
-  "@container block max-w-full overflow-hidden [contain-intrinsic-inline-size:36rem] rounded-xl border border-border bg-card " +
+  "@container block max-w-full overflow-hidden [contain-intrinsic-inline-size:36rem] rounded-md border border-border bg-card " +
   "[&_img]:block [&_img]:h-auto [&_img]:w-full [&_video]:block [&_video]:h-auto [&_video]:w-full";
 
 /** The title bar. It is drawn in cqw (1cqw is 1% of the frame's width) from a 1203px wide window, so it scales with the screenshot instead of keeping a fixed height. */
