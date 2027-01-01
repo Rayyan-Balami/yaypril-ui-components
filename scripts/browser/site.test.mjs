@@ -329,10 +329,10 @@ test("site: the components are one list, from A to Z", async () => {
   assert.deepEqual(await groups("Docs"), ["Getting started", "Frameworks"]);
   await page.goto(`${ORIGIN}/docs/hooks/`);
   assert.deepEqual(await groups("Hooks"), [
-    "Browser",
-    "Elements",
-    "Timing",
     "Storage",
+    "Browser",
+    "Timing",
+    "Elements",
   ]);
   // Each hook is shown live too.
   assert.equal(
