@@ -17,7 +17,7 @@ const { Example, source, react } = await demo(name);
 
 <Tabs defaultValue="preview" class="w-full" data-demo-tabs>
 	{/* Without code to show there is nothing to choose. */}
-	<TabsList aria-label="Example" data-for={react ? "astro react" : "astro"}>
+	<TabsList aria-label="Example" data-for="astro react">
 		<TabsTab value="preview" defaultSelected>Preview</TabsTab>
 		<TabsTab value="code">Code</TabsTab>
 		<TabsIndicator />
@@ -43,29 +43,9 @@ const { Example, source, react } = await demo(name);
 		<div data-for="astro">
 			<CodeSnippet code={source} lang="astro" long />
 		</div>
-		{react && (
-			<div data-for="react">
-				{react.source ? (
-					<CodeSnippet code={react.source} lang="tsx" long />
-				) : (
-					<p class="text-sm text-muted-foreground">
-						No React code yet. This example also uses{" "}
-						{react.missing?.map((other, i) => (
-							<>
-								{i > 0 && ", "}
-								<a
-									class="underline underline-offset-4"
-									href={`/docs/components/${other}`}
-								>
-									{other}
-								</a>
-							</>
-						))}
-						, which has no React version yet.
-					</p>
-				)}
-			</div>
-		)}
+		<div data-for="react">
+			<CodeSnippet code={react} lang="tsx" long />
+		</div>
 	</TabsPanel>
 </Tabs>
 

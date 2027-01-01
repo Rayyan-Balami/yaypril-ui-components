@@ -8,8 +8,6 @@ order: 2
 
 A command copies a component into your project as one file, such as `components/ui/button.tsx`. If you know shadcn/ui, it works the same way, with [a few differences](/docs/shadcn-ui#what-is-different).
 
-Not every component is [ready for React](#ready-for-react) yet. For the others the same command gives your coding agent a prompt to build it.
-
 ## Requirements
 
 React 19 or newer, and Tailwind CSS 4. With TypeScript, `@types/react` 19.2.10 or newer.
@@ -100,23 +98,9 @@ export function Next() {
 
 Choose React at the top of the page, and every component page shows its React code, commands and props.
 
-### Ready for React
-
-<ReactReady />
-
-More are on the way.
-
-### Not ready yet
-
-For any other component, `add` copies a prompt. Paste it into your coding agent. An agent that runs the command itself, such as Claude Code, gets the prompt directly. It reads the source and writes the React component into your project. Review it as you would any other change.
-
-The same prompt is on the component's page, under Installation. This is the one for [Dialog](/docs/components/dialog):
-
-<Prompt item="dialog" framework="react" />
-
 ## What it is built on
 
-Behaviour comes from `@ui-sdk/react`, which the command installs. With a prompt, your agent keeps using the library your components already have, such as Base UI or Radix.
+Behaviour comes from `@ui-sdk/react`, which the command installs.
 
 To use its parts yourself, install it:
 

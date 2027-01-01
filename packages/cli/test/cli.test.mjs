@@ -154,10 +154,6 @@ test("React gets one file per component, in src/ or beside app/", async () => {
     assert.match(run("add", "use-breakpoint").stdout, /added +(src\/)?hooks/);
     assert.ok(existsSync(join(dir, at, "hooks/use-breakpoint.ts")));
     assert.match(run("diff", "button").stdout, /same as the latest/);
-    assert.match(
-      run("diff", "lightbox").stderr,
-      /No React version of lightbox/,
-    );
     writeFileSync(file, "mine");
     assert.match(run("add", "button").stdout, /kept +(src\/)?components/);
     run("add", "button", "--overwrite");
@@ -222,10 +218,10 @@ test("prompts come from the docs, one after another", async () => {
   const base = `http://localhost:${server.address().port}`;
   try {
     assert.equal(
-      await prompts(["button", "card"], "react", base),
-      "Prompt /react/button.md\n\n---\n\nPrompt /react/card.md",
+      await prompts(["button", "card"], "vue", base),
+      "Prompt /vue/button.md\n\n---\n\nPrompt /vue/card.md",
     );
-    await assert.rejects(prompts(["nope"], "react", base), /also on .*nope/);
+    await assert.rejects(prompts(["nope"], "vue", base), /also on .*nope/);
   } finally {
     server.close();
   }

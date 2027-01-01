@@ -9,7 +9,6 @@ export type FrameworkId =
 export type Framework = { id: FrameworkId; label: string; helpers?: string };
 
 export const astro: Framework = { id: "astro", label: "Astro" };
-/** It has files for the components that are ready, and a prompt for the others. */
 export const react: Framework = {
   id: "react",
   label: "React",
@@ -83,7 +82,7 @@ export function prompt(
   { id, label, helpers }: Framework,
 ): string {
   // Without files of its own, a framework gets the Astro ones to work from.
-  const kit = hasFiles(name, id) ? id : "astro";
+  const kit = hasFiles(id) ? id : "astro";
   const native = kit === id;
   const builtOn = needs(name, kit);
   const reading = `Read the docs and the source before you write anything.

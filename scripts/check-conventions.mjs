@@ -68,7 +68,9 @@ for (const folder of folders) {
   }
 
   // ---------- React: every part, under the same name
-  if (files.includes("index.tsx")) {
+  if (!files.includes("index.tsx"))
+    report(join(dir, "index.tsx"), -1, "", "Files: no React version");
+  else {
     const path = join(dir, "index.tsx");
     const text = readFileSync(path, "utf8");
     for (const name of files.filter((each) => each.endsWith(".astro"))) {
@@ -103,7 +105,11 @@ for (const folder of folders) {
       );
   } else if (files.includes(scriptName)) {
     const path = join(dir, scriptName);
-    const text = readFileSync(path, "utf8");
+    // A primitive that React shares has a file of its own.
+    const primitive = files.includes("primitive.ts")
+      ? "primitive.ts"
+      : scriptName;
+    const text = readFileSync(join(dir, primitive), "utf8");
     const name = path.split("/").at(-2);
     if (!text.includes(`name: "${name}"`))
       report(
@@ -454,9 +460,8 @@ for (const folder of folders)
       `Docs: "${folder}" has no docs page`,
     );
 // The usage is what people paste first, so it has to work as it is.
-const inReact = (name) => existsSync(join(UI, name, "index.tsx"));
 for (const [name, text] of pages)
-  for (const framework of ["astro", ...(inReact(name) ? ["react"] : [])]) {
+  for (const framework of ["astro", "react"]) {
     const page = join(PAGES, `${name}.mdx`);
     const usage = text
       .split(`<For framework="${framework}">\n\n## Usage\n`)[1]
@@ -487,15 +492,8 @@ for (const path of walk(join(WWW, "demos"))) {
   const name = relative(join(WWW, "demos"), path).replace(/\.\w+$/, "");
   if (!shown.includes(`<Demo name="${name}" />`))
     report(path, -1, "", "Docs: no page shows this demo");
-  // The same example in React, once all it uses is ready there.
-  if (!path.endsWith(".astro") || !inReact(name.split("/")[0])) continue;
-  const text = readFileSync(path, "utf8");
-  const uses = [...text.matchAll(/"@\/components\/ui\/([\w-]+)\//g)];
-  if (
-    uses.every(([, each]) => inReact(each)) &&
-    !existsSync(path.replace(/astro$/, "tsx"))
-  )
-    report(path, -1, text, "Docs: this demo has no React version beside it");
+  if (path.endsWith(".astro") && !existsSync(path.replace(/astro$/, "tsx")))
+    report(path, -1, "", "Docs: this demo has no React version beside it");
 }
 
 if (problems.length) {

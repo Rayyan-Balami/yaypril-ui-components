@@ -8,7 +8,7 @@ order: 5
 
 ## What is yaypril/ui?
 
-yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro and React it copies the files. In Vue, Angular, Svelte and Solid, and for components not ready for React yet, it gives your coding agent a prompt to rebuild them.
+yaypril/ui is a free set of accessible UI components that you copy into your project and own. One command adds them. In Astro and React it copies the files. In Vue, Angular, Svelte and Solid it gives your coding agent a prompt to rebuild them.
 
 ## Is it free?
 
@@ -16,7 +16,7 @@ Yes. It is open source under the MIT license, for personal and commercial work.
 
 ## Does it work with Next.js or Nuxt?
 
-Yes. In [Next.js](/docs/react#nextjs) the [`add`](/docs/commands#add) command copies the components that are [ready for React](/docs/react#ready-for-react), and gives a prompt for the rest. In [Nuxt](/docs/vue#nuxt) it always gives a prompt, and your coding agent rebuilds the component as Vue code.
+Yes. In [Next.js](/docs/react#nextjs) the [`add`](/docs/commands#add) command copies the React files. In [Nuxt](/docs/vue#nuxt) it always gives a prompt, and your coding agent rebuilds the component as Vue code.
 
 ## Do I need Astro?
 
@@ -28,7 +28,7 @@ It links your agent to the docs and the full source of one component, and lists 
 
 ## I already use Base UI, Radix or Reka UI. Do I need UI SDK?
 
-With a prompt, no. It tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component. The ready Astro and React files are built on UI SDK.
+With a prompt, no. It tells your agent to use the library your components are already built on. It installs [UI SDK](https://ui-sdk.dev) only if you have none, or if yours has no match for that component. The Astro and React files are built on UI SDK.
 
 ## Is the rebuilt component the same as the original?
 

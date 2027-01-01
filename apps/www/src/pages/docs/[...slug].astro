@@ -13,7 +13,6 @@ import PageHeader from "../../components/docs/PageHeader.astro";
 import Pre from "../../components/docs/Pre.astro";
 import Prompt from "../../components/docs/Prompt.astro";
 import PropsTable from "../../components/docs/PropsTable.astro";
-import ReactReady from "../../components/docs/ReactReady.astro";
 import Table from "../../components/docs/Table.astro";
 import ThemeColours from "../../components/docs/ThemeColours.astro";
 import ThemeFile from "../../components/docs/ThemeFile.astro";
@@ -26,7 +25,6 @@ import {
 	navigation,
 	type Page,
 } from "../../lib/nav";
-import { hasFiles } from "../../lib/registry";
 
 export async function getStaticPaths() {
 	const pages = await getCollection("docs");
@@ -54,9 +52,7 @@ const parents = [
 // Search results have room for more than the line under the title.
 const description =
 	[
-		hasFiles(page.id.replace("components/", ""), "react")
-			? `${line} Free Astro and React code, and AI prompts for Vue, Angular and Svelte.`
-			: `${line} Free Astro code, and AI prompts for React, Vue, Angular and Svelte.`,
+		`${line} Free Astro and React code, and AI prompts for Vue, Angular and Svelte.`,
 		`${line} For Astro, React, Vue, Angular and Svelte.`,
 	].find((text) => component && text.length <= 160) ?? line;
 // The trail above the title, for search results.
@@ -81,7 +77,6 @@ const components = {
 	PackageCommand,
 	Prompt,
 	PropsTable,
-	ReactReady,
 	Table,
 	ThemeColours,
 	ThemeFile,

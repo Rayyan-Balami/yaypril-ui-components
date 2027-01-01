@@ -1,12 +1,23 @@
 /** What a trigger holds, and the copies of it the lightbox shows. */
 
+/** An element of this lightbox by selector, skipping those of lightboxes nested inside it. */
+export function own<T extends HTMLElement = HTMLElement>(
+  root: HTMLElement,
+  selector: string,
+): T | undefined {
+  return [...root.querySelectorAll<T>(selector)].find(
+    (el) => el.parentElement?.closest('[data-slot="lightbox"]') === root,
+  );
+}
+
 /** The element that gets enlarged: the trigger's content, not the button around it. */
 export function contentOf(trigger: HTMLElement): HTMLElement {
   const child = trigger.firstElementChild as HTMLElement | null;
-  // <yp-image> has no box of its own: the picture inside it is what gets enlarged.
-  const picture = child?.matches("yp-image")
-    ? (child.firstElementChild as HTMLElement | null)
-    : child;
+  // A wrapper without a box of its own: what is inside it gets enlarged.
+  const picture =
+    child && getComputedStyle(child).display === "contents"
+      ? (child.firstElementChild as HTMLElement | null)
+      : child;
   return picture ?? trigger;
 }
 
@@ -58,25 +69,13 @@ export function copyOf(el: HTMLElement) {
   return copy;
 }
 
-/** Fill the sidebar: one button per item, holding a scaled-down copy of it. */
-export function createThumbnails(
-  list: HTMLElement,
-  button: HTMLElement,
+/** Put a scaled-down copy of each item in its button of the sidebar. */
+export function fillThumbnails(
+  buttons: HTMLElement[],
   triggers: HTMLElement[],
 ) {
-  // Each button is wrapped in its part, which marks the current one and picks it on press.
-  const thumbs = triggers.map((trigger, i) => {
-    const item = document.createElement("yp-lightbox-item-trigger");
-    item.setAttribute("value", String(i));
-    const thumb = button.cloneNode(true) as HTMLElement;
-    thumb.setAttribute("aria-label", labelOf(trigger, `Item ${i + 1}`));
-    item.append(thumb);
-    list.append(item);
-    return item;
-  });
   // Read every size first, then write, so the page lays out once.
   const boxes = triggers.map((t) => contentOf(t).getBoundingClientRect());
-  const buttons = thumbs.map((item) => item.firstElementChild as HTMLElement);
   const { clientWidth, clientHeight } = buttons[0];
   buttons.forEach((thumb, i) => {
     const { width, height } = boxes[i];
@@ -95,5 +94,4 @@ export function createThumbnails(
     view.append(copy);
     thumb.append(view);
   });
-  return thumbs;
 }

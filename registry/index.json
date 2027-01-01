@@ -458,7 +458,6 @@
         "icon",
         "panel-button",
         "theme",
-        "use-breakpoint",
         "utils"
       ],
       "dependencies": {

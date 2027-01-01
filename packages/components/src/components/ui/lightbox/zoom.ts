@@ -9,7 +9,7 @@ type View = { zoom: number; panX: number; panY: number };
 /** No zoom, no pan: the content as fitted. */
 const FIT: View = { zoom: 1, panX: 0, panY: 0 };
 
-type Options = {
+type ZoomOptions = {
   /** False leaves the content fitted: nothing here then moves it. */
   enabled: () => boolean;
   /** The element showing the current item. Its first child is what zooms. */
@@ -38,7 +38,7 @@ export function createZoom({
   geometry,
   duration,
   onChange,
-}: Options) {
+}: ZoomOptions) {
   // Pan is in screen pixels.
   let { zoom, panX, panY } = FIT;
   let animation = 0;

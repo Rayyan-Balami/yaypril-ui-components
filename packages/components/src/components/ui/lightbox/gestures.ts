@@ -30,7 +30,7 @@ const PANELS =
 /** The controls: a press on them is theirs, not a gesture on the content. */
 export const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-slot="lightbox-sidebar-backdrop"], [data-slot="lightbox-count"]`;
 
-type Options = {
+type GestureOptions = {
   zoom: Zoom;
   /** Which axes the items move along. */
   sideways: boolean;
@@ -49,7 +49,7 @@ type Options = {
  */
 export function bindGestures(
   surface: HTMLElement,
-  { zoom, sideways, upDown, dir, step, signal }: Options,
+  { zoom, sideways, upDown, dir, step, signal }: GestureOptions,
 ) {
   const points = new Map<number, { x: number; y: number }>();
   // True when the press that is down began on the content. Only that one zooms and pans.

@@ -390,6 +390,23 @@
       }
     },
     {
+      "name": "lightbox",
+      "title": "Lightbox",
+      "description": "An image gallery lightbox that enlarges pictures, with zoom, swipe and thumbnails.",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "icon",
+        "panel-button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "menu",
       "title": "Menu",
       "description": "A dropdown menu of actions, with submenus, checkboxes and a right click menu.",

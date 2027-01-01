@@ -25,6 +25,7 @@ packages/components/src/components/ui/<name>/
   <Name>.astro           the root component
   <Name><Part>.astro     one file per part: SelectTrigger, SelectItem, …
   <name>.ts              the primitive of a custom component, or a re-export of a UI-SDK helper such as toast
+  primitive.ts           the primitive, when the React version runs the same one (Lightbox); <name>.ts then only makes its elements
   variants.ts            styling only (see Styling), shared by the Astro and the React version
   index.tsx              the React version: every part in one file, as named exports
   <topic>.ts             any other shared code, named for what it holds: heatmap/scale.ts
@@ -158,6 +159,6 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
 - A page follows the order of `button.mdx`. A section with nothing to say is left out.
 - A demo named `Mobile<…>` is shown in a frame as narrow as a phone.
-- A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute. The demo of a component that is ready for React has a React version beside it, `<Name>.tsx`, whose code the docs show. `pnpm check` asks for it as soon as everything the demo uses is ready.
-- The header holds the framework. What only some frameworks see is wrapped in `<For framework="react">` or `<For not="react">`, and `<ClassName />` writes `class` or `className`. Every component page has a `## Usage` for Astro, and one for React when it is ready.
+- A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute. Each has a React version beside it, `<Name>.tsx`, whose code the docs show.
+- The header holds the framework. What only some frameworks see is wrapped in `<For framework="react">` or `<For not="react">`, and `<ClassName />` writes `class` or `className`. Every component page has a `## Usage` for Astro and one for React.
 - The browser tests run against these pages, so a first demo that a test names keeps what the test reads.

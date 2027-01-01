@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { idsFor } from "../../lib/frameworks";
-import { hasFiles, type Kit, needs, packages } from "../../lib/registry";
+import { type Kit, needs, packages } from "../../lib/registry";
 
 type Props = {
 	/** Registry item name. */
@@ -11,10 +11,9 @@ const name = Astro.props.item;
 const documented = new Set(
 	(await getCollection("docs")).map((page) => page.id),
 );
-const ready = hasFiles(name, "react");
 const kits: { kit: Kit; ids: string }[] = [
-	{ kit: "astro", ids: idsFor(ready ? { not: "react" } : {}) },
-	...(ready ? [{ kit: "react" as const, ids: "react" }] : []),
+	{ kit: "astro", ids: idsFor({ not: "react" }) },
+	{ kit: "react", ids: "react" },
 ];
 ---
 

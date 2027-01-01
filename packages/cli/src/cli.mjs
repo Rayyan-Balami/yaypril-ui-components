@@ -28,8 +28,7 @@ const HELP = `yaypril: add UI components to your project
                     and a first page when the project is still empty
   add [name...]     add components; with no name, choose from a list
                       Astro: copies the files and installs the packages they need
-                      React: the same, one file per component; a component without a
-                      React version yet comes as a prompt, as below
+                      React: the same, one file per component
                       Vue, Angular, Svelte, Solid: copies a prompt for your coding
                       agent, or prints it when the agent runs this itself
   diff [name...]    compare your copy with the latest; with no name, list what differs
@@ -120,24 +119,14 @@ function tellAgents(project) {
 const components = async (registry) =>
   (await index(registry)).filter((item) => item.description);
 
-/** The React versions in a registry. */
+/** Where a registry keeps its React files. */
 const reactOf = (registry) => `${registry.replace(/\/$/, "")}/react`;
-const reactNames = async (registry) =>
-  new Set((await index(reactOf(registry))).map((item) => item.name));
 
 /** Which of the project's files are not the latest ones, or with names, what differs in them. */
 async function compare(project, registry, names) {
   const { astro, react, at, src } = readProject(project);
-  if (react) {
-    await collect(registry, names);
-    const ready = await reactNames(registry);
-    const without = names.filter((name) => !ready.has(name));
-    if (without.length)
-      throw new Error(
-        `No React version of ${without.join(", ")} yet, so there is no copy to compare.`,
-      );
-    registry = reactOf(registry);
-  } else if (!astro) {
+  if (react) registry = reactOf(registry);
+  else if (!astro) {
     if (names.some((name) => name !== "theme"))
       throw new Error(
         "Your agent rebuilt the components for this framework, so there is no copy to compare. For the theme: yaypril diff theme",
@@ -218,11 +207,9 @@ async function main() {
     const { react, at } = existsSync(join(project, "package.json"))
       ? readProject(project)
       : { at: "src/" };
-    const ready = react ? await reactNames(registry) : new Set();
-    await collect(registry, names);
-    for (const name of names) {
-      const from = ready.has(name) ? reactOf(registry) : registry;
-      const [item] = await only(from, [name]);
+    const from = react ? reactOf(registry) : registry;
+    await collect(from, names);
+    for (const item of await only(from, names)) {
       console.log(`# ${item.name}`);
       console.log(
         `needs: ${item.registryDependencies.join(", ") || "nothing"}`,
@@ -307,33 +294,33 @@ It already imports Tailwind and the fonts.`,
       names.push(...(await pick(await components(registry))));
       if (!names.length) return console.log("Nothing was added.");
     }
-    const wanted = await fetchItems(registry, names);
+    const wanted = await fetchItems(
+      react ? reactOf(registry) : registry,
+      names,
+    );
+    if (react)
+      return reactSteps(
+        project,
+        wanted,
+        copy(project, wanted, overwrite ? names : []),
+      );
     if (!astro) {
-      const ready = react ? await reactNames(registry) : new Set();
-      const native = names.filter((name) => ready.has(name));
-      // An agent builds what has no version for this framework.
-      const ported = names.filter((name) => !ready.has(name));
+      // An agent builds the components for this framework.
       const helper = wanted.items.find(
-        (item) => ported.includes(item.name) && !item.description,
+        (item) => names.includes(item.name) && !item.description,
       );
       if (helper)
         throw new Error(
           `${helper.name} is not a component. The theme comes with "yaypril init".`,
         );
-      if (native.length) {
-        const own = await fetchItems(reactOf(registry), native);
-        reactSteps(project, own, copy(project, own, overwrite ? native : []));
-      }
-      if (!ported.length) return;
-      if (react) console.log(`\nNo React version of ${ported.join(", ")} yet.`);
-      const text = await prompts(ported, framework.id);
+      const text = await prompts(names, framework.id);
       // An agent that runs this reads what is printed. A person has somewhere to paste it.
       if (process.stdout.isTTY && copyText(text))
-        console.log(`Copied a prompt that adds ${ported.join(", ")} to this ${framework.label} project.
+        console.log(`Copied a prompt that adds ${names.join(", ")} to this ${framework.label} project.
 Paste it into your coding agent, such as Claude Code, Cursor or Codex.
 
 If you are the agent, follow the steps here:
-${ported.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
+${names.map((name) => `  ${promptUrl(name, framework.id)}`).join("\n")}`);
       else console.log(text);
       return;
     }

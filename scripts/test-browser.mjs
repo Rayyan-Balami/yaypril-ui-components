@@ -1483,7 +1483,7 @@ test("docs: the page follows the framework chosen in the header", async () => {
   assert.equal(await toc.getByRole("link", { name: "Usage" }).count(), 1);
   assert.equal(await toc.getByRole("link", { name: "Events" }).count(), 0);
 
-  // The others have a prompt, and an example without code goes back to its preview.
+  // The others have a prompt, and an example goes back to its preview.
   await choose("Vue");
   assert.equal(await install.getAttribute("data-for"), "vue");
   assert.equal(await install.getByRole("tab").count(), 0);

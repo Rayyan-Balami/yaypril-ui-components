@@ -16,7 +16,7 @@ function guide(dir) {
         `The components in \`${at}components/ui\` were copied in, so they are this project's own code. They are used like shadcn/ui, and are built on UI SDK (\`@ui-sdk/react\`).`,
         "",
         `- Before you build a piece of interface, look in \`${at}components/ui\`, then in the list of components: ${INDEX}`,
-        `- Add one with \`${run} add <name>\`. It copies one file, or prints steps to follow when the component has no React version yet. It keeps files that were changed here.`,
+        `- Add one with \`${run} add <name>\`. It copies one file, and keeps files that were changed here.`,
         `- To update one, run \`${run} diff <name>\` and take over only what is needed. Ask before you use \`add --overwrite\`: it drops the changes made here.`,
         `- Read a component's page before you use it: ${DOCS}/<name>.react.md`,
         '- Import from the component\'s file: `import { Button } from "@/components/ui/button"`.',

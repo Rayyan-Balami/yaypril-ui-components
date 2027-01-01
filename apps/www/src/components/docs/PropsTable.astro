@@ -7,7 +7,6 @@ import TableHeader from "@/components/ui/table/TableHeader.astro";
 import TableRow from "@/components/ui/table/TableRow.astro";
 import { idsFor } from "../../lib/frameworks";
 import { note, parts } from "../../lib/props";
-import { hasFiles } from "../../lib/registry";
 
 type Props = {
 	/** Component folder name. */
@@ -16,16 +15,13 @@ type Props = {
 const { component } = Astro.props;
 const hasDefaults = ({ props }: ReturnType<typeof parts>[number]) =>
 	props.some((prop) => prop.default);
-const ready = hasFiles(component, "react");
 const sets = [
 	{
-		ids: idsFor(ready ? { not: "react" } : {}),
+		ids: idsFor({ not: "react" }),
 		found: parts(component),
 		prefix: "",
 	},
-	...(ready
-		? [{ ids: "react", found: parts(component, "react"), prefix: "react-" }]
-		: []),
+	{ ids: "react", found: parts(component, "react"), prefix: "react-" },
 ];
 ---
 

@@ -29,7 +29,7 @@ const looks = [
 ];
 
 const ways = frameworks.map((framework) => {
-	const command = hasFiles("button", framework.id);
+	const command = hasFiles(framework.id);
 	return {
 		...framework,
 		command,

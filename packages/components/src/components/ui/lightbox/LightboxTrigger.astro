@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { lightboxTriggerClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"button">, "type"> & {
 	/** Keep this item's rounded corners when it is enlarged. Defaults to what the Lightbox says. */
@@ -35,12 +36,7 @@ const {
 		type="button"
 		data-slot="lightbox-trigger"
 		aria-haspopup="dialog"
-		class={cn(
-			"block max-w-full cursor-zoom-in text-start outline-none",
-			"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-			"data-active:[&>*]:invisible",
-			className,
-		)}
+		class={cn(lightboxTriggerClass, className)}
 		{...rest}
 	>
 		<slot />

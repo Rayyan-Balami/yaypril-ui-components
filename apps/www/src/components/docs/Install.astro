@@ -21,7 +21,7 @@ const name = Astro.props.item;
 <div class="docs-block" data-install data-pagefind-ignore>
 	{frameworks.map(({ id }) => (
 		<div data-for={id}>
-			{hasFiles(name, id) ? (
+			{hasFiles(id) ? (
 				<Tabs defaultValue="command" class="w-full">
 					<TabsList aria-label="How to install">
 						<TabsTab value="command" defaultSelected>

@@ -1,22 +1,11 @@
 import { createChange, elements, type PrimitiveContext } from "@ui-sdk/core";
-import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
-import { contentOf, copyOf, createThumbnails, labelOf } from "./content";
+import { contentOf, copyOf, fillThumbnails, labelOf, own } from "./content";
 import { bindGestures, CONTENT, CONTROLS } from "./gestures";
-import type { ItemOptions, LightboxOptions, LightboxState } from "./lightbox";
+import type { ItemOptions, LightboxOptions, LightboxState } from "./primitive";
 import { createZoom, MAX_ZOOM } from "./zoom";
 
 // The motion of one lightbox: where the copy starts and lands, the change of item, the
-// sidebar's room, zoom, keys and gestures. What the controls show is state, in lightbox.ts.
-
-/** An element of this root by selector, skipping those of components nested inside it. */
-function own<T extends HTMLElement = HTMLElement>(
-  root: HTMLElement,
-  selector: string,
-): T | undefined {
-  return [...root.querySelectorAll<T>(selector)].find(
-    (el) => el.parentElement?.closest("yp-lightbox") === root,
-  );
-}
+// sidebar's room, zoom, keys and gestures. What the controls show is state, in primitive.ts.
 
 /**
  * Resolves when the CSS animations and transitions now running on this element end,
@@ -26,9 +15,6 @@ function own<T extends HTMLElement = HTMLElement>(
 async function motionDone(el: Element) {
   await Promise.allSettled(el.getAnimations().map((a) => a.finished));
 }
-
-/** The `<ui-dialog>` element, as much of it as this script uses. */
-type DialogElement = HTMLElement & { open: boolean };
 
 /**
  * Focus the element without its focus event reaching the page: a tooltip on the trigger would
@@ -74,16 +60,14 @@ export function createStage(
 ) {
   const { store } = context;
   const change = createChange(context);
-  const options = context.options();
+  const { options } = context;
   // Which axes the items move along. "freeform" uses both; the buttons and a thumbnail pick use one.
-  const sideways = options.direction !== "vertical";
-  const upDown = options.direction !== "horizontal";
-  const buttonAxis = sideways ? "x" : "y";
-  const pickAxis = upDown ? "y" : "x";
+  const sideways = () => options().direction !== "vertical";
+  const upDown = () => options().direction !== "horizontal";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Found on the first opening, when every part is on the page.
-  let host: DialogElement | undefined;
+  let isOpen = false;
+  // Found on every opening, when they are on the page.
   let dialog!: HTMLElement;
   let backdrop: HTMLElement | undefined;
   // Holds the copy of the current item. Everything below that sets or reads a frame uses it.
@@ -96,12 +80,12 @@ export function createStage(
     const found = elements<ItemOptions>(context, "trigger");
     triggers = found.map(({ el }) => el);
     itemOptions = found.map(({ props }) => ({
-      margin: props.margin ?? options.margin,
-      rounded: props.rounded ?? options.rounded,
-      bordered: props.bordered ?? options.bordered,
-      zoom: props.zoom ?? options.zoom,
+      margin: props.margin ?? options().margin,
+      rounded: props.rounded ?? options().rounded,
+      bordered: props.bordered ?? options().bordered,
+      zoom: props.zoom ?? options().zoom,
     }));
-    store.set({ total: triggers.length });
+    store.set({ total: triggers.length, loop: options().loop ?? true });
   };
   const alone = () => triggers.length < 2;
 
@@ -120,7 +104,7 @@ export function createStage(
   let fluid = false;
   // How the current item is enlarged. Without zoom it stays fitted: no pinch, wheel, double
   // click, keys or zoom buttons.
-  let item: ItemOptions = options;
+  let item: ItemOptions = {};
   // Pixels the sidebar pushes the content over, towards the end side. 0 when it is shut.
   let inset = 0;
   let thumbs: HTMLElement[] = [];
@@ -203,7 +187,7 @@ export function createStage(
   // shifts every control in it and made the left arrow jump.
   const scrollThumbs = () => {
     const sidebar = context.element("sidebar");
-    const thumb = thumbs[store.get().index]?.querySelector("button");
+    const thumb = thumbs[store.get().index];
     if (!(thumb && sidebar)) return;
     const top = thumb.offsetTop;
     const bottom = top + thumb.offsetHeight;
@@ -249,7 +233,7 @@ export function createStage(
       el.addEventListener(
         "load",
         () => {
-          if (source === el && host?.open && !closing) layout();
+          if (source === el && isOpen && !closing) layout();
         },
         { once: true },
       );
@@ -257,16 +241,18 @@ export function createStage(
   };
 
   // On a narrow screen there is no room beside the content, so the sidebar opens on top of it.
-  const compact = useBreakpoint("max-md", () => {
-    if (host) layout();
-  });
+  // What it covers is dimmed then, by a layer that CSS hides on a wide one.
+  const compact = () => {
+    const cover = context.element("sidebar-backdrop");
+    return !!cover && getComputedStyle(cover).display !== "none";
+  };
 
   // The content moves over for an open sidebar and refits to the room that is left.
   const layout = () => {
     measure();
     const sidebar = context.element("sidebar");
     inset =
-      store.get().sidebar && sidebar && !compact.matches
+      store.get().sidebar && sidebar && !compact()
         ? dir() * sidebar.offsetWidth
         : 0;
     dialog.style.setProperty("--lightbox-inset", `${inset}px`);
@@ -276,14 +262,14 @@ export function createStage(
 
   const setSidebar = (open: boolean) => {
     const sidebar = context.element("sidebar");
-    const template = own<HTMLTemplateElement>(
-      root,
-      'template[data-part="item"]',
-    );
-    if (!(host && sidebar && template)) return;
+    if (!(isOpen && sidebar)) return;
     if (open && !thumbs.length) {
-      const button = template.content.querySelector("button");
-      if (button) thumbs = createThumbnails(sidebar, button, triggers);
+      const names = triggers.map((el, i) => labelOf(el, `Item ${i + 1}`));
+      options().dialog.setThumbnails(names);
+      thumbs = [
+        ...sidebar.querySelectorAll<HTMLElement>('[data-part="item-trigger"]'),
+      ];
+      fillThumbnails(thumbs, triggers);
     }
     store.set({ sidebar: open });
     layout();
@@ -298,7 +284,7 @@ export function createStage(
   };
 
   const open = (trigger: HTMLElement, event?: Event) => {
-    if (!wire() || !host || host.open) return;
+    if (isOpen) return;
     readTriggers();
     const i = triggers.indexOf(trigger);
     if (i < 0) return;
@@ -306,16 +292,17 @@ export function createStage(
     const box = contentOf(triggers[i]).getBoundingClientRect();
     if (!box.width || !box.height || !announceIndex(i)) return;
     if (!change("open", true, { reason: "trigger-press", event })) return;
-    zoom.reset();
     opener = document.activeElement as HTMLElement | null;
     // Locking page scroll can shift the page, so measure once the dialog is open.
-    host.open = true;
+    options().dialog.setOpen(true);
+    isOpen = true;
+    wire();
+    zoom.reset();
     // The frame still remembers where the last item closed to. Without this, it would first
     // travel from there to this item's start, and open from the wrong place.
     frame.toggleAttribute("data-instant", true);
     show(i);
-    window.addEventListener("resize", layout);
-    if (options.defaultSidebarOpen && !alone() && !compact.matches)
+    if (options().defaultSidebarOpen && !alone() && !compact())
       setSidebar(true);
     // Commit the start position, so the change below is a move, not a jump.
     look(startScale);
@@ -350,12 +337,12 @@ export function createStage(
 
   // The next visible trigger in that direction, wrapping around.
   const step = (by: number, axis: "x" | "y" = "x") => {
-    if (!host?.open || closing || alone()) return;
+    if (!isOpen || closing || alone()) return;
     const n = triggers.length;
     const side = axis === "x" ? by * dir() : by;
     for (let k = 1; k < n; k++) {
       const at = store.get().index + by * k;
-      if (!(options.loop ?? true) && (at < 0 || at >= n)) return;
+      if (!(options().loop ?? true) && (at < 0 || at >= n)) return;
       const i = ((at % n) + n) % n;
       // A hidden item is passed over; a cancelled change stays where it is.
       if (swapAlong(i, axis, side) !== "hidden") return;
@@ -364,15 +351,16 @@ export function createStage(
 
   const jump = (i: number) => {
     const { index } = store.get();
-    if (!host?.open || closing || i === index || !triggers[i]) return;
+    if (!isOpen || closing || i === index || !triggers[i]) return;
     const by = i > index ? 1 : -1;
-    swapAlong(i, pickAxis, pickAxis === "x" ? by * dir() : by);
+    if (upDown()) swapAlong(i, "y", by);
+    else swapAlong(i, "x", by * dir());
   };
 
   // Keep the dialog open while the frame travels back to the original, then close it. The page
   // never scrolls for this: an item whose original is out of sight fades out where it is.
   const close = async (event?: Event) => {
-    if (!host?.open || closing) return;
+    if (!isOpen || closing) return;
     if (!change("open", false, { reason: "imperative", event })) return;
     closing = true;
     const home = await inSight(source);
@@ -386,40 +374,40 @@ export function createStage(
     look(startScale, true);
     reveal(false);
     await motionDone(frame);
-    // Reveal the original in the same step the copy goes away, so nothing blinks between them.
-    triggers[store.get().index]?.removeAttribute("data-active");
-    host.open = false;
-    onClose();
+    // Torn down while it flew.
+    if (!isOpen) return;
+    end();
     focusQuietly(opener);
   };
 
-  const onClose = () => {
+  // Reveal the original in the same step the copy goes away, so nothing blinks between them.
+  const end = () => {
+    listeners.abort();
     zoom.stop();
     closing = false;
     reveal(false);
     triggers[store.get().index]?.removeAttribute("data-active");
+    options().dialog.setOpen(false);
+    isOpen = false;
+    options().dialog.setThumbnails([]);
+    thumbs = [];
     frame.replaceChildren();
     slide(0, 0, 1);
-    setSidebar(false);
-    thumbs = [];
-    context.element("sidebar")?.replaceChildren();
-    store.set({ open: false });
-    window.removeEventListener("resize", layout);
+    inset = 0;
+    dialog.style.removeProperty("--lightbox-inset");
+    store.set({ open: false, sidebar: false });
   };
-
-  const listeners = new AbortController();
-  const { signal } = listeners;
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     // Up and down move through the items too, as in the sidebar of a document viewer.
     // The page behind and the sidebar must not scroll for these keys.
     const go: Record<string, [number, "x" | "y"]> = {};
-    if (sideways) {
+    if (sideways()) {
       go.ArrowRight = [dir(), "x"];
       go.ArrowLeft = [-dir(), "x"];
     }
-    if (upDown) {
+    if (upDown()) {
       go.ArrowDown = [1, "y"];
       go.ArrowUp = [-1, "y"];
     }
@@ -436,22 +424,20 @@ export function createStage(
     else if (event.key === "0") zoom.fit();
   };
 
-  /** Listen to the Dialog, once, when it is first needed. False when a piece is missing. */
+  let listeners = new AbortController();
+
+  /** Find the parts of the open dialog, and listen to it until it closes. */
   const wire = () => {
-    if (host) return true;
-    const found = own<DialogElement>(root, '[data-part="dialog"]');
-    const content = own(root, '[data-part="content"]');
-    const first = elements(context, "frame")[0]?.el;
-    if (!(found && content && first)) return false;
-    host = found;
-    dialog = content;
+    frame = context.element("frame") as HTMLElement;
+    dialog = frame.closest('[data-part="content"]') as HTMLElement;
     backdrop = own(root, '[data-part="backdrop"]');
-    frame = first;
+    listeners = new AbortController();
+    const { signal } = listeners;
 
     const gestures = bindGestures(dialog, {
       zoom,
-      sideways,
-      upDown,
+      sideways: sideways(),
+      upDown: upDown(),
       dir,
       step,
       signal,
@@ -462,7 +448,7 @@ export function createStage(
       (event) => {
         const on = (event.target as Element).closest(`${CONTENT}, ${CONTROLS}`);
         if (
-          (options.closeOnOutsidePress ?? true) &&
+          (options().closeOnOutsidePress ?? true) &&
           !on &&
           gestures.travel(event) < CLICK
         )
@@ -471,40 +457,26 @@ export function createStage(
       { signal },
     );
     dialog.addEventListener("keydown", onKeyDown, { signal });
-    // Escape and Back ask the Dialog to close: hold that back and fly home first.
-    host.addEventListener(
-      "openchange",
-      (event) => {
-        const { value } = (event as CustomEvent<{ value: boolean }>).detail;
-        if (event.target !== host || value) return;
-        event.preventDefault();
-        void close(event);
-      },
-      { signal },
-    );
-    return true;
+    window.addEventListener("resize", layout, { signal });
   };
 
   return {
     open,
     close,
     /** The previous (-1) or next (1) item, by the buttons. */
-    step: (by: number) => step(by, buttonAxis),
+    step: (by: number) => step(by, sideways() ? "x" : "y"),
     /** The item at `i`, as a thumbnail picks it. */
     goTo(i: number) {
       jump(i);
       // Over the content, the sidebar has done its job once an item is picked.
-      if (compact.matches) setSidebar(false);
+      if (compact()) setSidebar(false);
     },
     setSidebar,
     zoomIn: () => zoom.by(KEY_ZOOM),
     zoomOut: () => zoom.by(1 / KEY_ZOOM),
     fit: () => zoom.fit(),
     destroy() {
-      listeners.abort();
-      compact.stop();
-      if (host?.open) host.open = false;
-      if (host) onClose();
+      if (isOpen) end();
     },
   };
 }

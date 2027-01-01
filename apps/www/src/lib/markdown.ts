@@ -1,5 +1,5 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
-import { demoSource, reactDemo } from "./demos";
+import { demoSource, reactSource } from "./demos";
 import {
   type FrameworkId,
   frameworkOf,
@@ -9,16 +9,7 @@ import {
 } from "./frameworks";
 import { isComponent, type Page } from "./nav";
 import { note, parts } from "./props";
-import {
-  chain,
-  hasFiles,
-  item,
-  type Kit,
-  needs,
-  packages,
-  reactReady,
-  sdk,
-} from "./registry";
+import { chain, item, type Kit, needs, packages, sdk } from "./registry";
 import { CLI, SITE_URL } from "./site";
 import { colours, themeFile } from "./theme";
 
@@ -51,12 +42,9 @@ const attribute = (tag: string, name: string) =>
 const writers: Record<string, (tag: string, kit: Kit) => string> = {
   Demo(tag, kit) {
     const name = attribute(tag, "name");
-    if (kit === "astro") return fence("astro", demoSource(name));
-    const react = reactDemo(name);
-    if (react?.source) return fence("tsx", react.source);
-    return react
-      ? `No React code yet: this example also uses ${react.missing?.join(", ")}, which has no React version.`
-      : `Written for Astro, as this component has no React version yet:\n\n${fence("astro", demoSource(name))}`;
+    return kit === "astro"
+      ? fence("astro", demoSource(name))
+      : fence("tsx", reactSource(name));
   },
   PackageCommand(tag) {
     const run = attribute(tag, "run");
@@ -72,8 +60,6 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
   Install(tag, kit) {
     const name = attribute(tag, "item");
     const command = fence("bash", `npx ${CLI} add ${name}`);
-    if (!hasFiles(name, kit))
-      return `There is no React version yet. This command prints the steps for a coding agent:\n\n${command}`;
     const files = chain(name, kit).flatMap((n) => item(n, kit).files);
     const others = ported.map(
       ({ id, label }) =>
@@ -88,13 +74,6 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
       .filter(Boolean)
       .join("\n\n");
   },
-  ReactReady: () =>
-    reactReady
-      .map(
-        ({ name, title }) =>
-          `- [${title}](${new URL(`/docs/components/${name}.md`, SITE_URL)})`,
-      )
-      .join("\n"),
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),
   ThemeColours: () =>
     table(
@@ -105,7 +84,7 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
   ClassName: (_, kit) => (kit === "react" ? "`className`" : "`class`"),
   PropsTable(tag, kit) {
     const name = attribute(tag, "component");
-    const found = parts(name, hasFiles(name, kit) ? kit : "astro");
+    const found = parts(name, kit);
     const sections = found.map((part) =>
       [
         `### ${part.name}`,
@@ -129,8 +108,7 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
   },
   Dependencies(tag, kit) {
     const name = attribute(tag, "item");
-    const files = hasFiles(name, kit) ? kit : "astro";
-    return `Builds on: ${needs(name, files).join(", ")}.\n\nPackages: ${packages(name, files).join(", ")}.`;
+    return `Builds on: ${needs(name, kit).join(", ")}.\n\nPackages: ${packages(name, kit).join(", ")}.`;
   },
 };
 

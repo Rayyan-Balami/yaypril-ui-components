@@ -1,5 +1,3 @@
-import { items as reactItems } from "../../../../registry/react/index.json";
-
 /** One item of the generated registry. */
 export type Item = {
   name: string;
@@ -33,14 +31,9 @@ export const kits: Record<Kit, Map<string, Item>> = {
   ),
 };
 
-/** The components with a React version, which the command copies as one file. */
-export const reactReady = reactItems.flatMap(({ name, title }) =>
-  title ? [{ name, title }] : [],
-);
-
-/** Whether a component has files for a framework. For any other, an agent rebuilds it. */
-export const hasFiles = (name: string, framework: string): framework is Kit =>
-  framework in kits && kits[framework as Kit].has(name);
+/** Whether the components have files for a framework. For any other, an agent rebuilds them. */
+export const hasFiles = (framework: string): framework is Kit =>
+  framework in kits;
 
 /** A registry item by name. Fails the build for a name that does not exist. */
 export function item(name: string, kit: Kit = "astro"): Item {

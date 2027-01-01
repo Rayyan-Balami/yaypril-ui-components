@@ -24,7 +24,7 @@ const PINS = JSON.parse(
   readFileSync(join(ROOT, "packages/components/package.json"), "utf8"),
 ).dependencies;
 /** Packages the user's project already has by definition. */
-const PROVIDED = new Set(["astro", "react"]);
+const PROVIDED = new Set(["astro", "react", "react-dom"]);
 
 const fail = (message) => {
   console.error(`registry: ${message}`);
@@ -166,7 +166,10 @@ function declarations(path, names, found = new Map(), outside = new Set()) {
   for (const line of text.match(IMPORT) ?? [])
     for (const name of namesIn(line))
       if (SHARED.test(line)) from.set(name, shared(path, line));
-      else needs.set(name, line.replace(/\{[^}]*\}/, `{ ${name} }`));
+      else {
+        const [written] = line.match(new RegExp(`(?:type )?\\b${name}\\b`));
+        needs.set(name, line.replace(/\{[^}]*\}/, `{ ${written} }`));
+      }
   const seen = new Set();
   const written = new Set(found.values());
   const visit = (name) => {
@@ -356,11 +359,13 @@ const react = new Map([
     ],
   ],
 ]);
-for (const name of items.keys())
-  if (existsSync(join(SRC, "components/ui", name, "index.tsx")))
-    react.set(name, [
-      { path: `components/ui/${name}.tsx`, content: reactFile(name) },
-    ]);
+for (const { path, folder } of list("components/ui")) {
+  if (!folder) continue;
+  const name = basename(path);
+  react.set(name, [
+    { path: `components/ui/${name}.tsx`, content: reactFile(name) },
+  ]);
+}
 checkNative("astro", astro);
 checkNative("react", react);
 const reactOwner = new Map(
