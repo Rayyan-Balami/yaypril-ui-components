@@ -24,6 +24,20 @@ import Badge from "@/components/ui/badge/Badge.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+```
+
+```tsx
+<Badge variant="secondary">Draft</Badge>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -43,7 +57,17 @@ Badge
 
 ### Link
 
+<For not="react">
+
 With `href` the badge is a link.
+
+</For>
+
+<For framework="react">
+
+Pass a link to `render` and the badge is that link.
+
+</For>
 
 <Demo name="badge/Link" />
 
@@ -51,7 +75,17 @@ With `href` the badge is a link.
 
 <PropsTable component="badge" />
 
+<For not="react">
+
 `badgeVariants({ variant, class })` from `@/components/ui/badge/variants` returns the same classes, to style another element like a badge.
+
+</For>
+
+<For framework="react">
+
+`badgeVariants({ variant, className })` from the same file returns the same classes, to style another element like a badge.
+
+</For>
 
 ## Keyboard and accessibility
 

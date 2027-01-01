@@ -24,6 +24,20 @@ import Image from "@/components/ui/image/Image.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Image } from "@/components/ui/image";
+```
+
+```tsx
+<Image src="/photo.webp" alt="A mountain lake" width={1200} height={800} />
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -51,7 +65,7 @@ A broken image stays invisible, so no broken icon shows. Give its box a backgrou
 
 ## Styling
 
-Pass `class` to size and shape the image. Set `width` and `height`, or an aspect ratio, so the page does not jump when it loads.
+Pass <ClassName /> to size and shape the image. Set `width` and `height`, or an aspect ratio, so the page does not jump when it loads.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-loaded", "the img", "Once it has loaded."],

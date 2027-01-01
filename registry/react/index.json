@@ -49,6 +49,52 @@
       }
     },
     {
+      "name": "badge",
+      "title": "Badge",
+      "description": "A small label or tag for a status, a count or a category.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "barcode",
+      "title": "Barcode",
+      "description": "A barcode that scans, for tickets, parcels, stock and products.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb links that show the trail of pages above the current one.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "browser-frame",
+      "title": "Browser frame",
+      "description": "A browser window mockup drawn around a screenshot or a video.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
       "name": "button",
       "title": "Button",
       "description": "Buttons in every size and variant, with icons and a loading state.",
@@ -60,6 +106,16 @@
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "button-group",
+      "title": "Button group",
+      "description": "Joins related buttons, text and fields into one control, across or down.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "calendar",
@@ -74,6 +130,16 @@
       "dependencies": {
         "@ui-sdk/react": "0.1.0-beta.26"
       }
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "description": "A content box that groups a title, text, pictures and actions.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "drawer",
@@ -112,6 +178,16 @@
       "dependencies": {
         "@remixicon/react": "^4.9.0"
       }
+    },
+    {
+      "name": "image",
+      "title": "Image",
+      "description": "An image that fades in once it has loaded, and never shows a broken icon.",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
     },
     {
       "name": "input",

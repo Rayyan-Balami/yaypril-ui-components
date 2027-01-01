@@ -1,0 +1,19 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Breadcrumb links that show the trail of pages above the current one.",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/breadcrumb.tsx",
+      "content": "import {\n  mergeProps,\n  type RenderProp,\n  renderElement,\n} from \"@ui-sdk/react/primitive\";\nimport type { ComponentProps } from \"react\";\nimport { Icon } from \"@/components/ui/icon\";\nimport { cn } from \"@/lib/utils\";\n\n/** The row of steps. */\nconst breadcrumbListClass =\n  \"flex flex-wrap items-center gap-1.5 text-sm wrap-break-word sm:gap-2.5 text-muted-foreground\";\n\n/** One step. */\nconst breadcrumbItemClass = \"inline-flex items-center gap-1.5\";\n\n/** A page above. */\nconst breadcrumbLinkClass =\n  \"rounded-sm border border-transparent text-muted-foreground no-underline outline-none transition-colors hover:text-foreground focus-visible:border-border-strong\";\n\n/** The current page. */\nconst breadcrumbPageClass = \"block text-foreground\";\n\n/** What is between two steps. */\nconst breadcrumbSeparatorClass =\n  \"block select-none opacity-60 [&_svg:not([class*='size-'])]:size-3.5\";\n\n/** The dots for the pages left out. */\nconst breadcrumbEllipsisClass =\n  \"flex size-5 items-center justify-center [&_svg:not([class*='size-'])]:size-4\";\n\n/** The trail of pages above the current one. */\nfunction Breadcrumb(props: ComponentProps<\"nav\">) {\n  return <nav data-slot=\"breadcrumb\" aria-label=\"Breadcrumb\" {...props} />;\n}\n\nfunction BreadcrumbList({ className, ...props }: ComponentProps<\"ol\">) {\n  return (\n    <ol\n      data-slot=\"breadcrumb-list\"\n      className={cn(breadcrumbListClass, className)}\n      {...props}\n    />\n  );\n}\n\nfunction BreadcrumbItem({ className, ...props }: ComponentProps<\"li\">) {\n  return (\n    <li\n      data-slot=\"breadcrumb-item\"\n      className={cn(breadcrumbItemClass, className)}\n      {...props}\n    />\n  );\n}\n\n/** A page above. For the link of a router, pass it to `render`. */\nfunction BreadcrumbLink({\n  className,\n  render,\n  ...props\n}: ComponentProps<\"a\"> & {\n  /** What to draw in place of the `<a>`, such as the link of a router. */\n  render?: RenderProp;\n}) {\n  return renderElement(\n    \"a\",\n    mergeProps(\n      {\n        \"data-slot\": \"breadcrumb-link\",\n        className: cn(breadcrumbLinkClass, className),\n      },\n      props,\n    ),\n    render,\n  );\n}\n\n/** The current page. */\nfunction BreadcrumbPage({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"breadcrumb-page\"\n      aria-current=\"page\"\n      className={cn(breadcrumbPageClass, className)}\n      {...props}\n    />\n  );\n}\n\n/** An arrow, unless you pass children. Screen readers skip it. */\nfunction BreadcrumbSeparator({\n  className,\n  children,\n  ...props\n}: ComponentProps<\"li\">) {\n  return (\n    <li\n      data-slot=\"breadcrumb-separator\"\n      role=\"presentation\"\n      aria-hidden=\"true\"\n      className={cn(breadcrumbSeparatorClass, className)}\n      {...props}\n    >\n      {children ?? <Icon name=\"caret-right\" className=\"rtl:-scale-x-100\" />}\n    </li>\n  );\n}\n\n/** Stands for the pages left out of a long trail. */\nfunction BreadcrumbEllipsis({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"breadcrumb-ellipsis\"\n      className={cn(breadcrumbEllipsisClass, className)}\n      {...props}\n    >\n      <Icon name=\"dots-three\" />\n      <span className=\"sr-only\">More pages</span>\n    </span>\n  );\n}\n\nexport {\n  Breadcrumb,\n  BreadcrumbEllipsis,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n};\n"
+    }
+  ]
+}

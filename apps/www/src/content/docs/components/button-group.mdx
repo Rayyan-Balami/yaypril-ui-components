@@ -28,6 +28,24 @@ import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+```
+
+```tsx
+<ButtonGroup aria-label="View">
+  <Button variant="outline">Day</Button>
+  <Button variant="outline">Week</Button>
+</ButtonGroup>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -73,7 +91,7 @@ Put groups inside a group to keep them apart, as in a toolbar.
 
 ## Styling
 
-Pass `class` to any part.
+Pass <ClassName /> to any part.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-orientation", "the group", "Always: horizontal or vertical."],

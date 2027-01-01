@@ -131,9 +131,9 @@ function joinImports(statements) {
 }
 
 const IMPORT = /^import\b[^;]*;\n/gm;
-/** Where styling that several files share is: a component's variants, or lib/ui. */
+/** Where what several files share is: a component's variants or encoder, or lib/ui. */
 const SHARED =
-  /"(\.\/variants|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
+  /"(\.\/(?:variants|encode)|@\/components\/ui\/[\w-]+\/variants|@\/lib\/ui\/(?!utils")[\w-]+)"/;
 
 /** The names an import statement brings in. */
 const namesIn = (statement) =>
@@ -153,22 +153,25 @@ function declarations(path, names, found = new Map()) {
     .replace(IMPORT, "")
     .trim()
     .split(/\n\n(?=\S)/)) {
-    const name = block.match(
-      /^(?:export )?(?:async )?(?:const|function|type) (\w+)/m,
-    )?.[1];
-    if (name) blocks.set(name, block);
+    for (const [, name] of block.matchAll(
+      /^(?:export )?(?:async )?(?:const|function|type) (\w+)/gm,
+    ))
+      blocks.set(name, block);
   }
   const from = new Map();
   for (const line of text.match(IMPORT) ?? [])
     if (SHARED.test(line))
       for (const name of namesIn(line)) from.set(name, shared(path, line));
   const seen = new Set();
+  const written = new Set(found.values());
   const visit = (name) => {
     if (found.has(name) || seen.has(name)) return;
     seen.add(name);
     if (from.has(name)) return declarations(from.get(name), [name], found);
     const block = blocks.get(name);
-    if (!block) return;
+    // A block of several constants is written once, whichever of them is asked for.
+    if (!block || written.has(block)) return;
+    written.add(block);
     // What it stands on goes first. A word in a comment or in a class is not a name.
     const code = block.replace(/\/\*[\s\S]*?\*\/|\/\/.*|"[^"]*"/g, "");
     for (const [word] of code.matchAll(/\b[A-Za-z]\w*\b/g))

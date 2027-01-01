@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { breadcrumbLinkClass } from "./variants";
 
 type Props = HTMLAttributes<"a">;
 
@@ -11,10 +12,7 @@ const Tag = "a";
 <yp-breadcrumb-link class="contents">
 	<Tag
 		data-slot="breadcrumb-link"
-		class={cn(
-			"rounded-sm border border-transparent text-muted-foreground no-underline outline-none transition-colors hover:text-foreground focus-visible:border-border-strong",
-			className,
-		)}
+		class={cn(breadcrumbLinkClass, className)}
 		{...rest}
 	>
 		<slot />

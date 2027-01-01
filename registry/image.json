@@ -13,11 +13,15 @@
   "files": [
     {
       "path": "components/ui/image/Image.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** Image URL. The image fades in once it has loaded. */\n\tsrc: string;\n\t/** What the image shows, or \"\" when it is decoration. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n{/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}\n<yp-image class=\"contents\">\n\t<img\n\t\tdata-slot=\"image\"\n\t\talt={alt}\n\t\tclass={cn(\n\t\t\t\"opacity-0 transition-opacity duration-300\",\n\t\t\t\"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</yp-image>\n\n<script>\nimport \"./image\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { imageClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** Image URL. The image fades in once it has loaded. */\n\tsrc: string;\n\t/** What the image shows, or \"\" when it is decoration. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n{/* A broken image stays transparent. */}\n<yp-image class=\"contents\">\n\t<img data-slot=\"image\" alt={alt} class={cn(imageClass, className)} {...rest}>\n</yp-image>\n\n<script>\nimport \"./image\";\n</script>\n"
     },
     {
       "path": "components/ui/image/image.ts",
       "content": "import { definePrimitive, type Store } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** Also false for a broken image, so it never shows: there is no broken-image icon. */\nfunction read(el: EventTarget | null, store: Store<{ loaded: boolean }>) {\n  const image = el as HTMLImageElement;\n  store.set({ loaded: image.complete && image.naturalWidth > 0 });\n}\n\n/** An `<img>` that fades in once it has loaded. */\nconst image = definePrimitive({\n  name: \"image\",\n  state: () => ({ loaded: false }),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({\n      attrs: (state) => ({ \"data-loaded\": state.loaded ? \"\" : undefined }),\n      // These also run when src changes later, so a broken new image is hidden.\n      on: {\n        load: (event, { store }) => read(event.target, store),\n        error: (event, { store }) => read(event.target, store),\n      },\n      // A cached image may have loaded before this script ran.\n      bind: (el, part) => read(el, part.store),\n    }),\n  }),\n});\n\ncreateParts(image, {\n  root: { tag: \"yp-image\", target: wrappedChild(\"img\"), display: \"contents\" },\n});\n"
+    },
+    {
+      "path": "components/ui/image/variants.ts",
+      "content": "/** Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. */\nexport const imageClass =\n  \"opacity-0 transition-opacity duration-300 data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none\";\n"
     }
   ]
 }

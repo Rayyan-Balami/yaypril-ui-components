@@ -1,10 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { type CardSize, cardClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Space inside and between the parts. Defaults to "default". */
-	size?: "sm" | "default";
+	size?: CardSize;
 };
 
 const { size = "default", class: className, ...rest } = Astro.props;
@@ -14,9 +15,9 @@ const { size = "default", class: className, ...rest } = Astro.props;
 	data-slot="card"
 	data-size={size}
 	class={cn(
-		"group/card flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground data-[size=sm]:gap-4 data-[size=sm]:py-4",
-		// An image placed first or last reaches the edge.
-		"has-[>:is(img,yp-image):first-child]:overflow-hidden has-[>:is(img,yp-image):first-child]:pt-0 has-[>:is(img,yp-image):last-child]:overflow-hidden has-[>:is(img,yp-image):last-child]:pb-0",
+		cardClass,
+		// The same for our Image, which has an element around it.
+		"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:last-child]:overflow-hidden has-[>yp-image:last-child]:pb-0",
 		className,
 	)}
 	{...rest}

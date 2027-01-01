@@ -1,19 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { buttonGroupSeparatorClass } from "./variants";
 
 type Props = HTMLAttributes<"span">;
 
 const { class: className, ...rest } = Astro.props;
 ---
 
-{/* A line between buttons that have no border of their own. */}
 <yp-button-group-separator
 	data-slot="button-group-separator"
 	aria-hidden="true"
-	class={cn(
-		"block z-1 w-px self-stretch bg-background [[data-slot=button-group][data-orientation=vertical]>&]:h-px [[data-slot=button-group][data-orientation=vertical]>&]:w-full",
-		className,
-	)}
+	class={cn(buttonGroupSeparatorClass, className)}
 	{...rest}
 > </yp-button-group-separator>

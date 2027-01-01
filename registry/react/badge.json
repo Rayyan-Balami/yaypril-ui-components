@@ -1,0 +1,18 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "A small label or tag for a status, a count or a category.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/badge.tsx",
+      "content": "import {\n  mergeProps,\n  type RenderProp,\n  renderElement,\n} from \"@ui-sdk/react/primitive\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** Visual style of a badge. */\ntype BadgeVariant =\n  \"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"link\" | \"destructive\";\n\nconst base =\n  \"inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium no-underline transition-colors motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-3 [&_svg]:shrink-0\";\n\n// Only a badge that is a link answers the pointer.\nconst variants: Record<BadgeVariant, string> = {\n  default: \"bg-primary text-primary-foreground [a]:hover:bg-primary/90\",\n  secondary:\n    \"bg-secondary text-secondary-foreground [a]:hover:bg-secondary-strong\",\n  outline: \"border-input bg-card text-foreground [a]:hover:bg-accent\",\n  ghost: \"text-foreground [a]:hover:bg-accent\",\n  link: \"text-primary underline-offset-4 hover:underline\",\n  destructive: \"bg-destructive/10 text-destructive [a]:hover:bg-destructive/20\",\n};\n\n/** Classes for a badge. */\nfunction badgeVariants(\n  opts: { variant?: BadgeVariant; className?: Parameters<typeof cn>[0] } = {},\n) {\n  const { variant = \"default\" } = opts;\n  return cn(base, variants[variant], opts.className);\n}\n\ntype BadgeProps = ComponentProps<\"span\"> & {\n  /** Visual style. Defaults to \"default\". */\n  variant?: BadgeVariant;\n  /** What to draw in place of the `<span>`, such as an `<a>`. */\n  render?: RenderProp;\n};\n\n/** A small label. For a link, pass an `<a>` to `render`. */\nfunction Badge({\n  variant = \"default\",\n  className,\n  render,\n  ...props\n}: BadgeProps) {\n  return renderElement(\n    \"span\",\n    mergeProps(\n      {\n        \"data-slot\": \"badge\",\n        \"data-variant\": variant,\n        className: cn(badgeVariants({ variant }), className),\n      },\n      props,\n    ),\n    render,\n  );\n}\n\nexport { Badge, badgeVariants };\n"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { breadcrumbItemClass } from "./variants";
 
 type Props = HTMLAttributes<"li">;
 
@@ -10,7 +11,7 @@ const { class: className, ...rest } = Astro.props;
 <li class="flex">
 	<yp-breadcrumb-item
 		data-slot="breadcrumb-item"
-		class={cn("inline-flex items-center gap-1.5", className)}
+		class={cn(breadcrumbItemClass, className)}
 		{...rest}
 	>
 		<slot />

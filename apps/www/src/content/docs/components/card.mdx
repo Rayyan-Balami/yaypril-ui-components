@@ -34,6 +34,32 @@ import CardTitle from "@/components/ui/card/CardTitle.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>Billed every month.</CardDescription>
+  </CardHeader>
+  <CardContent>Five seats, unlimited projects.</CardContent>
+</Card>
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -76,7 +102,7 @@ Ask before an action that is hard to undo.
 
 ## Styling
 
-Pass `class` to any part. For a card without a border, add `border-0`. A header with `border-b` or a footer with `border-t` gets room beside its line.
+Pass <ClassName /> to any part. For a card without a border, add `border-0`. A header with `border-b` or a footer with `border-t` gets room beside its line.
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-slot", "every part", "Always: card, card-header, card-title and so on."],

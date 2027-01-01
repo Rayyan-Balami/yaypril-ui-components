@@ -1,0 +1,16 @@
+{
+  "name": "image",
+  "title": "Image",
+  "description": "An image that fades in once it has loaded, and never shows a broken icon.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/image.tsx",
+      "content": "\"use client\";\n\nimport {\n  type ComponentProps,\n  useEffect,\n  useImperativeHandle,\n  useRef,\n  useState,\n} from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. */\nconst imageClass =\n  \"opacity-0 transition-opacity duration-300 data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none\";\n\ntype ImageProps = ComponentProps<\"img\"> & {\n  /** What the image shows, or \"\" when it is decoration. */\n  alt: string;\n};\n\n/** False for a broken image too. */\nconst isLoaded = (image: HTMLImageElement | null) =>\n  Boolean(image?.complete && image.naturalWidth);\n\n/** An image that fades in once it has loaded. A broken one stays transparent: there is no broken-image icon. */\nfunction Image({ alt, className, onLoad, onError, ref, ...props }: ImageProps) {\n  const own = useRef<HTMLImageElement>(null);\n  const [loaded, setLoaded] = useState(false);\n  useImperativeHandle(ref, () => own.current as HTMLImageElement);\n\n  // A cached image may have loaded before this ran.\n  useEffect(() => setLoaded(isLoaded(own.current)), []);\n\n  return (\n    <img\n      ref={own}\n      data-slot=\"image\"\n      data-loaded={loaded ? \"\" : undefined}\n      alt={alt}\n      className={cn(imageClass, className)}\n      // These also run when src changes later, so a broken new image is hidden.\n      onLoad={(event) => {\n        setLoaded(isLoaded(event.currentTarget));\n        onLoad?.(event);\n      }}\n      onError={(event) => {\n        setLoaded(isLoaded(event.currentTarget));\n        onError?.(event);\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Image };\n"
+    }
+  ]
+}

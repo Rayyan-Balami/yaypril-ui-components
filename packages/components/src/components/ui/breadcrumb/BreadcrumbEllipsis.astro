@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { breadcrumbEllipsisClass } from "./variants";
 
 type Props = HTMLAttributes<"span">;
 
@@ -11,10 +12,7 @@ const { class: className, ...rest } = Astro.props;
 {/* Stands for the pages left out of a long trail. */}
 <yp-breadcrumb-ellipsis
 	data-slot="breadcrumb-ellipsis"
-	class={cn(
-		"flex size-5 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
-		className,
-	)}
+	class={cn(breadcrumbEllipsisClass, className)}
 	{...rest}
 >
 	<Icon name="dots-three" />

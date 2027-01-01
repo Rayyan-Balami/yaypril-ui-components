@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { imageClass } from "./variants";
 
 type Props = HTMLAttributes<"img"> & {
 	/** Image URL. The image fades in once it has loaded. */
@@ -12,18 +13,9 @@ type Props = HTMLAttributes<"img"> & {
 const { alt, class: className, ...rest } = Astro.props;
 ---
 
-{/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}
+{/* A broken image stays transparent. */}
 <yp-image class="contents">
-	<img
-		data-slot="image"
-		alt={alt}
-		class={cn(
-			"opacity-0 transition-opacity duration-300",
-			"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none",
-			className,
-		)}
-		{...rest}
-	>
+	<img data-slot="image" alt={alt} class={cn(imageClass, className)} {...rest}>
 </yp-image>
 
 <script>

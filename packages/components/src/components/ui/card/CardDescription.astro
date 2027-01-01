@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { cardDescriptionClass } from "./variants";
 
 type Props = HTMLAttributes<"p">;
 
@@ -10,7 +11,7 @@ const { class: className, ...rest } = Astro.props;
 <yp-card-description class="contents">
 	<p
 		data-slot="card-description"
-		class={cn("col-start-1 text-sm text-muted-foreground", className)}
+		class={cn(cardDescriptionClass, className)}
 		{...rest}
 	>
 		<slot />
