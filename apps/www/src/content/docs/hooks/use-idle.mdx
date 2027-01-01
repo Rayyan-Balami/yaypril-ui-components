@@ -1,0 +1,72 @@
+---
+title: useIdle
+description: Know when someone has stopped using the page.
+search: "useIdle Hook"
+group: Browser
+---
+
+<Demo name="use-idle/Default" />
+
+## Installation
+
+<Install item="use-idle" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<script>
+  import { useIdle } from "@/hooks/ui/use-idle";
+
+  useIdle((idle) => {
+    document.documentElement.toggleAttribute("data-away", idle);
+  }, 5 * 60000);
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useIdle } from "@/hooks/use-idle";
+```
+
+```tsx
+const idle = useIdle(5 * 60000);
+
+return idle ? <p>Still there?</p> : null;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["onChange", "Runs with true or false when it changes."],
+  ["wait", "Milliseconds without activity. Defaults to a minute."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["idle", "Whether it is idle, as last seen."],
+  ["stop()", "Stops watching."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes `wait` in milliseconds, a minute unless you say otherwise, and gives `true` or `false`.
+
+</For>
+
+## Good to know
+
+- **Activity is** a pointer, a key, a wheel or a scroll.

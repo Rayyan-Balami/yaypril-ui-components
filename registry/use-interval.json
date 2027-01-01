@@ -1,0 +1,13 @@
+{
+  "name": "use-interval",
+  "title": "useInterval",
+  "description": "Run something again and again, and pause it when you like.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-interval.ts",
+      "content": "/** Run `callback` every `wait` milliseconds, until `stop` is called. */\nexport function useInterval(callback: () => void, wait = 1000) {\n  const timer = setInterval(callback, wait);\n  return { stop: () => clearInterval(timer) };\n}\n"
+    }
+  ]
+}

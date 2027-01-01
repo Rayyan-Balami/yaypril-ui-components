@@ -46,7 +46,6 @@ import download from "remixicon/icons/System/download-line.svg?raw";
 import eye from "remixicon/icons/System/eye-line.svg?raw";
 import eyeOff from "remixicon/icons/System/eye-off-line.svg?raw";
 import info from "remixicon/icons/System/information-line.svg?raw";
-import circleNotch from "remixicon/icons/System/loader-4-line.svg?raw";
 import lock from "remixicon/icons/System/lock-line.svg?raw";
 import dotsThree from "remixicon/icons/System/more-line.svg?raw";
 import refresh from "remixicon/icons/System/refresh-line.svg?raw";
@@ -60,6 +59,7 @@ import emoji from "remixicon/icons/User & Faces/emotion-line.svg?raw";
 import user from "remixicon/icons/User & Faces/user-line.svg?raw";
 import moon from "remixicon/icons/Weather/moon-line.svg?raw";
 import sun from "remixicon/icons/Weather/sun-line.svg?raw";
+import Spinner from "./svg/Spinner.astro";
 
 /** Friendly name → a raw 24 × 24 SVG, or a component from svg/. Add new icons here with plain names. */
 export const icons = {
@@ -107,7 +107,7 @@ export const icons = {
   shield,
   "panel-left": panelLeft,
   "panel-right": panelRight,
-  spinner: circleNotch,
+  spinner: Spinner,
   sun,
   volume,
   "volume-off": volumeOff,

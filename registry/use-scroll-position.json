@@ -1,0 +1,13 @@
+{
+  "name": "use-scroll-position",
+  "title": "useScrollPosition",
+  "description": "Know how far the page is scrolled.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-scroll-position.ts",
+      "content": "/** Runs when the page scrolls. Gives what stops it. */\nexport function watchScroll(onChange: () => void) {\n  addEventListener(\"scroll\", onChange, { passive: true });\n  return () => removeEventListener(\"scroll\", onChange);\n}\n\n/**\n * Know how far the page is scrolled. `x` and `y` are always current; `onChange` runs when it\n * scrolls. Call `stop` to stop listening.\n */\nexport function useScrollPosition(\n  onChange?: (position: { x: number; y: number }) => void,\n) {\n  const stop = watchScroll(() => onChange?.({ x: scrollX, y: scrollY }));\n  return {\n    get x() {\n      return scrollX;\n    },\n    get y() {\n      return scrollY;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+title: useElementSize
+description: Know how big an element is, and when that changes.
+search: "useElementSize Hook"
+group: Elements
+---
+
+<Demo name="use-element-size/Default" />
+
+## Installation
+
+<Install item="use-element-size" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<div id="chart"></div>
+
+<script>
+  import { useElementSize } from "@/hooks/ui/use-element-size";
+
+  const chart = document.querySelector("#chart");
+  if (chart) useElementSize(chart, ({ width }) => draw(width));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useElementSize } from "@/hooks/use-element-size";
+```
+
+```tsx
+const [ref, { width }] = useElementSize();
+
+return (
+  <div ref={ref}>
+    {Math.round(width)} pixels wide
+  </div>
+);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["element", "The element to measure."],
+  ["onChange", "Runs with its width and height."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["size", "The width and height last seen."],
+  ["stop()", "Stops watching."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives a `ref` for the element and its `{ width, height }`, both `0` until it is measured.
+
+</For>
+
+## Good to know
+
+- **For styling alone, use CSS:** container queries need no script.

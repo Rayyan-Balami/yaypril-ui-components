@@ -1,0 +1,18 @@
+<div
+	class="flex h-24 w-full max-w-xs touch-none select-none items-center justify-center rounded-md border border-dashed text-sm"
+	data-demo="use-throttled-callback"
+>
+	<p>Move here: <span data-count>0</span> updates.</p>
+</div>
+
+<script>
+import { useThrottledCallback } from "@/hooks/ui/use-throttled-callback";
+
+const area = document.querySelector('[data-demo="use-throttled-callback"]');
+const text = area?.querySelector("[data-count]");
+let count = 0;
+const update = useThrottledCallback(() => {
+	if (text) text.textContent = String(++count);
+}, 500);
+area?.addEventListener("pointermove", () => update());
+</script>

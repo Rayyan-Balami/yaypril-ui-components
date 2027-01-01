@@ -1,0 +1,78 @@
+---
+title: useLongPress
+description: Do something when a button or a card is pressed and held.
+search: "useLongPress Hook"
+group: Elements
+---
+
+<Demo name="use-long-press/Default" />
+
+## Installation
+
+<Install item="use-long-press" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="photo">Photo</button>
+
+<script>
+  import { useLongPress } from "@/hooks/ui/use-long-press";
+
+  const photo = document.querySelector("#photo");
+  if (photo) useLongPress(photo, () => console.log("held"));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useLongPress } from "@/hooks/use-long-press";
+```
+
+```tsx
+const ref = useLongPress(() => select(photo));
+
+return (
+  <button ref={ref} type="button" onClick={() => open(photo)}>
+    Photo
+  </button>
+);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["element", "The element that is pressed."],
+  ["callback", "Runs with the press."],
+  ["options", "delay (500) and tolerance (10)."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes the callback and `{ delay, tolerance }`, and gives a `ref` for the element.
+
+</For>
+
+## Good to know
+
+- **The click that would follow is left out,** so a button can do one thing on a click and another when held.
+- **A keyboard cannot long press.** Offer the same action another way, such as in a menu.

@@ -1,0 +1,75 @@
+---
+title: useOnline
+description: Know when the connection drops, and when it is back.
+search: "useOnline Hook"
+group: Browser
+---
+
+<Demo name="use-online/Default" />
+
+## Installation
+
+<Install item="use-online" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<p id="offline" hidden>You are offline.</p>
+
+<script>
+  import { useOnline } from "@/hooks/ui/use-online";
+
+  const notice = document.querySelector<HTMLElement>("#offline");
+  const show = (online: boolean) => {
+    if (notice) notice.hidden = online;
+  };
+  show(useOnline(show).online);
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useOnline } from "@/hooks/use-online";
+```
+
+```tsx
+const online = useOnline();
+
+return online ? null : <p>You are offline.</p>;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["onChange", "Runs with true or false when it changes."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["online", "Whether there is a connection now."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives `true` or `false`, and your component renders again when that changes. It is `true` on the server and while the page hydrates.
+
+</For>
+
+## Good to know
+
+- **Online means the device has a network,** not that your server answers.

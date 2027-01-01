@@ -1,0 +1,15 @@
+{
+  "name": "use-session-storage",
+  "title": "useSessionStorage",
+  "description": "Keep a value while the tab is open, through reloads.",
+  "registryDependencies": [
+    "use-local-storage"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-session-storage.ts",
+      "content": "import { useStorage } from \"@/hooks/use-local-storage\";\n\n/**\n * State that is kept as long as the tab is open, as JSON, and is the same in every component that\n * uses the key. It is the default on the server and while the page hydrates.\n */\nexport function useSessionStorage<T>(key: string, defaultValue: T) {\n  return useStorage(\"sessionStorage\", key, defaultValue);\n}\n"
+    }
+  ]
+}

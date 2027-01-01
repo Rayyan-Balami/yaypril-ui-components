@@ -1,0 +1,16 @@
+<p class="text-sm" data-demo="use-page-visibility">
+	You left this tab <span data-count>0</span> times.
+</p>
+
+<script>
+import { usePageVisibility } from "@/hooks/ui/use-page-visibility";
+
+const root = document.querySelector<HTMLElement>(
+	'[data-demo="use-page-visibility"]',
+);
+const count = root?.querySelector("[data-count]");
+let left = 0;
+usePageVisibility((visible) => {
+	if (!visible && count) count.textContent = String(++left);
+});
+</script>

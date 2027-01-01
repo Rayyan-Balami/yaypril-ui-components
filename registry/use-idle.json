@@ -1,0 +1,13 @@
+{
+  "name": "use-idle",
+  "title": "useIdle",
+  "description": "Know when someone has stopped using the page.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-idle.ts",
+      "content": "/** What counts as someone being there. */\nconst ACTIVITY = [\"pointermove\", \"pointerdown\", \"keydown\", \"wheel\", \"scroll\"];\n\n/** Runs `onChange` when nothing has happened for `wait` milliseconds, and when it does again. */\nexport function watchIdle(onChange: (idle: boolean) => void, wait = 60000) {\n  let idle = false;\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const set = (value: boolean) => {\n    if (idle === value) return;\n    idle = value;\n    onChange(value);\n  };\n  const active = () => {\n    set(false);\n    clearTimeout(timer);\n    timer = setTimeout(() => set(true), wait);\n  };\n  const options = { capture: true, passive: true };\n  for (const type of ACTIVITY) addEventListener(type, active, options);\n  active();\n  return () => {\n    clearTimeout(timer);\n    for (const type of ACTIVITY) removeEventListener(type, active, options);\n  };\n}\n\n/**\n * Know whether someone has stopped using the page. `idle` is the last that was seen; `onChange`\n * runs when it flips. Call `stop` to stop watching.\n */\nexport function useIdle(onChange?: (idle: boolean) => void, wait?: number) {\n  let idle = false;\n  const stop = watchIdle((next) => {\n    idle = next;\n    onChange?.(next);\n  }, wait);\n  return {\n    get idle() {\n      return idle;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

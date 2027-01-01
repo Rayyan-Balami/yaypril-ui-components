@@ -1,0 +1,13 @@
+{
+  "name": "use-online",
+  "title": "useOnline",
+  "description": "Know when the connection drops, and when it is back.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-online.ts",
+      "content": "import { useSyncExternalStore } from \"react\";\n\n/** Runs when the connection comes or goes. Gives what stops it. */\nfunction watchOnline(onChange: () => void) {\n  addEventListener(\"online\", onChange);\n  addEventListener(\"offline\", onChange);\n  return () => {\n    removeEventListener(\"online\", onChange);\n    removeEventListener(\"offline\", onChange);\n  };\n}\n\n/** Whether the browser has a connection. It is true on the server and while the page hydrates. */\nexport function useOnline() {\n  return useSyncExternalStore(\n    watchOnline,\n    () => navigator.onLine,\n    () => true,\n  );\n}\n"
+    }
+  ]
+}

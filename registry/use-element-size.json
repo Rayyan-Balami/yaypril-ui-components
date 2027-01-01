@@ -1,0 +1,13 @@
+{
+  "name": "use-element-size",
+  "title": "useElementSize",
+  "description": "Know how big an element is, and when that changes.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-element-size.ts",
+      "content": "/** The width and height of an element, with its padding and border, in pixels. */\nexport type ElementSize = { width: number; height: number };\n\n/** Runs `onChange` with the size of an element, now and whenever it changes. Gives what stops it. */\nexport function watchSize(\n  element: Element,\n  onChange: (size: ElementSize) => void,\n) {\n  const observer = new ResizeObserver((entries) => {\n    const box = entries.at(-1)?.borderBoxSize[0];\n    if (box) onChange({ width: box.inlineSize, height: box.blockSize });\n  });\n  observer.observe(element, { box: \"border-box\" });\n  return () => observer.disconnect();\n}\n\n/**\n * Know how big an element is. `size` is the last that was seen; `onChange` runs when it changes.\n * Call `stop` to stop watching.\n */\nexport function useElementSize(\n  element: Element,\n  onChange?: (size: ElementSize) => void,\n) {\n  let size: ElementSize = { width: 0, height: 0 };\n  const stop = watchSize(element, (next) => {\n    size = next;\n    onChange?.(next);\n  });\n  return {\n    get size() {\n      return size;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

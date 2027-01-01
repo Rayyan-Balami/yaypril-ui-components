@@ -1,0 +1,13 @@
+{
+  "name": "use-interval",
+  "title": "useInterval",
+  "description": "Run something again and again, and pause it when you like.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-interval.ts",
+      "content": "import { useEffect, useRef } from \"react\";\n\n/** Runs the latest `callback` every `wait` milliseconds. With `null` it pauses. */\nexport function useInterval(callback: () => void, wait: number | null = 1000) {\n  const latest = useRef(callback);\n  useEffect(() => {\n    latest.current = callback;\n  });\n  useEffect(() => {\n    if (wait === null) return;\n    const timer = setInterval(() => latest.current(), wait);\n    return () => clearInterval(timer);\n  }, [wait]);\n}\n"
+    }
+  ]
+}

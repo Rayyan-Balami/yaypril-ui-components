@@ -1,0 +1,13 @@
+{
+  "name": "use-idle",
+  "title": "useIdle",
+  "description": "Know when someone has stopped using the page.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-idle.ts",
+      "content": "import { useEffect, useState } from \"react\";\n\n/** What counts as someone being there. */\nconst ACTIVITY = [\"pointermove\", \"pointerdown\", \"keydown\", \"wheel\", \"scroll\"];\n\n/** Runs `onChange` when nothing has happened for `wait` milliseconds, and when it does again. */\nfunction watchIdle(onChange: (idle: boolean) => void, wait = 60000) {\n  let idle = false;\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const set = (value: boolean) => {\n    if (idle === value) return;\n    idle = value;\n    onChange(value);\n  };\n  const active = () => {\n    set(false);\n    clearTimeout(timer);\n    timer = setTimeout(() => set(true), wait);\n  };\n  const options = { capture: true, passive: true };\n  for (const type of ACTIVITY) addEventListener(type, active, options);\n  active();\n  return () => {\n    clearTimeout(timer);\n    for (const type of ACTIVITY) removeEventListener(type, active, options);\n  };\n}\n\n/** Whether nothing has happened for `wait` milliseconds. Defaults to a minute. */\nexport function useIdle(wait?: number) {\n  const [idle, setIdle] = useState(false);\n  useEffect(() => {\n    setIdle(false);\n    return watchIdle(setIdle, wait);\n  }, [wait]);\n  return idle;\n}\n"
+    }
+  ]
+}

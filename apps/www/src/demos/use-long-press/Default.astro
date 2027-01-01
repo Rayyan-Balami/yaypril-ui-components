@@ -1,0 +1,26 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<div
+	class="flex flex-col items-center gap-3 text-sm"
+	data-demo="use-long-press"
+>
+	<Button variant="outline">Press and hold</Button>
+	<p data-held>Held 0 times.</p>
+</div>
+
+<script>
+import { useLongPress } from "@/hooks/ui/use-long-press";
+
+const root = document.querySelector<HTMLElement>(
+	'[data-demo="use-long-press"]',
+);
+const button = root?.querySelector("button");
+const text = root?.querySelector("[data-held]");
+let held = 0;
+if (button)
+	useLongPress(button, () => {
+		if (text) text.textContent = `Held ${++held} times.`;
+	});
+</script>

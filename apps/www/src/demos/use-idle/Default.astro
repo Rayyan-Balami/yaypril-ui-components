@@ -1,0 +1,18 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+---
+
+<p class="flex items-center gap-2 text-sm" data-demo="use-idle">
+	Hold still for 3 seconds
+	<Badge data-idle>Here</Badge>
+</p>
+
+<script>
+import { useIdle } from "@/hooks/ui/use-idle";
+
+const root = document.querySelector<HTMLElement>('[data-demo="use-idle"]');
+const badge = root?.querySelector("[data-idle]");
+useIdle((idle) => {
+	if (badge) badge.textContent = idle ? "Away" : "Here";
+}, 3000);
+</script>

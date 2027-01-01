@@ -1,0 +1,13 @@
+{
+  "name": "use-countdown",
+  "title": "useCountdown",
+  "description": "Count down the seconds, as before a code can be sent again.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-countdown.ts",
+      "content": "import { useEffect, useMemo, useState } from \"react\";\n\n/** Counts whole seconds down by the clock, so a slow background tab does not make it late. */\nfunction createCountdown(\n  seconds: number,\n  onChange: (left: number, running: boolean) => void,\n) {\n  let milliseconds = seconds * 1000;\n  let end = 0;\n  let left = seconds;\n  let timer: ReturnType<typeof setInterval> | undefined;\n  const halt = () => {\n    clearInterval(timer);\n    timer = undefined;\n  };\n  const tick = () => {\n    milliseconds = Math.max(0, end - Date.now());\n    const next = Math.ceil(milliseconds / 1000);\n    if (next === left) return;\n    left = next;\n    if (!left) halt();\n    onChange(left, timer !== undefined);\n  };\n  return {\n    get left() {\n      return left;\n    },\n    get running() {\n      return timer !== undefined;\n    },\n    start() {\n      if (timer !== undefined || !left) return;\n      end = Date.now() + milliseconds;\n      timer = setInterval(tick, 100);\n      onChange(left, true);\n    },\n    pause() {\n      if (timer === undefined) return;\n      tick();\n      halt();\n      onChange(left, false);\n    },\n    reset() {\n      halt();\n      milliseconds = seconds * 1000;\n      left = seconds;\n      onChange(left, false);\n    },\n    stop: halt,\n  };\n}\n\n/** Counts `seconds` down once `start` is called. */\nexport function useCountdown(seconds: number) {\n  const [state, setState] = useState({ left: seconds, running: false });\n  const countdown = useMemo(\n    () =>\n      createCountdown(seconds, (left, running) => setState({ left, running })),\n    [seconds],\n  );\n  useEffect(() => {\n    setState({ left: seconds, running: false });\n    return countdown.stop;\n  }, [countdown, seconds]);\n  const { start, pause, reset } = countdown;\n  return { ...state, start, pause, reset };\n}\n"
+    }
+  ]
+}

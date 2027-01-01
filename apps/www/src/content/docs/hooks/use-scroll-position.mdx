@@ -1,0 +1,75 @@
+---
+title: useScrollPosition
+description: Know how far the page is scrolled.
+search: "useScrollPosition Hook"
+group: Elements
+---
+
+<Demo name="use-scroll-position/Default" />
+
+## Installation
+
+<Install item="use-scroll-position" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="top" hidden>Back to top</button>
+
+<script>
+  import { useScrollPosition } from "@/hooks/ui/use-scroll-position";
+
+  const button = document.querySelector<HTMLButtonElement>("#top");
+  useScrollPosition(({ y }) => {
+    if (button) button.hidden = y < 600;
+  });
+  button?.addEventListener("click", () => scrollTo({ top: 0 }));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useScrollPosition } from "@/hooks/use-scroll-position";
+```
+
+```tsx
+const { y } = useScrollPosition();
+
+return y > 600 ? <button type="button">Back to top</button> : null;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["onChange", "Runs with x and y when the page scrolls."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["x, y", "Where it is scrolled to now."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives `{ x, y }`, and your component renders again as the page scrolls.
+
+</For>
+
+## Good to know
+
+- **To know whether something is on the screen,** use [useInView](/docs/hooks/use-in-view), which does not run on every scroll.

@@ -1,0 +1,21 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Field class="w-full max-w-xs" data-demo="use-session-storage">
+	<FieldLabel>Draft, kept until you close the tab</FieldLabel>
+	<Input placeholder="Write something" />
+</Field>
+
+<script>
+import { useSessionStorage } from "@/hooks/ui/use-session-storage";
+
+const input = document.querySelector<HTMLInputElement>(
+	'[data-demo="use-session-storage"] input',
+);
+const draft = useSessionStorage("draft", "");
+if (input) input.value = draft.value;
+input?.addEventListener("input", () => draft.set(input.value));
+</script>

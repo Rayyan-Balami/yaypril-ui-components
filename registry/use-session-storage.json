@@ -1,0 +1,15 @@
+{
+  "name": "use-session-storage",
+  "title": "useSessionStorage",
+  "description": "Keep a value while the tab is open, through reloads.",
+  "registryDependencies": [
+    "use-local-storage"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-session-storage.ts",
+      "content": "import { storedValue } from \"./use-local-storage\";\n\n/**\n * A value kept as long as the tab is open, as JSON. `value` is always current; `onChange` runs\n * when it changes. Call `stop` to stop listening.\n */\nexport function useSessionStorage<T>(\n  key: string,\n  defaultValue: T,\n  onChange?: (value: NoInfer<T>) => void,\n) {\n  return storedValue(\"sessionStorage\", key, defaultValue, onChange);\n}\n"
+    }
+  ]
+}

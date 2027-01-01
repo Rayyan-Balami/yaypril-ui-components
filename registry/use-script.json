@@ -1,0 +1,13 @@
+{
+  "name": "use-script",
+  "title": "useScript",
+  "description": "Load a script from elsewhere only when it is needed, and only once.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-script.ts",
+      "content": "const scripts = new Map<string, Promise<void>>();\n\n/**\n * Adds a script to the page once, however often it is asked for. It rejects when the script cannot\n * be loaded, and a later call tries again.\n */\nexport function loadScript(src: string) {\n  let loading = scripts.get(src);\n  if (!loading) {\n    loading = new Promise<void>((resolve, reject) => {\n      const script = document.createElement(\"script\");\n      script.src = src;\n      script.async = true;\n      script.onload = () => resolve();\n      script.onerror = () => {\n        script.remove();\n        scripts.delete(src);\n        reject(new Error(`Could not load ${src}`));\n      };\n      document.head.append(script);\n    });\n    scripts.set(src, loading);\n  }\n  return loading;\n}\n\n/** How far a script is. */\nexport type ScriptStatus = \"loading\" | \"ready\" | \"error\";\n\n/**\n * Load a script from elsewhere when it is needed. `status` is always current; `onChange` runs\n * when it is ready or has failed. Call `stop` when nothing waits for it.\n */\nexport function useScript(\n  src: string,\n  onChange?: (status: ScriptStatus) => void,\n) {\n  let status: ScriptStatus = \"loading\";\n  let stopped = false;\n  const set = (next: ScriptStatus) => {\n    status = next;\n    if (!stopped) onChange?.(next);\n  };\n  loadScript(src).then(\n    () => set(\"ready\"),\n    () => set(\"error\"),\n  );\n  return {\n    get status() {\n      return status;\n    },\n    stop: () => {\n      stopped = true;\n    },\n  };\n}\n"
+    }
+  ]
+}

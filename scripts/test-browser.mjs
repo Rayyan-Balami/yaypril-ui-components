@@ -1403,6 +1403,69 @@ test("hooks: the examples do what they say", async () => {
   assert.ok(await title.isVisible());
   await page.getByRole("heading", { level: 1 }).click();
   await page.getByRole("button", { name: "Trip to Lukla" }).waitFor();
+
+  await visit("use-online");
+  await page.context().setOffline(true);
+  await example("use-online").getByText("Offline").waitFor();
+  await page.context().setOffline(false);
+  await example("use-online").getByText("Online").waitFor();
+
+  await visit("use-page-visibility");
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { value: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await example("use-page-visibility")
+    .getByText("You left this tab 1 times.")
+    .waitFor();
+
+  await visit("use-idle");
+  await example("use-idle").getByText("Away").waitFor();
+  await page.mouse.move(9, 9);
+  await example("use-idle").getByText("Here", { exact: true }).waitFor();
+
+  await visit("use-script");
+  await page.getByRole("button", { name: "Load a script" }).click();
+  await page.getByText("The script is ready.").waitFor();
+
+  await visit("use-element-size");
+  await example("use-element-size").getByText("192 × 96").waitFor();
+
+  await visit("use-scroll-position");
+  await page.evaluate(() => scrollTo({ top: 120, behavior: "instant" }));
+  await example("use-scroll-position")
+    .getByText("Scrolled 120 pixels.")
+    .waitFor();
+
+  await visit("use-long-press");
+  const hold = page.getByRole("button", { name: "Press and hold" });
+  await hold.click();
+  await example("use-long-press").getByText("Held 0 times.").waitFor();
+  await hold.click({ delay: 700 });
+  await example("use-long-press").getByText("Held 1 times.").waitFor();
+
+  await visit("use-interval");
+  await example("use-interval").getByText("Here for 2 seconds.").waitFor();
+
+  await visit("use-countdown");
+  await page.getByRole("button", { name: "Start" }).click();
+  await example("use-countdown").getByText("28 seconds left").waitFor();
+  await page.getByRole("button", { name: "Pause" }).click();
+  await page.getByRole("button", { name: "Reset" }).click();
+  await example("use-countdown").getByText("30 seconds left").waitFor();
+
+  await visit("use-throttled-callback");
+  const area = example("use-throttled-callback").getByText("Move here");
+  for (let x = 0; x < 30; x++) await area.hover({ position: { x, y: 2 } });
+  await page.waitForTimeout(700);
+  const updates = Number((await area.textContent()).match(/\d+/)[0]);
+  assert.ok(updates >= 1 && updates < 10, `${updates} updates for 30 moves`);
+
+  await visit("use-session-storage");
+  const draft = page.getByRole("textbox", { name: "Draft" });
+  await draft.fill("socks");
+  await page.reload();
+  assert.equal(await draft.inputValue(), "socks");
   await done();
 });
 
@@ -1477,7 +1540,12 @@ test("site: the components are one list, from A to Z", async () => {
   await page.goto(`${ORIGIN}/docs/`);
   assert.deepEqual(await groups("Docs"), ["Getting started", "Frameworks"]);
   await page.goto(`${ORIGIN}/docs/hooks/`);
-  assert.deepEqual(await groups("Hooks"), ["Hooks"]);
+  assert.deepEqual(await groups("Hooks"), [
+    "Browser",
+    "Elements",
+    "Timing",
+    "Storage",
+  ]);
   // Each hook is shown live too.
   assert.equal(
     await page.locator(".docs-block > section > div").count(),

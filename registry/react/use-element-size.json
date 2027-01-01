@@ -1,0 +1,13 @@
+{
+  "name": "use-element-size",
+  "title": "useElementSize",
+  "description": "Know how big an element is, and when that changes.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-element-size.ts",
+      "content": "import { useCallback, useState } from \"react\";\n\n/** The width and height of an element, with its padding and border, in pixels. */\ntype ElementSize = { width: number; height: number };\n\n/** Runs `onChange` with the size of an element, now and whenever it changes. Gives what stops it. */\nfunction watchSize(element: Element, onChange: (size: ElementSize) => void) {\n  const observer = new ResizeObserver((entries) => {\n    const box = entries.at(-1)?.borderBoxSize[0];\n    if (box) onChange({ width: box.inlineSize, height: box.blockSize });\n  });\n  observer.observe(element, { box: \"border-box\" });\n  return () => observer.disconnect();\n}\n\n/** How big an element is. Put the `ref` it gives on that element. Both are 0 until it is measured. */\nexport function useElementSize<T extends Element = HTMLDivElement>() {\n  const [size, setSize] = useState<ElementSize>({ width: 0, height: 0 });\n  const ref = useCallback((element: T) => watchSize(element, setSize), []);\n  return [ref, size] as const;\n}\n"
+    }
+  ]
+}

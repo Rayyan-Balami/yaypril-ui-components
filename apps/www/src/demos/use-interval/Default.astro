@@ -1,0 +1,15 @@
+<p class="text-sm" data-demo="use-interval">
+	Here for <span data-seconds>0</span> seconds.
+</p>
+
+<script>
+import { useInterval } from "@/hooks/ui/use-interval";
+
+const text = document.querySelector(
+	'[data-demo="use-interval"] [data-seconds]',
+);
+let seconds = 0;
+useInterval(() => {
+	if (text) text.textContent = String(++seconds);
+});
+</script>

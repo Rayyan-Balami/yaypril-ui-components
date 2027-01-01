@@ -781,9 +781,30 @@
       "dependencies": {}
     },
     {
+      "name": "use-countdown",
+      "title": "useCountdown",
+      "description": "Count down the seconds, as before a code can be sent again.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
       "name": "use-debounced-callback",
       "title": "useDebouncedCallback",
       "description": "Run something once when someone stops typing, and not with every key.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-element-size",
+      "title": "useElementSize",
+      "description": "Know how big an element is, and when that changes.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-idle",
+      "title": "useIdle",
+      "description": "Know when someone has stopped using the page.",
       "registryDependencies": [],
       "dependencies": {}
     },
@@ -795,6 +816,13 @@
       "dependencies": {}
     },
     {
+      "name": "use-interval",
+      "title": "useInterval",
+      "description": "Run something again and again, and pause it when you like.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
       "name": "use-local-storage",
       "title": "useLocalStorage",
       "description": "Keep a value in the browser between visits, the same in every tab.",
@@ -802,9 +830,60 @@
       "dependencies": {}
     },
     {
+      "name": "use-long-press",
+      "title": "useLongPress",
+      "description": "Do something when a button or a card is pressed and held.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
       "name": "use-media-query",
       "title": "useMediaQuery",
       "description": "Ask the browser about the screen and the person, such as whether they want less motion.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-online",
+      "title": "useOnline",
+      "description": "Know when the connection drops, and when it is back.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-page-visibility",
+      "title": "usePageVisibility",
+      "description": "Pause things while the page is in a background tab.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-script",
+      "title": "useScript",
+      "description": "Load a script from elsewhere only when it is needed, and only once.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-scroll-position",
+      "title": "useScrollPosition",
+      "description": "Know how far the page is scrolled.",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-session-storage",
+      "title": "useSessionStorage",
+      "description": "Keep a value while the tab is open, through reloads.",
+      "registryDependencies": [
+        "use-local-storage"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "use-throttled-callback",
+      "title": "useThrottledCallback",
+      "description": "Run something at most every so often, however fast it is called.",
       "registryDependencies": [],
       "dependencies": {}
     },

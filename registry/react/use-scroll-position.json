@@ -1,0 +1,13 @@
+{
+  "name": "use-scroll-position",
+  "title": "useScrollPosition",
+  "description": "Know how far the page is scrolled.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-scroll-position.ts",
+      "content": "import { useEffect, useState } from \"react\";\n\n/** Runs when the page scrolls. Gives what stops it. */\nfunction watchScroll(onChange: () => void) {\n  addEventListener(\"scroll\", onChange, { passive: true });\n  return () => removeEventListener(\"scroll\", onChange);\n}\n\n/** How far the page is scrolled. Both are 0 on the server and while the page hydrates. */\nexport function useScrollPosition() {\n  const [position, setPosition] = useState({ x: 0, y: 0 });\n  useEffect(() => {\n    const update = () => setPosition({ x: scrollX, y: scrollY });\n    update();\n    return watchScroll(update);\n  }, []);\n  return position;\n}\n"
+    }
+  ]
+}

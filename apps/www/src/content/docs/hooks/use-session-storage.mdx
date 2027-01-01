@@ -1,0 +1,76 @@
+---
+title: useSessionStorage
+description: Keep a value while the tab is open, through reloads.
+search: "useSessionStorage Hook"
+group: Storage
+---
+
+<Demo name="use-session-storage/Default" />
+
+## Installation
+
+<Install item="use-session-storage" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<input id="draft" />
+
+<script>
+  import { useSessionStorage } from "@/hooks/ui/use-session-storage";
+
+  const input = document.querySelector<HTMLInputElement>("#draft");
+  const draft = useSessionStorage("draft", "");
+  if (input) input.value = draft.value;
+  input?.addEventListener("input", () => draft.set(input.value));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useSessionStorage } from "@/hooks/use-session-storage";
+```
+
+```tsx
+const [step, setStep, resetStep] = useSessionStorage("step", 1);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["key", "The name it is saved under."],
+  ["defaultValue", "The value until something is saved."],
+  ["onChange", "Runs with the value when it changes."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["value", "What is saved now, or the default."],
+  ["set(next)", "Saves a value, or what a function makes of the one there is."],
+  ["reset()", "Forgets it."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+Use it like [useLocalStorage](/docs/hooks/use-local-storage): it gives the value, a setter and a reset. It is the default on the server and while the page hydrates.
+
+</For>
+
+## Good to know
+
+- **Each tab has its own,** and it is gone when the tab closes.

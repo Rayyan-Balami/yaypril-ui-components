@@ -1,0 +1,13 @@
+{
+  "name": "use-page-visibility",
+  "title": "usePageVisibility",
+  "description": "Pause things while the page is in a background tab.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-page-visibility.ts",
+      "content": "/** Runs when the page is hidden or shown again. Gives what stops it. */\nexport function watchVisibility(onChange: () => void) {\n  document.addEventListener(\"visibilitychange\", onChange);\n  return () => document.removeEventListener(\"visibilitychange\", onChange);\n}\n\n/**\n * Know whether the page can be seen, or is in a background tab. `visible` is always current;\n * `onChange` runs when it flips. Call `stop` to stop listening.\n */\nexport function usePageVisibility(onChange?: (visible: boolean) => void) {\n  const stop = watchVisibility(() => onChange?.(!document.hidden));\n  return {\n    get visible() {\n      return !document.hidden;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

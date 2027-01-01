@@ -1,0 +1,29 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<div class="flex flex-col items-center gap-3 text-sm" data-demo="use-countdown">
+	<p><span data-left>30</span> seconds left</p>
+	<div class="flex gap-2">
+		<Button variant="outline" data-start>Start</Button>
+		<Button variant="ghost" data-reset>Reset</Button>
+	</div>
+</div>
+
+<script>
+import { useCountdown } from "@/hooks/ui/use-countdown";
+
+const root = document.querySelector<HTMLElement>('[data-demo="use-countdown"]');
+const text = root?.querySelector("[data-left]");
+const button = root?.querySelector("[data-start]");
+const countdown = useCountdown(30, (left, running) => {
+	if (text) text.textContent = String(left);
+	if (button) button.textContent = running ? "Pause" : "Start";
+});
+button?.addEventListener("click", () =>
+	countdown.running ? countdown.pause() : countdown.start(),
+);
+root
+	?.querySelector("[data-reset]")
+	?.addEventListener("click", () => countdown.reset());
+</script>

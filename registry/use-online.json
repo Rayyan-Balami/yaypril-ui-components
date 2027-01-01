@@ -1,0 +1,13 @@
+{
+  "name": "use-online",
+  "title": "useOnline",
+  "description": "Know when the connection drops, and when it is back.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-online.ts",
+      "content": "/** Runs when the connection comes or goes. Gives what stops it. */\nexport function watchOnline(onChange: () => void) {\n  addEventListener(\"online\", onChange);\n  addEventListener(\"offline\", onChange);\n  return () => {\n    removeEventListener(\"online\", onChange);\n    removeEventListener(\"offline\", onChange);\n  };\n}\n\n/**\n * Know whether the browser has a connection. `online` is always current; `onChange` runs when it\n * flips. Call `stop` to stop listening.\n */\nexport function useOnline(onChange?: (online: boolean) => void) {\n  const stop = watchOnline(() => onChange?.(navigator.onLine));\n  return {\n    get online() {\n      return navigator.onLine;\n    },\n    stop,\n  };\n}\n"
+    }
+  ]
+}

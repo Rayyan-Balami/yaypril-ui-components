@@ -1,0 +1,80 @@
+---
+title: useCountdown
+description: Count down the seconds, as before a code can be sent again.
+search: "useCountdown Hook"
+group: Timing
+---
+
+<Demo name="use-countdown/Default" />
+
+## Installation
+
+<Install item="use-countdown" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="again" disabled>Send again</button>
+
+<script>
+  import { useCountdown } from "@/hooks/ui/use-countdown";
+
+  const button = document.querySelector<HTMLButtonElement>("#again");
+  useCountdown(30, (left) => {
+    if (button) button.disabled = left > 0;
+  }).start();
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useCountdown } from "@/hooks/use-countdown";
+```
+
+```tsx
+const { left, start } = useCountdown(30);
+
+return (
+  <button type="button" onClick={start}>
+    Send again in {left}
+  </button>
+);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["seconds", "Where it counts from."],
+  ["onChange", "Runs with the seconds left and whether it runs."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["left, running", "Where it is now."],
+  ["start(), pause(), reset()", "As they say."],
+  ["stop()", "Ends it for good."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes the seconds, and gives `left`, `running`, `start`, `pause` and `reset`.
+
+</For>
+
+## Good to know
+
+- **It counts by the clock,** so it stays right in a background tab.

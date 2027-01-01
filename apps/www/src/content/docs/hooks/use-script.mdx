@@ -1,0 +1,76 @@
+---
+title: useScript
+description: Load a script from elsewhere only when it is needed, and only once.
+search: "useScript Hook"
+group: Browser
+---
+
+<Demo name="use-script/Default" />
+
+## Installation
+
+<Install item="use-script" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<button type="button" id="pay">Pay</button>
+
+<script>
+  import { loadScript } from "@/hooks/ui/use-script";
+
+  document.querySelector("#pay")?.addEventListener("click", async () => {
+    await loadScript("https://js.example.com/checkout.js");
+    // It is there now.
+  });
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useScript } from "@/hooks/use-script";
+```
+
+```tsx
+const status = useScript("https://js.example.com/map.js");
+
+return <p>{status === "ready" ? "The map is ready." : "Loading the map…"}</p>;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["src", "Where the script is."],
+  ["onChange", "Runs with ready or error."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["status", "loading, ready or error."],
+  ["stop()", "Stops telling you."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes where the script is, and gives `loading`, `ready` or `error`.
+
+</For>
+
+## Good to know
+
+- **A script is added once,** however often it is asked for. One that failed is tried again next time.
+- **`loadScript(src)`** gives a promise, for when you only need to wait for it.

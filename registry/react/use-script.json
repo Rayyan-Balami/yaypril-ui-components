@@ -1,0 +1,13 @@
+{
+  "name": "use-script",
+  "title": "useScript",
+  "description": "Load a script from elsewhere only when it is needed, and only once.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-script.ts",
+      "content": "import { useEffect, useState } from \"react\";\n\nconst scripts = new Map<string, Promise<void>>();\n\n/**\n * Adds a script to the page once, however often it is asked for. It rejects when the script cannot\n * be loaded, and a later call tries again.\n */\nfunction loadScript(src: string) {\n  let loading = scripts.get(src);\n  if (!loading) {\n    loading = new Promise<void>((resolve, reject) => {\n      const script = document.createElement(\"script\");\n      script.src = src;\n      script.async = true;\n      script.onload = () => resolve();\n      script.onerror = () => {\n        script.remove();\n        scripts.delete(src);\n        reject(new Error(`Could not load ${src}`));\n      };\n      document.head.append(script);\n    });\n    scripts.set(src, loading);\n  }\n  return loading;\n}\n\n/** How far a script is. */\ntype ScriptStatus = \"loading\" | \"ready\" | \"error\";\n\n/** Loads a script from elsewhere, once, and says how far it is. */\nexport function useScript(src: string) {\n  const [status, setStatus] = useState<ScriptStatus>(\"loading\");\n  useEffect(() => {\n    let current = true;\n    const set = (next: ScriptStatus) => {\n      if (current) setStatus(next);\n    };\n    set(\"loading\");\n    loadScript(src).then(\n      () => set(\"ready\"),\n      () => set(\"error\"),\n    );\n    return () => {\n      current = false;\n    };\n  }, [src]);\n  return status;\n}\n"
+    }
+  ]
+}

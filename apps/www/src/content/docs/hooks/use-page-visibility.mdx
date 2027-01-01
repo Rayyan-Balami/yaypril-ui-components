@@ -1,0 +1,67 @@
+---
+title: usePageVisibility
+description: Pause things while the page is in a background tab.
+search: "usePageVisibility Hook"
+group: Browser
+---
+
+<Demo name="use-page-visibility/Default" />
+
+## Installation
+
+<Install item="use-page-visibility" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<video id="trek" src="/trek.mp4" autoplay muted loop></video>
+
+<script>
+  import { usePageVisibility } from "@/hooks/ui/use-page-visibility";
+
+  const video = document.querySelector<HTMLVideoElement>("#trek");
+  usePageVisibility((visible) => (visible ? video?.play() : video?.pause()));
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { usePageVisibility } from "@/hooks/use-page-visibility";
+```
+
+```tsx
+const visible = usePageVisibility();
+useInterval(refresh, visible ? 5000 : null);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["onChange", "Runs with true or false when it changes."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["visible", "Whether the page can be seen now."],
+  ["stop()", "Stops listening."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It gives `true` or `false`, and your component renders again when that changes. It is `true` on the server and while the page hydrates.
+
+</For>

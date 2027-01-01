@@ -1,0 +1,19 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+---
+
+<p class="flex items-center gap-2 text-sm" data-demo="use-online">
+	Connection
+	<Badge data-online>Online</Badge>
+</p>
+
+<script>
+import { useOnline } from "@/hooks/ui/use-online";
+
+const root = document.querySelector<HTMLElement>('[data-demo="use-online"]');
+const badge = root?.querySelector("[data-online]");
+const show = (online: boolean) => {
+	if (badge) badge.textContent = online ? "Online" : "Offline";
+};
+show(useOnline(show).online);
+</script>

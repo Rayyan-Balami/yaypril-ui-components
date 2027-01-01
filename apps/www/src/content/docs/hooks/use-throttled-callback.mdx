@@ -1,0 +1,71 @@
+---
+title: useThrottledCallback
+description: Run something at most every so often, however fast it is called.
+search: "useThrottledCallback Hook"
+group: Timing
+---
+
+<Demo name="use-throttled-callback/Default" />
+
+## Installation
+
+<Install item="use-throttled-callback" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<script>
+  import { useThrottledCallback } from "@/hooks/ui/use-throttled-callback";
+
+  const save = useThrottledCallback(() => console.log(scrollY), 200);
+  addEventListener("scroll", save);
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useThrottledCallback } from "@/hooks/use-throttled-callback";
+```
+
+```tsx
+const track = useThrottledCallback((x: number) => send(x), 200);
+
+return <div onPointerMove={(event) => track(event.clientX)} />;
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["callback", "What runs."],
+  ["wait", "Milliseconds between runs. Defaults to 300."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["the function", "Call it as you would the callback."],
+  ["cancel()", "Drops a call that still waits."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes the callback and `wait` in milliseconds, and gives a function with `cancel()`. The latest callback runs, and a waiting call is dropped when the component goes.
+
+</For>
+
+## Good to know
+
+- **To wait until it stops,** use [useDebouncedCallback](/docs/hooks/use-debounced-callback).

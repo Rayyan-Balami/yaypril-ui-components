@@ -1,0 +1,15 @@
+<p class="text-sm" data-demo="use-scroll-position">
+	Scrolled <span data-y>0</span> pixels.
+</p>
+
+<script>
+import { useScrollPosition } from "@/hooks/ui/use-scroll-position";
+
+const text = document.querySelector(
+	'[data-demo="use-scroll-position"] [data-y]',
+);
+const show = ({ y }: { y: number }) => {
+	if (text) text.textContent = String(Math.round(y));
+};
+show(useScrollPosition(show));
+</script>

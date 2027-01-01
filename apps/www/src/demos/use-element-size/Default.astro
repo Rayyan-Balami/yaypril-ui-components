@@ -1,0 +1,17 @@
+<div
+	class="h-24 w-48 max-w-full resize overflow-auto rounded-md border p-4 text-sm"
+	data-demo="use-element-size"
+>
+	<p data-size>Drag the corner.</p>
+</div>
+
+<script>
+import { useElementSize } from "@/hooks/ui/use-element-size";
+
+const box = document.querySelector('[data-demo="use-element-size"]');
+const text = box?.querySelector("[data-size]");
+if (box)
+	useElementSize(box, ({ width, height }) => {
+		if (text) text.textContent = `${Math.round(width)} × ${Math.round(height)}`;
+	});
+</script>

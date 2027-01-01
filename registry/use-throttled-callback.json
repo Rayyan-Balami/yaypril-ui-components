@@ -1,0 +1,13 @@
+{
+  "name": "use-throttled-callback",
+  "title": "useThrottledCallback",
+  "description": "Run something at most every so often, however fast it is called.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-throttled-callback.ts",
+      "content": "/** Runs `callback` at once, then at most every `wait` milliseconds, ending with the last call. */\nexport function throttle<Args extends unknown[]>(\n  callback: (...args: Args) => void,\n  wait: number,\n) {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  let next: Args | undefined;\n  const run = (...args: Args) => {\n    if (timer !== undefined) {\n      next = args;\n      return;\n    }\n    callback(...args);\n    timer = setTimeout(() => {\n      timer = undefined;\n      const last = next;\n      next = undefined;\n      if (last) run(...last);\n    }, wait);\n  };\n  const cancel = () => {\n    clearTimeout(timer);\n    timer = undefined;\n    next = undefined;\n  };\n  return Object.assign(run, { cancel });\n}\n\n/**\n * A function that runs `callback` at once, then at most every `wait` milliseconds, however often it\n * is called. `cancel` drops a call that still waits.\n */\nexport function useThrottledCallback<Args extends unknown[]>(\n  callback: (...args: Args) => void,\n  wait = 300,\n) {\n  return throttle(callback, wait);\n}\n"
+    }
+  ]
+}

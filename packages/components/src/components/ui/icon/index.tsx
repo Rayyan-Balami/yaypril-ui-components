@@ -35,7 +35,6 @@ import {
   RiItalic,
   RiLayoutLeft2Line,
   RiLayoutRight2Line,
-  RiLoader4Line,
   RiLockLine,
   RiMarkdownLine,
   RiMoonLine,
@@ -59,6 +58,19 @@ import {
 } from "@remixicon/react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/ui/utils";
+
+/** Remix Icon's "loader-line" as strokes, which is far shorter. Every button carries it. */
+const Spinner: RemixiconComponentType = (props) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      d="M12 3v3m0 12v3M19.8 7.5l-2.6 1.5m-10.4 6-2.6 1.5m0-9 2.6 1.5m10.4 6 2.6 1.5"
+    />
+  </svg>
+);
 
 /** Friendly name to drawing. The only place that knows the icon library: add an icon, or swap one, here. */
 const icons = {
@@ -106,7 +118,7 @@ const icons = {
   search: RiSearchLine,
   share: RiShare2Line,
   shield: RiShieldLine,
-  spinner: RiLoader4Line,
+  spinner: Spinner,
   sun: RiSunLine,
   terminal: RiTerminalBoxLine,
   trash: RiDeleteBinLine,

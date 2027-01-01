@@ -1,0 +1,21 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<div class="flex flex-col items-center gap-3 text-sm" data-demo="use-script">
+	<Button variant="outline">Load a script</Button>
+	<p data-status>Nothing loaded yet.</p>
+</div>
+
+<script>
+import { useScript } from "@/hooks/ui/use-script";
+
+const root = document.querySelector<HTMLElement>('[data-demo="use-script"]');
+const status = root?.querySelector("[data-status]");
+const show = (next: string) => {
+	if (status) status.textContent = `The script is ${next}.`;
+};
+root?.querySelector("button")?.addEventListener("click", () => {
+	show(useScript("/demo-script.js", show).status);
+});
+</script>

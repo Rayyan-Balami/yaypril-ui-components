@@ -1,0 +1,13 @@
+{
+  "name": "use-page-visibility",
+  "title": "usePageVisibility",
+  "description": "Pause things while the page is in a background tab.",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/use-page-visibility.ts",
+      "content": "import { useSyncExternalStore } from \"react\";\n\n/** Runs when the page is hidden or shown again. Gives what stops it. */\nfunction watchVisibility(onChange: () => void) {\n  document.addEventListener(\"visibilitychange\", onChange);\n  return () => document.removeEventListener(\"visibilitychange\", onChange);\n}\n\n/** Whether the page can be seen, or is in a background tab. It is true on the server. */\nexport function usePageVisibility() {\n  return useSyncExternalStore(\n    watchVisibility,\n    () => !document.hidden,\n    () => true,\n  );\n}\n"
+    }
+  ]
+}

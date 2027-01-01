@@ -3,5 +3,9 @@ export const GROUPS = [
   "Getting started",
   "Frameworks",
   "Components",
-  "Hooks",
+  // The hooks, by what they work with.
+  "Browser",
+  "Elements",
+  "Timing",
+  "Storage",
 ] as const;

@@ -1,0 +1,66 @@
+---
+title: useInterval
+description: Run something again and again, and pause it when you like.
+search: "useInterval Hook"
+group: Timing
+---
+
+<Demo name="use-interval/Default" />
+
+## Installation
+
+<Install item="use-interval" />
+
+<For framework="astro">
+
+## Usage
+
+```astro
+<script>
+  import { useInterval } from "@/hooks/ui/use-interval";
+
+  const timer = useInterval(() => fetch("/api/status"), 5000);
+  // Later.
+  timer.stop();
+</script>
+```
+
+</For>
+
+<For framework="react">
+
+## Usage
+
+```tsx
+import { useInterval } from "@/hooks/use-interval";
+```
+
+```tsx
+const [paused, setPaused] = useState(false);
+useInterval(refresh, paused ? null : 5000);
+```
+
+</For>
+
+<For framework="astro">
+
+## API reference
+
+<Table head={["Argument", "What it is"]} rows={[
+  ["callback", "What runs."],
+  ["wait", "Milliseconds between runs. Defaults to 1000."],
+]} />
+
+<Table head={["It gives", "What it is"]} rows={[
+  ["stop()", "Stops it."],
+]} />
+
+</For>
+
+<For framework="react">
+
+## API reference
+
+It takes the callback and `wait` in milliseconds. Pass `null` to pause. The latest callback runs, so it always sees fresh state.
+
+</For>
