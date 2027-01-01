@@ -1,12 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { type TabsListVariant, tabsListClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Accessible name for the tab list. */
 	"aria-label"?: string;
 	/** "default" is a segmented control, "ghost" drops the surface around it and "line" is an underline. Defaults to "default". */
-	variant?: "default" | "ghost" | "line";
+	variant?: TabsListVariant;
 	/** Id of the element that names the tab list. */
 	"aria-labelledby"?: string;
 	/** Names the root when this part sits outside it. */
@@ -30,15 +31,7 @@ const {
 	data-variant={variant}
 	aria-label={ariaLabel}
 	aria-labelledby={ariaLabelledby}
-	class={cn(
-		"group/tabs-list relative isolate inline-flex w-fit max-w-full gap-1 rounded-lg border border-border bg-muted p-[3px]",
-		"scroll-fade-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-		"[[data-slot=tabs][data-orientation=vertical]>&]:flex-col",
-		// Only the segmented control has a surface.
-		"not-data-[variant=default]:rounded-none not-data-[variant=default]:border-0 not-data-[variant=default]:bg-transparent not-data-[variant=default]:p-0",
-		"data-[variant=line]:gap-4 [[data-slot=tabs][data-orientation=vertical]>&]:data-[variant=line]:gap-1",
-		className,
-	)}
+	class={cn(tabsListClass, className)}
 	as-child={asChild || undefined}
 	{...rest}
 >

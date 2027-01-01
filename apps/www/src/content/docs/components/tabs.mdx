@@ -38,6 +38,30 @@ Set `defaultSelected` on the tab and the panel named in `defaultValue`, so they 
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+```
+
+```tsx
+<Tabs defaultValue="account">
+  <TabsList aria-label="Settings">
+    <TabsTab value="account">Account</TabsTab>
+    <TabsTab value="password">Password</TabsTab>
+    <TabsIndicator />
+  </TabsList>
+  <TabsPanel value="account">Your details.</TabsPanel>
+  <TabsPanel value="password">A new password.</TabsPanel>
+</Tabs>
+```
+
+`value` with `onValueChange` keeps the selected tab in your own code.
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -93,11 +117,23 @@ With `activation="manual"` the arrow keys only move focus. Use it when opening a
 
 With `hiddenUntilFound` the browser's find in page can search closed panels and open the one that matches.
 
+<For not="react">
+
 ```astro
 <Tabs defaultValue="shipping" hiddenUntilFound>
 ```
 
 Set `hiddenUntilFound` on each closed `TabsPanel` too, so it can be searched before the script runs.
+
+</For>
+
+<For framework="react">
+
+```tsx
+<Tabs defaultValue="shipping" hiddenUntilFound>
+```
+
+</For>
 
 ## API reference
 
@@ -105,7 +141,7 @@ Set `hiddenUntilFound` on each closed `TabsPanel` too, so it can be searched bef
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-selected", "tab, panel", "While it is the chosen one."],

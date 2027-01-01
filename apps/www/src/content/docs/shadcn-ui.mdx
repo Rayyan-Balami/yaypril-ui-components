@@ -122,6 +122,20 @@ A difference is here because [UI SDK](https://ui-sdk.dev), which gives the behav
 - The thumb is a pill along the line, not a small circle.
 - Each thumb of a range has a name for screen readers, which you set with `thumbLabels`.
 
+### Table
+
+- It can take focus only while it is wider than its place, so the arrow keys can scroll it.
+- Mark a row with `data-selected`, not `data-state="selected"`.
+
+### Tabs
+
+- `TabsIndicator` slides to the selected tab. Put it in the `TabsList`.
+- There is a `ghost` variant too, with no surface around the tabs.
+
+### Textarea
+
+- `submitShortcut` sends the form with Enter, or with Command or Control and Enter.
+
 ### Toggle
 
 - `ToggleGroup` comes in the same file as `Toggle`, and holds `Toggle` parts. There is no `ToggleGroupItem`.

@@ -26,6 +26,20 @@ The code is drawn when the page is built or served, so it needs no script to sho
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { QrCode } from "@/components/ui/qr-code";
+```
+
+```tsx
+<QrCode value="https://example.com/menu" aria-label="QR code for the menu" />
+```
+
+</For>
+
 ## Anatomy
 
 ```txt
@@ -44,7 +58,7 @@ Anything inside goes in the middle. The code is then made with the most error co
 
 ### Sizes
 
-Set the size with `class`. The longer the value, the finer the pattern, so give a long link more room.
+Set the size with <ClassName />. The longer the value, the finer the pattern, so give a long link more room.
 
 <Demo name="qr-code/Sizes" />
 
@@ -56,7 +70,17 @@ A phone acts on text in a format it knows.
 
 ### Changing the value
 
+<For not="react">
+
 Set the `value` attribute from a script and the code is drawn again. The part that makes codes loads only then.
+
+</For>
+
+<For framework="react">
+
+The code follows `value`.
+
+</For>
 
 <Demo name="qr-code/Live" />
 
@@ -71,10 +95,16 @@ Set the `value` attribute from a script and the code is drawn again. The part th
 The code stays black on white in both themes, because many scanners cannot read a light code on a dark page. If you change its colors, keep the pattern much darker than what is behind it.
 
 <Table head={["Attribute", "On", "When"]} rows={[
-  ["data-invalid", "QrCode", "A script set a value that is too long for a QR code. The code is blank."],
+  ["data-invalid", "QrCode", "It was given a value that is too long for a QR code. The code is blank."],
 ]} />
 
-A value that is too long when the page is built stops the build with an error. The limit is about 2,300 letters with the default error correction, but a code that dense is hard to scan.
+The limit is about 2,300 letters with the default error correction, but a code that dense is hard to scan.
+
+<For not="react">
+
+A value that is too long when the page is built stops the build with an error.
+
+</For>
 
 ## Keyboard and accessibility
 

@@ -13,39 +13,43 @@
   "files": [
     {
       "path": "components/ui/table/Table.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"table\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* `class` and the other attributes go on the <table>. */}\n<yp-table class=\"contents\">\n\t<yp-table-scroller\n\t\tdata-slot=\"table-scroller\"\n\t\tclass=\"block w-full overflow-x-auto outline-ring scrollbar-thin focus-visible:outline-2\"\n\t>\n\t\t<table\n\t\t\tdata-slot=\"table\"\n\t\t\tclass={cn(\"w-full caption-bottom border-collapse text-sm\", className)}\n\t\t\t{...rest}\n\t\t>\n\t\t\t<slot />\n\t\t</table>\n\t</yp-table-scroller>\n</yp-table>\n\n<script>\nimport \"./table\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableClass, tableScrollerClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"table\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* `class` and the other attributes go on the <table>. */}\n<yp-table class=\"contents\">\n\t<yp-table-scroller data-slot=\"table-scroller\" class={tableScrollerClass}>\n\t\t<table data-slot=\"table\" class={cn(tableClass, className)} {...rest}>\n\t\t\t<slot />\n\t\t</table>\n\t</yp-table-scroller>\n</yp-table>\n\n<script>\nimport \"./table\";\n</script>\n"
     },
     {
       "path": "components/ui/table/TableBody.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tbody\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tbody\n\tdata-slot=\"table-body\"\n\tclass={cn(\"[&_tr:last-child]:border-0\", className)}\n\t{...rest}\n>\n\t<slot />\n</tbody>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableBodyClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"tbody\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tbody data-slot=\"table-body\" class={cn(tableBodyClass, className)} {...rest}>\n\t<slot />\n</tbody>\n"
     },
     {
       "path": "components/ui/table/TableCaption.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"caption\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<caption\n\tdata-slot=\"table-caption\"\n\tclass={cn(\"mt-4 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</caption>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableCaptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"caption\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<caption\n\tdata-slot=\"table-caption\"\n\tclass={cn(tableCaptionClass, className)}\n\t{...rest}\n>\n\t<slot />\n</caption>\n"
     },
     {
       "path": "components/ui/table/TableCell.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"td\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<td data-slot=\"table-cell\" class={cn(\"p-2 align-middle\", className)} {...rest}>\n\t<slot />\n</td>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableCellClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"td\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<td data-slot=\"table-cell\" class={cn(tableCellClass, className)} {...rest}>\n\t<slot />\n</td>\n"
     },
     {
       "path": "components/ui/table/TableFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tfoot\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tfoot\n\tdata-slot=\"table-footer\"\n\tclass={cn(\"border-t border-border bg-muted/50 font-medium\", className)}\n\t{...rest}\n>\n\t<slot />\n</tfoot>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableFooterClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"tfoot\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tfoot\n\tdata-slot=\"table-footer\"\n\tclass={cn(tableFooterClass, className)}\n\t{...rest}\n>\n\t<slot />\n</tfoot>\n"
     },
     {
       "path": "components/ui/table/TableHead.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"th\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<th\n\tdata-slot=\"table-head\"\n\tclass={cn(\n\t\t\"h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</th>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableHeadClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"th\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<th data-slot=\"table-head\" class={cn(tableHeadClass, className)} {...rest}>\n\t<slot />\n</th>\n"
     },
     {
       "path": "components/ui/table/TableHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"thead\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<thead\n\tdata-slot=\"table-header\"\n\tclass={cn(\"[&_tr]:border-b\", className)}\n\t{...rest}\n>\n\t<slot />\n</thead>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"thead\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<thead\n\tdata-slot=\"table-header\"\n\tclass={cn(tableHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</thead>\n"
     },
     {
       "path": "components/ui/table/TableRow.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors hover:bg-accent/50 data-selected:bg-accent motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { tableRowClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr data-slot=\"table-row\" class={cn(tableRowClass, className)} {...rest}>\n\t<slot />\n</tr>\n"
     },
     {
       "path": "components/ui/table/table.ts",
       "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A table that scrolls sideways when it is wider than its place. */\nconst table = definePrimitive({\n  name: \"table\",\n  state: () => ({ scrolls: false }),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    // Only a table that overflows takes focus, so the arrow keys can scroll it.\n    scroller: slot({\n      attrs: (state) => ({\n        tabindex: state.scrolls ? \"0\" : undefined,\n        role: state.scrolls ? \"region\" : undefined,\n        \"aria-label\": state.scrolls ? \"Scrollable table\" : undefined,\n      }),\n      bind: (el, part) => {\n        const watch = new ResizeObserver(() =>\n          part.store.set({ scrolls: el.scrollWidth > el.clientWidth + 1 }),\n        );\n        watch.observe(el);\n        if (el.firstElementChild) watch.observe(el.firstElementChild);\n        return () => watch.disconnect();\n      },\n    }),\n  }),\n});\n\ncreateParts(table, {\n  root: { tag: \"yp-table\", target: wrappedChild(\"table\"), display: \"contents\" },\n  scroller: \"yp-table-scroller\",\n});\n"
+    },
+    {
+      "path": "components/ui/table/variants.ts",
+      "content": "/** The area that scrolls sideways when the table is wider than its place. */\nexport const tableScrollerClass =\n  \"block w-full overflow-x-auto outline-ring scrollbar-thin focus-visible:outline-2\";\n\n/** The table. */\nexport const tableClass = \"w-full caption-bottom border-collapse text-sm\";\n\n/** The rows with the headings. */\nexport const tableHeaderClass = \"[&_tr]:border-b\";\n\n/** The rows of data. */\nexport const tableBodyClass = \"[&_tr:last-child]:border-0\";\n\n/** The rows at the end, such as a total. */\nexport const tableFooterClass =\n  \"border-t border-border bg-muted/50 font-medium\";\n\n/** A row. */\nexport const tableRowClass =\n  \"border-b border-border transition-colors hover:bg-accent/50 data-selected:bg-accent motion-reduce:transition-none\";\n\n/** A column heading. */\nexport const tableHeadClass =\n  \"h-10 px-2 text-start align-middle font-medium whitespace-nowrap text-muted-foreground\";\n\n/** A cell. */\nexport const tableCellClass = \"p-2 align-middle\";\n\n/** The name of the table, under it. */\nexport const tableCaptionClass = \"mt-4 text-sm text-muted-foreground\";\n"
     }
   ]
 }

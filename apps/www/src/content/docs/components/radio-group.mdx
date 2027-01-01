@@ -35,6 +35,32 @@ import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+```
+
+```tsx
+<RadioGroup name="plan" defaultValue="pro" aria-label="Plan">
+  <Label className="font-normal">
+    <RadioGroupItem value="free" />
+    Free
+  </Label>
+  <Label className="font-normal">
+    <RadioGroupItem value="pro" />
+    Pro
+  </Label>
+</RadioGroup>
+```
+
+`value` with `onValueChange` keeps the choice in your own code.
+
+</For>
+
 ## Anatomy
 
 `RadioGroupItem` adds its own indicator. Pass children to draw your own.
@@ -61,7 +87,6 @@ Put extra text inside each label. Disable one option with `disabled` on its item
 
 ### Disabled, read only and invalid
 
-
 <Demo name="radio-group/States" />
 
 ### Form
@@ -76,7 +101,7 @@ Inside a `Field`, the field label names the group and each option keeps its own 
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-checked", "item, indicator", "On the chosen item."],

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { radioGroupClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Field name sent with the form. */
@@ -40,7 +41,7 @@ const {
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	class={cn("gap-3", className)}
+	class={cn(radioGroupClass, className)}
 	loop={loop === false ? "false" : loop}
 	{...rest}
 >

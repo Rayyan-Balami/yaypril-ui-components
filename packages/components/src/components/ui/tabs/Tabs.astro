@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { tabsClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Value of the tab selected on load. Defaults to the first enabled tab. */
@@ -36,10 +37,7 @@ const {
 	orientation={orientation}
 	data-orientation={orientation}
 	activation={activation === "automatic" ? undefined : activation}
-	class={cn(
-		"group/tabs flex min-w-0 gap-2 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:gap-4",
-		className,
-	)}
+	class={cn(tabsClass, className)}
 	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
 	loop={loop === false ? "false" : loop}
 	{...rest}

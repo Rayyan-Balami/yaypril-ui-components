@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
 import { cn } from "@/lib/ui/utils";
+import { radioGroupItemDotClass } from "./variants";
 
 type Props = HTMLAttributes<"span"> & {
 	/** Keep the indicator in the page while unchecked, so it can animate in both states. Defaults to true in this kit. */
@@ -30,13 +31,6 @@ const {
 	{...rest}
 >
 	<slot>
-		<Icon
-			name="dot"
-			class={cn(
-				"size-2 scale-75 text-background opacity-0",
-				"transition-[scale,opacity] motion-reduce:scale-100 motion-reduce:transition-opacity",
-				"group-data-checked/radio:scale-100 group-data-checked/radio:opacity-100",
-			)}
-		/>
+		<Icon name="dot" class={radioGroupItemDotClass} />
 	</slot>
 </ui-radio-indicator>

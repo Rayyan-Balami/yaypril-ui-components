@@ -1,0 +1,18 @@
+{
+  "name": "qr-code",
+  "title": "QR code",
+  "description": "A QR code of any link or text, with an optional logo in the middle.",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "uqr": "^0.1.3"
+  },
+  "files": [
+    {
+      "path": "components/ui/qr-code.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { encode } from \"uqr\";\nimport { cn } from \"@/lib/utils\";\n\n/** How much of a code can be lost before it stops scanning: about 7, 15, 25 or 30 percent. */\ntype QrCodeErrorCorrection = \"L\" | \"M\" | \"Q\" | \"H\";\n\n/** The light edge a scanner needs to find the code, in modules. */\nconst QUIET_ZONE = 4;\n\n/** The dark modules of the QR code for `value` as one SVG path, and how many modules a side has. */\nfunction encodeQrCode(value: string, ecc: QrCodeErrorCorrection) {\n  const { data, size } = encode(value, { ecc, border: QUIET_ZONE });\n  let path = \"\";\n  for (const [y, row] of data.entries()) {\n    for (let x = 0; x < size; x++) {\n      if (!row[x]) continue;\n      const start = x;\n      while (row[x + 1]) x++;\n      const width = x + 1 - start;\n      path += `M${start} ${y}h${width}v1h-${width}z`;\n    }\n  }\n  return { path, size };\n}\n\n/** The box. Black on white in both themes: many scanners cannot read a light code on a dark page. It stays so in print and in a high contrast mode, which would change or drop these colours. */\nconst qrCodeClass =\n  \"relative inline-block aspect-square size-40 max-w-full shrink-0 overflow-hidden rounded-lg bg-white align-top text-black forced-color-adjust-none [print-color-adjust:exact]\";\n\n/** The white square in the middle, for a logo. */\nconst qrCodeLogoClass =\n  \"absolute inset-0 m-auto flex size-1/5 items-center justify-center rounded-sm bg-white p-[3%] *:size-full\";\n\ntype QrCodeProps = ComponentProps<\"div\"> & {\n  /** What a scan gives: a link, plain text, or a format phones know, such as \"WIFI:\" or \"tel:\". */\n  value: string;\n  /** What the code is for, such as \"QR code for the menu\". */\n  \"aria-label\": string;\n  /** How much can be lost before it stops scanning, from \"L\" to \"H\". Defaults to \"M\", or \"H\" with a logo. */\n  errorCorrection?: QrCodeErrorCorrection;\n};\n\n/** The code, or nothing when the value is too long, as while someone types it. */\nfunction draw(value: string, errorCorrection: QrCodeErrorCorrection) {\n  try {\n    return encodeQrCode(value, errorCorrection);\n  } catch {\n    return undefined;\n  }\n}\n\n/** A QR code, with its children as a logo in the middle. With a value that is too long it is blank, and has `data-invalid`. */\nfunction QrCode({\n  value,\n  errorCorrection,\n  className,\n  children,\n  ...props\n}: QrCodeProps) {\n  const code = draw(value, errorCorrection ?? (children ? \"H\" : \"M\"));\n  const size = code?.size ?? 1;\n  return (\n    <div\n      data-slot=\"qr-code\"\n      data-invalid={code ? undefined : \"\"}\n      role=\"img\"\n      className={cn(qrCodeClass, className)}\n      {...props}\n    >\n      {/* Not an icon: this drawing is the value itself. */}\n      <svg\n        viewBox={`0 0 ${size} ${size}`}\n        fill=\"currentColor\"\n        aria-hidden=\"true\"\n        className=\"block size-full\"\n      >\n        <path d={code?.path} />\n      </svg>\n      {children && (\n        <div data-slot=\"qr-code-logo\" className={qrCodeLogoClass}>\n          {children}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport { QrCode, type QrCodeErrorCorrection };\n"
+    }
+  ]
+}

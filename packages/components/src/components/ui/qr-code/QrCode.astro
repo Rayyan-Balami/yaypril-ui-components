@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
 import { encodeQrCode, type QrCodeErrorCorrection } from "./encode";
+import { qrCodeClass, qrCodeLogoClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"div">, "role"> & {
 	/** What a scan gives: a link, plain text, or a format phones know, such as "WIFI:" or "tel:". */
@@ -22,18 +23,12 @@ const {
 const { path, size } = encodeQrCode(value, errorCorrection);
 ---
 
-{/* Black on white in both themes: many scanners cannot read a light code on a dark page. */}
 <yp-qr-code
 	data-slot="qr-code"
 	role="img"
 	value={value}
 	error-correction={errorCorrection}
-	class={cn(
-		"relative inline-block aspect-square size-40 max-w-full shrink-0 overflow-hidden rounded-lg bg-white align-top text-black",
-		// Also in print and in a high contrast mode, which would change or drop these colours.
-		"forced-color-adjust-none [print-color-adjust:exact]",
-		className,
-	)}
+	class={cn(qrCodeClass, className)}
 	{...rest}
 >
 	{/* Not an icon: this drawing is the value itself. */}
@@ -46,10 +41,7 @@ const { path, size } = encodeQrCode(value, errorCorrection);
 		<path d={path}></path>
 	</svg>
 	{hasLogo && (
-		<yp-qr-code-logo
-			data-slot="qr-code-logo"
-			class="absolute inset-0 m-auto flex size-1/5 items-center justify-center rounded-sm bg-white p-[3%] *:size-full"
-		>
+		<yp-qr-code-logo data-slot="qr-code-logo" class={qrCodeLogoClass}>
 			<slot />
 		</yp-qr-code-logo>
 	)}

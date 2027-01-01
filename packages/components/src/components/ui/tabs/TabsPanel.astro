@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
+import { tabsPanelClass } from "./variants";
 
 type Props = Omit<HTMLAttributes<"div">, "role"> & {
 	/** Value of the TabsTab that shows this panel. */
@@ -40,10 +41,7 @@ const hiddenAttr = defaultSelected
 	hidden-until-found={hiddenUntilFound || undefined}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn(
-		"p-0! rounded-md text-sm text-foreground outline-offset-2 outline-ring focus-visible:outline-2",
-		className,
-	)}
+	class={cn(tabsPanelClass, className)}
 	{...rest}
 >
 	<slot />

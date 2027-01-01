@@ -28,6 +28,26 @@ import Switch from "@/components/ui/switch/Switch.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+```
+
+```tsx
+<Label className="font-normal">
+  <Switch name="notifications" defaultChecked />
+  Email notifications
+</Label>
+```
+
+`checked` with `onCheckedChange` keeps the state in your own code.
+
+</For>
+
 ## Anatomy
 
 `Switch` adds its own `SwitchThumb`. Pass children to write it yourself.
@@ -40,7 +60,6 @@ Switch              the control
 ## Examples
 
 ### States
-
 
 <Demo name="switch/States" />
 
@@ -62,7 +81,17 @@ A switch needs a `name` to be sent. It sends its `value` while on, and nothing w
 
 ### Reacting to changes
 
+<For not="react">
+
 Listen for `checkedchange` to act on the new state.
+
+</For>
+
+<For framework="react">
+
+`onCheckedChange` gets the new state.
+
+</For>
 
 <Demo name="switch/Event" />
 
@@ -72,7 +101,7 @@ Listen for `checkedchange` to act on the new state.
 
 ## Styling
 
-Pass `class` to any part. These attributes reflect state:
+Pass <ClassName /> to any part. These attributes reflect state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-checked", "switch, thumb", "While on."],

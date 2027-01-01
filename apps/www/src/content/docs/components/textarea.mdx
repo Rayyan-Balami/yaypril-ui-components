@@ -24,6 +24,24 @@ import Textarea from "@/components/ui/textarea/Textarea.astro";
 
 </For>
 
+<For framework="react">
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea";
+```
+
+```tsx
+<Textarea name="message" aria-label="Message" placeholder="Type your message" />
+```
+
+`onValueChange` gives you the text, and `onChange` the event.
+
+</For>
+
+<For not="react">
+
 ## Anatomy
 
 ```txt
@@ -32,10 +50,11 @@ Textarea
    └─ <textarea>    your classes and attributes land here
 ```
 
+</For>
+
 ## Examples
 
 ### Sizes
-
 
 <Demo name="textarea/Sizes" />
 
@@ -53,7 +72,6 @@ With `autoResize` it grows and shrinks with its text. Limit it with a min or max
 
 ### Invalid, read only and disabled
 
-
 <Demo name="textarea/States" />
 
 ## API reference
@@ -62,7 +80,7 @@ With `autoResize` it grows and shrinks with its text. Limit it with a min or max
 
 ## Styling
 
-`class` goes on the native textarea. It does not resize by hand. These attributes reflect its state:
+<ClassName /> goes on the native textarea. It does not resize by hand. These attributes reflect its state:
 
 <Table head={["Attribute", "On", "When"]} rows={[
   ["data-filled", "textarea", "While it holds any text."],

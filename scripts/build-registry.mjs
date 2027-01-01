@@ -145,9 +145,10 @@ const namesIn = (statement) =>
 
 /**
  * The declarations of `names` in a shared file, with what they stand on in turn, so a React file
- * has the styling it uses and no more. Gives them in the order they have to be in.
+ * has the styling it uses and no more. Gives them in the order they have to be in, and adds the
+ * imports they need from elsewhere, such as a package, to `outside`.
  */
-function declarations(path, names, found = new Map()) {
+function declarations(path, names, found = new Map(), outside = new Set()) {
   const text = readFileSync(join(SRC, path), "utf8");
   const blocks = new Map();
   for (const block of text
@@ -160,23 +161,28 @@ function declarations(path, names, found = new Map()) {
       blocks.set(name, block);
   }
   const from = new Map();
+  const needs = new Map();
   for (const line of text.match(IMPORT) ?? [])
-    if (SHARED.test(line))
-      for (const name of namesIn(line)) from.set(name, shared(path, line));
+    for (const name of namesIn(line))
+      if (SHARED.test(line)) from.set(name, shared(path, line));
+      else needs.set(name, line.replace(/\{[^}]*\}/, `{ ${name} }`));
   const seen = new Set();
   const written = new Set(found.values());
   const visit = (name) => {
     if (found.has(name) || seen.has(name)) return;
     seen.add(name);
-    if (from.has(name)) return declarations(from.get(name), [name], found);
+    if (from.has(name))
+      return declarations(from.get(name), [name], found, outside);
     const block = blocks.get(name);
     // A block of several constants is written once, whichever of them is asked for.
     if (!block || written.has(block)) return;
     written.add(block);
     // What it stands on goes first. A word in a comment or in a class is not a name.
     const code = block.replace(/\/\*[\s\S]*?\*\/|\/\/.*|"[^"]*"/g, "");
-    for (const [word] of code.matchAll(/\b[A-Za-z]\w*\b/g))
+    for (const [word] of code.matchAll(/\b[A-Za-z]\w*\b/g)) {
       if (blocks.has(word) || from.has(word)) visit(word);
+      if (needs.has(word)) outside.add(needs.get(word));
+    }
     found.set(name, block);
   };
   for (const name of blocks.keys()) if (names.includes(name)) visit(name);
@@ -197,18 +203,17 @@ function reactFile(name) {
   const statements = source.match(IMPORT) ?? [];
   const body = source.replace(CLIENT, "").replace(IMPORT, "").trim();
   const found = new Map();
+  const outside = new Set();
   for (const line of statements)
     if (SHARED.test(line))
-      declarations(shared(path, line), namesIn(line), found);
+      declarations(shared(path, line), namesIn(line), found, outside);
   const classes = [...found.values()].join("\n\n");
   const text = [
     // Only the first lines of a file can say "use client".
     source.match(CLIENT)?.[0] ?? "",
     joinImports([
       ...statements.filter((line) => !SHARED.test(line)),
-      ...(/\bcn\(/.test(classes)
-        ? ['import { cn } from "@/lib/ui/utils";\n']
-        : []),
+      ...outside,
     ]),
     // What the component exports is listed at its end. React says className.
     classes
