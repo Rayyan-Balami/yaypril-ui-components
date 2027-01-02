@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { chromium } from "playwright";
-import { savesOf, scrolls, swipe } from "./astro.mjs";
+import { roundSides, savesOf, scrolls, swipe } from "./astro.mjs";
 import { buildGallery, demos, ORIGIN, serveGallery } from "./react.mjs";
 
 let browser;
@@ -718,6 +718,24 @@ describe("react behaviour", { concurrency: 6 }, () => {
         "pnpm add @ui-sdk/react",
       );
       await becomes(attr(button, "data-copied"), null);
+    },
+  );
+
+  demo(
+    "button group: only its ends are round, also while its menu is open",
+    "button-group/Separator",
+    async (page) => {
+      const buttons = page.getByRole("group").first().getByRole("button");
+      const ends = async () => [
+        await roundSides(buttons.first()),
+        await roundSides(buttons.last()),
+      ];
+      assert.deepEqual(await ends(), ["start", "end"]);
+      await buttons.last().click();
+      const menu = page.getByRole("menu");
+      await menu.waitFor();
+      assert.deepEqual(await ends(), ["start", "end"]);
+      assert.equal(await roundSides(menu), "both");
     },
   );
 

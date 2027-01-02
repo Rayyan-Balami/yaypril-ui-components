@@ -154,3 +154,13 @@ export async function savesOf(page) {
   });
   return () => page.evaluate(() => window.saves);
 }
+
+/** Which corners of an element are round: "start", "end", "both" or "none". */
+export const roundSides = (element) =>
+  element.evaluate((el) => {
+    const style = getComputedStyle(el);
+    const start = Number.parseFloat(style.borderStartStartRadius) > 0;
+    const end = Number.parseFloat(style.borderStartEndRadius) > 0;
+    if (start && end) return "both";
+    return start ? "start" : end ? "end" : "none";
+  });

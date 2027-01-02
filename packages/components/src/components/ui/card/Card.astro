@@ -17,7 +17,7 @@ const { size = "default", class: className, ...rest } = Astro.props;
 	class={cn(
 		cardClass,
 		// The same for our Image, which has an element around it.
-		"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:last-child]:overflow-hidden has-[>yp-image:last-child]:pb-0",
+		"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:nth-last-child(1_of_:not(script))]:overflow-hidden has-[>yp-image:nth-last-child(1_of_:not(script))]:pb-0",
 		className,
 	)}
 	{...rest}

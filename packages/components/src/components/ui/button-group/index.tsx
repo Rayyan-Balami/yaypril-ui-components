@@ -9,12 +9,12 @@ import {
 /** Which way the buttons run. */
 type ButtonGroupOrientation = "horizontal" | "vertical";
 
-/** Square corners where two controls meet, and one border between them. */
+/** Square corners where two controls meet, and one border between them. A popup that is open is beside its trigger, and is not one of them. */
 const joinedClass: Record<ButtonGroupOrientation, string> = {
   horizontal:
-    "[&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:-ms-px [&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-s-none [&>:not(:last-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-e-none",
+    "[&>:not(:first-child,[popover],[data-slot=button-group],[data-slot=button-group-separator])]:-ms-px [&>:not(:first-child,[popover],[data-slot=button-group],[data-slot=button-group-separator])]:rounded-s-none [&>:not(:nth-last-child(1_of_:not([popover])),[popover],[data-slot=button-group],[data-slot=button-group-separator])]:rounded-e-none",
   vertical:
-    "[&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:-mt-px [&>:not(:first-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-t-none [&>:not(:last-child,[data-slot=button-group],[data-slot=button-group-separator])]:rounded-b-none",
+    "[&>:not(:first-child,[popover],[data-slot=button-group],[data-slot=button-group-separator])]:-mt-px [&>:not(:first-child,[popover],[data-slot=button-group],[data-slot=button-group-separator])]:rounded-t-none [&>:not(:nth-last-child(1_of_:not([popover])),[popover],[data-slot=button-group],[data-slot=button-group-separator])]:rounded-b-none",
 };
 
 /** A border in the fill's own colour would be a rim around a hover fill, so it goes. The focused control draws its border over its neighbours. */

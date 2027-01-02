@@ -8,6 +8,7 @@ import {
   chooseFramework,
   open,
   openPage,
+  roundSides,
   savesOf,
 } from "./astro.mjs";
 
@@ -194,6 +195,19 @@ test("copy button: copies, and shows it for a moment", async () => {
     "pnpm add @ui-sdk/web",
   );
   await copied.waitFor({ state: "detached" });
+  await done();
+});
+
+test("button group: only its ends are round, also with a menu at the end", async () => {
+  const { page, demos, done } = await open("button-group");
+  const save = demos.getByRole("button", { name: "Save", exact: true }).first();
+  const more = demos.getByRole("button", { name: "More ways to save" }).first();
+  const ends = async () => [await roundSides(save), await roundSides(more)];
+  assert.deepEqual(await ends(), ["start", "end"]);
+  await more.click();
+  await page.getByRole("menu").waitFor();
+  assert.deepEqual(await ends(), ["start", "end"]);
+  assert.equal(await roundSides(page.getByRole("menu")), "both");
   await done();
 });
 

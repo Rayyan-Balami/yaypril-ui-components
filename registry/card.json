@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "components/ui/card/Card.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type CardSize, cardClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: CardSize;\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\tcardClass,\n\t\t// The same for our Image, which has an element around it.\n\t\t\"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:last-child]:overflow-hidden has-[>yp-image:last-child]:pb-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type CardSize, cardClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: CardSize;\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\tcardClass,\n\t\t// The same for our Image, which has an element around it.\n\t\t\"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:nth-last-child(1_of_:not(script))]:overflow-hidden has-[>yp-image:nth-last-child(1_of_:not(script))]:pb-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardAction.astro",

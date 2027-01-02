@@ -12,6 +12,7 @@ import {
   open,
   openPage,
   ROOT,
+  roundSides,
   serveSdk,
 } from "./astro.mjs";
 
@@ -159,6 +160,61 @@ test("site: the examples on the home page work", async () => {
   await example("postcard").getByRole("button", { name: "Post it" }).click();
   await page.getByText("Postcard sent").first().waitFor();
   await done();
+});
+
+test("site: On this page is whole before any other script runs", async () => {
+  for (const framework of ["react", "astro"]) {
+    const page = await browser.newPage({
+      viewport: { width: 1400, height: 800 },
+    });
+    await chooseFramework(page, framework);
+    await page.route(`${ORIGIN}/**`, serve);
+    // Module scripts run after the page is first drawn, so this is that first picture.
+    const path = "/docs/components/button/";
+    const html = readFileSync(join(SITE, path, "index.html"), "utf8");
+    await page.route(ORIGIN + path, (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: html.replaceAll('type="module"', 'type="off"'),
+      }),
+    );
+    await page.goto(ORIGIN + path);
+    const toc = page.getByRole("navigation", { name: "On this page" });
+    const names = await toc.locator("a[data-depth='2']").allInnerTexts();
+    assert.ok(names.length > 3);
+    assert.deepEqual(names, [...new Set(names)], framework);
+    for (const line of await toc.locator("path").all())
+      if (await line.evaluate((el) => !!el.closest("[data-toc-list]")))
+        assert.match((await line.getAttribute("d")) ?? "", /^M.+L/);
+    await page.close();
+  }
+});
+
+test("site: button groups with a menu are round at both ends, in the header and in a React example", async () => {
+  const page = await browser.newPage();
+  await chooseFramework(page, "react");
+  await page.route(`${ORIGIN}/**`, serve);
+  await page.goto(`${ORIGIN}/docs/components/button-group/`);
+  // The first menu of the page has its script after it, in the group.
+  const actions = page
+    .getByRole("group", { name: "Page actions" })
+    .getByRole("button");
+  assert.equal(await roundSides(actions.first()), "start");
+  assert.equal(await roundSides(actions.last()), "end");
+  const more = page
+    .getByRole("button", { name: "More ways to save" })
+    .locator("visible=true");
+  const menu = page.getByRole("menu");
+  // The example can be pressed once React has started.
+  await more.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => !document.querySelector("astro-island[ssr]:has([aria-haspopup])"),
+  );
+  await more.click();
+  await menu.waitFor();
+  assert.equal(await roundSides(more), "end");
+  assert.equal(await roundSides(menu), "both");
+  await page.close();
 });
 
 test("site: a link in On this page glides to its section", async () => {

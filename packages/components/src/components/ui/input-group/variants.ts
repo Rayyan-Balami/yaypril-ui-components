@@ -23,7 +23,7 @@ export const inputGroupClass = cn(
   // With a clear button of ours, a search input does not also show the browser's.
   "has-[[data-slot=input-clear]]:[&_input::-webkit-search-cancel-button]:hidden",
   // A clear button at the end sits closer to the edge. It may be in an element of its own.
-  "has-[>[data-slot=input-clear]:last-child,>:not([data-slot]):last-child>[data-slot=input-clear]]:pe-1",
+  "has-[>[data-slot=input-clear]:nth-last-child(1_of_:not(script)),>:not([data-slot]):nth-last-child(1_of_:not(script))>[data-slot=input-clear]]:pe-1",
   "has-[textarea]:h-auto",
   "has-[[data-slot=combobox-chips]]:h-auto",
   "has-[[data-align=inline-start]>svg]:ps-2.5",
@@ -64,8 +64,9 @@ export type InputGroupAlign =
 
 // A button at either end of a block addon sits closer to the edge. Only the addon's own first and
 // last child count: a Button is wrapped, so every one of them is the first child of something.
+// A script after it does not count.
 const blockButtonNudge =
-  "[&>:first-child>button]:-ms-1 [&>:last-child>button]:-me-1 [&>button:first-child]:-ms-1 [&>button:last-child]:-me-1";
+  "[&>:first-child>button]:-ms-1 [&>:nth-last-child(1_of_:not(script))>button]:-me-1 [&>button:first-child]:-ms-1 [&>button:last-child]:-me-1";
 
 /** Layout for each addon position. */
 export const inputGroupAddonAlignClass: Record<InputGroupAlign, string> = {

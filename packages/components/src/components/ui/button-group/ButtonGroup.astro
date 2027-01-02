@@ -24,75 +24,43 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 
 <style is:global>
 /* Square the corners where two controls meet, and share their border. A control can sit inside a
-   wrapper such as <ui-button>, and what a popup holds is not part of the group. */
-:where(
-		[data-slot="button-group"][data-orientation="horizontal"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where(
-		[data-slot="button-group"][data-orientation="horizontal"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:first-child)
-	:where(button, a, input):not([popover] *) {
-	margin-inline-start: -1px;
-	border-start-start-radius: 0;
-	border-end-start-radius: 0;
-}
-
-:where(
-		[data-slot="button-group"][data-orientation="horizontal"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where(
-		[data-slot="button-group"][data-orientation="horizontal"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:last-child)
-	:where(button, a, input):not([popover] *) {
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
-}
-
-:where(
-		[data-slot="button-group"][data-orientation="vertical"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where(
-		[data-slot="button-group"][data-orientation="vertical"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:first-child)
-	:where(button, a, input):not([popover] *) {
-	margin-block-start: -1px;
-	border-start-start-radius: 0;
-	border-start-end-radius: 0;
-}
-
-:where(
-		[data-slot="button-group"][data-orientation="vertical"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where(
-		[data-slot="button-group"][data-orientation="vertical"]:not(
-			:has(> [data-slot="button-group"])
-		)
-	)
-	> :not(:last-child)
-	:where(button, a, input):not([popover] *) {
-	border-end-start-radius: 0;
-	border-end-end-radius: 0;
+   wrapper such as <ui-button>, and what a popup holds is not part of the group. A script that
+   Astro leaves after the last one does not count, nor does a popup that React opens there. */
+:where([data-slot="button-group"]:not(:has(> [data-slot="button-group"]))) {
+	&[data-orientation="horizontal"] {
+		> :not(:first-child) {
+			&:where(button, a, input, [data-slot="button-group-text"]),
+			:where(button, a, input):not([popover] *) {
+				margin-inline-start: -1px;
+				border-start-start-radius: 0;
+				border-end-start-radius: 0;
+			}
+		}
+		> :not(:nth-last-child(1 of :not(script, [popover]))) {
+			&:where(button, a, input, [data-slot="button-group-text"]),
+			:where(button, a, input):not([popover] *) {
+				border-start-end-radius: 0;
+				border-end-end-radius: 0;
+			}
+		}
+	}
+	&[data-orientation="vertical"] {
+		> :not(:first-child) {
+			&:where(button, a, input, [data-slot="button-group-text"]),
+			:where(button, a, input):not([popover] *) {
+				margin-block-start: -1px;
+				border-start-start-radius: 0;
+				border-start-end-radius: 0;
+			}
+		}
+		> :not(:nth-last-child(1 of :not(script, [popover]))) {
+			&:where(button, a, input, [data-slot="button-group-text"]),
+			:where(button, a, input):not([popover] *) {
+				border-end-start-radius: 0;
+				border-end-end-radius: 0;
+			}
+		}
+	}
 }
 
 /* A border in the fill's own colour (default, brand, secondary) would be a rim around a hover fill,

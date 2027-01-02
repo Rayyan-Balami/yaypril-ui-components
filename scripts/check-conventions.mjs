@@ -382,8 +382,17 @@ function checkAstro(path, text) {
   // ---------- Styling: a <style> block is global and scoped with :where()
   for (const m of body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) {
     const css = m[1].replace(/\/\*[\s\S]*?\*\//g, "");
-    for (const rule of css.matchAll(/([^{};]+)\{/g)) {
+    // The open rules. One inside another is scoped by the outer one.
+    const open = [];
+    for (const rule of css.matchAll(/([^{};]+)\{|\}/g)) {
+      if (rule[0] === "}") {
+        open.pop();
+        continue;
+      }
       const prelude = rule[1].trim();
+      const nested = open.some((outer) => !outer.startsWith("@"));
+      open.push(prelude);
+      if (nested) continue;
       if (prelude.startsWith("@") || /^(from|to|[\d.]+%)$/.test(prelude))
         continue;
       for (const selector of prelude

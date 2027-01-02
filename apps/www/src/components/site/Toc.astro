@@ -64,18 +64,18 @@ const shown = Astro.props.headings.filter(
 	</nav>
 )}
 
-<script>
-const list = document.querySelector<HTMLElement>("[data-toc-list]");
-if (list) {
-	const target = (a: HTMLAnchorElement) =>
-		document.getElementById(a.hash.slice(1));
-	// The headings of other frameworks are not on the page.
-	for (const a of list.querySelectorAll("a")) if (!target(a)) a.remove();
+{/* Inline, so the lines are there from the first time it is drawn. */}
+<script is:inline>
+for (const list of document.querySelectorAll("[data-toc-list]")) {
+	const target = (a) => document.getElementById(a.hash.slice(1));
+	// The headings of other frameworks do not show.
+	for (const a of list.querySelectorAll("a"))
+		if (!target(a)?.checkVisibility()) a.remove();
 	const links = [...list.querySelectorAll("a")];
 	const targets = links.map(target);
 	const paths = list.querySelectorAll("path");
-	const marker = list.querySelector<HTMLElement>("[data-toc-marker]");
-	const hover = list.querySelector<HTMLElement>("[data-toc-hover]");
+	const marker = list.querySelector("[data-toc-marker]");
+	const hover = list.querySelector("[data-toc-hover]");
 	const column = list.closest("aside");
 	// The straight part of the line beside a link stops this far inside it, and bends lie between.
 	const inset = 6;
@@ -84,7 +84,7 @@ if (list) {
 	let last = 0;
 
 	// Shows the stretch of a line that runs beside these links.
-	const show = (part: HTMLElement | null, from: number, to: number) => {
+	const show = (part, from, to) => {
 		if (!part) return;
 		// From straight part to straight part, so a shown stretch never ends inside a bend.
 		const top = links[from].offsetTop + inset;
@@ -94,7 +94,7 @@ if (list) {
 	// One line down the links, curving across where the indentation changes.
 	const draw = () => {
 		if (!list.offsetHeight) return;
-		const x = (a: HTMLAnchorElement) => (a.dataset.depth === "3" ? 12.5 : 0.5);
+		const x = (a) => (a.dataset.depth === "3" ? 12.5 : 0.5);
 		let d = `M${x(links[0])} ${links[0].offsetTop + inset}`;
 		for (const [i, a] of links.entries()) {
 			const next = links[i + 1];
@@ -134,8 +134,8 @@ if (list) {
 	};
 
 	// The hover part follows the pointer, or keyboard focus, and fades when it leaves.
-	const point = (event: Event) => {
-		const at = links.indexOf(event.target as HTMLAnchorElement);
+	const point = (event) => {
+		const at = links.indexOf(event.target);
 		if (at < 0) return;
 		show(hover, at, at);
 		hover?.classList.remove("opacity-0");
