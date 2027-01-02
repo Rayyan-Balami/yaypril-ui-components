@@ -83,7 +83,7 @@ export const messageReactionsClass = cn(
 /** One of them, with its count. It fills while the reader is one of those who gave it. */
 export const messageReactionClass = cn(
   touchTargetClass,
-  "flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-none disabled:cursor-default not-disabled:hover:bg-accent focus-visible:bg-accent aria-pressed:bg-brand/20",
+  "flex h-5 cursor-pointer items-center gap-1 rounded-full px-1.5 outline-ring focus-visible:outline-2 disabled:cursor-not-allowed not-disabled:hover:bg-accent aria-pressed:bg-brand/20",
 );
 
 /** The popup of the reaction picker. */

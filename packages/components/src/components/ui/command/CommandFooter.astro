@@ -10,7 +10,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A strip under the list, with the keys that work there. Hidden on touch screens, which have none. */}
-<yp-command-footer
+<div
 	data-slot="command-footer"
 	class={cn(commandFooterClass, className)}
 	{...rest}
@@ -26,8 +26,4 @@ const { class: className, ...rest } = Astro.props;
 		>
 		<span class={commandHintClass}><Kbd size="sm">Esc</Kbd> to close</span>
 	</slot>
-</yp-command-footer>
-
-<script>
-import "./command";
-</script>
+</div>

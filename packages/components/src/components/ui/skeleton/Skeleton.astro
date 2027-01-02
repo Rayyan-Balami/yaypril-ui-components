@@ -9,15 +9,11 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Give it a size with `class`. Screen readers skip it: say that the region is busy on its container. */}
-<yp-skeleton
+<div
 	data-slot="skeleton"
 	aria-hidden="true"
 	class={cn(skeletonClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-skeleton>
-
-<script>
-import "./skeleton";
-</script>
+</div>

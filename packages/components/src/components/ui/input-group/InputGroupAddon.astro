@@ -17,7 +17,7 @@ const { align = "inline-start", class: className, ...rest } = Astro.props;
 
 {/* UI-SDK focuses the control when the group's text is pressed. */}
 {/* biome-ignore lint/a11y/useSemanticElements: Addons group icons, text, and buttons beside the control. A fieldset would break that inline layout. */}
-<yp-input-group-addon
+<div
 	data-slot="input-group-addon"
 	data-align={align}
 	role="group"
@@ -25,8 +25,4 @@ const { align = "inline-start", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</yp-input-group-addon>
-
-<script>
-import "./input-group";
-</script>
+</div>

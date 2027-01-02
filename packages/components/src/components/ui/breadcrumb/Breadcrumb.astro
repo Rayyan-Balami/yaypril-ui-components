@@ -6,17 +6,6 @@ type Props = HTMLAttributes<"nav">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-{/* The landmark is a native nav inside the element, and takes the attributes. */}
-<yp-breadcrumb data-slot="breadcrumb" class="contents">
-	<nav
-		aria-label={rest["aria-label"] ?? "Breadcrumb"}
-		class={className}
-		{...rest}
-	>
-		<slot />
-	</nav>
-</yp-breadcrumb>
-
-<script>
-import "./breadcrumb";
-</script>
+<nav data-slot="breadcrumb" aria-label="Breadcrumb" class={className} {...rest}>
+	<slot />
+</nav>

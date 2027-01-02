@@ -49,8 +49,7 @@ Calendar                        holds the dates and the month
 └─ CalendarBody                 the header and the months
    ├─ CalendarPrevious
    ├─ CalendarHeading           names the month
-   ├─ CalendarMonthSelect       chooses the month
-   ├─ CalendarYearSelect        chooses the year
+   ├─ CalendarSelect            chooses the month or the year
    ├─ CalendarNext
    └─ CalendarGrid              one month
       ├─ CalendarWeekdays
@@ -71,7 +70,7 @@ Calendar                        holds the dates and the month
 
 ### Month and year lists
 
-For a date far away, such as a birthday. The years go from `min` to `max`.
+For a date far away, such as a birthday. Each is a [combobox](/docs/components/combobox), so a year can be typed. The years go from `min` to `max`, or ten years to each side.
 
 <Demo name="calendar/Dropdown" />
 

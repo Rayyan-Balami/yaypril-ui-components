@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
-import { accordionPanelClass } from "./variants";
+import { accordionPanelClass, accordionPanelTextClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Keep the closed panel in the page, hidden. */
@@ -45,7 +45,7 @@ const hiddenAttr = defaultOpen
 	{asChild ? (
 		<slot />
 	) : (
-		<div class="pb-4 [&_p:not(:last-child)]:mb-4">
+		<div class={accordionPanelTextClass}>
 			<slot />
 		</div>
 	)}

@@ -8,14 +8,10 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-avatar-badge
+<span
 	data-slot="avatar-badge"
 	class={cn(avatarBadgeClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-avatar-badge>
-
-<script>
-import "./avatar";
-</script>
+</span>

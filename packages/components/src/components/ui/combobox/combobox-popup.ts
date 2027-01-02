@@ -4,7 +4,7 @@ import { createParts } from "@ui-sdk/web";
 import { showOnTrigger, uid } from "@/lib/ui/utils";
 
 // What popup mode leaves to the page: anchor the content, move focus in and back, and name
-// the chosen values on the trigger. The SDK clears the query and labels its input itself.
+// the chosen values on the trigger. The SDK labels its input itself.
 
 /** True when the event target is a button that opens another popup (combobox, select, menu, …). */
 function isOtherPopupTrigger(target: EventTarget | null) {
@@ -16,9 +16,7 @@ function isOtherPopupTrigger(target: EventTarget | null) {
   );
 }
 
-type ComboboxRoot = HTMLElement & {
-  value?: string | string[] | null;
-};
+type ComboboxRoot = HTMLElementTagNameMap["ui-combobox"];
 
 const labelOf = (root: HTMLElement, value: string) => {
   const item = [...root.querySelectorAll<HTMLElement>("ui-combobox-item")].find(
@@ -49,24 +47,6 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
   const fieldInput = root.querySelector<HTMLElement>(
     ":scope > ui-combobox-input, :scope > div ui-combobox-input, :scope > ui-input-group ui-combobox-input",
   );
-
-  // The SDK scrolls a highlighted row fully into view, for the mouse too, so hovering a
-  // half-visible row drags the list. Put it back; the arrow keys still scroll.
-  const list = root.querySelector<HTMLElement>("ui-combobox-list");
-  if (list) {
-    let top = 0;
-    const keep = () => {
-      top = list.scrollTop;
-    };
-    list.addEventListener("pointermove", keep, { capture: true, signal });
-    list.addEventListener(
-      "pointermove",
-      () => {
-        list.scrollTop = top;
-      },
-      { signal },
-    );
-  }
 
   if (fieldInput) {
     // Inside an InputGroup the popup lines up with the whole group, not the bare input.
@@ -115,11 +95,13 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
       const detail = (event as CustomEvent<OpenChangeDetail>).detail;
       if (detail.value) {
         if (!popupInput) return;
-        queueMicrotask(() =>
+        queueMicrotask(() => {
+          // The SDK puts the chosen label in it.
+          root.api.setQuery("");
           root
             .querySelector<HTMLInputElement>("ui-combobox-content input")
-            ?.focus(),
-        );
+            ?.focus();
+        });
         return;
       }
       // A click made by Enter or Space counts no presses.

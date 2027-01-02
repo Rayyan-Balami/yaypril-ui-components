@@ -8,14 +8,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-avatar-group-count
+<div
 	data-slot="avatar-group-count"
 	class={cn(avatarGroupCountClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-avatar-group-count>
-
-<script>
-import "./avatar";
-</script>
+</div>

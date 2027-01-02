@@ -1,3 +1,4 @@
+import { popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 /** A command row: a list row with more room. */
@@ -10,12 +11,8 @@ const commandInsetClass = "px-4.5";
 export const commandClass =
   "flex w-full max-w-full flex-col overflow-hidden rounded-xl border border-border bg-popover text-sm text-popover-foreground";
 
-/** What it says when nothing matches. */
-export const commandEmptyClass = "hidden py-6 text-center data-empty:block";
-
 /** The keys of a command. */
-export const commandShortcutClass =
-  "ms-auto text-xs tracking-widest text-muted-foreground";
+export const commandShortcutClass = `ms-auto ${popupShortcutClass}`;
 
 /** The commands. They scroll when there are many. */
 export const commandListClass = "max-h-72";

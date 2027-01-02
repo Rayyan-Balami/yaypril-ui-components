@@ -1,11 +1,13 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import Select from "@/components/ui/select/Select.astro";
-import SelectContent from "@/components/ui/select/SelectContent.astro";
-import SelectItem from "@/components/ui/select/SelectItem.astro";
-import SelectList from "@/components/ui/select/SelectList.astro";
-import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
-import SelectValue from "@/components/ui/select/SelectValue.astro";
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
 import { cn } from "@/lib/ui/utils";
 import DatePickerClear from "./DatePickerClear.astro";
 import DatePickerPreset from "./DatePickerPreset.astro";
@@ -13,7 +15,7 @@ import { datePresets } from "./dates";
 import {
 	datePickerPresetsClass,
 	datePickerPresetsClearClass,
-	datePickerPresetsSelectClass,
+	datePickerPresetsComboboxClass,
 } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
@@ -29,19 +31,23 @@ const { mode = "single", class: className, ...rest } = Astro.props;
 	class={cn(datePickerPresetsClass, className)}
 	{...rest}
 >
-	{/* On a narrow screen, in place of the buttons. */}
-	<Select placeholder="Quick dates" class={datePickerPresetsSelectClass}>
-		<SelectTrigger size="sm" aria-label="Quick dates">
-			<SelectValue />
-		</SelectTrigger>
-		<SelectContent>
-			<SelectList>
-				{datePresets[mode].map(([id, label]) => (
-					<SelectItem value={id}>{label}</SelectItem>
-				))}
-			</SelectList>
-		</SelectContent>
-	</Select>
+	{/* On a narrow screen, in place of the buttons. A field of its own, so the label of the picker does not name it. */}
+	<Field class={datePickerPresetsComboboxClass}>
+		<Combobox>
+			<ComboboxTrigger size="sm" aria-label="Quick dates">
+				Quick dates
+			</ComboboxTrigger>
+			<ComboboxContent>
+				<ComboboxInput variant="panel" size="sm" placeholder="Quick dates" />
+				<ComboboxList>
+					<ComboboxEmpty>No results found.</ComboboxEmpty>
+					{datePresets[mode].map(([id, label]) => (
+						<ComboboxItem value={id}>{label}</ComboboxItem>
+					))}
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
 	{datePresets[mode].map(([id, label]) => (
 		<DatePickerPreset data-date-preset={id} class="max-sm:hidden">
 			{label}

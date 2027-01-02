@@ -9,14 +9,10 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds the dialog's buttons, the main one last. */}
-<yp-dialog-footer
+<div
 	data-slot="dialog-footer"
 	class={cn(dialogFooterClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-dialog-footer>
-
-<script>
-import "./dialog";
-</script>
+</div>

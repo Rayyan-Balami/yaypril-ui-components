@@ -78,13 +78,13 @@ const named = { role: "group", "aria-label": ariaLabel } as const;
 			class={cn(sidebarContainerClass, className)}
 			{...rest}
 		>
-			<yp-sidebar-inner
+			<div
 				data-slot="sidebar-inner"
 				data-sidebar="sidebar"
 				class={sidebarInnerClass}
 			>
 				<slot />
-			</yp-sidebar-inner>
+			</div>
 		</yp-sidebar-container>
 		{mobile === "drawer" && (
 			<Drawer side={side === "left" ? "start" : "end"}>

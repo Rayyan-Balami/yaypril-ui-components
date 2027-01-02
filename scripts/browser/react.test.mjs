@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { chromium } from "playwright";
+import { savesOf, scrolls, swipe } from "./astro.mjs";
 import { buildGallery, demos, ORIGIN, serveGallery } from "./react.mjs";
 
 let browser;
@@ -199,8 +200,35 @@ describe("react behaviour", { concurrency: 6 }, () => {
         true,
       );
       await becomes(focused(trigger), true);
+      // Opened again, the search is empty and the value stays.
+      await trigger.click();
+      await becomes(focused(search), true);
+      assert.equal(await search.inputValue(), "");
+      assert.match(await trigger.innerText(), /Nepal/);
+      await page.keyboard.type("ja");
+      await page.getByRole("option", { name: "Japan" }).click();
+      await becomes(
+        async () => (await trigger.innerText()).includes("Japan"),
+        true,
+      );
     },
   );
+
+  for (const name of ["combobox", "select"])
+    demo(
+      `${name}: the list stays still under the mouse, and the arrow keys scroll it`,
+      `${name}/Default`,
+      async (page) => {
+        await page.locator(`[data-slot="${name}-trigger"]`).click();
+        const list = page.getByRole("listbox");
+        await list.waitFor();
+        assert.deepEqual(await scrolls(page, list), {
+          lit: 2,
+          mouse: 0,
+          keys: true,
+        });
+      },
+    );
 
   demo(
     "combobox: chips are added and removed",
@@ -266,24 +294,27 @@ describe("react behaviour", { concurrency: 6 }, () => {
   );
 
   demo(
-    "date picker: on a small screen the presets are a select",
+    "date picker: on a small screen the presets are a combobox",
     "date-picker/Presets",
     async (page) => {
+      await page.clock.setFixedTime(new Date("2026-10-16T10:00:00"));
       const trigger = page.locator('[data-slot="date-picker-trigger"]').first();
       await trigger.click();
-      const select = page.getByRole("combobox", { name: "Quick dates" });
-      await select.waitFor();
+      const quick = page.getByRole("button", { name: /^Quick dates/ });
+      await quick.waitFor();
       assert.equal(
         await page.getByRole("button", { name: "Tomorrow" }).count(),
         0,
       );
-      await select.click();
+      await quick.click();
       await page.getByRole("option", { name: "Tomorrow" }).click();
-      const date = new Date();
-      date.setDate(date.getDate() + 1);
-      await becomes(text(trigger), date.toLocaleDateString("en"));
-      if (!(await select.isVisible())) await trigger.click();
-      await becomes(text(select), "Tomorrow");
+      await becomes(text(trigger), "10/17/2026");
+      if (!(await quick.isVisible())) await trigger.click();
+      await becomes(text(quick), "Tomorrow");
+      // A date that is none of them leaves none chosen.
+      await page.getByRole("gridcell", { name: /October 12,/ }).click();
+      if (!(await quick.isVisible())) await trigger.click();
+      await becomes(text(quick), "Quick dates");
     },
     PHONE,
   );
@@ -299,6 +330,24 @@ describe("react behaviour", { concurrency: 6 }, () => {
       const day = page.getByRole("gridcell", { name: /November 5,/ });
       await day.click();
       await becomes(attr(day, "aria-selected"), "true");
+    },
+  );
+
+  demo(
+    "calendar: the month and the year come from a list",
+    "calendar/Dropdown",
+    async (page) => {
+      const grid = page.getByRole("grid");
+      await page.getByRole("button", { name: /^Year: / }).click();
+      const years = page.getByRole("option").filter({ visible: true });
+      const year = (await years.first().innerText()).trim();
+      await years.first().click();
+      await page.getByRole("button", { name: `Year: ${year}` }).waitFor();
+      await page.getByRole("button", { name: /^Month: / }).click();
+      await page.keyboard.type("mar");
+      await becomes(count(years), 1);
+      await years.first().click();
+      await becomes(attr(grid, "aria-label"), `March ${year}`);
     },
   );
 
@@ -528,7 +577,7 @@ describe("react behaviour", { concurrency: 6 }, () => {
         .getByRole("button", { name: "Toggle sidebar" })
         .first()
         .click();
-      await becomes(attr(wrapper, "data-pushed"), "true");
+      await becomes(attr(wrapper, "data-pushed"), "");
       await becomes(
         () =>
           page
@@ -537,6 +586,17 @@ describe("react behaviour", { concurrency: 6 }, () => {
         true,
       );
       await page.keyboard.press("Escape");
+      await becomes(attr(wrapper, "data-pushed"), null);
+      // A swipe brings the page back, when it is long enough and goes that way.
+      await page
+        .getByRole("button", { name: "Toggle sidebar" })
+        .first()
+        .click();
+      await becomes(attr(wrapper, "data-pushed"), "");
+      for (const by of [-30, 120]) await swipe(wrapper, by);
+      await page.waitForTimeout(100);
+      assert.equal(await wrapper.getAttribute("data-pushed"), "");
+      await swipe(wrapper, -120);
       await becomes(attr(wrapper, "data-pushed"), null);
     },
     PHONE,
@@ -766,8 +826,10 @@ describe("react behaviour", { concurrency: 6 }, () => {
     "useDebouncedCallback: saves once, after the typing",
     "use-debounced-callback/Default",
     async (page) => {
+      const saves = await savesOf(page);
       await page.getByRole("textbox").pressSequentially("socks", { delay: 30 });
       await page.getByText("Saved 5 characters, once.").waitFor();
+      assert.deepEqual(await saves(), ["Saved 5 characters, once."]);
     },
   );
 

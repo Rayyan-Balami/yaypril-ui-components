@@ -12,11 +12,10 @@ import {
 } from "@ui-sdk/react/alert-dialog";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
-import { popupShortcutClass } from "@/lib/ui/popup";
+import { dialogBackdropClass, popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
   type AlertDialogSize,
-  alertDialogBackdropClass,
   alertDialogContentClass,
   alertDialogDescriptionClass,
   alertDialogFooterClass,
@@ -50,7 +49,7 @@ function AlertDialogBackdrop({
   return (
     <AlertDialogBackdropPrimitive
       {...props}
-      className={cn(alertDialogBackdropClass, className)}
+      className={cn(dialogBackdropClass, className)}
     />
   );
 }

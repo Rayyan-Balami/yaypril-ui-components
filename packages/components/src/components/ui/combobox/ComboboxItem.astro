@@ -1,10 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
+import { listItemVariants, listOptionClass, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import ComboboxItemIndicator from "./ComboboxItemIndicator.astro";
 import ComboboxItemText from "./ComboboxItemText.astro";
-import { comboboxItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Sent with the form. Must be unique in the combobox. */
@@ -30,7 +29,7 @@ const {
 	...rest
 } = Astro.props;
 
-const row = listItemVariants({ class: cn(comboboxItemClass, className) });
+const row = listItemVariants({ class: cn(listOptionClass, className) });
 const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 

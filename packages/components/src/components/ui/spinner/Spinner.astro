@@ -16,7 +16,7 @@ const {
 } = Astro.props;
 ---
 
-<yp-spinner
+<span
 	data-slot="spinner"
 	role="status"
 	class={cn(spinnerClass, className)}
@@ -24,8 +24,4 @@ const {
 >
 	<Icon name="spinner" class={spinnerIconClass} />
 	<span class="sr-only">{ariaLabel}</span>
-</yp-spinner>
-
-<script>
-import "./spinner";
-</script>
+</span>

@@ -93,9 +93,9 @@ const action = cn(
 /** The button beside the name of a group. */
 export const sidebarGroupActionClass = cn(action, "top-3.5 end-3");
 
-/** In the middle of the row it belongs to, whose size is on the element around that. */
+/** In the middle of the row it belongs to, whatever the size of its button. */
 const beside =
-  "top-1.5 group-has-[>[data-size=sm]]/menu-item:top-1 group-has-[>[data-size=lg]]/menu-item:top-3.5";
+  "top-1.5 group-has-[[data-sidebar=menu-button][data-size=sm]]/menu-item:top-1 group-has-[[data-sidebar=menu-button][data-size=lg]]/menu-item:top-3.5";
 
 /** The count at the end of a row. */
 export const sidebarMenuBadgeClass = cn(
@@ -170,3 +170,25 @@ export const sidebarMenuSubClass =
 /** Classes for SidebarProvider. */
 export const sidebarProviderClass =
   "group/sidebar-wrapper relative flex min-h-svh w-full overflow-x-clip bg-background has-data-[variant=inset]:bg-sidebar [--sidebar-width:16rem] [--sidebar-width-icon:3rem] [--sidebar-width-mobile:min(18rem,85vw)]";
+
+/** SidebarHeader and SidebarFooter, which stay while the content scrolls. */
+export const sidebarEdgeClass = "flex flex-col gap-2 p-2";
+
+/** Classes for SidebarGroup. */
+export const sidebarGroupClass = "relative flex w-full min-w-0 flex-col p-2";
+
+/** Classes for SidebarGroupContent. */
+export const sidebarGroupContentClass = "block w-full text-sm";
+
+/** Classes for SidebarMenu. */
+export const sidebarMenuClass = "flex w-full min-w-0 list-none flex-col gap-1";
+
+/** One row, which the parts beside its button follow. */
+export const sidebarMenuItemClass = "group/menu-item relative block";
+
+/** Classes for SidebarMenuSkeleton. */
+export const sidebarMenuSkeletonClass =
+  "flex h-8 items-center gap-2 rounded-md px-2";
+
+/** Classes for SidebarSeparator. */
+export const sidebarSeparatorClass = "mx-2 w-auto shrink-0 bg-sidebar-border";

@@ -69,7 +69,7 @@ const alone = (state: LightboxState) => state.total < 2;
 const atStart = (state: LightboxState) => !state.loop && state.index === 0;
 const atEnd = (state: LightboxState) =>
   !state.loop && state.index === state.total - 1;
-/** A boolean attribute: present or not. */
+/** As in lib/utils, which the React version does not have. */
 const flag = (on: boolean) => (on ? "" : undefined);
 
 function api(

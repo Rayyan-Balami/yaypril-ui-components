@@ -11,7 +11,7 @@ export const popoverContentClass = cn(
 export const popoverHeaderClass = "flex flex-col gap-1";
 
 /** The title. */
-export const popoverTitleClass = "text-sm font-semibold tracking-[-0.01em]";
+export const popoverTitleClass = "text-sm font-semibold";
 
 /** What it is about. */
 export const popoverDescriptionClass = "text-sm text-muted-foreground";

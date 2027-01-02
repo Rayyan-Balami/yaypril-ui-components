@@ -6,38 +6,31 @@
     "theme",
     "utils"
   ],
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26"
-  },
+  "dependencies": {},
   "files": [
     {
       "path": "components/ui/empty/Empty.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty data-slot=\"empty\" class={cn(emptyClass, className)} {...rest}>\n\t<slot />\n</yp-empty>\n\n<script>\nimport \"./empty\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"empty\" class={cn(emptyClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/empty/EmptyContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-content\n\tdata-slot=\"empty-content\"\n\tclass={cn(emptyContentClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-content>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-content\"\n\tclass={cn(emptyContentClass, className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/empty/EmptyDescription.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyDescriptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"empty-description\"\n\t\tclass={cn(emptyDescriptionClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</yp-empty-description>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyDescriptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<p\n\tdata-slot=\"empty-description\"\n\tclass={cn(emptyDescriptionClass, className)}\n\t{...rest}\n>\n\t<slot />\n</p>\n"
     },
     {
       "path": "components/ui/empty/EmptyHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-header\n\tdata-slot=\"empty-header\"\n\tclass={cn(emptyHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-header>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"empty-header\" class={cn(emptyHeaderClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/empty/EmptyMedia.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-media\n\tdata-slot=\"empty-media\"\n\tdata-variant={variant}\n\tclass={cn(emptyMediaClass[variant], className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-media>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-media\"\n\tdata-variant={variant}\n\tclass={cn(emptyMediaClass[variant], className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/empty/EmptyTitle.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyTitleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-empty-title\n\tdata-slot=\"empty-title\"\n\tclass={cn(emptyTitleClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-empty-title>\n"
-    },
-    {
-      "path": "components/ui/empty/empty.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** What a list or page shows when there is nothing in it yet. */\nconst empty = definePrimitive({\n  name: \"empty\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    content: slot({}),\n    description: slot({}),\n    header: slot({}),\n    media: slot({}),\n    title: slot({}),\n  }),\n});\n\ncreateParts(empty, {\n  root: \"yp-empty\",\n  content: \"yp-empty-content\",\n  description: {\n    tag: \"yp-empty-description\",\n    target: wrappedChild(\"p\"),\n    display: \"contents\",\n  },\n  header: \"yp-empty-header\",\n  media: \"yp-empty-media\",\n  title: \"yp-empty-title\",\n});\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { emptyTitleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"empty-title\" class={cn(emptyTitleClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/empty/variants.ts",

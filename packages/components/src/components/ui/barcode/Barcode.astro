@@ -42,12 +42,12 @@ const { path, text, width } = encodeBarcode(value, format);
 		<path d={path}></path>
 	</svg>
 	<span class="sr-only">Barcode</span>
-	<yp-barcode-value
+	<span
 		data-slot="barcode-value"
 		class={showValue ? barcodeValueClass : "sr-only"}
 	>
 		{text}
-	</yp-barcode-value>
+	</span>
 </yp-barcode>
 
 <script>

@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/icon/Icon.astro";
+import { spinnerTurnClass } from "@/components/ui/spinner/variants";
 import { buttonContentClass, buttonSpinnerClass } from "./variants";
 ---
 
@@ -8,5 +9,5 @@ import { buttonContentClass, buttonSpinnerClass } from "./variants";
 	<slot />
 </span>
 <span class={buttonSpinnerClass}>
-	<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
+	<Icon name="spinner" class={spinnerTurnClass} />
 </span>

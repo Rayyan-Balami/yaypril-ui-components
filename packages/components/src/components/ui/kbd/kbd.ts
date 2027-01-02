@@ -1,5 +1,6 @@
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
+import { flag } from "@/lib/ui/utils";
 import { followKey } from "./keys";
 
 type KbdOptions = {
@@ -21,7 +22,7 @@ const kbd = definePrimitive({
   }),
   slots: (slot) => ({
     root: slot({
-      attrs: (state) => ({ "data-pressed": state.pressed ? "" : undefined }),
+      attrs: (state) => ({ "data-pressed": flag(state.pressed) }),
       bind: (_el, { api }) => api.listen(),
     }),
   }),
@@ -29,20 +30,4 @@ const kbd = definePrimitive({
 
 createParts(kbd, {
   root: { tag: "yp-kbd", target: wrappedChild("kbd"), display: "contents" },
-});
-
-/** Several keys pressed together. */
-const kbdGroup = definePrimitive({
-  name: "kbd-group",
-  state: () => ({}),
-  api: () => ({}),
-  slots: (slot) => ({ root: slot({}) }),
-});
-
-createParts(kbdGroup, {
-  root: {
-    tag: "yp-kbd-group",
-    target: wrappedChild("kbd"),
-    display: "contents",
-  },
 });

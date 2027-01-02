@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { dialogBackdropClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import { alertDialogBackdropClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -16,7 +16,7 @@ const { class: className, asChild, ...rest } = Astro.props;
 <ui-alert-dialog-backdrop
 	data-slot={asChild ? undefined : "alert-dialog-backdrop"}
 	hidden
-	class={cn(alertDialogBackdropClass, className)}
+	class={cn(dialogBackdropClass, className)}
 	as-child={asChild || undefined}
 	{...rest}
 ></ui-alert-dialog-backdrop>

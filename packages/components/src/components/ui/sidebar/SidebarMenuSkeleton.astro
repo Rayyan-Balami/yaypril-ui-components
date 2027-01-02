@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Skeleton from "@/components/ui/skeleton/Skeleton.astro";
 import { cn } from "@/lib/ui/utils";
+import { sidebarMenuSkeletonClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Show the place of an icon too. */
@@ -19,12 +20,12 @@ const {
 ---
 
 {/* A row that is still loading. */}
-<yp-sidebar-menu-skeleton
+<div
 	data-slot="sidebar-menu-skeleton"
 	data-sidebar="menu-skeleton"
-	class={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+	class={cn(sidebarMenuSkeletonClass, className)}
 	{...rest}
 >
 	{showIcon && <Skeleton class="size-4 shrink-0 bg-sidebar-accent" />}
 	<Skeleton class="h-4 flex-1 bg-sidebar-accent" style={{ maxWidth: width }} />
-</yp-sidebar-menu-skeleton>
+</div>

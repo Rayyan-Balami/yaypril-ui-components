@@ -9,14 +9,10 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds DrawerTitle and DrawerDescription. */}
-<yp-drawer-header
+<div
 	data-slot="drawer-header"
 	class={cn(drawerHeaderClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-drawer-header>
-
-<script>
-import "./drawer";
-</script>
+</div>

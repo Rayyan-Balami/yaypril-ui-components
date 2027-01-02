@@ -1,5 +1,6 @@
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
+import { flag } from "@/lib/ui/utils";
 import { type BarcodeFormat, encodeBarcode, MODULE } from "./encode";
 
 type BarcodeOptions = {
@@ -45,10 +46,9 @@ const barcode = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: (state) => ({ "data-invalid": state.invalid ? "" : undefined }),
+      attrs: (state) => ({ "data-invalid": flag(state.invalid) }),
     }),
-    value: slot({}),
   }),
 });
 
-createParts(barcode, { root: "yp-barcode", value: "yp-barcode-value" });
+createParts(barcode, { root: "yp-barcode" });

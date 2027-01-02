@@ -8,10 +8,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-empty-content
+<div
 	data-slot="empty-content"
 	class={cn(emptyContentClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-empty-content>
+</div>

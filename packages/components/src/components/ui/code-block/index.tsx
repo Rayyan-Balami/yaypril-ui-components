@@ -266,8 +266,8 @@ function CodeBlockContent({
   return (
     <div
       data-slot="code-block-content"
-      data-collapsible={collapsible || undefined}
-      data-wrap={wrap || undefined}
+      data-collapsible={collapsible ? "" : undefined}
+      data-wrap={wrap ? "" : undefined}
       dir="ltr"
       id={collapsible ? contentId : undefined}
       style={

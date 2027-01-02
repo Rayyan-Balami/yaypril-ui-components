@@ -13,7 +13,18 @@ import {
   CalendarWeeks as CalendarWeeksPrimitive,
   CalendarYearSelect as CalendarYearSelectPrimitive,
 } from "@ui-sdk/react/calendar";
-import type { ComponentProps, ReactNode } from "react";
+import { mergeProps } from "@ui-sdk/react/primitive";
+import { type ComponentProps, type ReactNode, useRef } from "react";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+} from "@/components/ui/combobox";
+import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/ui/utils";
 import {
@@ -27,7 +38,6 @@ import {
   calendarMonthsClass,
   calendarRowsClass,
   calendarSelectClass,
-  calendarSelectIconClass,
   calendarStepClass,
   calendarWeekdayClass,
   calendarWeeksClass,
@@ -84,8 +94,8 @@ function CalendarBody({
         />
         {captionLayout === "dropdown" && (
           <div className="flex items-center gap-1">
-            <CalendarMonthSelect />
-            <CalendarYearSelect />
+            <CalendarSelect part="month" />
+            <CalendarSelect part="year" />
           </div>
         )}
         <CalendarNext />
@@ -153,41 +163,68 @@ function CalendarNext({
   );
 }
 
-/** A native select of the month. */
-function CalendarMonthSelect({
+/** Chooses the month or the year from a list that can be searched. */
+function CalendarSelect({
+  part,
   className,
-  ...props
-}: ComponentProps<typeof CalendarMonthSelectPrimitive> & {
+}: {
+  /** What it chooses. */
+  part: "month" | "year";
+  /** Classes for its button. */
   className?: string;
 }) {
-  return (
-    <span className="relative inline-flex items-center">
-      <CalendarMonthSelectPrimitive
-        aria-label="Month"
-        {...props}
-        className={cn(calendarSelectClass, className)}
-      />
-      <Icon name="chevron-down" className={calendarSelectIconClass} />
-    </span>
-  );
-}
+  const native = useRef<HTMLSelectElement>(null);
+  const Part =
+    part === "month"
+      ? CalendarMonthSelectPrimitive
+      : CalendarYearSelectPrimitive;
+  const name = part === "month" ? "Month" : "Year";
 
-/** A native select of the year. */
-function CalendarYearSelect({
-  className,
-  ...props
-}: ComponentProps<typeof CalendarYearSelectPrimitive> & {
-  className?: string;
-}) {
+  /** The SDK's own select moves the calendar. */
+  function choose(value: string | null) {
+    if (!(value && native.current)) return;
+    native.current.value = value;
+    native.current.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
   return (
-    <span className="relative inline-flex items-center">
-      <CalendarYearSelectPrimitive
-        aria-label="Year"
-        {...props}
-        className={cn(calendarSelectClass, className)}
-      />
-      <Icon name="chevron-down" className={calendarSelectIconClass} />
-    </span>
+    <Part
+      render={(select, state) => (
+        <>
+          <select {...mergeProps({ ref: native }, select)} hidden />
+          {/* A field of its own, so the label of a DatePicker does not name it. */}
+          <Field className="contents">
+            <Combobox
+              value={String(state.value)}
+              onValueChange={choose}
+              disabled={state.disabled}
+            >
+              <ComboboxTrigger
+                variant="ghost"
+                size="sm"
+                aria-label={name}
+                className={cn(calendarSelectClass, className)}
+              />
+              <ComboboxContent>
+                <ComboboxInput variant="panel" size="sm" placeholder={name} />
+                <ComboboxList>
+                  <ComboboxEmpty />
+                  {state.options.map(({ value, label, disabled }) => (
+                    <ComboboxItem
+                      key={value}
+                      value={String(value)}
+                      disabled={disabled}
+                    >
+                      {label}
+                    </ComboboxItem>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
+        </>
+      )}
+    />
   );
 }
 
@@ -276,11 +313,10 @@ export {
   CalendarDay,
   CalendarGrid,
   CalendarHeading,
-  CalendarMonthSelect,
   CalendarNext,
   CalendarPrevious,
+  CalendarSelect,
   CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
-  CalendarYearSelect,
 };

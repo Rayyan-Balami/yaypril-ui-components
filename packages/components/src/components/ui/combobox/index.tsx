@@ -26,6 +26,7 @@ import {
   ComboboxTrigger as ComboboxTriggerPrimitive,
   ComboboxValue,
   ComboboxValueIcon as ComboboxValueIconPrimitive,
+  createComboboxController,
 } from "@ui-sdk/react/combobox";
 import { FieldControl } from "@ui-sdk/react/field";
 import { mergeProps } from "@ui-sdk/react/primitive";
@@ -39,6 +40,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import {
   type ButtonVariant,
@@ -61,12 +63,17 @@ import { Spinner } from "@/components/ui/spinner";
 import {
   itemIconClass,
   itemIndicatorClass,
+  keepListsStill,
   listEmptyClass,
   listGroupLabelClass,
   listItemTextClass,
   listItemVariants,
+  listLabelClass,
+  listOptionClass,
   listPopupClass,
   listScrollerClass,
+  listSearchClass,
+  listSearchInputClass,
   listSeparatorClass,
   listStackClass,
   listStatusSpinnerClass,
@@ -82,14 +89,11 @@ import {
   comboboxChipsClass,
   comboboxChipsInputClass,
   comboboxChipsOverflowClass,
-  comboboxItemClass,
-  comboboxLabelClass,
-  comboboxPanelInputVariants,
-  comboboxSearchClass,
 } from "./variants";
 
-/** The field the list lines up with (the trigger, the input, or the group around the input), and the list. */
+/** The field the list lines up with (the trigger, the input, or the group around the input), the list, and what empties the search. */
 const PartsContext = createContext<{
+  controller?: { setQuery: (query: string) => unknown };
   field: RefObject<HTMLElement | null>;
   content: RefObject<HTMLDivElement | null>;
 }>({ field: { current: null }, content: { current: null } });
@@ -100,12 +104,15 @@ function Combobox<T = string, Multiple extends boolean | undefined = false>(
 ) {
   const field = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const parts = useMemo(() => ({ field, content }), []);
+  const [own] = useState(createComboboxController);
+  const controller = props.controller ?? own;
+  const parts = useMemo(() => ({ controller, field, content }), [controller]);
   return (
     <PartsContext value={parts}>
       <ComboboxPrimitive<T, Multiple>
+        modal={false}
         {...props}
-        modal={props.modal ?? false}
+        controller={controller}
         onOpenChangeComplete={(open) => {
           props.onOpenChangeComplete?.(open);
           // The search field goes with the list, so focus goes back to the trigger.
@@ -127,7 +134,7 @@ function ComboboxLabel({
   return (
     <ComboboxLabelPrimitive
       {...props}
-      className={cn(comboboxLabelClass, className)}
+      className={cn(listLabelClass, className)}
     />
   );
 }
@@ -203,15 +210,17 @@ function ComboboxTrigger({
   );
 }
 
-/** Holds the search field, and moves focus to it each time the list opens. */
+/** Holds the search field. Each time the list opens it is empty and takes the focus. */
 function SearchRow({ open, children }: { open: boolean; children: ReactNode }) {
+  const { controller } = useContext(PartsContext);
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (open)
-      row.current?.querySelector("input")?.focus({ preventScroll: true });
-  }, [open]);
+    if (!open) return;
+    controller?.setQuery("");
+    row.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [controller, open]);
   return (
-    <div ref={row} className={comboboxSearchClass}>
+    <div ref={row} className={listSearchClass}>
       {children}
     </div>
   );
@@ -237,7 +246,7 @@ function ComboboxSearch({
         </SearchRow>
       )}
       {...props}
-      className={cn(comboboxPanelInputVariants({ size }), className)}
+      className={cn(listSearchInputClass, fieldSizeClass[size], className)}
     />
   );
 }
@@ -408,7 +417,7 @@ function ComboboxItem({
   return (
     <ComboboxItemPrimitive
       {...props}
-      className={cn(listItemVariants(), comboboxItemClass, className)}
+      className={cn(listItemVariants(), listOptionClass, className)}
     >
       {typeof children === "function" ? (
         children
@@ -477,6 +486,7 @@ function ComboboxList({
   className,
   ...props
 }: ComponentProps<typeof ComboboxListPrimitive> & { className?: string }) {
+  useEffect(keepListsStill, []);
   return (
     <ComboboxListPrimitive
       {...props}

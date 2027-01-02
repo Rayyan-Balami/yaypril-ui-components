@@ -10,12 +10,12 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* An arrow, unless something else is put inside. Screen readers skip it. */}
-<li class="flex" role="presentation" aria-hidden="true">
-	<yp-breadcrumb-separator
-		data-slot="breadcrumb-separator"
-		class={cn(breadcrumbSeparatorClass, className)}
-		{...rest}
-	>
-		<slot><Icon name="chevron-right" class="rtl:-scale-x-100" /></slot>
-	</yp-breadcrumb-separator>
+<li
+	role="presentation"
+	aria-hidden="true"
+	data-slot="breadcrumb-separator"
+	class={cn(breadcrumbSeparatorClass, className)}
+	{...rest}
+>
+	<slot><Icon name="chevron-right" class="rtl:-scale-x-100" /></slot>
 </li>

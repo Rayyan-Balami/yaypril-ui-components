@@ -14,15 +14,13 @@ const { href, showOnHover = false, class: className, ...rest } = Astro.props;
 const Tag = href ? "a" : "button";
 ---
 
-<yp-sidebar-menu-action class="contents">
-	<Tag
-		data-slot="sidebar-menu-action"
-		data-sidebar="menu-action"
-		href={href}
-		{...Tag === "button" && { type: "button" }}
-		class={cn(sidebarMenuActionVariants({ showOnHover }), className)}
-		{...rest as HTMLAttributes<"div">}
-	>
-		<slot />
-	</Tag>
-</yp-sidebar-menu-action>
+<Tag
+	data-slot="sidebar-menu-action"
+	data-sidebar="menu-action"
+	href={href}
+	{...Tag === "button" && { type: "button" }}
+	class={cn(sidebarMenuActionVariants({ showOnHover }), className)}
+	{...rest as HTMLAttributes<"div">}
+>
+	<slot />
+</Tag>

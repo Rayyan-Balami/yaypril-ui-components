@@ -10,7 +10,6 @@
     "utils"
   ],
   "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26"
   },
   "files": [
@@ -20,7 +19,7 @@
     },
     {
       "path": "components/ui/dialog/DialogBackdrop.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogBackdropClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-dialog-backdrop\n\tdata-slot={asChild ? undefined : \"dialog-backdrop\"}\n\thidden\n\tclass={cn(dialogBackdropClass, className)}\n\tas-child={asChild || undefined}\n\t{...rest}\n></ui-dialog-backdrop>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { dialogBackdropClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-dialog-backdrop\n\tdata-slot={asChild ? undefined : \"dialog-backdrop\"}\n\thidden\n\tclass={cn(dialogBackdropClass, className)}\n\tas-child={asChild || undefined}\n\t{...rest}\n></ui-dialog-backdrop>\n"
     },
     {
       "path": "components/ui/dialog/DialogClose.astro",
@@ -36,11 +35,11 @@
     },
     {
       "path": "components/ui/dialog/DialogFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogFooterClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds the dialog's buttons, the main one last. */}\n<yp-dialog-footer\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(dialogFooterClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-dialog-footer>\n\n<script>\nimport \"./dialog\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogFooterClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds the dialog's buttons, the main one last. */}\n<div\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(dialogFooterClass, className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/dialog/DialogHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<yp-dialog-header\n\tdata-slot=\"dialog-header\"\n\tclass={cn(dialogHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-dialog-header>\n\n<script>\nimport \"./dialog\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<div\n\tdata-slot=\"dialog-header\"\n\tclass={cn(dialogHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/dialog/DialogShortcut.astro",
@@ -59,12 +58,8 @@
       "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogViewportClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keep the viewport in the page, hidden, while the dialog is closed. */\n\tkeepMounted?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tkeepMounted = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-viewport\n\thidden\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(dialogViewportClass, className)}\n\tkeep-mounted={keepMounted || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-viewport>\n"
     },
     {
-      "path": "components/ui/dialog/dialog.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The title and description at the top of a Dialog. */\nconst dialogHeader = definePrimitive({\n  name: \"dialog-header\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(dialogHeader, {\n  root: \"yp-dialog-header\",\n});\n\n/** The actions at the bottom of a Dialog. */\nconst dialogFooter = definePrimitive({\n  name: \"dialog-footer\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(dialogFooter, {\n  root: \"yp-dialog-footer\",\n});\n"
-    },
-    {
       "path": "components/ui/dialog/variants.ts",
-      "content": "import { backdropClass, dialogPanelClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. In a viewport it is as tall as what is in it, and the viewport scrolls. */\nexport const dialogContentClass = cn(\n  dialogPanelClass,\n  \"data-viewport:data-[presentation=dialog]:static data-viewport:data-[presentation=dialog]:max-h-none data-viewport:data-[presentation=dialog]:flex-none data-viewport:data-[presentation=dialog]:overflow-y-visible\",\n);\n\n/** Blur and fade of the dim layer under `DialogContent`. */\nexport const dialogBackdropClass = cn(\n  backdropClass,\n  \"data-starting-style:opacity-0 data-ending-style:opacity-0\",\n  \"transition-opacity motion-reduce:transition-none\",\n);\n\n/** The title and the description. */\nexport const dialogHeaderClass =\n  \"flex flex-col gap-2 text-start *:data-[slot=dialog-description]:m-0\";\n\n/** The buttons, the main one last. */\nexport const dialogFooterClass =\n  \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\";\n\n/** The title. */\nexport const dialogTitleClass = \"text-lg leading-none font-semibold\";\n\n/** What it is about. Outside a header it sits closer to the title. */\nexport const dialogDescriptionClass = \"-mt-2 text-muted-foreground\";\n\n/** Scrolls a tall dialog over the page. */\nexport const dialogViewportClass =\n  \"fixed inset-0 z-50 flex overflow-y-auto overscroll-contain p-4\";\n\n/** A panel with a close button. The title leaves room for it, and it stays in the corner in a viewport too. */\nexport const dialogWithCloseClass =\n  \"data-viewport:data-[presentation=dialog]:relative *:data-[slot=dialog-header]:pe-8 *:data-[slot=dialog-title]:pe-8\";\n\n/** The close button in the corner. */\nexport const dialogCornerClass = \"absolute end-4 top-4\";\n"
+      "content": "import { dialogPanelClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. In a viewport it is as tall as what is in it, and the viewport scrolls. */\nexport const dialogContentClass = cn(\n  dialogPanelClass,\n  \"data-viewport:data-[presentation=dialog]:static data-viewport:data-[presentation=dialog]:max-h-none data-viewport:data-[presentation=dialog]:flex-none data-viewport:data-[presentation=dialog]:overflow-y-visible\",\n);\n\n/** The title and the description. */\nexport const dialogHeaderClass =\n  \"flex flex-col gap-2 text-start *:data-[slot=dialog-description]:m-0\";\n\n/** The buttons, the main one last. */\nexport const dialogFooterClass =\n  \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\";\n\n/** The title. */\nexport const dialogTitleClass = \"text-lg leading-none font-semibold\";\n\n/** What it is about. Outside a header it sits closer to the title. */\nexport const dialogDescriptionClass = \"-mt-2 text-muted-foreground\";\n\n/** Scrolls a tall dialog over the page. */\nexport const dialogViewportClass =\n  \"fixed inset-0 z-50 flex overflow-y-auto overscroll-contain p-4\";\n\n/** A panel with a close button. The title leaves room for it, and it stays in the corner in a viewport too. */\nexport const dialogWithCloseClass =\n  \"data-viewport:data-[presentation=dialog]:relative *:data-[slot=dialog-header]:pe-8 *:data-[slot=dialog-title]:pe-8\";\n\n/** The close button in the corner. */\nexport const dialogCornerClass = \"absolute end-4 top-4\";\n"
     }
   ]
 }

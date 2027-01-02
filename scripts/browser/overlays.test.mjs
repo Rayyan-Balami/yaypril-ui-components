@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { ORIGIN, SITE } from "../site.mjs";
-import { assertBold, checkPattern, open } from "./astro.mjs";
+import { assertBold, checkPattern, open, swipe } from "./astro.mjs";
 
 /** The lightboxes that hold at least three items. */
 const lightboxGroup = (page, demos) =>
@@ -304,7 +304,10 @@ test("sidebar: on a small screen it comes over the page, or pushes it aside", as
   await show("MobileFloating");
   await trigger.click();
   await inbox.waitFor();
-  assert.equal((await page.locator("yp-sidebar-inner").boundingBox()).x, 8);
+  assert.equal(
+    (await page.locator('[data-slot="sidebar-inner"]').boundingBox()).x,
+    8,
+  );
 
   await show("MobilePush");
   assert.equal(await inbox.isVisible(), false);
@@ -323,6 +326,14 @@ test("sidebar: on a small screen it comes over the page, or pushes it aside", as
   await page.locator("yp-sidebar-inset[inert]").waitFor();
   // On the strip of the page that is left.
   await page.mouse.click(375, 300);
+  await page.locator("yp-sidebar-inset:not([inert])").waitFor();
+  // A swipe brings the page back, when it is long enough and goes that way.
+  await trigger.click();
+  await page.locator("yp-sidebar-inset[inert]").waitFor();
+  const layout = page.locator("yp-sidebar");
+  for (const by of [-30, 120]) await swipe(layout, by);
+  assert.equal(await layout.getAttribute("data-pushed"), "");
+  await swipe(layout, -120);
   await page.locator("yp-sidebar-inset:not([inert])").waitFor();
   await done();
 });

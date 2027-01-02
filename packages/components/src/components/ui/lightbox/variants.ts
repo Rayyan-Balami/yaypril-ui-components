@@ -5,7 +5,7 @@ export const lightboxClass = "contents";
 
 /** The button around the thumbnail. While its copy is enlarged the original stays in place but invisible. */
 export const lightboxTriggerClass = cn(
-  "block max-w-full cursor-zoom-in text-start outline-none",
+  "block max-w-full cursor-zoom-in text-start",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "data-active:[&>*]:invisible",
 );

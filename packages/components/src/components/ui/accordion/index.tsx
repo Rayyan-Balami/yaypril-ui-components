@@ -12,6 +12,7 @@ import {
   accordionClass,
   accordionIconClass,
   accordionPanelClass,
+  accordionPanelTextClass,
   accordionTriggerClass,
 } from "./variants";
 
@@ -69,7 +70,7 @@ function AccordionPanel({
       {...props}
       className={cn(accordionPanelClass, className)}
     >
-      <div className="pb-4 [&_p:not(:last-child)]:mb-4">{children}</div>
+      <div className={accordionPanelTextClass}>{children}</div>
     </AccordionPanelPrimitive>
   );
 }

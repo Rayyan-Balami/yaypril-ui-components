@@ -1,17 +1,10 @@
-import { backdropClass, dialogPanelClass } from "@/lib/ui/popup";
+import { dialogPanelClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 /** The panel. In a viewport it is as tall as what is in it, and the viewport scrolls. */
 export const dialogContentClass = cn(
   dialogPanelClass,
   "data-viewport:data-[presentation=dialog]:static data-viewport:data-[presentation=dialog]:max-h-none data-viewport:data-[presentation=dialog]:flex-none data-viewport:data-[presentation=dialog]:overflow-y-visible",
-);
-
-/** Blur and fade of the dim layer under `DialogContent`. */
-export const dialogBackdropClass = cn(
-  backdropClass,
-  "data-starting-style:opacity-0 data-ending-style:opacity-0",
-  "transition-opacity motion-reduce:transition-none",
 );
 
 /** The title and the description. */

@@ -9,12 +9,10 @@ const { class: className, ...rest } = Astro.props;
 const Tag = "a";
 ---
 
-<yp-breadcrumb-link class="contents">
-	<Tag
-		data-slot="breadcrumb-link"
-		class={cn(breadcrumbLinkClass, className)}
-		{...rest}
-	>
-		<slot />
-	</Tag>
-</yp-breadcrumb-link>
+<Tag
+	data-slot="breadcrumb-link"
+	class={cn(breadcrumbLinkClass, className)}
+	{...rest}
+>
+	<slot />
+</Tag>

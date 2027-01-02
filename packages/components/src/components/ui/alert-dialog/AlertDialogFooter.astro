@@ -9,14 +9,10 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds the answers, the main one last. */}
-<yp-alert-dialog-footer
+<div
 	data-slot="alert-dialog-footer"
 	class={cn(alertDialogFooterClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-alert-dialog-footer>
-
-<script>
-import "./alert-dialog";
-</script>
+</div>

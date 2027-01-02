@@ -12,6 +12,7 @@ import "@ui-sdk/web/popover";
 import "@/components/ui/emoji-picker/emoji-picker";
 import type { EmojiPicker } from "@/components/ui/emoji-picker/emoji-picker";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
+import { flag } from "@/lib/ui/utils";
 import { holdForActions, menuItemsOf } from "./hold";
 
 type MessageOptions = {
@@ -111,7 +112,7 @@ function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
     const shown = find(emoji);
     const reaction = shown ?? make("reaction");
     const row =
-      content?.querySelector<HTMLElement>("yp-message-reactions") ??
+      content?.querySelector<HTMLElement>('[data-slot="message-reactions"]') ??
       make("reactions");
     // Without a picker there is nothing to make a new one from.
     if (!(content && reaction && row)) return;
@@ -142,7 +143,9 @@ function api(context: PrimitiveContext<MessageOptions, MessageState, string>) {
       const hadFocus = shown?.contains(document.activeElement);
       if (
         pressed &&
-        content.querySelector('yp-message-reactions[multiple="false"]')
+        content.querySelector(
+          '[data-slot="message-reactions"][data-multiple="false"]',
+        )
       )
         for (const other of content.querySelectorAll("yp-message-reaction"))
           if (isPressed(other))
@@ -173,11 +176,7 @@ const message = definePrimitive({
   api,
   slots: (slot) => ({
     root: slot({}),
-    avatar: slot({}),
-    header: slot({}),
-    footer: slot({}),
     content: slot({}),
-    reactions: slot({}),
     reaction: slot<{ emoji: string; count?: string; pressed?: boolean }>({
       // The page can change the count too, and `write` shows it.
       props: { emoji: "string", count: "string", pressed: "boolean" },
@@ -238,24 +237,22 @@ const message = definePrimitive({
           setTimeout(() => {
             if (!popover.api.isOpen()) content.replaceChildren(choices);
           });
-        el.addEventListener("emoji-click", pick);
-        popover.addEventListener("openchange", fill);
-        popover.addEventListener("openchangecomplete", empty);
-        return () => {
-          el.removeEventListener("emoji-click", pick);
-          popover.removeEventListener("openchange", fill);
-          popover.removeEventListener("openchangecomplete", empty);
-        };
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        el.addEventListener("emoji-click", pick, { signal });
+        popover.addEventListener("openchange", fill, { signal });
+        popover.addEventListener("openchangecomplete", empty, { signal });
+        return () => listeners.abort();
       },
     }),
     "reaction-row": slot({
-      attrs: (state) => ({ hidden: state.more ? "" : undefined }),
+      attrs: (state) => ({ hidden: flag(state.more) }),
     }),
     "reaction-more": slot({
       press: ({ store }) => store.set({ more: true }),
     }),
     "reaction-all": slot({
-      attrs: (state) => ({ hidden: state.more ? undefined : "" }),
+      attrs: (state) => ({ hidden: flag(!state.more) }),
       bind: (el, { store }) => {
         // The button that opened it is gone, and searching comes first.
         let { more } = store.get();
@@ -276,15 +273,11 @@ const message = definePrimitive({
 
 createParts(message, {
   root: { tag: "yp-message", api: ["react", "setReaction"] },
-  avatar: "yp-message-avatar",
-  header: "yp-message-header",
-  footer: "yp-message-footer",
   content: {
     tag: "yp-message-content",
     target: wrappedChild('[data-slot="message-content"]'),
     display: "contents",
   },
-  reactions: "yp-message-reactions",
   reaction: {
     tag: "yp-message-reaction",
     target: wrappedChild("button"),
@@ -307,13 +300,3 @@ createParts(message, {
     display: "contents",
   },
 });
-
-/** Messages one person sent in a row. */
-const messageGroup = definePrimitive({
-  name: "message-group",
-  state: () => ({}),
-  api: () => ({}),
-  slots: (slot) => ({ root: slot({}) }),
-});
-
-createParts(messageGroup, { root: "yp-message-group" });

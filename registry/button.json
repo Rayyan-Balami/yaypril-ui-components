@@ -5,6 +5,7 @@
   "registryDependencies": [
     "control",
     "icon",
+    "spinner",
     "theme",
     "utils"
   ],
@@ -18,7 +19,7 @@
     },
     {
       "path": "components/ui/button/ButtonContent.astro",
-      "content": "---\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { buttonContentClass, buttonSpinnerClass } from \"./variants\";\n---\n\n{/* What a button holds. A spinner takes its place, at the same width, while an action runs. */}\n<span class={buttonContentClass}>\n\t<slot />\n</span>\n<span class={buttonSpinnerClass}>\n\t<Icon name=\"spinner\" class=\"animate-spin motion-reduce:animate-none\" />\n</span>\n"
+      "content": "---\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { spinnerTurnClass } from \"@/components/ui/spinner/variants\";\nimport { buttonContentClass, buttonSpinnerClass } from \"./variants\";\n---\n\n{/* What a button holds. A spinner takes its place, at the same width, while an action runs. */}\n<span class={buttonContentClass}>\n\t<slot />\n</span>\n<span class={buttonSpinnerClass}>\n\t<Icon name=\"spinner\" class={spinnerTurnClass} />\n</span>\n"
     },
     {
       "path": "components/ui/button/press.ts",

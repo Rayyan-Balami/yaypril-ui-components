@@ -41,9 +41,9 @@ const { path, size } = encodeQrCode(value, errorCorrection);
 		<path d={path}></path>
 	</svg>
 	{hasLogo && (
-		<yp-qr-code-logo data-slot="qr-code-logo" class={qrCodeLogoClass}>
+		<div data-slot="qr-code-logo" class={qrCodeLogoClass}>
 			<slot />
-		</yp-qr-code-logo>
+		</div>
 	)}
 </yp-qr-code>
 

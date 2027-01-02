@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { debounce } from "@/hooks/ui/use-debounced-callback";
 
 /**
  * A function that waits until it has not been called for `wait` milliseconds, and then runs the
@@ -13,15 +14,10 @@ export function useDebouncedCallback<Args extends unknown[]>(
   useEffect(() => {
     latest.current = callback;
   });
-  const debounced = useMemo(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const cancel = () => clearTimeout(timer);
-    const run = (...args: Args) => {
-      cancel();
-      timer = setTimeout(() => latest.current(...args), wait);
-    };
-    return Object.assign(run, { cancel });
-  }, [wait]);
+  const debounced = useMemo(
+    () => debounce((...args: Args) => latest.current(...args), wait),
+    [wait],
+  );
   useEffect(() => debounced.cancel, [debounced]);
   return debounced;
 }

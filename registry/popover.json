@@ -9,7 +9,6 @@
     "utils"
   ],
   "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26"
   },
   "files": [
@@ -35,7 +34,7 @@
     },
     {
       "path": "components/ui/popover/PopoverHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { popoverHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds PopoverTitle and PopoverDescription. */}\n<yp-popover-header\n\tdata-slot=\"popover-header\"\n\tclass={cn(popoverHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-popover-header>\n\n<script>\nimport \"./popover\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { popoverHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds PopoverTitle and PopoverDescription. */}\n<div\n\tdata-slot=\"popover-header\"\n\tclass={cn(popoverHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/popover/PopoverShortcut.astro",
@@ -50,12 +49,8 @@
       "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport type {\n\tButtonSize,\n\tButtonVariant,\n} from \"@/components/ui/button/variants\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Visual style. Defaults to \"secondary\". */\n\tvariant?: ButtonVariant;\n\t/** Height and padding. Defaults to \"default\". */\n\tsize?: ButtonSize;\n\t/** Keys that toggle the popover, like \"mod+i\". */\n\tshortcut?: string;\n\t/** Stop the trigger from opening or closing anything. */\n\tdisabled?: boolean;\n\t/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */\n\tfocusableWhenDisabled?: boolean;\n};\n\nconst {\n\tvariant = \"secondary\",\n\tsize,\n\tshortcut,\n\tclass: className,\n\ttype = \"button\",\n\tdisabled = false,\n\tfocusableWhenDisabled,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-popover-trigger\n\tfor={htmlFor}\n\tshortcut={shortcut}\n\tdisabled={disabled || undefined}\n\tclass=\"contents\"\n\tfocusable-when-disabled={focusableWhenDisabled || undefined}\n>\n\t<button\n\t\ttype={type}\n\t\tdata-variant={variant}\n\t\tdata-size={size}\n\t\tclass={cn(buttonVariants({ variant, size }), className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</button>\n</ui-popover-trigger>\n"
     },
     {
-      "path": "components/ui/popover/popover.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The title and description at the top of a Popover. */\nconst popoverHeader = definePrimitive({\n  name: \"popover-header\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(popoverHeader, { root: \"yp-popover-header\" });\n"
-    },
-    {
       "path": "components/ui/popover/variants.ts",
-      "content": "import { popupClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. With an arrow it cannot cut off what sticks out. */\nexport const popoverContentClass = cn(\n  \"z-50 flex max-h-(--available-height) w-72 min-w-40 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-lg flex-col gap-3 p-4 overflow-y-auto overscroll-contain scrollbar-thin has-[>[data-slot=popover-arrow]]:overflow-visible\",\n  popupClass,\n);\n\n/** The title and the description. */\nexport const popoverHeaderClass = \"flex flex-col gap-1\";\n\n/** The title. */\nexport const popoverTitleClass = \"text-sm font-semibold tracking-[-0.01em]\";\n\n/** What it is about. */\nexport const popoverDescriptionClass = \"text-sm text-muted-foreground\";\n"
+      "content": "import { popupClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\n/** The panel. With an arrow it cannot cut off what sticks out. */\nexport const popoverContentClass = cn(\n  \"z-50 flex max-h-(--available-height) w-72 min-w-40 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-lg flex-col gap-3 p-4 overflow-y-auto overscroll-contain scrollbar-thin has-[>[data-slot=popover-arrow]]:overflow-visible\",\n  popupClass,\n);\n\n/** The title and the description. */\nexport const popoverHeaderClass = \"flex flex-col gap-1\";\n\n/** The title. */\nexport const popoverTitleClass = \"text-sm font-semibold\";\n\n/** What it is about. */\nexport const popoverDescriptionClass = \"text-sm text-muted-foreground\";\n"
     }
   ]
 }

@@ -22,10 +22,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "alert-dialog",
@@ -38,7 +35,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -48,11 +44,11 @@
       "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
       "registryDependencies": [
         "icon",
+        "spinner",
         "theme",
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -64,10 +60,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "barcode",
@@ -91,10 +84,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "browser-frame",
@@ -105,10 +95,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "button",
@@ -117,6 +104,7 @@
       "registryDependencies": [
         "control",
         "icon",
+        "spinner",
         "theme",
         "utils"
       ],
@@ -132,10 +120,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "calendar",
@@ -143,11 +128,14 @@
       "description": "A month to pick a date from, several dates, or a range, always in view.",
       "registryDependencies": [
         "button",
+        "combobox",
+        "field",
         "icon",
         "theme",
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -159,10 +147,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "checkbox",
@@ -241,7 +226,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -258,7 +242,8 @@
         "button",
         "icon",
         "theme",
-        "use-copy-to-clipboard"
+        "use-copy-to-clipboard",
+        "utils"
       ],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
@@ -272,11 +257,11 @@
       "registryDependencies": [
         "button",
         "calendar",
+        "combobox",
         "field",
         "icon",
         "input-group",
         "popup",
-        "select",
         "theme",
         "use-breakpoint",
         "utils"
@@ -298,7 +283,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -314,7 +298,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -343,10 +326,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "field",
@@ -359,7 +339,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -428,7 +407,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -592,7 +570,6 @@
         "utils"
       ],
       "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -702,10 +679,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "slider",
@@ -729,10 +703,7 @@
         "theme",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
+      "dependencies": {}
     },
     {
       "name": "switch",

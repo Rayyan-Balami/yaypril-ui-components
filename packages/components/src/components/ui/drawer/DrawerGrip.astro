@@ -9,15 +9,11 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A bar that shows the drawer can be dragged. It does nothing itself: DrawerHandle does. */}
-<yp-drawer-grip
+<div
 	data-slot="drawer-grip"
 	aria-hidden="true"
 	class={cn(drawerGripClass, className)}
 	{...rest}
 >
 	<span class={drawerBarClass}></span>
-</yp-drawer-grip>
-
-<script>
-import "./drawer";
-</script>
+</div>

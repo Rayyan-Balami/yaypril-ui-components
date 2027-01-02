@@ -9,14 +9,10 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds the media, the title and the description. */}
-<yp-alert-dialog-header
+<div
 	data-slot="alert-dialog-header"
 	class={cn(alertDialogHeaderClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-alert-dialog-header>
-
-<script>
-import "./alert-dialog";
-</script>
+</div>

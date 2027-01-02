@@ -8,11 +8,11 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-breadcrumb-page
+<span
 	data-slot="breadcrumb-page"
 	class={cn(breadcrumbPageClass, className)}
 	aria-current="page"
 	{...rest}
 >
 	<slot />
-</yp-breadcrumb-page>
+</span>

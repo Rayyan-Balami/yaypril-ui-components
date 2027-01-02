@@ -5,6 +5,7 @@ import {
 } from "@ui-sdk/react/avatar";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
+import { spinnerTurnClass } from "@/components/ui/spinner/variants";
 import { cn } from "@/lib/ui/utils";
 import {
   type AvatarSize,
@@ -37,15 +38,12 @@ function Avatar({
     <AvatarPrimitive
       {...props}
       data-size={size}
-      data-pending={pending || undefined}
+      data-pending={pending ? "" : undefined}
       className={cn(avatarClass, avatarSizeClass[size], className)}
     >
       {children}
       <span className={avatarSpinnerClass}>
-        <Icon
-          name="spinner"
-          className="animate-spin motion-reduce:animate-none"
-        />
+        <Icon name="spinner" className={spinnerTurnClass} />
       </span>
     </AvatarPrimitive>
   );

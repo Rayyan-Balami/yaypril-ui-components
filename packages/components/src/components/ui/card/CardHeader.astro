@@ -8,10 +8,6 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-card-header
-	data-slot="card-header"
-	class={cn(cardHeaderClass, className)}
-	{...rest}
->
+<div data-slot="card-header" class={cn(cardHeaderClass, className)} {...rest}>
 	<slot />
-</yp-card-header>
+</div>

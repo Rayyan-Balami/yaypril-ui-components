@@ -12,7 +12,7 @@ export const inputGroupBoxClass = cn(
   "not-has-[input:disabled,textarea:disabled]:not-has-focus-visible:not-has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:hover:border-border-hover",
   "has-[input:focus-visible,textarea:focus-visible]:border-border-strong",
   "has-[[aria-invalid=true],input:user-invalid,textarea:user-invalid]:border-destructive",
-  "has-[input:disabled,textarea:disabled]:cursor-default has-[input:disabled,textarea:disabled]:opacity-40",
+  "has-[input:disabled,textarea:disabled]:cursor-not-allowed has-[input:disabled,textarea:disabled]:opacity-40",
 );
 
 /** The group: the box, and how it makes room for what is in it. */
@@ -40,7 +40,7 @@ export const inputGroupClass = cn(
 /** Borderless `<input>` inside `InputGroup`. */
 export const inputGroupControlClass =
   "h-full min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-[length:inherit] text-foreground outline-none pointer-coarse:text-base " +
-  "placeholder:text-muted-foreground disabled:cursor-default";
+  "placeholder:text-muted-foreground disabled:cursor-not-allowed";
 
 /** Borderless `<textarea>` inside `InputGroup`. */
 export const inputGroupTextareaClass = `${inputGroupControlClass} h-auto w-full resize-none`;

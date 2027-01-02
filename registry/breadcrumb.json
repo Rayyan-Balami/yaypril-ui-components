@@ -7,42 +7,35 @@
     "theme",
     "utils"
   ],
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26"
-  },
+  "dependencies": {},
   "files": [
     {
       "path": "components/ui/breadcrumb/Breadcrumb.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element, and takes the attributes. */}\n<yp-breadcrumb data-slot=\"breadcrumb\" class=\"contents\">\n\t<nav\n\t\taria-label={rest[\"aria-label\"] ?? \"Breadcrumb\"}\n\t\tclass={className}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</nav>\n</yp-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<nav data-slot=\"breadcrumb\" aria-label=\"Breadcrumb\" class={className} {...rest}>\n\t<slot />\n</nav>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbEllipsis.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbEllipsisClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Stands for the pages left out of a long trail. */}\n<yp-breadcrumb-ellipsis\n\tdata-slot=\"breadcrumb-ellipsis\"\n\tclass={cn(breadcrumbEllipsisClass, className)}\n\t{...rest}\n>\n\t<Icon name=\"dots-three\" />\n\t<span class=\"sr-only\">More pages</span>\n</yp-breadcrumb-ellipsis>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbEllipsisClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Stands for the pages left out of a long trail. */}\n<span\n\tdata-slot=\"breadcrumb-ellipsis\"\n\tclass={cn(breadcrumbEllipsisClass, className)}\n\t{...rest}\n>\n\t<Icon name=\"dots-three\" />\n\t<span class=\"sr-only\">More pages</span>\n</span>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbItem.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbItemClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<li class=\"flex\">\n\t<yp-breadcrumb-item\n\t\tdata-slot=\"breadcrumb-item\"\n\t\tclass={cn(breadcrumbItemClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</yp-breadcrumb-item>\n</li>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbItemClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<li\n\tdata-slot=\"breadcrumb-item\"\n\tclass={cn(breadcrumbItemClass, className)}\n\t{...rest}\n>\n\t<slot />\n</li>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbLink.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbLinkClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"a\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst Tag = \"a\";\n---\n\n<yp-breadcrumb-link class=\"contents\">\n\t<Tag\n\t\tdata-slot=\"breadcrumb-link\"\n\t\tclass={cn(breadcrumbLinkClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</Tag>\n</yp-breadcrumb-link>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbLinkClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"a\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst Tag = \"a\";\n---\n\n<Tag\n\tdata-slot=\"breadcrumb-link\"\n\tclass={cn(breadcrumbLinkClass, className)}\n\t{...rest}\n>\n\t<slot />\n</Tag>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbList.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbListClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"ol\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-breadcrumb-list class=\"contents\">\n\t<ol\n\t\tdata-slot=\"breadcrumb-list\"\n\t\tclass={cn(breadcrumbListClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</ol>\n</yp-breadcrumb-list>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbListClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"ol\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ol\n\tdata-slot=\"breadcrumb-list\"\n\tclass={cn(breadcrumbListClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ol>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbPage.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbPageClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-breadcrumb-page\n\tdata-slot=\"breadcrumb-page\"\n\tclass={cn(breadcrumbPageClass, className)}\n\taria-current=\"page\"\n\t{...rest}\n>\n\t<slot />\n</yp-breadcrumb-page>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbPageClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<span\n\tdata-slot=\"breadcrumb-page\"\n\tclass={cn(breadcrumbPageClass, className)}\n\taria-current=\"page\"\n\t{...rest}\n>\n\t<slot />\n</span>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbSeparator.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbSeparatorClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* An arrow, unless something else is put inside. Screen readers skip it. */}\n<li class=\"flex\" role=\"presentation\" aria-hidden=\"true\">\n\t<yp-breadcrumb-separator\n\t\tdata-slot=\"breadcrumb-separator\"\n\t\tclass={cn(breadcrumbSeparatorClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot><Icon name=\"chevron-right\" class=\"rtl:-scale-x-100\" /></slot>\n\t</yp-breadcrumb-separator>\n</li>\n"
-    },
-    {
-      "path": "components/ui/breadcrumb/breadcrumb.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** The trail of pages above the current one. */\nconst breadcrumb = definePrimitive({\n  name: \"breadcrumb\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    ellipsis: slot({}),\n    item: slot({}),\n    link: slot({}),\n    list: slot({}),\n    page: slot({}),\n    separator: slot({}),\n  }),\n});\n\ncreateParts(breadcrumb, {\n  root: \"yp-breadcrumb\",\n  ellipsis: \"yp-breadcrumb-ellipsis\",\n  item: \"yp-breadcrumb-item\",\n  link: {\n    tag: \"yp-breadcrumb-link\",\n    target: wrappedChild(\"a\"),\n    display: \"contents\",\n  },\n  list: {\n    tag: \"yp-breadcrumb-list\",\n    target: wrappedChild(\"ol\"),\n    display: \"contents\",\n  },\n  page: \"yp-breadcrumb-page\",\n  separator: \"yp-breadcrumb-separator\",\n});\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { breadcrumbSeparatorClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* An arrow, unless something else is put inside. Screen readers skip it. */}\n<li\n\trole=\"presentation\"\n\taria-hidden=\"true\"\n\tdata-slot=\"breadcrumb-separator\"\n\tclass={cn(breadcrumbSeparatorClass, className)}\n\t{...rest}\n>\n\t<slot><Icon name=\"chevron-right\" class=\"rtl:-scale-x-100\" /></slot>\n</li>\n"
     },
     {
       "path": "components/ui/breadcrumb/variants.ts",

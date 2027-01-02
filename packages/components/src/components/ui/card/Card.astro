@@ -11,7 +11,7 @@ type Props = HTMLAttributes<"div"> & {
 const { size = "default", class: className, ...rest } = Astro.props;
 ---
 
-<yp-card
+<div
 	data-slot="card"
 	data-size={size}
 	class={cn(
@@ -23,8 +23,4 @@ const { size = "default", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</yp-card>
-
-<script>
-import "./card";
-</script>
+</div>

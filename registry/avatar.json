@@ -4,21 +4,21 @@
   "description": "A profile picture, with initials or an icon when there is none, alone or stacked.",
   "registryDependencies": [
     "icon",
+    "spinner",
     "theme",
     "utils"
   ],
   "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26"
   },
   "files": [
     {
       "path": "components/ui/avatar/Avatar.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport {\n\ttype AvatarSize,\n\tavatarClass,\n\tavatarSizeClass,\n\tavatarSpinnerClass,\n} from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Diameter of the circle. Defaults to \"default\" (32px). */\n\tsize?: AvatarSize;\n\t/** Covers it with a spinner, while a new picture uploads. */\n\tpending?: boolean;\n\t/** Logs every loading-status change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tsize = \"default\",\n\tpending = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-avatar\n\tdata-slot=\"avatar\"\n\tdata-size={size}\n\tdata-pending={pending || undefined}\n\tclass={cn(\n\t\tavatarClass,\n\t\tavatarSizeClass[size],\n\t\t// Until the script runs, an image and its fallback would sit side by side.\n\t\t\"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n\t<span class={avatarSpinnerClass}>\n\t\t<Icon name=\"spinner\" class=\"animate-spin motion-reduce:animate-none\" />\n\t</span>\n</ui-avatar>\n\n<script>\nimport \"@ui-sdk/web/avatar\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { spinnerTurnClass } from \"@/components/ui/spinner/variants\";\nimport { cn } from \"@/lib/ui/utils\";\nimport {\n\ttype AvatarSize,\n\tavatarClass,\n\tavatarSizeClass,\n\tavatarSpinnerClass,\n} from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Diameter of the circle. Defaults to \"default\" (32px). */\n\tsize?: AvatarSize;\n\t/** Covers it with a spinner, while a new picture uploads. */\n\tpending?: boolean;\n\t/** Logs every loading-status change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tsize = \"default\",\n\tpending = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-avatar\n\tdata-slot=\"avatar\"\n\tdata-size={size}\n\tdata-pending={pending || undefined}\n\tclass={cn(\n\t\tavatarClass,\n\t\tavatarSizeClass[size],\n\t\t// Until the script runs, an image and its fallback would sit side by side.\n\t\t\"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n\t<span class={avatarSpinnerClass}>\n\t\t<Icon name=\"spinner\" class={spinnerTurnClass} />\n\t</span>\n</ui-avatar>\n\n<script>\nimport \"@ui-sdk/web/avatar\";\n</script>\n"
     },
     {
       "path": "components/ui/avatar/AvatarBadge.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarBadgeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-avatar-badge\n\tdata-slot=\"avatar-badge\"\n\tclass={cn(avatarBadgeClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-avatar-badge>\n\n<script>\nimport \"./avatar\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarBadgeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<span\n\tdata-slot=\"avatar-badge\"\n\tclass={cn(avatarBadgeClass, className)}\n\t{...rest}\n>\n\t<slot />\n</span>\n"
     },
     {
       "path": "components/ui/avatar/AvatarFallback.astro",
@@ -26,19 +26,15 @@
     },
     {
       "path": "components/ui/avatar/AvatarGroup.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarGroupClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-avatar-group\n\tdata-slot=\"avatar-group\"\n\tclass={cn(avatarGroupClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-avatar-group>\n\n<script>\nimport \"./avatar\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarGroupClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"avatar-group\" class={cn(avatarGroupClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/avatar/AvatarGroupCount.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarGroupCountClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-avatar-group-count\n\tdata-slot=\"avatar-group-count\"\n\tclass={cn(avatarGroupCountClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-avatar-group-count>\n\n<script>\nimport \"./avatar\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarGroupCountClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"avatar-group-count\"\n\tclass={cn(avatarGroupCountClass, className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/avatar/AvatarImage.astro",
       "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarImageClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** The person's name, or \"\" when their name is already written next to the avatar. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n<img\n\tdata-slot=\"avatar-image\"\n\talt={alt}\n\tclass={cn(avatarImageClass, className)}\n\t{...rest}\n>\n"
-    },
-    {
-      "path": "components/ui/avatar/avatar.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** A mark on the corner of an Avatar, such as its status. */\nconst avatarBadge = definePrimitive({\n  name: \"avatar-badge\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(avatarBadge, {\n  root: \"yp-avatar-badge\",\n});\n\n/** Avatars that overlap, with a count of the rest. */\nconst avatarGroup = definePrimitive({\n  name: \"avatar-group\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}), count: slot({}) }),\n});\n\ncreateParts(avatarGroup, {\n  root: \"yp-avatar-group\",\n  count: \"yp-avatar-group-count\",\n});\n"
     },
     {
       "path": "components/ui/avatar/variants.ts",

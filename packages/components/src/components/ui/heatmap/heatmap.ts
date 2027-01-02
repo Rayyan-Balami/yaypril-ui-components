@@ -9,6 +9,7 @@ import {
 } from "@ui-sdk/core";
 import { createParts, wrappedChild } from "@ui-sdk/web";
 import { useClickOutside } from "@/hooks/ui/use-click-outside";
+import { flag } from "@/lib/ui/utils";
 import { cellAt, nextCell, placeReadout } from "./grid";
 
 type HeatmapOptions = {
@@ -41,8 +42,8 @@ type Cell = { value: number; level: number; label?: string };
 function dimmed({ hovered, pinned }: HeatmapState, level: number) {
   const shown = hovered ?? pinned;
   return {
-    "data-dim": shown !== null && shown !== level ? "" : undefined,
-    "data-match": shown === level ? "" : undefined,
+    "data-dim": flag(shown !== null && shown !== level),
+    "data-match": flag(shown === level),
   };
 }
 
@@ -170,11 +171,10 @@ const heatmap = definePrimitive({
         touch: [],
       }),
       attrs: (state, { props }) => ({
-        "data-active": state.active === props.value ? "" : undefined,
+        "data-active": flag(state.active === props.value),
         ...dimmed(state, props.level),
       }),
     }),
-    gap: slot({}),
     legend: slot({
       on: { pointerleave: (_event, { api }) => api.preview(null) },
     }),
@@ -223,7 +223,6 @@ createParts(heatmap, {
   root: "yp-heatmap",
   grid: "yp-heatmap-grid",
   cell: "yp-heatmap-cell",
-  gap: "yp-heatmap-gap",
   legend: "yp-heatmap-legend",
   step: {
     tag: "yp-heatmap-step",

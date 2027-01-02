@@ -8,9 +8,9 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-button-group-separator
+<span
 	data-slot="button-group-separator"
 	aria-hidden="true"
 	class={cn(buttonGroupSeparatorClass, className)}
 	{...rest}
-> </yp-button-group-separator>
+> </span>

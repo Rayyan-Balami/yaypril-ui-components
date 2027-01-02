@@ -16,7 +16,7 @@
     },
     {
       "path": "components/ui/label/variants.ts",
-      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Classes for Label and FieldLabel: every label does something when clicked, unless its control is off. */\nexport const labelCursorClass =\n  \"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default\";\n\n/** Classes for Label. */\nexport const labelClass = cn(\n  \"inline-flex items-start gap-1.5 text-sm font-medium text-foreground\",\n  labelCursorClass,\n  \"peer-disabled:cursor-default peer-disabled:opacity-40\",\n);\n"
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Classes for Label and FieldLabel: every label does something when clicked, unless its control is off. */\nexport const labelCursorClass =\n  \"cursor-pointer has-data-disabled:cursor-not-allowed data-disabled:cursor-not-allowed\";\n\n/** Classes for Label. */\nexport const labelClass = cn(\n  \"inline-flex items-start gap-1.5 text-sm font-medium text-foreground\",\n  labelCursorClass,\n  \"peer-disabled:cursor-not-allowed peer-disabled:opacity-40\",\n);\n"
     }
   ]
 }

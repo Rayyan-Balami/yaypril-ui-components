@@ -2,7 +2,6 @@ import {
   createChange,
   definePrimitive,
   elements,
-  isRTL,
   type PrimitiveContext,
 } from "@ui-sdk/core";
 import {
@@ -14,11 +13,9 @@ import {
 // A panel asks its drawer whether it is open as soon as it is there.
 import "@ui-sdk/web/drawer";
 import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
-
-/** How far a finger has to swipe to bring a pushed page back, in pixels. */
-const SWIPE = 48;
-/** How long the cookie is kept, in seconds: a week. */
-const COOKIE_AGE = 60 * 60 * 24 * 7;
+import { flag } from "@/lib/ui/utils";
+import { saveOpen } from "./cookie";
+import { swipesBack } from "./swipe";
 
 type SidebarOptions = {
   /** Whether it is open, when the page controls it. */
@@ -56,8 +53,6 @@ type Panel = { collapsible?: string; mobile?: string };
 /** The page is moved aside, and waits until the sidebar closes. */
 const isPushed = ({ isMobile, openMobile, pushes }: SidebarState) =>
   isMobile && openMobile && pushes;
-/** A boolean attribute: present or not. */
-const flag = (on: boolean) => (on ? "" : undefined);
 
 function api(context: PrimitiveContext<SidebarOptions, SidebarState, string>) {
   const { store } = context;
@@ -66,8 +61,7 @@ function api(context: PrimitiveContext<SidebarOptions, SidebarState, string>) {
     store.set({ moves: true });
     const { cookie } = context.options();
     if (change("open", open, { reason, event }) && cookie)
-      // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not in every browser.
-      document.cookie = `${cookie}=${open}; path=/; max-age=${COOKIE_AGE}`;
+      saveOpen(cookie, open);
   };
   const setOpenMobile = (
     openMobile: boolean,
@@ -157,8 +151,8 @@ const sidebar = definePrimitive({
         const small = useBreakpoint("max-md", isSmall);
         isSmall(small.matches);
 
-        const events = new AbortController();
-        const listen = { passive: true, signal: events.signal };
+        const listeners = new AbortController();
+        const listen = { passive: true, signal: listeners.signal };
         let start: Touch | undefined;
         el.addEventListener(
           "touchstart",
@@ -172,13 +166,7 @@ const sidebar = definePrimitive({
           (event) => {
             const end = event.changedTouches[0];
             if (!(start && end && isPushed(store.get()))) return;
-            const x = end.clientX - start.clientX;
-            const y = end.clientY - start.clientY;
-            const isLeft = !el.querySelector(
-              '[data-mobile="push"][data-side="right"]',
-            );
-            const away = isLeft === isRTL(el) ? x : -x;
-            if (away > SWIPE && away > 2 * Math.abs(y))
+            if (swipesBack(el, start, end))
               api.setOpenMobile(false, "swipe", event);
           },
           listen,
@@ -217,7 +205,7 @@ const sidebar = definePrimitive({
         });
         return () => {
           small.stop();
-          events.abort();
+          listeners.abort();
           if (forget) forget();
           stop();
         };
@@ -267,19 +255,21 @@ const sidebar = definePrimitive({
           const { isMobile, openMobile } = store.get();
           if (isMobile && !openMobile) api.moveFocus();
         };
-        drawer.addEventListener("openchange", follow as EventListener);
-        drawer.addEventListener("openchangecomplete", closed);
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        drawer.addEventListener("openchange", follow as EventListener, {
+          signal,
+        });
+        drawer.addEventListener("openchangecomplete", closed, { signal });
         place();
         const stop = store.subscribe(place);
         return () => {
           stop();
-          drawer.removeEventListener("openchange", follow as EventListener);
-          drawer.removeEventListener("openchangecomplete", closed);
+          listeners.abort();
         };
       },
     }),
     container: slot({}),
-    inner: slot({}),
     trigger: slot({
       attrs: (state) => ({
         "aria-expanded": String(state.isMobile ? state.openMobile : state.open),
@@ -293,22 +283,6 @@ const sidebar = definePrimitive({
     inset: slot({
       attrs: (state) => ({ inert: flag(isPushed(state)) }),
     }),
-    header: slot({}),
-    content: slot({}),
-    footer: slot({}),
-    group: slot({}),
-    "group-label": slot({}),
-    "group-action": slot({}),
-    "group-content": slot({}),
-    menu: slot({}),
-    "menu-item": slot({}),
-    "menu-button": slot({}),
-    "menu-action": slot({}),
-    "menu-badge": slot({}),
-    "menu-skeleton": slot({}),
-    "menu-sub": slot({}),
-    "menu-sub-item": slot({}),
-    "menu-sub-button": slot({}),
   }),
 });
 
@@ -333,7 +307,6 @@ createParts(sidebar, {
   },
   panel: "yp-sidebar-panel",
   container: "yp-sidebar-container",
-  inner: "yp-sidebar-inner",
   trigger: {
     tag: "yp-sidebar-trigger",
     target: wrappedButton,
@@ -345,45 +318,4 @@ createParts(sidebar, {
     display: "contents",
   },
   inset: "yp-sidebar-inset",
-  header: "yp-sidebar-header",
-  content: "yp-sidebar-content",
-  footer: "yp-sidebar-footer",
-  group: "yp-sidebar-group",
-  "group-label": "yp-sidebar-group-label",
-  "group-action": {
-    tag: "yp-sidebar-group-action",
-    target: wrappedChild("button"),
-    display: "contents",
-  },
-  "group-content": "yp-sidebar-group-content",
-  menu: {
-    tag: "yp-sidebar-menu",
-    target: wrappedChild("ul"),
-    display: "contents",
-  },
-  "menu-item": "yp-sidebar-menu-item",
-  "menu-button": {
-    tag: "yp-sidebar-menu-button",
-    // It can have a tooltip around it.
-    target: (el) => el.querySelector<HTMLElement>("a, button"),
-    display: "contents",
-  },
-  "menu-action": {
-    tag: "yp-sidebar-menu-action",
-    target: wrappedChild("button"),
-    display: "contents",
-  },
-  "menu-badge": "yp-sidebar-menu-badge",
-  "menu-skeleton": "yp-sidebar-menu-skeleton",
-  "menu-sub": {
-    tag: "yp-sidebar-menu-sub",
-    target: wrappedChild("ul"),
-    display: "contents",
-  },
-  "menu-sub-item": "yp-sidebar-menu-sub-item",
-  "menu-sub-button": {
-    tag: "yp-sidebar-menu-sub-button",
-    target: wrappedChild("a, button"),
-    display: "contents",
-  },
 });

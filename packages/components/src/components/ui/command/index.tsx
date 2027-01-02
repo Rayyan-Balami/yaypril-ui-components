@@ -23,6 +23,7 @@ import { inputGroupControlClass } from "@/components/ui/input-group/variants";
 import { Kbd } from "@/components/ui/kbd";
 import { Spinner } from "@/components/ui/spinner";
 import {
+  listEmptyClass,
   listGroupLabelClass,
   listItemTextClass,
   listItemVariants,
@@ -38,7 +39,6 @@ import { cn } from "@/lib/ui/utils";
 import {
   commandClass,
   commandDialogClass,
-  commandEmptyClass,
   commandFooterClass,
   commandGroupLabelClass,
   commandHintClass,
@@ -245,10 +245,7 @@ function CommandEmpty({
   children?: ReactNode;
 }) {
   return (
-    <CommandEmptyPrimitive
-      {...props}
-      className={cn(commandEmptyClass, className)}
-    >
+    <CommandEmptyPrimitive {...props} className={cn(listEmptyClass, className)}>
       {children ?? "No results found."}
     </CommandEmptyPrimitive>
   );

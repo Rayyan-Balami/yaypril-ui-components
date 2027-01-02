@@ -8,12 +8,12 @@ type Props = Omit<ComponentProps<typeof CopyButton>, "value"> & {
 };
 
 const {
-	// Without one the block fills it in when the button is pressed.
-	value = undefined as unknown as string,
+	value,
 	label = "Copy code",
 	variant = "ghost-strong",
 	...rest
 } = Astro.props;
 ---
 
-<CopyButton {...rest} value={value} label={label} variant={variant} />
+{/* Without a value the block fills it in when the button is pressed. */}
+<CopyButton {...rest} value={value as string} label={label} variant={variant} />

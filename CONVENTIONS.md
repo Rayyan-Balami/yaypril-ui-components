@@ -37,7 +37,7 @@ The kit is not installed as a package: the `yaypril` command copies a folder int
 - Imports inside the component's own folder are relative (`./select`). Everything else uses the alias (`@/components/ui/button/Button.astro`, `@/lib/ui/utils`).
 - `src/lib/ui` holds what several components share: `utils` (`cn`, `uid`, what labels, fields and triggers have in common), `popup` (the look of popups and their rows) and `control` (where a checkbox, radio or switch sits in a label, and the room around it that can be pressed). A helper that one component needs stays in that component.
 - A UI-SDK part writes only the attributes it renames or changes (`default-value={defaultValue}`, `disabled={disabled || undefined}`) and then spreads `{...rest}`, which carries the others: never `debug={debug}`. A boolean the SDK turns on by default is written as `"false"` when off: `loop={loop === false ? "false" : loop}`.
-- A hook is a small helper that every project would write again, named `use…`. The Astro version, for scripts, is in `src/hooks/ui`: it takes what to run on a change, and gives what is so now and a `stop`. The React version, a real hook, is in `src/hooks/react`, and takes what the two share from the Astro one. Neither needs a package. A component uses a hook where there is one, and there is none for what UI SDK has, such as `useShortcut`.
+- A hook is a small helper that every project would write again, named `use…`. The Astro version, for scripts, is in `src/hooks/ui`: it takes what to run on a change, and gives what is so now and a `stop`. The React version, a real hook, is in `src/hooks/react`, and takes what the two share from the Astro one: `watch…`, which listens and gives what stops it, or a plain function such as `debounce`. Neither needs a package. A component uses a hook where there is one, and there is none for what UI SDK has, such as `useShortcut`.
 - A UI-SDK component imports `@ui-sdk/web/<name>` from the root component's `<script>`. Closed popups keep `hidden` until the elements upgrade.
 
 ## Props
@@ -88,24 +88,29 @@ Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `u
 
 ## Scripts
 
-Every custom component with an element of its own is a UI-SDK primitive (Icon and PanelButton only compose others): `<name>.ts` calls `definePrimitive` and `createParts`, and the component's `<script>` imports it, `import "./<name>"`. There is no wrapper of our own around either.
+A part that only has looks is plain HTML with a `data-slot`, the same element as in React, and sends no script: Card, Badge, `DialogHeader`. A part that does something is a UI-SDK primitive: `<name>.ts` calls `definePrimitive` and `createParts`, and the component's `<script>` imports it, `import "./<name>"`. There is no wrapper of our own around either.
 
 ```ts
-const card = definePrimitive({
-  name: "card",
-  state: () => ({}),
-  api: () => ({}),
-  slots: (slot) => ({ root: slot({}), title: slot({}) }),
+const copyButton = definePrimitive({
+  name: "copy-button",
+  state: () => ({ copied: false }),
+  api: ({ store }) => ({ copy: () => store.set({ copied: true }) }),
+  slots: (slot) => ({
+    root: slot({
+      attrs: (state) => ({ "data-copied": state.copied ? "" : undefined }),
+      press: ({ api }) => api.copy(),
+    }),
+  }),
 });
 
-createParts(card, { root: "yp-card", title: "yp-card-title" });
+createParts(copyButton, { root: "yp-copy-button" });
 ```
 
-- `name` is the folder's name. It prefixes each part's `data-slot` (`card-title`), and the tags are `yp-<name>` and `yp-<name>-<part>`. Write the `data-slot` in the markup too, so the part is styled before the script runs.
-- Every part is a slot. A part that needs a native element (`p`, `ol`, `a`, `img`) wraps it: `{ tag, target: wrappedChild("p"), display: "contents" }`. A part that wraps a `<Button>` uses `target: wrappedButton`, which reaches past `<ui-button>` to the button itself. Table rows and cells stay native: the HTML parser allows no other element inside a table.
+- `name` is the folder's name. It prefixes each part's `data-slot` (`code-block-content`), and the tags are `yp-<name>` and `yp-<name>-<part>`. Write the `data-slot` in the markup too, so the part is styled before the script runs.
+- A slot is there because it does something, or because the script reaches for it. A part that needs a native element (`p`, `ol`, `a`, `img`) wraps it: `{ tag, target: wrappedChild("p"), display: "contents" }`. A part that wraps a `<Button>` uses `target: wrappedButton`, which reaches past `<ui-button>` to the button itself. Table rows and cells stay native: the HTML parser allows no other element inside a table.
 - What a component knows is `state`; what it does is `api`. A slot turns state into attributes (`attrs`) and input into calls (`press`, `on`). Never set an attribute or add a click listener by hand where a slot can.
 - What comes from markup is an `option`, or a part's `prop`. A change people should hear about goes through `createChange`, which fires `<key>change` and lets it be cancelled.
-- `bind` is for what only an element can do (measuring, observers, focus, motion) and returns its cleanup. When there is much of it, it goes in a file of its own, as `lightbox/stage.ts`.
+- `bind` is for what only an element can do (measuring, observers, focus, motion) and returns its cleanup. Several listeners share the `signal` of one `AbortController`. When there is much of it, it goes in a file of its own, as `lightbox/stage.ts`.
 - A slot that changes often on many parts takes `selects`, so a change reaches only the parts it concerns.
 - Reach for the core's helpers first: `announce`, `isRTL`, `elements`, `createPreference`, `createLocalStorage`.
 - Durations live in CSS only. To wait for an exit, wait on `el.getAnimations()`; never a timer of your own.
@@ -121,6 +126,7 @@ createParts(card, { root: "yp-card", title: "yp-card-title" });
 - Popups, dialogs and their backdrops take their surface from `popup.ts` (`popupClass`, `dialogPanelClass`, `backdropClass`). Corners are those of shadcn/ui as its docs show it (the Nova style), class for class: `rounded-lg` for buttons, fields and popups (the `xs` size is a step less, as theirs of that height is), `rounded-md` for the rows in a list, `rounded-xl` for Card, Dialog and Drawer, and `rounded-4xl` for a Badge. Two things differ: `--radius` is `0.8rem`, a little more than theirs, and every box on the page is `rounded-xl` like Card (Alert, CodeBlock, BrowserFrame). Corners are plain round ones: smoother corners are a snippet in `theming.mdx`, for users who want them, and `no-squircle` keeps an element out of it.
 - A panel that opens in the page uses `animate-panel-open` and `animate-panel-close`, which start on the same frame, so one closing as another opens does not move what is below. Both are `motion-safe:`, and read `--panel-height`, set to the height the SDK measures: at rest it is `auto`, so nothing plays as the page loads. Other motion is Tailwind's: `transition-*` alone is 150ms, and only what needs longer says so (`duration-300`). It honours `prefers-reduced-motion` in CSS.
 - Text is `text-sm`. Sizes, icon sizes and spacing we choose ourselves are those of shadcn/ui, whose UI SDK version (`registry/bases/ui-sdk` in its repository) is the one to compare with. Use the scale, not a size in pixels.
+- State looks the same everywhere. Off is `opacity-40` with `cursor-not-allowed`. Focus by keyboard is a stronger border on what has one (`focus-visible:border-border-strong`: buttons, fields, tabs), and otherwise `outline-ring focus-visible:outline-2`, with an offset where there is room. Never with `outline-none`, which hides that outline too. The sidebar has the ring of shadcn/ui, in its own colour. Chosen is `bg-primary`.
 - A field has 16px text on a touch screen (`pointer-coarse:text-base`), or an iPhone zooms in on it.
 - `bg-muted` is for quiet surfaces: a code block, the bar of tabs, a key. What answers the pointer or shows a state is `bg-accent`, and a track or placeholder is `bg-secondary`, as both must be seen on any surface.
 - The theme has every token of shadcn/ui under the same name, and few of its own, which come last under a comment. What one component needs is a variable of that component with a default: `var(--heatmap,var(--foreground))`.

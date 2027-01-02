@@ -16,7 +16,7 @@ const { size = "default", class: className, ...rest } = Astro.props;
 const hasLabel = Astro.slots.has("default");
 ---
 
-<yp-input-group-separator
+<span
 	data-slot="input-group-separator"
 	data-size={size}
 	aria-hidden="true"
@@ -29,8 +29,4 @@ const hasLabel = Astro.slots.has("default");
 	{...rest}
 >
 	<slot />
-</yp-input-group-separator>
-
-<script>
-import "./input-group";
-</script>
+</span>

@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
+import { spinnerTurnClass } from "@/components/ui/spinner/variants";
 import { cn } from "@/lib/ui/utils";
 import {
   type ButtonSize,
@@ -25,10 +26,7 @@ function ButtonContent({ children }: { children: ReactNode }) {
     <>
       <span className={buttonContentClass}>{children}</span>
       <span className={buttonSpinnerClass}>
-        <Icon
-          name="spinner"
-          className="animate-spin motion-reduce:animate-none"
-        />
+        <Icon name="spinner" className={spinnerTurnClass} />
       </span>
     </>
   );

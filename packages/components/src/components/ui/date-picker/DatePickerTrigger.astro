@@ -26,8 +26,6 @@ type Props = Omit<HTMLAttributes<"button">, "size"> & {
 	size?: FieldSize | ButtonSize;
 };
 
-const iconSizes: ButtonSize[] = ["icon", "icon-xs", "icon-sm", "icon-lg"];
-
 const {
 	variant = "outline",
 	size = "default",
@@ -37,7 +35,7 @@ const {
 	...rest
 } = Astro.props;
 
-const isIconOnly = iconSizes.includes(size as ButtonSize);
+const isIconOnly = size.startsWith("icon");
 ---
 
 <ui-date-picker-trigger for={htmlFor} class="contents">

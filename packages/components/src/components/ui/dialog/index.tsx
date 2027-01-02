@@ -14,10 +14,9 @@ import {
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { popupShortcutClass } from "@/lib/ui/popup";
+import { dialogBackdropClass, popupShortcutClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import {
-  dialogBackdropClass,
   dialogContentClass,
   dialogCornerClass,
   dialogDescriptionClass,

@@ -25,6 +25,16 @@ import {
 } from "@/components/ui/button/variants";
 import { CalendarBody } from "@/components/ui/calendar";
 import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+} from "@/components/ui/combobox";
+import { Field } from "@/components/ui/field";
+import {
   type FieldSize,
   fieldSizeClass,
   fieldTriggerClass,
@@ -35,14 +45,6 @@ import {
   inputGroupControlClass,
   inputGroupIconButtonClass,
 } from "@/components/ui/input-group/variants";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectList,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useBreakpoint } from "@/hooks/react/use-breakpoint";
 import { cn } from "@/lib/ui/utils";
 import { datePresets, dateText, presetDates } from "./dates";
@@ -55,7 +57,7 @@ import {
   datePickerPresetClass,
   datePickerPresetsClass,
   datePickerPresetsClearClass,
-  datePickerPresetsSelectClass,
+  datePickerPresetsComboboxClass,
 } from "./variants";
 
 /** What the parts need to know of the picker they are in. */
@@ -251,7 +253,7 @@ function DatePickerContent({
   );
 }
 
-/** Quick options, counted from today: days, or spans in a range. On a narrow screen they are a select. */
+/** Quick options, counted from today: days, or spans in a range. On a narrow screen they are a combobox. */
 function DatePickerPresets({
   className,
   ...props
@@ -268,28 +270,34 @@ function DatePickerPresets({
       className={cn(datePickerPresetsClass, className)}
       {...props}
     >
-      <Select
-        placeholder="Quick dates"
-        value={presets.find((each) => String(each.value) === value)?.id ?? null}
-        onValueChange={(id) => buttons.current.get(id ?? "")?.click()}
-      >
-        <SelectTrigger
-          size="sm"
-          aria-label="Quick dates"
-          className={datePickerPresetsSelectClass}
+      {/* A field of its own, so the label of the picker does not name it. */}
+      <Field className={datePickerPresetsComboboxClass}>
+        <Combobox
+          value={
+            presets.find((each) => String(each.value) === value)?.id ?? null
+          }
+          onValueChange={(id) => buttons.current.get(id ?? "")?.click()}
         >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectList>
-            {presets.map(({ id, label }) => (
-              <SelectItem key={id} value={id}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectList>
-        </SelectContent>
-      </Select>
+          <ComboboxTrigger size="sm" aria-label="Quick dates">
+            Quick dates
+          </ComboboxTrigger>
+          <ComboboxContent>
+            <ComboboxInput
+              variant="panel"
+              size="sm"
+              placeholder="Quick dates"
+            />
+            <ComboboxList>
+              <ComboboxEmpty />
+              {presets.map(({ id, label }) => (
+                <ComboboxItem key={id} value={id}>
+                  {label}
+                </ComboboxItem>
+              ))}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </Field>
       {presets.map(({ id, label, value }) => (
         <DatePickerPreset
           key={id}

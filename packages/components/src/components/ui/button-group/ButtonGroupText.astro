@@ -8,10 +8,10 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-button-group-text
+<span
 	data-slot="button-group-text"
 	class={cn(buttonGroupTextClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-button-group-text>
+</span>

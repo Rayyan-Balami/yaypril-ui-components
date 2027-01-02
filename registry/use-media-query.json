@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "hooks/ui/use-media-query.ts",
-      "content": "/**\n * Watch a media query, such as \"(prefers-reduced-motion: reduce)\". `matches` is always current;\n * `onChange` runs when it flips. Call `stop` to stop listening.\n */\nexport function useMediaQuery(\n  query: string,\n  onChange?: (matches: boolean) => void,\n): { readonly matches: boolean; stop: () => void } {\n  const list = matchMedia(query);\n  const listener = () => onChange?.(list.matches);\n  list.addEventListener(\"change\", listener);\n  return {\n    get matches() {\n      return list.matches;\n    },\n    stop: () => list.removeEventListener(\"change\", listener),\n  };\n}\n"
+      "content": "/** Runs when a media query flips. Gives what stops it. */\nexport function watchMedia(query: string, onChange: () => void) {\n  const list = matchMedia(query);\n  list.addEventListener(\"change\", onChange);\n  return () => list.removeEventListener(\"change\", onChange);\n}\n\n/**\n * Watch a media query, such as \"(prefers-reduced-motion: reduce)\". `matches` is always current;\n * `onChange` runs when it flips. Call `stop` to stop listening.\n */\nexport function useMediaQuery(\n  query: string,\n  onChange?: (matches: boolean) => void,\n): { readonly matches: boolean; stop: () => void } {\n  const list = matchMedia(query);\n  const stop = watchMedia(query, () => onChange?.(list.matches));\n  return {\n    get matches() {\n      return list.matches;\n    },\n    stop,\n  };\n}\n"
     }
   ]
 }

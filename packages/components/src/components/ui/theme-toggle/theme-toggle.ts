@@ -5,15 +5,14 @@ import {
   definePrimitive,
 } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
-import type { Theme } from "./script";
+import { type Theme, themes } from "./script";
 
 // ThemeToggleScript.astro puts it there.
 const { defaultTheme = "system" } = document.documentElement.dataset;
 
 /** The person's choice, kept between visits and shared by every toggle on the page. */
 const theme = createPreference({
-  // In the order a click goes through them.
-  values: ["system", "dark", "light"],
+  values: themes,
   defaultValue: defaultTheme as Theme,
   attribute: "data-theme",
   // ThemeToggleScript.astro reads the same key.

@@ -10,11 +10,11 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Stands for the pages left out of a long trail. */}
-<yp-breadcrumb-ellipsis
+<span
 	data-slot="breadcrumb-ellipsis"
 	class={cn(breadcrumbEllipsisClass, className)}
 	{...rest}
 >
 	<Icon name="dots-three" />
 	<span class="sr-only">More pages</span>
-</yp-breadcrumb-ellipsis>
+</span>

@@ -2,18 +2,16 @@
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
 
-type Props = HTMLAttributes<"div">;
+type Props = HTMLAttributes<"li">;
 
 const { class: className, ...rest } = Astro.props;
 ---
 
-<li>
-	<yp-sidebar-menu-sub-item
-		data-slot="sidebar-menu-sub-item"
-		data-sidebar="menu-sub-item"
-		class={cn("relative block", className)}
-		{...rest}
-	>
-		<slot />
-	</yp-sidebar-menu-sub-item>
+<li
+	data-slot="sidebar-menu-sub-item"
+	data-sidebar="menu-sub-item"
+	class={cn("relative block", className)}
+	{...rest}
+>
+	<slot />
 </li>

@@ -8,10 +8,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-message-avatar
+<div
 	data-slot="message-avatar"
 	class={cn(messageAvatarClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-message-avatar>
+</div>

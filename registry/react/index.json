@@ -123,6 +123,8 @@
       "title": "Calendar",
       "description": "A month to pick a date from, several dates, or a range, always in view.",
       "registryDependencies": [
+        "combobox",
+        "field",
         "icon",
         "theme",
         "utils"
@@ -233,8 +235,9 @@
       "description": "A calendar datepicker for one date or a range, with presets and limits.",
       "registryDependencies": [
         "calendar",
+        "combobox",
+        "field",
         "icon",
-        "select",
         "theme",
         "use-breakpoint",
         "utils"

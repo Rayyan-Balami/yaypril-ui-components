@@ -10,7 +10,7 @@ type Props = HTMLAttributes<"div"> & {
 const { variant = "default", class: className, ...rest } = Astro.props;
 ---
 
-<yp-alert
+<div
 	data-slot="alert"
 	data-variant={variant}
 	role="alert"
@@ -18,8 +18,4 @@ const { variant = "default", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</yp-alert>
-
-<script>
-import "./alert";
-</script>
+</div>

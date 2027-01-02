@@ -1,0 +1,51 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import { cn } from "@/lib/ui/utils";
+import { calendarSelectClass } from "./variants";
+
+type Props = {
+	/** What it chooses. */
+	part: "month" | "year";
+	/** Classes for its button. */
+	class?: string;
+};
+
+const { part, class: className } = Astro.props;
+const Options = `ui-calendar-${part}-select`;
+const label = part === "month" ? "Month" : "Year";
+---
+
+{/* Chooses the month or the year from a list that can be searched. */}
+<yp-calendar-select data-slot="calendar-select" class="contents">
+	{/* The SDK writes the options here, in the language of the page and within min and max. */}
+	<Options><select hidden></select></Options>
+	{/* A field of its own, so the label of a DatePicker does not name it. */}
+	<Field class="contents">
+		<Combobox class="w-auto">
+			<ComboboxTrigger
+				variant="ghost"
+				size="sm"
+				aria-label={label}
+				class={cn(calendarSelectClass, className)}
+			/>
+			<ComboboxContent>
+				<ComboboxInput variant="panel" size="sm" placeholder={label} />
+				<ComboboxList>
+					<ComboboxEmpty>No results found.</ComboboxEmpty>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
+	<template><ComboboxItem value="" /></template>
+</yp-calendar-select>
+
+<script>
+import "./calendar-select";
+</script>

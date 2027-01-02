@@ -63,7 +63,7 @@ export const fieldControlClass =
   // A file input: a line as tall as the box puts its button and its text in the middle.
   "[[type=file]&]:leading-[calc(var(--file-line)-2px)] [[type=file]&]:py-0 [[type=file]&]:text-muted-foreground file:me-3 file:border-0 file:bg-transparent file:p-0 file:font-medium file:text-foreground " +
   "outline-none " +
-  "aria-invalid:border-destructive user-invalid:border-destructive disabled:cursor-default disabled:opacity-40";
+  "aria-invalid:border-destructive user-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-40";
 
 /** A button that opens a popup and shows its value: a field's width, less what stands beside it, with the icon at the end. */
 export const fieldTriggerClass =
@@ -83,3 +83,9 @@ export const fieldLegendClass =
 /** Classes for FieldSeparator. */
 export const fieldSeparatorClass =
   "flex items-center gap-3 text-xs text-muted-foreground";
+
+/** Classes for FieldTitle. */
+export const fieldTitleClass = "block text-sm font-medium";
+
+/** Classes for FieldContent. */
+export const fieldContentClass = "flex min-w-0 flex-1 flex-col gap-1";

@@ -3,10 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/ui/utils";
 import CalendarGrid from "./CalendarGrid.astro";
 import CalendarHeading from "./CalendarHeading.astro";
-import CalendarMonthSelect from "./CalendarMonthSelect.astro";
 import CalendarNext from "./CalendarNext.astro";
 import CalendarPrevious from "./CalendarPrevious.astro";
-import CalendarYearSelect from "./CalendarYearSelect.astro";
+import CalendarSelect from "./CalendarSelect.astro";
 import {
 	type CalendarCaptionVariant,
 	calendarBodyClass,
@@ -42,8 +41,8 @@ const {
 		/>
 		{captionLayout === "dropdown" && (
 			<div class="flex items-center gap-1">
-				<CalendarMonthSelect />
-				<CalendarYearSelect />
+				<CalendarSelect part="month" />
+				<CalendarSelect part="year" />
 			</div>
 		)}
 		<CalendarNext />

@@ -8,14 +8,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-message-group
+<div
 	data-slot="message-group"
 	class={cn(messageGroupClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-message-group>
-
-<script>
-import "./message";
-</script>
+</div>

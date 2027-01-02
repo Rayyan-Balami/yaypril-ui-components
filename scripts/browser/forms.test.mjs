@@ -1,7 +1,7 @@
 /** What people fill in or choose with. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { open, openPage } from "./astro.mjs";
+import { open, openPage, scrolls } from "./astro.mjs";
 
 test("input: the button of a file input sits in the middle", async () => {
   const { demos, done } = await open("input");
@@ -194,8 +194,19 @@ test("date-picker: a date can be typed, and far years come from a list", async (
   await page.keyboard.press("Escape");
 
   await demos.getByRole("button", { name: /^Date of birth/ }).click();
-  await popup.getByLabel("Year").selectOption("1980");
+  const year = popup.getByRole("button", { name: "Year: 1994" });
+  await year.click();
+  // The search opens empty, not with the year in it.
+  await page.keyboard.type("198");
+  const years = page.getByRole("option").filter({ visible: true });
+  await years.filter({ hasText: "1994" }).waitFor({ state: "hidden" });
+  assert.equal(await years.count(), 10);
+  await years.filter({ hasText: "1980" }).click();
   await popup.getByRole("grid", { name: "June 1980" }).waitFor();
+  // The step buttons move the lists too.
+  await popup.getByRole("button", { name: "Previous month" }).click();
+  await popup.getByRole("button", { name: "Month: May" }).waitFor();
+  await popup.getByRole("button", { name: "Year: 1980" }).waitFor();
   await done();
 });
 
@@ -230,6 +241,44 @@ test("combobox: the trigger follows the value, also after a move", async () => {
   });
   await page.waitForTimeout(100);
   assert.equal((await label.textContent()).trim(), placeholder.trim());
+  await done();
+});
+
+test("lists: one stays still under the mouse, and the arrow keys scroll it", async () => {
+  for (const name of ["combobox", "select"]) {
+    const { page, demos, done } = await open(name);
+    await demos.locator(`[data-slot="${name}-trigger"]`).first().click();
+    const list = page.getByRole("listbox").filter({ visible: true });
+    assert.deepEqual(
+      await scrolls(page, list),
+      { lit: 2, mouse: 0, keys: true },
+      name,
+    );
+    await done();
+  }
+});
+
+test("combobox: opened again, the search is empty and the value stays", async () => {
+  const { page, demos, done } = await open("combobox");
+  const trigger = demos.getByRole("button", { name: /^Country/ }).first();
+  await trigger.click();
+  await page.keyboard.type("nep");
+  await page.getByRole("option", { name: "Nepal" }).click();
+  await page.getByRole("option").first().waitFor({ state: "hidden" });
+  await trigger.click();
+  const search = page
+    .getByPlaceholder("Search countries")
+    .filter({ visible: true });
+  assert.equal(await search.inputValue(), "");
+  assert.match(await trigger.textContent(), /Nepal/);
+  const nepal = page.getByRole("option", { name: "Nepal" });
+  assert.equal(await nepal.getAttribute("aria-selected"), "true");
+  await page.keyboard.type("ja");
+  await page.getByRole("option", { name: "Japan" }).click();
+  await page.waitForFunction(
+    (el) => el.textContent.includes("Japan"),
+    await trigger.elementHandle(),
+  );
   await done();
 });
 
@@ -380,10 +429,11 @@ test("toggle: stays pressed, and a group says what is on", async () => {
   await done();
 });
 
-test("date-picker: on a small screen the presets are a select", async () => {
+test("date-picker: on a small screen the presets are a combobox", async () => {
   const { page, demos, done } = await open("date-picker", {
     viewport: { width: 390, height: 780 },
   });
+  await page.clock.setFixedTime(new Date("2026-10-16T10:00:00"));
   const picker = demos.locator("ui-date-picker:has(yp-date-picker-presets)");
   for (const [index, name] of [
     [0, "Tomorrow"],
@@ -391,10 +441,10 @@ test("date-picker: on a small screen the presets are a select", async () => {
   ]) {
     const trigger = picker.nth(index).locator("ui-date-picker-trigger button");
     await trigger.click();
-    const select = page
-      .getByRole("combobox", { name: "Quick dates" })
+    const quick = page
+      .getByRole("button", { name: /^Quick dates/ })
       .filter({ visible: true });
-    await select.waitFor();
+    await quick.waitFor();
     assert.equal(
       await page
         .getByRole("button", { name })
@@ -402,14 +452,26 @@ test("date-picker: on a small screen the presets are a select", async () => {
         .count(),
       0,
     );
-    await select.click();
+    await quick.click();
     await page.getByRole("option", { name }).click();
     await page.waitForFunction(
       (el) => /\d/.test(el.textContent),
       await trigger.elementHandle(),
     );
-    if (!(await select.count())) await trigger.click();
-    assert.equal((await select.innerText()).trim(), name);
+    if (!(await quick.count())) await trigger.click();
+    assert.equal((await quick.innerText()).trim(), name);
+    // A date that is none of them leaves none chosen.
+    const day = (date) =>
+      page.getByRole("gridcell", { name: date }).filter({ visible: true });
+    await day(/October 12,/)
+      .first()
+      .click();
+    if (name === "Last 7 days")
+      await day(/October 14,/)
+        .first()
+        .click();
+    if (!(await quick.count())) await trigger.click();
+    assert.equal((await quick.innerText()).trim(), "Quick dates");
     await page.keyboard.press("Escape");
   }
   await done();

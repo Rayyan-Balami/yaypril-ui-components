@@ -21,3 +21,13 @@ export function alertVariants(
   const { variant = "default" } = opts;
   return cn(base, variants[variant], opts.class);
 }
+
+/** Classes for AlertTitle. */
+export const alertTitleClass = "block font-medium leading-snug";
+
+/** Classes for AlertDescription. */
+export const alertDescriptionClass =
+  "block text-muted-foreground [&_p]:leading-relaxed";
+
+/** Classes for AlertAction. */
+export const alertActionClass = "mt-2 flex gap-2";

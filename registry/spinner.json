@@ -7,22 +7,15 @@
     "theme",
     "utils"
   ],
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26"
-  },
+  "dependencies": {},
   "files": [
     {
       "path": "components/ui/spinner/Spinner.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { spinnerClass, spinnerIconClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<yp-spinner\n\tdata-slot=\"spinner\"\n\trole=\"status\"\n\tclass={cn(spinnerClass, className)}\n\t{...rest}\n>\n\t<Icon name=\"spinner\" class={spinnerIconClass} />\n\t<span class=\"sr-only\">{ariaLabel}</span>\n</yp-spinner>\n\n<script>\nimport \"./spinner\";\n</script>\n"
-    },
-    {
-      "path": "components/ui/spinner/spinner.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** A turning icon for work in progress. */\nconst spinner = definePrimitive({\n  name: \"spinner\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(spinner, {\n  root: \"yp-spinner\",\n});\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { spinnerClass, spinnerIconClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<span\n\tdata-slot=\"spinner\"\n\trole=\"status\"\n\tclass={cn(spinnerClass, className)}\n\t{...rest}\n>\n\t<Icon name=\"spinner\" class={spinnerIconClass} />\n\t<span class=\"sr-only\">{ariaLabel}</span>\n</span>\n"
     },
     {
       "path": "components/ui/spinner/variants.ts",
-      "content": "/** The box of a spinner, which sets its size and colour. */\nexport const spinnerClass = \"inline-flex size-4 shrink-0 text-muted-foreground\";\n\n/** The icon that turns. */\nexport const spinnerIconClass =\n  \"size-full animate-spin motion-reduce:animate-none\";\n"
+      "content": "/** The box of a spinner, which sets its size and colour. */\nexport const spinnerClass = \"inline-flex size-4 shrink-0 text-muted-foreground\";\n\n/** What turns an icon. */\nexport const spinnerTurnClass = \"animate-spin motion-reduce:animate-none\";\n\n/** The icon that turns. */\nexport const spinnerIconClass = `size-full ${spinnerTurnClass}`;\n"
     }
   ]
 }

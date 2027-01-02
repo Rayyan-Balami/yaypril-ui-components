@@ -8,12 +8,10 @@ type Props = HTMLAttributes<"p">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-empty-description class="contents">
-	<p
-		data-slot="empty-description"
-		class={cn(emptyDescriptionClass, className)}
-		{...rest}
-	>
-		<slot />
-	</p>
-</yp-empty-description>
+<p
+	data-slot="empty-description"
+	class={cn(emptyDescriptionClass, className)}
+	{...rest}
+>
+	<slot />
+</p>

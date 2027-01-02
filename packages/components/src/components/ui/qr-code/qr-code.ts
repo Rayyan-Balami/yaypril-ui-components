@@ -1,5 +1,6 @@
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
+import { flag } from "@/lib/ui/utils";
 import type { QrCodeErrorCorrection } from "./encode";
 
 type QrCodeOptions = {
@@ -47,10 +48,9 @@ const qrCode = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: (state) => ({ "data-invalid": state.invalid ? "" : undefined }),
+      attrs: (state) => ({ "data-invalid": flag(state.invalid) }),
     }),
-    logo: slot({}),
   }),
 });
 
-createParts(qrCode, { root: "yp-qr-code", logo: "yp-qr-code-logo" });
+createParts(qrCode, { root: "yp-qr-code" });

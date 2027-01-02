@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useRef } from "react";
+import { watchClickOutside } from "@/hooks/ui/use-click-outside";
 
 /** Runs the latest `callback` when someone presses anywhere outside the element of `ref`. */
 export function useClickOutside(
@@ -9,13 +10,12 @@ export function useClickOutside(
   useEffect(() => {
     latest.current = callback;
   });
-  useEffect(() => {
-    const listener = (event: PointerEvent) => {
-      // By path, as a press can remove what was pressed before this runs.
-      if (ref.current && !event.composedPath().includes(ref.current))
-        latest.current(event);
-    };
-    document.addEventListener("pointerdown", listener);
-    return () => document.removeEventListener("pointerdown", listener);
-  }, [ref]);
+  useEffect(
+    () =>
+      watchClickOutside(
+        () => ref.current,
+        (event) => latest.current(event),
+      ),
+    [ref],
+  );
 }

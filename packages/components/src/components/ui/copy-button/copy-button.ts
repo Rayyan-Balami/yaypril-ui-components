@@ -1,6 +1,7 @@
 import { announce, definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { flag } from "@/lib/ui/utils";
 
 type CopyButtonOptions = {
   /** What is copied. */
@@ -31,7 +32,7 @@ const copyButton = definePrimitive({
   },
   slots: (slot) => ({
     root: slot({
-      attrs: (state) => ({ "data-copied": state.copied ? "" : undefined }),
+      attrs: (state) => ({ "data-copied": flag(state.copied) }),
       // The root has no box of its own: the click comes from the button inside.
       on: { click: (_event, { api }) => api.copy() },
     }),

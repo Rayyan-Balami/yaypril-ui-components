@@ -67,3 +67,6 @@ export const drawerHandleBarClass = cn(
   drawerBarClass,
   "transition-colors group-hover:bg-muted-foreground group-focus-visible:bg-foreground motion-reduce:transition-none",
 );
+
+/** The buttons, at the end of a tall drawer. */
+export const drawerFooterClass = "mt-auto flex flex-col gap-2";

@@ -98,3 +98,59 @@ export async function assertBold(mark) {
     inherits: true,
   });
 }
+
+/** How often a list scrolls as the mouse goes over the rows cut off at its edges, and then for the arrow keys. */
+export async function scrolls(page, list) {
+  await list.evaluate((el) => {
+    el.style.cssText = "flex: none; height: 60px";
+    el.scrollTop = 10;
+  });
+  await page.waitForTimeout(100);
+  await list.evaluate((el) => {
+    el.addEventListener("scroll", () => {
+      el.dataset.scrolls = Number(el.dataset.scrolls ?? 0) + 1;
+    });
+  });
+  const count = () => list.evaluate((el) => Number(el.dataset.scrolls ?? 0));
+  const { x, y, height } = await list.boundingBox();
+  const lit = new Set();
+  for (const at of [height - 3, 3, height - 3, 3]) {
+    await page.mouse.move(x + 30, y + at, { steps: 3 });
+    await page.waitForTimeout(50);
+    lit.add(await list.locator("[data-highlighted]").innerText());
+  }
+  const mouse = await count();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(100);
+  return { lit: lit.size, mouse, keys: (await count()) > mouse };
+}
+
+/** A finger that goes sideways over an element, in pixels: to the left when it is less than 0. */
+export const swipe = (element, by) =>
+  element.evaluate((target, x) => {
+    const touch = (clientX) =>
+      new Touch({ identifier: 1, target, clientX, clientY: 300 });
+    const send = (type, touches, changedTouches) =>
+      target.dispatchEvent(
+        new TouchEvent(type, { bubbles: true, touches, changedTouches }),
+      );
+    send("touchstart", [touch(300)], [touch(300)]);
+    send("touchend", [], [touch(300 + x)]);
+  }, by);
+
+/** Every "Saved …" the page shows from now on, also one that is there for a moment. */
+export async function savesOf(page) {
+  await page.evaluate(() => {
+    window.saves = [];
+    new MutationObserver(() => {
+      const [saved] =
+        document.body.textContent.match(/Saved \d+ characters, once\./) ?? [];
+      if (saved && window.saves.at(-1) !== saved) window.saves.push(saved);
+    }).observe(document.body, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+  });
+  return () => page.evaluate(() => window.saves);
+}

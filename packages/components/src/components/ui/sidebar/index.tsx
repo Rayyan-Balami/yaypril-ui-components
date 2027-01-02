@@ -1,6 +1,5 @@
 "use client";
 
-import { isRTL } from "@ui-sdk/core";
 import {
   mergeProps,
   type RenderProp,
@@ -10,6 +9,7 @@ import { useShortcut } from "@ui-sdk/react/shortcuts";
 import {
   type ComponentProps,
   createContext,
+  type Touch,
   type TouchEvent,
   useCallback,
   useContext,
@@ -36,6 +36,8 @@ import {
 } from "@/components/ui/tooltip";
 import { useBreakpoint } from "@/hooks/react/use-breakpoint";
 import { cn } from "@/lib/ui/utils";
+import { saveOpen } from "./cookie";
+import { swipesBack } from "./swipe";
 import {
   type SidebarMenuButtonSize,
   type SidebarVariant,
@@ -43,24 +45,26 @@ import {
   sidebarContainerClass,
   sidebarContentClass,
   sidebarDrawerVariants,
+  sidebarEdgeClass,
   sidebarGroupActionClass,
+  sidebarGroupClass,
+  sidebarGroupContentClass,
   sidebarGroupLabelClass,
   sidebarInnerClass,
   sidebarInsetClass,
   sidebarMenuActionVariants,
   sidebarMenuBadgeClass,
   sidebarMenuButtonVariants,
+  sidebarMenuClass,
+  sidebarMenuItemClass,
+  sidebarMenuSkeletonClass,
   sidebarMenuSubButtonClass,
   sidebarMenuSubClass,
   sidebarPanelClass,
   sidebarProviderClass,
   sidebarRailClass,
+  sidebarSeparatorClass,
 } from "./variants";
-
-/** How far a finger has to swipe to bring a pushed page back, in pixels. */
-const SWIPE = 48;
-/** How long the cookie is kept, in seconds: a week. */
-const COOKIE_AGE = 60 * 60 * 24 * 7;
 
 type SidebarContextValue = {
   /** "expanded" or "collapsed", on a wide screen. */
@@ -120,7 +124,7 @@ function SidebarProvider({
   // Someone has opened or closed it, so it moves. Before that it only takes its place.
   const [moves, setMoves] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const start = useRef<Touch | undefined>(undefined);
   const open = openProp ?? ownOpen;
   const pushed = isMobile && openMobile && pushes;
 
@@ -130,9 +134,7 @@ function SidebarProvider({
       setMoves(true);
       setOwnOpen(value);
       onOpenChange?.(value);
-      if (cookie)
-        // biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not in every browser.
-        document.cookie = `${cookie}=${value}; path=/; max-age=${COOKIE_AGE}`;
+      if (cookie) saveOpen(cookie, value);
     },
     [open, onOpenChange, cookie],
   );
@@ -172,18 +174,6 @@ function SidebarProvider({
     };
   }, [pushed]);
 
-  const swipe = (event: TouchEvent) => {
-    const end = event.changedTouches[0];
-    if (!(start.current && end && root.current)) return;
-    const x = end.clientX - start.current.x;
-    const y = end.clientY - start.current.y;
-    const isLeft = !root.current.querySelector(
-      '[data-mobile="push"][data-side="right"]',
-    );
-    const away = isLeft === isRTL(root.current) ? x : -x;
-    if (away > SWIPE && away > 2 * Math.abs(y)) setOpenMobile(false);
-  };
-
   const context = useMemo<SidebarContextValue>(
     () => ({
       state: open ? "expanded" : "collapsed",
@@ -207,26 +197,33 @@ function SidebarProvider({
         setOpenMobile(false);
     },
     onTouchStart: (event: TouchEvent) => {
-      const touch = event.touches.length === 1 ? event.touches[0] : undefined;
-      start.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+      start.current = event.touches.length === 1 ? event.touches[0] : undefined;
     },
-    onTouchEnd: swipe,
+    onTouchEnd: (event: TouchEvent<HTMLElement>) => {
+      const end = event.changedTouches[0];
+      if (
+        start.current &&
+        end &&
+        swipesBack(event.currentTarget, start.current, end)
+      )
+        setOpenMobile(false);
+    },
   };
 
   return (
-    <SidebarContext.Provider value={context}>
-      <PushedContext.Provider value={push}>
+    <SidebarContext value={context}>
+      <PushedContext value={push}>
         <div
           ref={root}
           data-slot="sidebar-wrapper"
-          data-open-mobile={(isMobile && openMobile) || undefined}
-          data-pushed={pushed || undefined}
-          data-moves={moves || undefined}
+          data-open-mobile={isMobile && openMobile ? "" : undefined}
+          data-pushed={pushed ? "" : undefined}
+          data-moves={moves ? "" : undefined}
           className={cn(sidebarProviderClass, className)}
           {...mergeProps(back || {}, props)}
         />
-      </PushedContext.Provider>
-    </SidebarContext.Provider>
+      </PushedContext>
+    </SidebarContext>
   );
 }
 
@@ -412,7 +409,7 @@ function SidebarSeparator({
     <Separator
       {...props}
       data-sidebar="separator"
-      className={cn("mx-2 w-auto shrink-0 bg-sidebar-border", className)}
+      className={cn(sidebarSeparatorClass, className)}
     />
   );
 }
@@ -423,7 +420,7 @@ function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn(sidebarEdgeClass, className)}
       {...props}
     />
   );
@@ -447,7 +444,7 @@ function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-footer"
       data-sidebar="footer"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn(sidebarEdgeClass, className)}
       {...props}
     />
   );
@@ -459,7 +456,7 @@ function SidebarGroup({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
+      className={cn(sidebarGroupClass, className)}
       {...props}
     />
   );
@@ -518,7 +515,7 @@ function SidebarGroupContent({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-group-content"
       data-sidebar="group-content"
-      className={cn("block w-full text-sm", className)}
+      className={cn(sidebarGroupContentClass, className)}
       {...props}
     />
   );
@@ -530,7 +527,7 @@ function SidebarMenu({ className, ...props }: ComponentProps<"ul">) {
     <ul
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn("flex w-full min-w-0 list-none flex-col gap-1", className)}
+      className={cn(sidebarMenuClass, className)}
       {...props}
     />
   );
@@ -542,7 +539,7 @@ function SidebarMenuItem({ className, ...props }: ComponentProps<"li">) {
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("group/menu-item relative block", className)}
+      className={cn(sidebarMenuItemClass, className)}
       {...props}
     />
   );
@@ -578,7 +575,7 @@ function SidebarMenuButton({
         "data-sidebar": "menu-button",
         "data-variant": variant,
         "data-size": size,
-        "data-active": isActive || undefined,
+        "data-active": isActive ? "" : undefined,
         "aria-current": isActive ? "page" : undefined,
         type: render ? undefined : "button",
         className: cn(sidebarMenuButtonVariants({ variant, size }), className),
@@ -654,7 +651,7 @@ function SidebarMenuSkeleton({
     <div
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+      className={cn(sidebarMenuSkeletonClass, className)}
       {...props}
     >
       {showIcon && <Skeleton className="size-4 shrink-0 bg-sidebar-accent" />}
@@ -712,7 +709,7 @@ function SidebarMenuSubButton({
         "data-slot": "sidebar-menu-sub-button",
         "data-sidebar": "menu-sub-button",
         "data-size": size,
-        "data-active": isActive || undefined,
+        "data-active": isActive ? "" : undefined,
         "aria-current": isActive ? "page" : undefined,
         className: cn(sidebarMenuSubButtonClass, className),
       },

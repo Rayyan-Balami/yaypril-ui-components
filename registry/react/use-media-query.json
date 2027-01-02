@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "hooks/use-media-query.ts",
-      "content": "import { useCallback, useSyncExternalStore } from \"react\";\n\n/**\n * Whether a media query matches, such as \"(prefers-reduced-motion: reduce)\". It is false on the\n * server and while the page hydrates.\n */\nexport function useMediaQuery(query: string) {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      const list = matchMedia(query);\n      list.addEventListener(\"change\", onChange);\n      return () => list.removeEventListener(\"change\", onChange);\n    },\n    [query],\n  );\n  return useSyncExternalStore(\n    subscribe,\n    () => matchMedia(query).matches,\n    () => false,\n  );\n}\n"
+      "content": "import { useCallback, useSyncExternalStore } from \"react\";\n\n/** Runs when a media query flips. Gives what stops it. */\nfunction watchMedia(query: string, onChange: () => void) {\n  const list = matchMedia(query);\n  list.addEventListener(\"change\", onChange);\n  return () => list.removeEventListener(\"change\", onChange);\n}\n\n/**\n * Whether a media query matches, such as \"(prefers-reduced-motion: reduce)\". It is false on the\n * server and while the page hydrates.\n */\nexport function useMediaQuery(query: string) {\n  const subscribe = useCallback(\n    (onChange: () => void) => watchMedia(query, onChange),\n    [query],\n  );\n  return useSyncExternalStore(\n    subscribe,\n    () => matchMedia(query).matches,\n    () => false,\n  );\n}\n"
     }
   ]
 }

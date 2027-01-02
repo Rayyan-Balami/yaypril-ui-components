@@ -28,11 +28,8 @@ export const calendarHeadingClass = "flex-1 text-center text-sm font-medium";
 export const calendarMonthsClass =
   "flex flex-col gap-4 sm:flex-row sm:items-start";
 
-/** The native select of the month or the year, drawn as a small button. */
-export const calendarSelectClass = cn(
-  "h-8 cursor-pointer appearance-none rounded-md border border-transparent bg-transparent ps-2 pe-6 text-sm font-medium text-foreground pointer-coarse:text-base",
-  "transition-colors motion-reduce:transition-none not-disabled:hover:bg-accent outline-none focus-visible:border-border-strong disabled:cursor-default",
-);
+/** The button that shows the month or the year, and opens the list of them. */
+export const calendarSelectClass = "w-auto gap-1 px-2 font-medium";
 
 /** One month. */
 export const calendarGridClass =
@@ -56,13 +53,9 @@ export const calendarWeekdayClass =
 /** A day. Every one carries these classes, so what a range adds is on the weeks around them. */
 export const calendarDayClass = cn(
   "table-cell size-9 cursor-pointer rounded-md p-0 text-center align-middle text-sm tabular-nums select-none data-today:font-semibold data-today:underline data-today:decoration-[1.5px] data-today:underline-offset-[0.25em] data-unavailable:line-through",
-  "focus-visible:relative focus-visible:z-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
+  "focus-visible:relative focus-visible:z-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   "not-data-disabled:not-data-selected:hover:bg-accent not-data-disabled:not-data-selected:hover:text-secondary-foreground",
   "[&:is([data-selected]:not([data-range-middle]),[data-range-start],[data-range-end])]:bg-primary [&:is([data-selected]:not([data-range-middle]),[data-range-start],[data-range-end])]:text-primary-foreground",
   "data-outside:pointer-events-none data-outside:text-muted-foreground data-outside:opacity-40",
   "data-disabled:pointer-events-none data-disabled:text-muted-foreground data-disabled:opacity-40 data-unavailable:pointer-events-none data-unavailable:text-muted-foreground data-unavailable:opacity-40",
 );
-
-/** The chevron over the native select. */
-export const calendarSelectIconClass =
-  "pointer-events-none absolute end-1.5 size-4 text-muted-foreground";

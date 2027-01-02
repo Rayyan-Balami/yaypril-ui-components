@@ -4,11 +4,8 @@ import { announce } from "@ui-sdk/core";
 import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { type Theme, themeScript } from "./script";
+import { type Theme, themeScript, themes } from "./script";
 import { themeToggleIconClass } from "./variants";
-
-/** In the order a click goes through them. */
-const themes: Theme[] = ["system", "dark", "light"];
 
 /** Chooses a theme, and remembers it. `ThemeToggleScript` applies it. */
 function setTheme(theme: Theme) {

@@ -8,12 +8,10 @@ type Props = HTMLAttributes<"li">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<li class="flex">
-	<yp-breadcrumb-item
-		data-slot="breadcrumb-item"
-		class={cn(breadcrumbItemClass, className)}
-		{...rest}
-	>
-		<slot />
-	</yp-breadcrumb-item>
+<li
+	data-slot="breadcrumb-item"
+	class={cn(breadcrumbItemClass, className)}
+	{...rest}
+>
+	<slot />
 </li>

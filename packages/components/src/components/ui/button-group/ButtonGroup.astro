@@ -12,7 +12,7 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 ---
 
 {/* biome-ignore lint/a11y/useSemanticElements: A fieldset would bring form behaviour and its own box. */}
-<yp-button-group
+<div
 	data-slot="button-group"
 	data-orientation={orientation}
 	role="group"
@@ -20,11 +20,7 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</yp-button-group>
-
-<script>
-import "./button-group";
-</script>
+</div>
 
 <style is:global>
 /* Square the corners where two controls meet, and share their border. A control can sit inside a

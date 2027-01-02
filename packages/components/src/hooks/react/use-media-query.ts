@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { watchMedia } from "@/hooks/ui/use-media-query";
 
 /**
  * Whether a media query matches, such as "(prefers-reduced-motion: reduce)". It is false on the
@@ -6,11 +7,7 @@ import { useCallback, useSyncExternalStore } from "react";
  */
 export function useMediaQuery(query: string) {
   const subscribe = useCallback(
-    (onChange: () => void) => {
-      const list = matchMedia(query);
-      list.addEventListener("change", onChange);
-      return () => list.removeEventListener("change", onChange);
-    },
+    (onChange: () => void) => watchMedia(query, onChange),
     [query],
   );
   return useSyncExternalStore(

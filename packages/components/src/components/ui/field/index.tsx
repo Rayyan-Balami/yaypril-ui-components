@@ -16,6 +16,7 @@ import {
   type FieldOrientation,
   fieldCardClass,
   fieldClass,
+  fieldContentClass,
   fieldDescriptionClass,
   fieldErrorClass,
   fieldGroupClass,
@@ -23,6 +24,7 @@ import {
   fieldLegendClass,
   fieldOrientationClass,
   fieldSeparatorClass,
+  fieldTitleClass,
 } from "./variants";
 
 /** A control with its label, description and error, which it ties together. */
@@ -67,7 +69,7 @@ function FieldTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="field-title"
-      className={cn("block text-sm font-medium", className)}
+      className={cn(fieldTitleClass, className)}
       {...props}
     />
   );
@@ -78,7 +80,7 @@ function FieldContent({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="field-content"
-      className={cn("flex min-w-0 flex-1 flex-col gap-1", className)}
+      className={cn(fieldContentClass, className)}
       {...props}
     />
   );

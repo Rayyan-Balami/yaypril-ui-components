@@ -1,5 +1,5 @@
 import { definePrimitive } from "@ui-sdk/core";
-import { createParts, wrappedChild } from "@ui-sdk/web";
+import { createParts } from "@ui-sdk/web";
 
 /** A table that scrolls sideways when it is wider than its place. */
 const table = definePrimitive({
@@ -7,10 +7,10 @@ const table = definePrimitive({
   state: () => ({ scrolls: false }),
   api: () => ({}),
   slots: (slot) => ({
-    root: slot({}),
     // Only a table that overflows takes focus, so the arrow keys can scroll it.
-    scroller: slot({
+    root: slot({
       attrs: (state) => ({
+        "data-slot": "table-scroller",
         tabindex: state.scrolls ? "0" : undefined,
         role: state.scrolls ? "region" : undefined,
         "aria-label": state.scrolls ? "Scrollable table" : undefined,
@@ -27,7 +27,4 @@ const table = definePrimitive({
   }),
 });
 
-createParts(table, {
-  root: { tag: "yp-table", target: wrappedChild("table"), display: "contents" },
-  scroller: "yp-table-scroller",
-});
+createParts(table, { root: "yp-table" });

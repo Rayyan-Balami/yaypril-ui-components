@@ -22,6 +22,7 @@ import {
   drawerBarClass,
   drawerContentVariants,
   drawerDescriptionClass,
+  drawerFooterClass,
   drawerGripClass,
   drawerHandleBarClass,
   drawerHandleClass,
@@ -140,7 +141,7 @@ function DrawerFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn("mt-auto flex flex-col gap-2", className)}
+      className={cn(drawerFooterClass, className)}
       {...props}
     />
   );

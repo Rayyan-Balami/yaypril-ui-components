@@ -21,3 +21,9 @@ const { class: className, asChild, ...rest } = Astro.props;
 >
 	<slot />
 </ui-combobox-list>
+
+<script>
+import { keepListsStill } from "@/lib/ui/popup";
+
+keepListsStill();
+</script>

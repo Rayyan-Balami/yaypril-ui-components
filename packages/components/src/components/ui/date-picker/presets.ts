@@ -1,3 +1,4 @@
+import "@ui-sdk/web/combobox";
 import "@ui-sdk/web/date-picker";
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
@@ -7,7 +8,7 @@ type Picker = HTMLElement & { value?: string | [string, string] | null };
 
 const wire = (list: HTMLElement, signal: AbortSignal) => {
   const picker = list.closest<Picker>("ui-date-picker");
-  const select = list.querySelector("ui-select");
+  const combobox = list.querySelector("ui-combobox");
   const range = picker?.getAttribute("mode") === "range";
   const buttons = [
     ...list.querySelectorAll<HTMLElement>("[data-date-preset]"),
@@ -16,13 +17,13 @@ const wire = (list: HTMLElement, signal: AbortSignal) => {
     id: button.dataset.datePreset ?? "",
     preset: button.closest("ui-date-picker-preset"),
   }));
-  /** The select says which option the value is. */
+  /** The combobox says which option the value is. */
   const show = (value = picker?.value) => {
     const text = [value ?? []].flat().join();
     const chosen = buttons.find(
       ({ preset }) => preset?.getAttribute("value") === text,
     );
-    if (select) select.value = chosen?.id ?? null;
+    if (combobox) combobox.value = chosen?.id ?? null;
   };
   /** Puts today's dates on every option. */
   const write = () => {
@@ -41,7 +42,7 @@ const wire = (list: HTMLElement, signal: AbortSignal) => {
     (event) => show((event as CustomEvent<Picker>).detail.value ?? null),
     { signal },
   );
-  select?.addEventListener(
+  combobox?.addEventListener(
     "valuechange",
     ({ detail }) => {
       buttons.find(({ id }) => id === detail.value)?.button.click();

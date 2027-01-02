@@ -1,6 +1,9 @@
 /** A person's choice. "system" follows their device. */
 export type Theme = "system" | "dark" | "light";
 
+/** In the order a click goes through them. */
+export const themes: Theme[] = ["system", "dark", "light"];
+
 /** The script for the head of the page: it puts the theme on the html element before the page is painted, and again with every choice. */
 export const themeScript = (defaultTheme: Theme) => `(() => {
   const root = document.documentElement;

@@ -8,6 +8,7 @@ import {
   chooseFramework,
   open,
   openPage,
+  savesOf,
 } from "./astro.mjs";
 
 /** Waits until an element has faded in or out. */
@@ -171,6 +172,31 @@ test("heatmap: keys read cells, the legend pins a level", async () => {
   await done();
 });
 
+test("copy button: copies, and shows it for a moment", async () => {
+  const { page, demos, done } = await open("copy-button");
+  const press = () =>
+    demos.getByRole("button", { name: "Copy command" }).first().click();
+  const copied = demos.locator("yp-copy-button[data-copied]");
+  // There is no clipboard on a page without https, so it does not say that it copied.
+  await press();
+  await page.waitForTimeout(200);
+  assert.equal(await copied.count(), 0);
+  await page.evaluate(() => {
+    const writeText = async (text) => {
+      window.written = text;
+    };
+    Object.defineProperty(navigator, "clipboard", { value: { writeText } });
+  });
+  await press();
+  await copied.waitFor({ state: "attached" });
+  assert.equal(
+    await page.evaluate(() => window.written),
+    "pnpm add @ui-sdk/web",
+  );
+  await copied.waitFor({ state: "detached" });
+  await done();
+});
+
 test("icon: every logo on a page has its own gradients", async () => {
   const { page, done } = await open("icon");
   const broken = await page.evaluate(() =>
@@ -316,11 +342,17 @@ test("message: a reaction is added, replaced, taken back and refused", async () 
   assert.deepEqual((await given(lunch)).at(-1), ["🍕1", "true"]);
 
   const week = demo.locator("yp-message").nth(1);
-  assert.equal(await week.locator("yp-message-reactions").isVisible(), false);
+  assert.equal(
+    await week.locator('[data-slot="message-reactions"]').isVisible(),
+    false,
+  );
   await pick(week, "👍");
   assert.deepEqual(await given(week), [["👍1", "true"]]);
   await pick(week, "👍");
-  assert.equal(await week.locator("yp-message-reactions").isVisible(), false);
+  assert.equal(
+    await week.locator('[data-slot="message-reactions"]').isVisible(),
+    false,
+  );
   await week.evaluate((el) =>
     el.addEventListener("react", (event) => event.preventDefault()),
   );
@@ -373,7 +405,10 @@ test("message: a reaction is added, replaced, taken back and refused", async () 
   assert.deepEqual(await given(chosen), [["🥾2", "false"]]);
   await chosen.evaluate((el) => el.api.setReaction("🥾", 0));
   assert.deepEqual(await given(chosen), []);
-  assert.equal(await chosen.locator("yp-message-reactions").isVisible(), false);
+  assert.equal(
+    await chosen.locator('[data-slot="message-reactions"]').isVisible(),
+    false,
+  );
 
   // With one each, the new one replaces the last.
   const release = page.locator("yp-message", {
@@ -554,11 +589,13 @@ test("hooks: the examples do what they say", async () => {
   assert.equal(await name.inputValue(), "");
 
   await visit("use-debounced-callback");
+  const saves = await savesOf(page);
   await page
     .getByRole("textbox", { name: "Trip notes" })
-    .pressSequentially("socks");
+    .pressSequentially("socks", { delay: 30 });
   await page.getByText("Typing…", { exact: true }).waitFor();
   await page.getByText("Saved 5 characters, once.").waitFor();
+  assert.deepEqual(await saves(), ["Saved 5 characters, once."]);
 
   await visit("use-in-view");
   const climb = example("use-in-view");
@@ -756,12 +793,12 @@ test("avatar: a spinner takes the place of its picture while it is pending", asy
 
 test("table: only an overflowing one takes focus", async () => {
   const { demos, done } = await open("table");
-  const scroller = demos.locator("yp-table-scroller").first();
+  const scroller = demos.locator("yp-table").first();
   assert.equal(await scroller.getAttribute("tabindex"), null);
   await scroller.evaluate((el) => {
     el.style.width = "80px";
   });
-  await demos.locator("yp-table-scroller[tabindex='0']").first().waitFor();
+  await demos.locator("yp-table[tabindex='0']").first().waitFor();
   await done();
 });
 

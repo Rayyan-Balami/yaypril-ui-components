@@ -9,24 +9,15 @@ type Props = (HTMLAttributes<"div"> | HTMLAttributes<"a">) & {
 };
 
 const { href, class: className, ...rest } = Astro.props;
-const classes = cn(sidebarGroupLabelClass, className);
+const Tag = href ? "a" : "div";
 ---
 
-<yp-sidebar-group-label
+<Tag
 	data-slot="sidebar-group-label"
 	data-sidebar="group-label"
-	class={href ? "contents" : classes}
-	{...!href && (rest as HTMLAttributes<"div">)}
+	href={href}
+	class={cn(sidebarGroupLabelClass, href && "no-underline", className)}
+	{...rest as HTMLAttributes<"div">}
 >
-	{href ? (
-		<a
-			href={href}
-			class={cn(classes, "no-underline")}
-			{...(rest as HTMLAttributes<"a">)}
-		>
-			<slot />
-		</a>
-	) : (
-		<slot />
-	)}
-</yp-sidebar-group-label>
+	<slot />
+</Tag>

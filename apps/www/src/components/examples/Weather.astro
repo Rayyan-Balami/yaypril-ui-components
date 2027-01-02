@@ -53,7 +53,7 @@ const down = (celsius: number) => ((top - celsius) / (top - bottom)) * 100;
 
 <script>
 for (const weather of document.querySelectorAll('[data-example="weather"]')) {
-	const card = weather.closest("yp-card");
+	const card = weather.closest('[data-slot="card"]');
 	const button = card?.querySelector("button[data-unit]");
 	let fahrenheit = false;
 	button?.addEventListener("click", () => {

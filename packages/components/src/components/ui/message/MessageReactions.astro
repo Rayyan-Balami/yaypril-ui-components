@@ -25,14 +25,14 @@ const content = await Astro.slots.render("default");
 const isEmpty = !content?.trim();
 ---
 
-<yp-message-reactions
+<div
 	data-slot="message-reactions"
 	data-side={side}
 	data-align={align}
-	multiple={String(multiple)}
+	data-multiple={String(multiple)}
 	hidden={isEmpty || undefined}
 	class={cn(messageReactionsClass, className)}
 	{...rest}
 >
 	<Fragment set:html={content} />
-</yp-message-reactions>
+</div>

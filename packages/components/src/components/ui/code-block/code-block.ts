@@ -1,5 +1,6 @@
 import { createChange, definePrimitive } from "@ui-sdk/core";
 import { createParts, wrappedButton } from "@ui-sdk/web";
+import { flag } from "@/lib/ui/utils";
 import { codeBeside, focusWhenScrolling } from "./dom";
 
 type CodeBlockOptions = {
@@ -39,7 +40,7 @@ const codeBlock = definePrimitive({
   slots: (slot) => ({
     root: slot({
       attrs: (state) => ({
-        "data-expanded": state.expanded ? "" : undefined,
+        "data-expanded": flag(state.expanded),
       }),
       bind: (el) => {
         el.addEventListener("click", fillCopyButton, true);
@@ -90,12 +91,8 @@ const codeBlock = definePrimitive({
       },
     }),
     footer: slot({
-      attrs: (state) => ({ hidden: state.fits ? "" : undefined }),
+      attrs: (state) => ({ hidden: flag(state.fits) }),
     }),
-    actions: slot({}),
-    header: slot({}),
-    line: slot({}),
-    title: slot({}),
   }),
 });
 
@@ -108,8 +105,4 @@ createParts(codeBlock, {
   },
   content: "yp-code-block-content",
   footer: "yp-code-block-footer",
-  actions: "yp-code-block-actions",
-  header: "yp-code-block-header",
-  line: "yp-code-block-line",
-  title: "yp-code-block-title",
 });

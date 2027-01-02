@@ -1,4 +1,4 @@
-import { backdropClass, dialogPanelClass } from "@/lib/ui/popup";
+import { dialogPanelClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 
 /** Width of the panel. "sm" is for a short question, with its two answers side by side. */
@@ -8,13 +8,6 @@ export type AlertDialogSize = "sm" | "default";
 export const alertDialogContentClass = cn(
   dialogPanelClass,
   "group/alert-dialog-content gap-6 data-[size=sm]:w-[min(20rem,calc(100%-2rem))]",
-);
-
-/** The dim layer under the panel. */
-export const alertDialogBackdropClass = cn(
-  backdropClass,
-  "data-starting-style:opacity-0 data-ending-style:opacity-0",
-  "transition-opacity motion-reduce:transition-none",
 );
 
 /** The question and its explanation. In the middle on a small screen, and beside the media on a larger one. */

@@ -11,31 +11,25 @@ type DatePickerRoot = HTMLElement & {
   months?: number;
 };
 
-const wire = (root: DatePickerRoot) => {
-  const listeners = new AbortController();
-  const { signal } = listeners;
-  let stopBreakpoint: (() => void) | undefined;
-  const cleanup = () => {
-    listeners.abort();
-    stopBreakpoint?.();
-  };
-
-  // A narrow screen has room for one month. The second grid is hidden with max-sm:hidden.
+const wire = (root: DatePickerRoot, signal: AbortSignal) => {
+  // A narrow screen has room for one month.
   const months = Number(root.getAttribute("months"));
   if (months > 1) {
-    const compact = useBreakpoint("max-sm", () => fitMonths());
-    const fitMonths = () => {
-      root.months = compact.matches ? 1 : months;
+    const fit = (narrow: boolean) => {
+      root.months = narrow ? 1 : months;
     };
-    stopBreakpoint = compact.stop;
-    void customElements.whenDefined("ui-date-picker").then(fitMonths);
+    const narrow = useBreakpoint("max-sm", fit);
+    signal.addEventListener("abort", narrow.stop);
+    void customElements
+      .whenDefined("ui-date-picker")
+      .then(() => fit(narrow.matches));
   }
 
   const button = root.querySelector<HTMLButtonElement>(
     "ui-date-picker-trigger button",
   );
   const label = button?.querySelector<HTMLElement>("[data-date-picker-label]");
-  if (!button || !label) return cleanup;
+  if (!button || !label) return;
   showOnTrigger(
     root,
     button,
@@ -47,7 +41,6 @@ const wire = (root: DatePickerRoot) => {
       ),
     signal,
   );
-  return cleanup;
 };
 
 /** Writes the value of the `ui-date-picker` it sits in on its trigger, and fits its months. */
@@ -56,7 +49,13 @@ const datePickerValue = definePrimitive({
   state: () => ({}),
   api: () => ({}),
   slots: (slot) => ({
-    root: slot({ bind: (el) => wire(el.parentElement as DatePickerRoot) }),
+    root: slot({
+      bind: (el) => {
+        const listeners = new AbortController();
+        wire(el.parentElement as DatePickerRoot, listeners.signal);
+        return () => listeners.abort();
+      },
+    }),
   }),
 });
 

@@ -11,6 +11,6 @@ export const emojiPickerElementClass = cn(
   "[--background:var(--popover)] [--border-color:var(--border)] [--outline-color:var(--ring)]",
   "[--button-active-background:var(--accent)] [--button-hover-background:var(--accent)]",
   "[--category-font-color:var(--muted-foreground)] [--category-font-size:0.75rem]",
-  "[--input-font-color:var(--popover-foreground)] [--input-font-size:0.875rem] [--input-placeholder-color:var(--muted-foreground)]",
+  "[--input-font-color:var(--popover-foreground)] [--input-font-size:0.875rem] pointer-coarse:[--input-font-size:1rem] [--input-placeholder-color:var(--muted-foreground)]",
   "[--emoji-padding:0.3125rem] [--emoji-size:1.25rem] [--category-emoji-padding:0.3125rem] [--category-emoji-size:1rem]",
 );

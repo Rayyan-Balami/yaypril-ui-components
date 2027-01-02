@@ -1,6 +1,12 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/ui/utils";
-import { type AlertVariant, alertVariants } from "./variants";
+import {
+  type AlertVariant,
+  alertActionClass,
+  alertDescriptionClass,
+  alertTitleClass,
+  alertVariants,
+} from "./variants";
 
 type AlertProps = ComponentProps<"div"> & {
   /** Visual style. Defaults to "default". */
@@ -24,7 +30,7 @@ function AlertTitle({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
-      className={cn("font-medium leading-snug", className)}
+      className={cn(alertTitleClass, className)}
       {...props}
     />
   );
@@ -34,7 +40,7 @@ function AlertDescription({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-description"
-      className={cn("text-muted-foreground [&_p]:leading-relaxed", className)}
+      className={cn(alertDescriptionClass, className)}
       {...props}
     />
   );
@@ -45,7 +51,7 @@ function AlertAction({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("mt-2 flex gap-2", className)}
+      className={cn(alertActionClass, className)}
       {...props}
     />
   );

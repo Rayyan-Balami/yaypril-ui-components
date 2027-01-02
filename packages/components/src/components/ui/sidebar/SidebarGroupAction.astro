@@ -12,15 +12,13 @@ const { href, class: className, ...rest } = Astro.props;
 const Tag = href ? "a" : "button";
 ---
 
-<yp-sidebar-group-action class="contents">
-	<Tag
-		data-slot="sidebar-group-action"
-		data-sidebar="group-action"
-		href={href}
-		{...Tag === "button" && { type: "button" }}
-		class={cn(sidebarGroupActionClass, className)}
-		{...rest as HTMLAttributes<"div">}
-	>
-		<slot />
-	</Tag>
-</yp-sidebar-group-action>
+<Tag
+	data-slot="sidebar-group-action"
+	data-sidebar="group-action"
+	href={href}
+	{...Tag === "button" && { type: "button" }}
+	class={cn(sidebarGroupActionClass, className)}
+	{...rest as HTMLAttributes<"div">}
+>
+	<slot />
+</Tag>

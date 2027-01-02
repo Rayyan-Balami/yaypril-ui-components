@@ -6,42 +6,35 @@
     "theme",
     "utils"
   ],
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26"
-  },
+  "dependencies": {},
   "files": [
     {
       "path": "components/ui/card/Card.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type CardSize, cardClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: CardSize;\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<yp-card\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\tcardClass,\n\t\t// The same for our Image, which has an element around it.\n\t\t\"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:last-child]:overflow-hidden has-[>yp-image:last-child]:pb-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</yp-card>\n\n<script>\nimport \"./card\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type CardSize, cardClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Space inside and between the parts. Defaults to \"default\". */\n\tsize?: CardSize;\n};\n\nconst { size = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card\"\n\tdata-size={size}\n\tclass={cn(\n\t\tcardClass,\n\t\t// The same for our Image, which has an element around it.\n\t\t\"has-[>yp-image:first-child]:overflow-hidden has-[>yp-image:first-child]:pt-0 has-[>yp-image:last-child]:overflow-hidden has-[>yp-image:last-child]:pb-0\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardAction.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardActionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A button or menu in the header's end corner. */}\n<yp-card-action\n\tdata-slot=\"card-action\"\n\tclass={cn(cardActionClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-action>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardActionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A button or menu in the header's end corner. */}\n<div data-slot=\"card-action\" class={cn(cardActionClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-content\n\tdata-slot=\"card-content\"\n\tclass={cn(cardContentClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-content>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"card-content\" class={cn(cardContentClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardDescription.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardDescriptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"card-description\"\n\t\tclass={cn(cardDescriptionClass, className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</yp-card-description>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardDescriptionClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<p\n\tdata-slot=\"card-description\"\n\tclass={cn(cardDescriptionClass, className)}\n\t{...rest}\n>\n\t<slot />\n</p>\n"
     },
     {
       "path": "components/ui/card/CardFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardFooterClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-footer\n\tdata-slot=\"card-footer\"\n\tclass={cn(cardFooterClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-footer>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardFooterClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"card-footer\" class={cn(cardFooterClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-header\n\tdata-slot=\"card-header\"\n\tclass={cn(cardHeaderClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-header>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardHeaderClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"card-header\" class={cn(cardHeaderClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/CardTitle.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardTitleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<yp-card-title\n\tdata-slot=\"card-title\"\n\tclass={cn(cardTitleClass, className)}\n\t{...rest}\n>\n\t<slot />\n</yp-card-title>\n"
-    },
-    {
-      "path": "components/ui/card/card.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A surface that groups related content. */\nconst card = definePrimitive({\n  name: \"card\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    action: slot({}),\n    content: slot({}),\n    description: slot({}),\n    footer: slot({}),\n    header: slot({}),\n    title: slot({}),\n  }),\n});\n\ncreateParts(card, {\n  root: \"yp-card\",\n  action: \"yp-card-action\",\n  content: \"yp-card-content\",\n  description: {\n    tag: \"yp-card-description\",\n    target: wrappedChild(\"p\"),\n    display: \"contents\",\n  },\n  footer: \"yp-card-footer\",\n  header: \"yp-card-header\",\n  title: \"yp-card-title\",\n});\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { cardTitleClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"card-title\" class={cn(cardTitleClass, className)} {...rest}>\n\t<slot />\n</div>\n"
     },
     {
       "path": "components/ui/card/variants.ts",

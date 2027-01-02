@@ -1,10 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants, rowAsChild } from "@/lib/ui/popup";
+import { listItemVariants, listOptionClass, rowAsChild } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import SelectItemIndicator from "./SelectItemIndicator.astro";
 import SelectItemText from "./SelectItemText.astro";
-import { selectItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Sent with the form. Must be unique in the select. */
@@ -28,7 +27,7 @@ const {
 	...rest
 } = Astro.props;
 
-const row = listItemVariants({ class: cn(selectItemClass, className) });
+const row = listItemVariants({ class: cn(listOptionClass, className) });
 const child = asChild && rowAsChild(await Astro.slots.render("default"), row);
 ---
 

@@ -22,19 +22,17 @@ const {
 const Tag = href ? "a" : "button";
 ---
 
-<yp-sidebar-menu-sub-button class="contents">
-	<Tag
-		data-slot="sidebar-menu-sub-button"
-		data-sidebar="menu-sub-button"
-		data-size={size}
-		data-active={isActive || undefined}
-		href={href}
-		// Without a type it would send the form around it.
-		{...Tag === "button" && { type: "button" }}
-		aria-current={isActive ? "page" : undefined}
-		class={cn(sidebarMenuSubButtonClass, className)}
-		{...rest as HTMLAttributes<"div">}
-	>
-		<slot />
-	</Tag>
-</yp-sidebar-menu-sub-button>
+<Tag
+	data-slot="sidebar-menu-sub-button"
+	data-sidebar="menu-sub-button"
+	data-size={size}
+	data-active={isActive || undefined}
+	href={href}
+	// Without a type it would send the form around it.
+	{...Tag === "button" && { type: "button" }}
+	aria-current={isActive ? "page" : undefined}
+	class={cn(sidebarMenuSubButtonClass, className)}
+	{...rest as HTMLAttributes<"div">}
+>
+	<slot />
+</Tag>

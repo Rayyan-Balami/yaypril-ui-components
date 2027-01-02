@@ -24,7 +24,7 @@ import {
   SelectValueIcon as SelectValueIconPrimitive,
   SelectValue as SelectValuePrimitive,
 } from "@ui-sdk/react/select";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useEffect } from "react";
 import {
   type ButtonVariant,
   buttonVariants,
@@ -41,12 +41,17 @@ import { Spinner } from "@/components/ui/spinner";
 import {
   itemIconClass,
   itemIndicatorClass,
+  keepListsStill,
   listEmptyClass,
   listGroupLabelClass,
   listItemTextClass,
   listItemVariants,
+  listLabelClass,
+  listOptionClass,
   listPopupClass,
   listScrollerClass,
+  listSearchClass,
+  listSearchInputClass,
   listSeparatorClass,
   listStackClass,
   listStatusSpinnerClass,
@@ -56,21 +61,13 @@ import {
   popupArrowClass,
 } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import {
-  selectInputClass,
-  selectItemClass,
-  selectLabelClass,
-  selectScrollArrowClass,
-  selectSearchClass,
-} from "./variants";
+import { selectScrollArrowClass } from "./variants";
 
 /** Holds the value and the open state. The page stays usable while it is open. */
 function Select<T = string, Multiple extends boolean | undefined = false>(
   props: ComponentProps<typeof SelectPrimitive<T, Multiple>>,
 ) {
-  return (
-    <SelectPrimitive<T, Multiple> {...props} modal={props.modal ?? false} />
-  );
+  return <SelectPrimitive<T, Multiple> modal={false} {...props} />;
 }
 
 /** Names the select where there is no `Field`. */
@@ -81,7 +78,7 @@ function SelectLabel({
   return (
     <SelectLabelPrimitive
       {...props}
-      className={cn(selectLabelClass, className)}
+      className={cn(listLabelClass, className)}
     />
   );
 }
@@ -182,12 +179,12 @@ function SelectInput({
       aria-label={props.placeholder}
       {...passwordManagerIgnore}
       render={(input) => (
-        <div className={selectSearchClass}>
+        <div className={listSearchClass}>
           <input {...input} />
         </div>
       )}
       {...props}
-      className={cn(selectInputClass, className)}
+      className={cn(listSearchInputClass, fieldSizeClass.default, className)}
     />
   );
 }
@@ -201,7 +198,7 @@ function SelectItem({
   return (
     <SelectItemPrimitive
       {...props}
-      className={cn(listItemVariants(), selectItemClass, className)}
+      className={cn(listItemVariants(), listOptionClass, className)}
     >
       {typeof children === "function" ? (
         children
@@ -270,6 +267,7 @@ function SelectList({
   className,
   ...props
 }: ComponentProps<typeof SelectListPrimitive> & { className?: string }) {
+  useEffect(keepListsStill, []);
   return (
     <SelectListPrimitive
       {...props}

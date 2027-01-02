@@ -76,7 +76,10 @@ for (const folder of folders) {
         report(path, -1, text, `React: ${part} is missing`);
       // Written twice, the two would drift apart.
       const astro = readFileSync(join(dir, name), "utf8");
-      for (const [classes] of text.matchAll(/"[^"\n]{45,}"/g))
+      for (const [classes] of text.matchAll(
+        // Long ones, and what a part has of its own, which goes through cn.
+        /"[^"\n]{45,}"|(?<=\bcn\(\s*)"(?:[^"\s]+ ){2,}[^"\s]+"/g,
+      ))
         if (astro.includes(classes) && /[a-z]-[\w[(]/.test(classes))
           report(
             path,
@@ -162,6 +165,17 @@ for (const path of walk(UI)) {
       "Styling: write [&_svg:not([class*='size-'])]:size-…, so an icon keeps its own size",
     );
 
+  // ---------- Styling: what is off, and what has the focus, looks the same everywhere
+  for (const m of text.matchAll(
+    /disabled\]?:(?:cursor-default|opacity-(?!40\b|100\b)\d+)|outline-solid|focus-visible:outline-(?!2\b)\d/g,
+  ))
+    report(
+      path,
+      m.index,
+      text,
+      "Styling: off is opacity-40 with cursor-not-allowed, and a focus outline is outline-2, without outline-none",
+    );
+
   // ---------- DOM contract: variant and size are on the element. One that renders a Button hands them on
   if (path.endsWith(".astro") && !/<Button\b/.test(text))
     for (const m of text.matchAll(/^\t(variant|size)\?:/gm))
@@ -215,6 +229,19 @@ for (const [name, drawing] of iconsOf(registry))
       reactIcons,
       `Styling: "${name}" must draw ${files.get(drawing)}, as in registry.ts`,
     );
+
+// ---------- An element of our own does something, or it is plain HTML and sends no script
+for (const path of walk(UI).filter((path) => path.endsWith(".ts"))) {
+  const text = readFileSync(path, "utf8");
+  for (const m of text.matchAll(/definePrimitive\(\{[\s\S]*?\n\}\);/g))
+    if (!/\b(?:attrs|bind|on|press|keys|onOptions)\b/.test(m[0]))
+      report(
+        path,
+        m.index,
+        text,
+        "Scripts: this part only has looks, so write it as plain HTML",
+      );
+}
 
 // ---------- Every <yp-…> tag is registered, or it never becomes a part of its component
 const registered = new Set();

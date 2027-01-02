@@ -10,7 +10,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A line between the fields of a group, around its text when it has any. */}
-<yp-field-separator
+<div
 	data-slot="field-separator"
 	class={cn(fieldSeparatorClass, className)}
 	{...rest}
@@ -22,8 +22,4 @@ const { class: className, ...rest } = Astro.props;
 			<Separator decorative class="flex-1" />
 		</>
 	)}
-</yp-field-separator>
-
-<script>
-import "./field";
-</script>
+</div>

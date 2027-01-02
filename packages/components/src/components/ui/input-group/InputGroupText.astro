@@ -8,14 +8,10 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<yp-input-group-text
+<span
 	data-slot="input-group-text"
 	class={cn(inputGroupTextClass, className)}
 	{...rest}
 >
 	<slot />
-</yp-input-group-text>
-
-<script>
-import "./input-group";
-</script>
+</span>

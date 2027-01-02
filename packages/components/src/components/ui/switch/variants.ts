@@ -15,9 +15,9 @@ export const switchClass = cn(
   "[--switch-travel:calc(var(--switch-track)-var(--switch-thumb)-var(--switch-stretch)-4px)]",
   "transition-[background-color] duration-200 motion-reduce:transition-none",
   // A click leaves no mark, and the keyboard shows an outline.
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "data-checked:bg-primary",
-  "aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40 data-readonly:cursor-default",
+  "aria-invalid:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-40 data-readonly:cursor-default",
 );
 
 /** The pill that moves along it, like the one of a slider. */

@@ -9,12 +9,10 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* `class` and the other attributes go on the <table>. */}
-<yp-table class="contents">
-	<yp-table-scroller data-slot="table-scroller" class={tableScrollerClass}>
-		<table data-slot="table" class={cn(tableClass, className)} {...rest}>
-			<slot />
-		</table>
-	</yp-table-scroller>
+<yp-table data-slot="table-scroller" class={tableScrollerClass}>
+	<table data-slot="table" class={cn(tableClass, className)} {...rest}>
+		<slot />
+	</table>
 </yp-table>
 
 <script>

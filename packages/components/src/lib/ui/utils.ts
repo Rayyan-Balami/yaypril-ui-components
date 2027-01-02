@@ -6,6 +6,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** The value of a boolean attribute: present or not. */
+export const flag = (on: boolean) => (on ? "" : undefined);
+
 /** Unique, stable-enough id for a component instance rendered on the server. */
 export function uid(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;

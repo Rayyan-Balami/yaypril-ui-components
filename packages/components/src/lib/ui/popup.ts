@@ -30,7 +30,7 @@ export type ListItemVariant = "default" | "destructive";
 
 // The fill shows where the keyboard is, so there is no ring on top of it.
 const listItemBase =
-  "flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 outline-none data-highlighted:bg-accent data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "flex min-h-8 cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 outline-none data-highlighted:bg-accent data-disabled:cursor-not-allowed data-disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",
@@ -79,6 +79,21 @@ export const listItemTextClass = `min-w-0 flex-1 truncate ${matchClass}`;
 /** Shared label chrome for list groups. */
 export const listGroupLabelClass =
   "px-2 py-1.5 text-xs font-medium text-muted-foreground select-none";
+
+/** Names a Select or a Combobox, and focuses it when pressed. */
+export const listLabelClass =
+  "cursor-pointer text-sm font-medium text-foreground";
+
+/** An option of a Select or a Combobox: its text, and the check at the end. */
+export const listOptionClass = "justify-between gap-3";
+
+/** The search row at the top of a list. */
+export const listSearchClass =
+  "flex w-full min-w-0 shrink-0 border-b border-border";
+
+/** The field in it. Its height and padding are those of any field. An iPhone zooms in on smaller text. */
+export const listSearchInputClass =
+  "w-full border-0 bg-transparent text-foreground outline-none placeholder:text-muted-foreground pointer-coarse:text-base disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:text-destructive user-invalid:text-destructive";
 
 /** What a list says when nothing matches. */
 export const listEmptyClass =
@@ -131,6 +146,13 @@ export const dialogPanelClass = [
 /** The dim layer under a dialog or a drawer. */
 export const backdropClass = "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs";
 
+/** That layer under a dialog, which fades. A drawer moves its own. */
+export const dialogBackdropClass = cn(
+  backdropClass,
+  "data-starting-style:opacity-0 data-ending-style:opacity-0",
+  "transition-opacity motion-reduce:transition-none",
+);
+
 /** The keys that do the same as the button or row they stand in. */
 export const popupShortcutClass =
   "text-xs tracking-widest text-muted-foreground";
@@ -161,3 +183,32 @@ export const passwordManagerIgnore = {
   "data-lpignore": "true",
   "data-form-type": "other",
 };
+
+/** The list under the mouse, while a move is being handled. */
+const pointed: { list?: Element | null } = {};
+
+const beforeMove = ({ target }: Event) => {
+  const list =
+    target instanceof Element ? target.closest('[role="listbox"]') : null;
+  pointed.list = list;
+  // What the SDK writes lands here, and not in the list.
+  if (list)
+    Object.defineProperty(list, "scrollTop", {
+      value: list.scrollTop,
+      writable: true,
+      configurable: true,
+    });
+};
+const afterMove = () => {
+  if (pointed.list) Reflect.deleteProperty(pointed.list, "scrollTop");
+};
+
+/**
+ * Keeps lists still under the mouse. UI SDK scrolls the row it is on fully into view, so a row cut
+ * off at an edge would move the list, and only its Listbox and Command can turn that off. The arrow
+ * keys still scroll. Calling it again adds nothing.
+ */
+export function keepListsStill() {
+  window.addEventListener("pointermove", beforeMove, true);
+  window.addEventListener("pointermove", afterMove);
+}
