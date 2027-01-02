@@ -56,6 +56,8 @@ export type LightboxState = {
   total: number;
   /** Whether the sidebar is open. */
   sidebar: boolean;
+  /** Whether the screen has no room beside the content, so the sidebar opens on top of it. */
+  small: boolean;
   /** Whether the current item can be zoomed. */
   zoomable: boolean;
   /** How far the content is zoomed: not at all, partly, or as far as it goes. */
@@ -94,6 +96,12 @@ function api(
     goTo: (index: number) => stage?.goTo(index),
     toggleSidebar: () => stage?.setSidebar(!store.get().sidebar),
     closeSidebar: () => stage?.setSidebar(false),
+    /** Told by `useBreakpoint`, at the start and when it flips. */
+    setSmall(small: boolean) {
+      if (small === store.get().small) return;
+      store.set({ small });
+      stage?.refit();
+    },
     zoomIn: () => stage?.zoomIn(),
     zoomOut: () => stage?.zoomOut(),
     fit: () => stage?.fit(),
@@ -160,6 +168,7 @@ export const lightbox = definePrimitive({
     index: 0,
     total: 0,
     sidebar: false,
+    small: false,
     zoomable: options.zoom ?? true,
     zoomed: "none",
   }),

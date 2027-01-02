@@ -1,4 +1,5 @@
 import { createParts, wrappedButton } from "@ui-sdk/web";
+import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
 import { own } from "./content";
 import { type LightboxDialog, lightbox } from "./primitive";
 
@@ -43,8 +44,10 @@ createParts(lightbox, {
     defaults: { loop: true, zoom: true, closeOnOutsidePress: true },
     api: ["close", "next", "previous", "goTo"],
     options: (el) => ({ dialog: dialogOf(el) }),
-    // Escape and Back ask the Dialog to close: hold that back and fly home first.
     render: (el, { api }) => {
+      const small = useBreakpoint("max-md", api.setSmall);
+      api.setSmall(small.matches);
+      // Escape and Back ask the Dialog to close: hold that back and fly home first.
       const hold = (event: Event) => {
         const { value } = (event as CustomEvent<{ value: boolean }>).detail;
         if (event.target !== own(el, '[data-part="dialog"]') || value) return;
@@ -53,7 +56,10 @@ createParts(lightbox, {
       };
       // On the way down, as the event of the Dialog does not bubble.
       el.addEventListener("openchange", hold, true);
-      return () => el.removeEventListener("openchange", hold, true);
+      return () => {
+        small.stop();
+        el.removeEventListener("openchange", hold, true);
+      };
     },
   },
   trigger: button("yp-lightbox-trigger"),

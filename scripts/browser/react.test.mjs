@@ -543,6 +543,23 @@ describe("react behaviour", { concurrency: 6 }, () => {
   );
 
   demo(
+    "lightbox: the sidebar takes room on a wide screen, and lies on top on a small one",
+    "lightbox/Default",
+    async (page, main) => {
+      const inset = (px) =>
+        page
+          .locator(`[style*="--lightbox-inset: ${px}px"]`)
+          .waitFor({ timeout: 2000 });
+      await main.locator('button[aria-haspopup="dialog"]').first().click();
+      await inset(176);
+      await page.setViewportSize({ width: 600, height: 800 });
+      await inset(0);
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await inset(176);
+    },
+  );
+
+  demo(
     "lightbox: opens on an item, moves, and closes",
     "lightbox/Default",
     async (page) => {

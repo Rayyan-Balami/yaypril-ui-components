@@ -240,19 +240,12 @@ export function createStage(
     return "shown";
   };
 
-  // On a narrow screen there is no room beside the content, so the sidebar opens on top of it.
-  // What it covers is dimmed then, by a layer that CSS hides on a wide one.
-  const compact = () => {
-    const cover = context.element("sidebar-backdrop");
-    return !!cover && getComputedStyle(cover).display !== "none";
-  };
-
   // The content moves over for an open sidebar and refits to the room that is left.
   const layout = () => {
     measure();
     const sidebar = context.element("sidebar");
     inset =
-      store.get().sidebar && sidebar && !compact()
+      store.get().sidebar && sidebar && !store.get().small
         ? dir() * sidebar.offsetWidth
         : 0;
     dialog.style.setProperty("--lightbox-inset", `${inset}px`);
@@ -302,7 +295,7 @@ export function createStage(
     // travel from there to this item's start, and open from the wrong place.
     frame.toggleAttribute("data-instant", true);
     show(i);
-    if (options().defaultSidebarOpen && !alone() && !compact())
+    if (options().defaultSidebarOpen && !alone() && !store.get().small)
       setSidebar(true);
     // Commit the start position, so the change below is a move, not a jump.
     look(startScale);
@@ -469,9 +462,13 @@ export function createStage(
     goTo(i: number) {
       jump(i);
       // Over the content, the sidebar has done its job once an item is picked.
-      if (compact()) setSidebar(false);
+      if (store.get().small) setSidebar(false);
     },
     setSidebar,
+    /** Fit the content again to the room there is. */
+    refit() {
+      if (isOpen && !closing) layout();
+    },
     zoomIn: () => zoom.by(KEY_ZOOM),
     zoomOut: () => zoom.by(1 / KEY_ZOOM),
     fit: () => zoom.fit(),

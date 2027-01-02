@@ -2,12 +2,13 @@
 
 import { type ChangeDetails, createController } from "@ui-sdk/core";
 import { createParts, usePart, usePrimitive } from "@ui-sdk/react/primitive";
-import { type ComponentProps, useMemo, useState } from "react";
+import { type ComponentProps, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBackdrop, DialogContent } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { PanelButton } from "@/components/ui/panel-button";
+import { useBreakpoint } from "@/hooks/react/use-breakpoint";
 import { cn } from "@/lib/ui/utils";
 import { type LightboxApi, type LightboxDialog, lightbox } from "./primitive";
 import {
@@ -123,6 +124,9 @@ function Lightbox({
     onOpenChange,
     onIndexChange,
   });
+  const { setSmall } = handle.api;
+  const small = useBreakpoint("max-md");
+  useEffect(() => setSmall(small), [setSmall, small]);
   const vertical = direction === "vertical";
 
   return usePart(

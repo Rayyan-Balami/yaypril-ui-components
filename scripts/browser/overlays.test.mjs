@@ -470,6 +470,25 @@ test("lightbox: a dialog that moves through its items", async () => {
   await done();
 });
 
+test("lightbox: the sidebar takes room on a wide screen, and lies on top on a small one", async () => {
+  const { page, demos, done } = await open("lightbox");
+  const group = demos
+    .locator('yp-lightbox[default-sidebar-open="true"]')
+    .first();
+  const content = group.locator('[data-part="content"]');
+  const inset = (px) =>
+    content
+      .and(page.locator(`[style*="--lightbox-inset: ${px}px"]`))
+      .waitFor({ timeout: 2000 });
+  await group.locator("yp-lightbox-trigger button").first().click();
+  await inset(176);
+  await page.setViewportSize({ width: 600, height: 800 });
+  await inset(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await inset(176);
+  await done();
+});
+
 test("tooltip: opens at once, or after its delay", async () => {
   const { page, demos, done } = await open("tooltip");
   const root = demos.locator("ui-tooltip");
