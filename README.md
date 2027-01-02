@@ -11,8 +11,10 @@
 <h1 align="center">yaypril/ui</h1>
 
 <p align="center">
-  Beautiful, accessible components and hooks for React and Astro, ready to copy
-  into your project. Free, and yours to change.
+  Free, accessible UI components you copy into your project and own.<br>
+  One command for React and Astro, one AI prompt for Vue, Angular, Svelte and
+  Solid.<br>
+  Built with <a href="https://ui-sdk.dev">UI SDK</a>.
 </p>
 
 <p align="center">
@@ -22,12 +24,22 @@
   <a href="https://www.npmjs.com/package/yaypril">npm</a>
 </p>
 
+```sh
+npx yaypril@latest add button
+```
+
+In a project that uses shadcn/ui, its own command works too:
+
+```sh
+npx shadcn@latest add https://ui.yaypril.com/r/button.json
+```
+
 ## About
 
 This repository holds the components of yaypril/ui, the command that copies them, and the site that documents them.
 
 - Every component is made twice: one `.tsx` file in React, or `.astro` files with no React in Astro. Both look and behave the same.
-- It is used like shadcn/ui, with the same files, theme and sizes, and [a few other names](https://ui.yaypril.com/docs/shadcn-ui). In a project that has shadcn/ui, its own command adds them too.
+- It is used like shadcn/ui, with the same files, theme and sizes, and [a few other names](https://ui.yaypril.com/docs/shadcn-ui).
 - The hooks every project writes again are here too, such as `useCopyToClipboard` and `useLocalStorage`, for React and for Astro.
 - You own the code. Components are copied into a project as source files, not installed as a package.
 - Keyboard, focus and screen reader behaviour comes from [UI SDK](https://ui-sdk.dev), and is tested in a real browser.

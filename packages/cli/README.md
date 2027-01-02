@@ -1,8 +1,8 @@
 # yaypril
 
-Beautiful React and Astro components.
+Free, accessible UI components you copy into your project and own.
 
-Copies [yaypril/ui](https://github.com/Rayyan-Balami/yaypril-ui-components) components and hooks into your React or Astro project, where you can change anything.
+One command for React and Astro, one AI prompt for Vue, Angular, Svelte and Solid. This is the command of [yaypril/ui](https://ui.yaypril.com), built with [UI SDK](https://ui-sdk.dev).
 
 ```
 npx yaypril@latest init
