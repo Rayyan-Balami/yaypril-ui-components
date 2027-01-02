@@ -1,0 +1,10 @@
+{/* At the end of the body, before anything on the page starts: what is for other frameworks goes, so two versions of an example never share an id or a shortcut. */}
+<script is:inline>
+{
+	const { framework } = document.documentElement.dataset;
+	for (const each of document.querySelectorAll(
+		`[data-for]:not([data-for~="${framework}"])`,
+	))
+		each.remove();
+}
+</script>

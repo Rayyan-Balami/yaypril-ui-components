@@ -1,0 +1,20 @@
+---
+import { astroExample } from "../../lib/demos";
+import { idsFor } from "../../lib/frameworks";
+import ReactExample from "./ReactExample";
+
+type Props = {
+	/** Which file in src/demos to show, such as "button/Variants". */
+	name: string;
+};
+const { name } = Astro.props;
+const AstroExample = await astroExample(name);
+---
+
+{/* An example, live: in Astro for who chose Astro, and in React for everyone else. */}
+<div data-for={idsFor({ not: "astro" })} class="contents">
+	<ReactExample name={name} client:visible={{ rootMargin: "200px" }} />
+</div>
+<div data-for={idsFor({ framework: "astro" })} class="contents">
+	<AstroExample />
+</div>

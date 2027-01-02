@@ -38,9 +38,9 @@ export const comboboxChipRemoveClass = cn(
   "inline-flex size-4 cursor-pointer outline-ring focus-visible:outline-2 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
 );
 
-/** The chosen values, and the input after them. */
+/** The chosen values, and the input after them. On one line, those that do not fit are cut off until they are counted. */
 export const comboboxChipsClass =
-  "flex w-full min-w-0 flex-wrap items-center gap-[5px]";
+  "flex w-full min-w-0 flex-wrap items-center gap-[5px] has-data-[slot=combobox-chips-overflow]:overflow-x-clip";
 
 /** Counts the chips that do not fit. */
 export const comboboxChipsOverflowClass =

@@ -1,9 +1,10 @@
 ---
 import Button from "@/components/ui/button/Button.astro";
 import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
-import { demo } from "../../lib/demos";
+import { astroSource, reactSource } from "../../lib/demos";
 import { frameworks, guideHref, idsFor } from "../../lib/frameworks";
 import { TAGLINE } from "../../lib/site";
+import Example from "../docs/Example.astro";
 import PackageCommand from "../docs/PackageCommand.astro";
 import FrameworkLogo from "../logos/FrameworkLogo.astro";
 
@@ -12,14 +13,14 @@ type Props = {
 	offer: string;
 };
 const { offer } = Astro.props;
-const { Example, source, react } = await demo("lightbox/Default");
+const example = "lightbox/Default";
 // Without the imports, and in React without the function around it.
 const codes = [
 	{
 		file: "lightbox.tsx",
 		lang: "tsx",
 		ids: idsFor({ framework: "react" }),
-		code: react
+		code: reactSource(example)
 			.split("  return (\n")[1]
 			.replace(/\n {2}\);\n\}\s*$/, "")
 			.replace(/^ {4}/gm, ""),
@@ -28,7 +29,7 @@ const codes = [
 		file: "lightbox.astro",
 		lang: "astro",
 		ids: idsFor({ not: "react" }),
-		code: source.split(/^---$/m).at(-1)?.trim() ?? "",
+		code: astroSource(example).split(/^---$/m).at(-1)?.trim() ?? "",
 	},
 ] as const;
 ---
@@ -96,7 +97,7 @@ const codes = [
 		<div
 			class="relative ms-auto -mt-44 w-fit max-w-[calc(100%-1.5rem)] rounded-xl border bg-card p-6 shadow-popup sm:p-8"
 		>
-			<Example />
+			<Example name={example} />
 		</div>
 	</div>
 </section>

@@ -1,6 +1,7 @@
 ---
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import { commands } from "../../lib/choices";
 import { SHADCN, shadcnHref } from "../../lib/shadcn";
 import CommandTabsList from "./CommandTabsList.astro";
 import PackageCommand from "./PackageCommand.astro";
@@ -16,11 +17,11 @@ const name = Astro.props.item;
 <Tabs
 	defaultValue="yaypril"
 	class="relative gap-0 **:data-[slot=code-block-header]:pe-46 max-sm:[&_[data-slot=code-block-header]>svg]:hidden"
-	data-remember="command"
+	data-choice="command"
 >
 	<CommandTabsList
 		label="Command"
-		names={["yaypril", "shadcn"]}
+		names={commands}
 		class="absolute end-12 top-[11px] z-10"
 	/>
 	<TabsPanel value="yaypril" defaultSelected>

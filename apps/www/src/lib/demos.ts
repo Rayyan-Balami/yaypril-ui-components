@@ -14,7 +14,7 @@ export const PHONE_DEMOS = Object.keys(components)
   .filter((name) => name.includes("/Mobile"));
 
 /** The source an example is written in. Fails the build for a name that does not exist. */
-export function demoSource(name: string) {
+export function astroSource(name: string) {
   const source = sources[`../demos/${name}.astro`];
   if (!source) throw new Error(`No demo "${name}"`);
   return source;
@@ -27,8 +27,6 @@ export function reactSource(name: string) {
   return source;
 }
 
-/** An example, and its source in Astro and in React. */
-export async function demo(name: string) {
-  const { default: Example } = await components[`../demos/${name}.astro`]();
-  return { Example, source: demoSource(name), react: reactSource(name) };
-}
+/** The Astro component of an example. */
+export const astroExample = async (name: string) =>
+  (await components[`../demos/${name}.astro`]()).default;

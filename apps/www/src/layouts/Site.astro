@@ -6,7 +6,8 @@ import Toaster from "@/components/ui/toast/Toaster.astro";
 import Footer from "../components/site/Footer.astro";
 import Head from "../components/site/Head.astro";
 import Header from "../components/site/Header.astro";
-import { react } from "../lib/frameworks";
+import OnlyChosen from "../components/site/OnlyChosen.astro";
+import { defaults } from "../lib/choices";
 import { NAME } from "../lib/site";
 
 type Props = {
@@ -25,7 +26,7 @@ const { title, description, noindex, schema, image } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-framework={react.id}>
+<html lang="en" {...defaults}>
 	<Head
 		title={`${title} · ${NAME}`}
 		description={description}
@@ -50,40 +51,6 @@ const { title, description, noindex, schema, image } = Astro.props;
 		{/* Visits and loading times, shown in the Vercel dashboard. */}
 		<Analytics />
 		<SpeedInsights />
+		<OnlyChosen />
 	</body>
 </html>
-
-<script>
-import { useLocalStorage } from "@/hooks/ui/use-local-storage";
-
-// What is chosen in tabs with data-remember, such as the package manager, is kept under that name
-// and applied to all of them.
-let applying = false;
-const apply = (key: string, value: string) => {
-	applying = true;
-	for (const tab of document.querySelectorAll<HTMLElement>(
-		`[data-remember="${key}"] [role=tab]:not([aria-selected=true])`,
-	))
-		if (tab.textContent?.trim() === value) tab.click();
-	applying = false;
-};
-const keys = new Set(
-	[...document.querySelectorAll<HTMLElement>("[data-remember]")].map(
-		(tabs) => tabs.dataset.remember ?? "",
-	),
-);
-const choices = new Map(
-	[...keys].map((key) => [key, useLocalStorage(key, "")]),
-);
-customElements.whenDefined("ui-tabs").then(() => {
-	for (const [key, { value }] of choices) if (value) apply(key, value);
-});
-document.addEventListener("click", (event) => {
-	const tab = (event.target as Element).closest("[role=tab]");
-	const key = tab?.closest<HTMLElement>("[data-remember]")?.dataset.remember;
-	const value = tab?.textContent?.trim();
-	if (!key || !value || applying) return;
-	choices.get(key)?.set(value);
-	apply(key, value);
-});
-</script>

@@ -1,0 +1,60 @@
+---
+import { choices } from "../../lib/choices";
+import { frameworks, guideHref } from "../../lib/frameworks";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+// The guide of a framework is about that one, whatever was chosen before.
+const guide = frameworks.find((each) => guideHref(each) === path)?.id;
+---
+
+{/* In the head, before anything is drawn, so nobody sees another choice first. */}
+<script is:inline define:vars={{ choices, guide }}>
+try {
+	if (guide) localStorage.setItem("framework", guide);
+	for (const [name, options] of Object.entries(choices)) {
+		const saved = localStorage.getItem(name);
+		if (options.includes(saved))
+			document.documentElement.setAttribute(`data-${name}`, saved);
+	}
+} catch {
+	// Storage is blocked: the first ones are shown.
+	if (guide) document.documentElement.dataset.framework = guide;
+}
+</script>
+
+<script>
+type Chooser = HTMLElement & { value: string | null };
+
+const root = document.documentElement;
+const choosers = document.querySelectorAll<Chooser>("[data-choice]");
+
+/** Keeps a choice, and shows it everywhere on the page. */
+function choose(name: string, value: string) {
+	const before = root.getAttribute(`data-${name}`);
+	if (before === value) return;
+	root.setAttribute(`data-${name}`, value);
+	try {
+		localStorage.setItem(name, value);
+	} catch {
+		// Blocked: it lasts as long as the page.
+	}
+	for (const each of choosers)
+		if (each.dataset.choice === name) each.value = value;
+	if (name !== "framework") return;
+	// The page holds its examples in one framework only, so it starts again. A guide has a page each.
+	if (location.pathname.replace(/\/$/, "") === `/docs/${before}`)
+		location.assign(`/docs/${value}`);
+	else location.reload();
+}
+
+for (const each of choosers) {
+	const name = each.dataset.choice ?? "";
+	customElements.whenDefined(each.localName).then(() => {
+		each.value = root.getAttribute(`data-${name}`);
+		each.addEventListener("valuechange", (event) => {
+			const { value } = (event as CustomEvent<{ value: string }>).detail;
+			choose(name, value);
+		});
+	});
+}
+</script>

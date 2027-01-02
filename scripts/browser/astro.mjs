@@ -36,12 +36,22 @@ before(async () => {
 
 after(() => browser?.close());
 
+/** Chooses a framework before the page loads. What the page itself chooses later stays. */
+export const chooseFramework = (page, framework) =>
+  page.addInitScript((id) => {
+    if (!localStorage.getItem("framework"))
+      localStorage.setItem("framework", id);
+  }, framework);
+
 /**
  * A fresh docs page of one component. `demos` is its live examples, so a test never matches the
- * site's own chrome or the code tabs. Any error on the page fails the test that asked for it.
+ * site's own chrome or the code tabs. They are in Astro, unless `framework` says otherwise. Any
+ * error on the page fails the test that asked for it.
  */
 export async function open(name, options = {}) {
-  const page = await browser.newPage({ reducedMotion: "reduce", ...options });
+  const { framework = "astro", ...rest } = options;
+  const page = await browser.newPage({ reducedMotion: "reduce", ...rest });
+  await chooseFramework(page, framework);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route(`${ORIGIN}/**`, serve);

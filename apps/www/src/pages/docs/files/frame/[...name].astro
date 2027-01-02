@@ -1,20 +1,23 @@
 ---
 import "../../../../styles/site.css";
+import Example from "../../../../components/docs/Example.astro";
 import Head from "../../../../components/site/Head.astro";
-import { demo, PHONE_DEMOS } from "../../../../lib/demos";
+import OnlyChosen from "../../../../components/site/OnlyChosen.astro";
+import { defaults } from "../../../../lib/choices";
+import { PHONE_DEMOS } from "../../../../lib/demos";
 
 /** An example alone, for the phone in a docs page: its screen is the frame. */
 export const getStaticPaths = () =>
 	PHONE_DEMOS.map((name) => ({ params: { name } }));
 
 const { name } = Astro.params;
-const { Example } = await demo(name);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" {...defaults}>
 	<Head title={name} description="An example of yaypril/ui." noindex />
 	<body class="font-sans">
-		<Example />
+		<Example name={name} />
+		<OnlyChosen />
 	</body>
 </html>

@@ -1,5 +1,5 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
-import { demoSource, reactSource } from "./demos";
+import { astroSource, reactSource } from "./demos";
 import {
   docsHref,
   type FrameworkId,
@@ -45,7 +45,7 @@ const writers: Record<string, (tag: string, kit: Kit) => string> = {
   Demo(tag, kit) {
     const name = attribute(tag, "name");
     return kit === "astro"
-      ? fence("astro", demoSource(name))
+      ? fence("astro", astroSource(name))
       : fence("tsx", reactSource(name));
   },
   PackageCommand(tag) {

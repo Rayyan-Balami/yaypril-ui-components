@@ -4,6 +4,7 @@ import mono from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin
 import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.astro";
 import { imageHref } from "../../lib/nav";
 import { NAME } from "../../lib/site";
+import Choices from "./Choices.astro";
 
 type Props = {
 	/** Text for the browser tab. */
@@ -75,4 +76,5 @@ const picture = new URL(image ?? imageHref("home"), Astro.site).href;
 	)}
 	<title>{title}</title>
 	<ThemeToggleScript defaultTheme="dark" />
+	<Choices />
 </head>

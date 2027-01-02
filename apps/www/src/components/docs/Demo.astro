@@ -1,11 +1,16 @@
 ---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
 import TabsList from "@/components/ui/tabs/TabsList.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
 import TabsTab from "@/components/ui/tabs/TabsTab.astro";
-import { demoSource, reactSource } from "../../lib/demos";
-import CodeSnippet from "./CodeSnippet.astro";
+import { astroSource, reactSource } from "../../lib/demos";
 import Preview from "./Preview.astro";
 
 type Props = {
@@ -13,6 +18,10 @@ type Props = {
 	name: string;
 };
 const { name } = Astro.props;
+const codes = [
+	{ id: "react", lang: "tsx", code: reactSource(name) },
+	{ id: "astro", lang: "astro", code: astroSource(name) },
+] as const;
 ---
 
 <Tabs defaultValue="preview" class="w-full" data-demo-tabs>
@@ -26,22 +35,18 @@ const { name } = Astro.props;
 		<Preview name={name} />
 	</TabsPanel>
 	<TabsPanel value="code">
-		<div data-for="astro">
-			<CodeSnippet code={demoSource(name)} lang="astro" long />
-		</div>
-		<div data-for="react">
-			<CodeSnippet code={reactSource(name)} lang="tsx" long />
-		</div>
+		<CodeBlock>
+			{codes.map(({ id, lang, code }) => (
+				<CodeBlockContent
+					data-for={id}
+					code={code}
+					lang={lang}
+					lineNumbers
+					collapsible
+				/>
+			))}
+			<CodeBlockActions><CodeBlockCopyButton /></CodeBlockActions>
+			<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+		</CodeBlock>
 	</TabsPanel>
 </Tabs>
-
-<script>
-// A framework without code has no tabs to go back with, so it gets the preview.
-document.addEventListener("frameworkchange", () => {
-	for (const tabs of document.querySelectorAll("[data-demo-tabs]")) {
-		const list = tabs.querySelector<HTMLElement>("[role=tablist]");
-		if (list?.checkVisibility()) continue;
-		tabs.querySelector<HTMLElement>("[role=tab]")?.click();
-	}
-});
-</script>

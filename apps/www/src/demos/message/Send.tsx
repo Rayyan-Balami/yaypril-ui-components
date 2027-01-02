@@ -10,10 +10,10 @@ import {
 } from "@/components/ui/message";
 
 export function MessageSendDemo() {
-  const [sent, setSent] = useState<string[]>([]);
+  const [sent, setSent] = useState<{ id: number; text: string }[]>([]);
   const log = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    log.current?.scrollTo(0, log.current.scrollHeight);
+    if (sent.length) log.current?.scrollTo(0, log.current.scrollHeight);
   }, [sent]);
 
   return (
@@ -28,8 +28,8 @@ export function MessageSendDemo() {
           <MessageHeader>Maya</MessageHeader>
           <MessageContent>What shall we cook tonight?</MessageContent>
         </Message>
-        {sent.map((text, i) => (
-          <Message key={i} align="end">
+        {sent.map(({ id, text }) => (
+          <Message key={id} align="end">
             <MessageContent>{text}</MessageContent>
           </Message>
         ))}
@@ -42,7 +42,7 @@ export function MessageSendDemo() {
             new FormData(event.currentTarget).get("message"),
           ).trim();
           if (!text) return;
-          setSent([...sent, text]);
+          setSent([...sent, { id: sent.length, text }]);
           event.currentTarget.reset();
         }}
       >

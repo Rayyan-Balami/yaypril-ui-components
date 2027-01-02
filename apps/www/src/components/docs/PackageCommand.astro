@@ -7,6 +7,7 @@ import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import Tabs from "@/components/ui/tabs/Tabs.astro";
 import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import { managers } from "../../lib/choices";
 import { sdk } from "../../lib/registry";
 import { CLI } from "../../lib/site";
 import CommandTabsList from "./CommandTabsList.astro";
@@ -22,27 +23,25 @@ type Props = {
 	uiSdk?: string;
 };
 const { run, bin = CLI, uiSdk, add = uiSdk && sdk(uiSdk) } = Astro.props;
-const managers = [
-	["npm", "npx", "npm install"],
-	["pnpm", "pnpm dlx", "pnpm add"],
-	["yarn", "yarn dlx", "yarn add"],
-	["bun", "bunx", "bun add"],
-] as const;
 ---
 
 <CodeBlock>
-	<Tabs defaultValue="npm" class="w-full gap-0" data-remember="package-manager">
+	<Tabs
+		defaultValue={managers[0].id}
+		class="w-full gap-0"
+		data-choice="package-manager"
+	>
 		<CodeBlockHeader>
 			<Icon name="terminal" />
 			<CommandTabsList
 				label="Package manager"
-				names={managers.map(([name]) => name)}
+				names={managers.map(({ id }) => id)}
 			/>
 		</CodeBlockHeader>
-		{managers.map(([name, exec, install]) => {
+		{managers.map(({ id, run: exec, install }) => {
 			const command = run ? `${exec} ${bin} ${run}` : `${install} ${add}`;
 			return (
-				<TabsPanel value={name} defaultSelected={name === "npm"}>
+				<TabsPanel value={id} defaultSelected={id === managers[0].id}>
 					<CodeBlockContent lang="bash" code={command} wrap />
 					<CodeBlockActions class="top-2.5 opacity-100">
 						<CodeBlockCopyButton label="Copy command" />

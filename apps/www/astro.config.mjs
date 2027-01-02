@@ -2,6 +2,7 @@
 
 import { fileURLToPath } from "node:url";
 import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -28,6 +29,8 @@ export default defineConfig({
   site: SITE_URL,
   integrations: [
     mdx(),
+    // The live examples.
+    react(),
     // The files behind the Manual tab are not pages, and what comes soon is not one yet.
     sitemap({
       filter: (page) =>
@@ -40,7 +43,5 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss(), watchKit],
-    // The React demos are shown as code here, never run, so there is no React to prepare.
-    optimizeDeps: { exclude: ["react"] },
   },
 });

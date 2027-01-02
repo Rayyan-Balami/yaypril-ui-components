@@ -2,7 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ORIGIN, serve } from "../site.mjs";
-import { browser, checkPattern, open, openPage } from "./astro.mjs";
+import {
+  browser,
+  checkPattern,
+  chooseFramework,
+  open,
+  openPage,
+} from "./astro.mjs";
 
 /** Waits until an element has faded in or out. */
 async function waitForOpacity(locator, value) {
@@ -720,6 +726,7 @@ test("button: an icon alone is in the middle", async () => {
 
 test("avatar: no broken image shows before its script runs", async () => {
   const page = await browser.newPage();
+  await chooseFramework(page, "astro");
   await page.route(`${ORIGIN}/**`, serve);
   await page.route(`${ORIGIN}/**/*.js`, (route) => route.abort());
   await page.goto(`${ORIGIN}/docs/components/avatar`);

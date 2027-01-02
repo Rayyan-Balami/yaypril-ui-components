@@ -8,6 +8,7 @@ import { ORIGIN, SITE, serve } from "../site.mjs";
 import {
   assertBold,
   browser,
+  chooseFramework,
   open,
   openPage,
   ROOT,
@@ -479,7 +480,7 @@ test("site: the 404 search opens the component you pick", async () => {
 });
 
 test("docs: a component installs with either command, and the choice is kept", async () => {
-  const { page, done } = await open("button");
+  const { page, done } = await open("button", { framework: "react" });
   const install = page.locator("[data-install] > :visible");
   const command = install.locator("code:visible").first();
   const at = async (locator) => (await locator.boundingBox()).x;
@@ -501,7 +502,7 @@ test("docs: a component installs with either command, and the choice is kept", a
 });
 
 test("docs: the Manual tab loads the files when it is opened", async () => {
-  const { page, done } = await open("button");
+  const { page, done } = await open("button", { framework: "react" });
   const install = page.locator("[data-install]");
   const files = install.locator("[data-files]");
   assert.equal(await files.locator("yp-code-block").count(), 0);
@@ -512,7 +513,7 @@ test("docs: the Manual tab loads the files when it is opened", async () => {
 });
 
 test("docs: the page follows the framework chosen in the header", async () => {
-  const { page, done } = await open("button");
+  const { page, done } = await open("button", { framework: "react" });
   const install = page.locator("[data-install] > :visible");
   const demo = page.locator("[data-demo-tabs]").first();
   const usage = page.getByRole("heading", { name: "Usage" });
@@ -521,7 +522,9 @@ test("docs: the page follows the framework chosen in the header", async () => {
       .getByRole("banner")
       .getByRole("combobox", { name: "Framework" })
       .click();
+    const loaded = page.waitForEvent("load");
     await page.getByRole("option", { name }).click();
+    await loaded;
   };
   const toc = page.getByRole("navigation", { name: "On this page" });
   assert.equal(await install.getAttribute("data-for"), "react");
@@ -532,6 +535,7 @@ test("docs: the page follows the framework chosen in the header", async () => {
   await demo.getByText("export function").waitFor();
   await choose("Astro");
   assert.equal(await install.getAttribute("data-for"), "astro");
+  await demo.getByRole("tab", { name: "Code" }).click();
   await demo.getByText("Button.astro").waitFor();
   assert.equal(await demo.getByText("export function").isVisible(), false);
   await install.getByRole("tab", { name: "Manual" }).click();
@@ -616,19 +620,54 @@ test("docs: the icon of the tab changes nothing but its eyes", async () => {
   await done();
 });
 
+test("docs: an example runs in React, and in Astro for who chose Astro", async () => {
+  for (const [framework, react] of [
+    ["react", true],
+    ["vue", true],
+    ["astro", false],
+  ]) {
+    const { page, demos, done } = await open("switch", { framework });
+    const scripts = [];
+    page.on("request", (request) => scripts.push(request.url()));
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal((await demos.locator("astro-island").count()) > 0, react);
+    assert.equal((await demos.locator("ui-switch").count()) > 0, !react);
+    // React is not even loaded for Astro.
+    assert.equal(
+      scripts.some((url) => url.includes("ReactExample")),
+      react,
+    );
+    // It works, so it has started.
+    const input = demos.getByRole("switch").first();
+    const before = await input.getAttribute("aria-checked");
+    await input.click();
+    assert.notEqual(await input.getAttribute("aria-checked"), before);
+    await done();
+  }
+});
+
 test("every component page: no errors, no sideways scroll on a phone", async () => {
   const names = readdirSync(join(ROOT, "apps/www/src/content/docs/components"))
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => file.replace(".mdx", ""));
   const problems = [];
-  for (const name of names) {
+  const jobs = names.flatMap((name) => [
+    [name, "react"],
+    [name, "astro"],
+  ]);
+  const check = async ([name, framework]) => {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 },
     });
-    page.on("pageerror", (error) => problems.push(`${name}: ${error.message}`));
+    await chooseFramework(page, framework);
+    page.on("pageerror", (error) =>
+      problems.push(`${name} in ${framework}: ${error.message}`),
+    );
     page.on("response", (response) => {
       if (response.status() >= 400 && !MISSING.test(response.url()))
-        problems.push(`${name}: ${response.status()} ${response.url()}`);
+        problems.push(
+          `${name} in ${framework}: ${response.status()} ${response.url()}`,
+        );
     });
     await page.route(`${ORIGIN}/**`, serve);
     await page.route(`${ORIGIN}/__sdk/**`, serveSdk);
@@ -638,8 +677,13 @@ test("every component page: no errors, no sideways scroll on a phone", async () 
     const over = await page.evaluate(
       () => document.documentElement.scrollWidth - innerWidth,
     );
-    if (over > 0) problems.push(`${name}: scrolls sideways by ${over}px`);
+    if (over > 0)
+      problems.push(`${name} in ${framework}: scrolls sideways by ${over}px`);
     await page.close();
-  }
+  };
+  const visit = async () => {
+    while (jobs.length) await check(jobs.shift());
+  };
+  await Promise.all([visit(), visit(), visit()]);
   assert.deepEqual(problems, []);
 });
